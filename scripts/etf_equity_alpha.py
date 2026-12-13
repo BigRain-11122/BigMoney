@@ -32,6 +32,70 @@ START = "2020-01-01"
 REBAL, N_HOLD, COST = 20, 5, 0.0010
 NAME_CSV = os.path.join(PATHS.basic_dir, "etf_list.csv")
 
+# The chain pays a full re-price on every pass unless the leg can say "already priced on
+# this bar".  The ruler is one daily csv, not the whole ETF panel: a file that cannot be
+# read is None (unknown), never a date (r1850/r2762 kinship, r2842 pattern).
+PANEL_PROBE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                           "data", "daily", "sh510300.csv")
+FACE_PATH = os.path.join(PATHS.results_dir, "etf_equity_alpha.json")
+
+
+def panel_bar(path=None):
+    try:
+        with open(path or PANEL_PROBE, "r", encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
+def staleness_note(face_cutoff, panel_cutoff):
+    """A face priced before the panel's own last bar is STALE, not wrong (r1850/r2576)."""
+    if not face_cutoff or not panel_cutoff:
+        return None
+    if str(panel_cutoff) > str(face_cutoff):
+        return ("STALE face cutoff %s is older than the panel's last bar %s -- every arm "
+                "has to be repriced on the new bar" % (face_cutoff, panel_cutoff))
+    return None
+
+
+def script_digest():
+    """sha256 of this file: a re-specified run must not be skipped as a no-op."""
+    import hashlib
+    try:
+        with open(__file__, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+def _face_state():
+    if not os.path.exists(FACE_PATH):
+        return None, "MISSING %s" % FACE_PATH
+    try:
+        with open(FACE_PATH, encoding="utf-8") as fh:
+            return json.load(fh), None
+    except (OSError, ValueError) as exc:
+        return None, "UNREADABLE %s (%s)" % (FACE_PATH, exc)
+
+
+def current_noop_reason(force=False):
+    """Three independent facts must agree before a re-price is skipped: the face is
+    readable, it was priced on the panel's current bar, and it was priced by this exact
+    script.  Any change on any of them = recompute."""
+    if force:
+        return None
+    payload, _why = _face_state()
+    if payload is None:
+        return None
+    if staleness_note(payload.get("evidence_cutoff"), panel_bar()):
+        return None
+    stored = payload.get("script_digest")
+    if not stored or stored != script_digest():
+        return None
+    return ("no-op: face already priced on panel bar %s by this script (r%s)"
+            % (payload.get("evidence_cutoff"), stored or "?"))
+
 # first match wins: a convertible-bond ETF (转债) is counted as its own class, since it is
 # equity-like and would otherwise blow up the bond sleeve's volatility.
 CLASS_RULES = [
@@ -383,7 +447,11 @@ def ew_universe(close, amt, cls, want, start=START):
     return pd.Series(dict(curve))
 
 
-def main():
+def main(force=False):
+    reason = current_noop_reason(force=force)
+    if reason:
+        print(reason, flush=True)
+        return
     close, openp, amt, feats = E.build_panel()
     close, openp, n_flip = repair_flips(close, openp)
     print("repaired flip cells:", n_flip, flush=True)
@@ -400,6 +468,7 @@ def main():
            # no wall-clock `generated`: that would move the sha16 fingerprint on every
            # re-run and mark every downstream copy stale without a single bar advancing.
            "evidence_cutoff": str(pd.Timestamp(close.index.max()).date()),
+           "script_digest": script_digest(),
            "universe_class_counts": {k: int(v) for k, v in cls.value_counts().items()},
            "runs": [], "attribution": {}, "mixes_note": "weight by class at each rebalance"}
 
@@ -539,6 +608,10 @@ def check():
         return 1
     with open(p, encoding="utf-8") as f:
         face = json.load(f)
+    stale = staleness_note(face.get("evidence_cutoff"), panel_bar())
+    if stale:
+        print(stale)
+        return 3
     probs = []
     runs = {r.get("label"): r for r in face.get("runs") or []}
     cal = face.get("caliber") or {}
@@ -653,20 +726,42 @@ def selftest():
     if worst > 1e-15:
         fails.append("L6 class split departs from the bar total by %.2e" % worst)
 
+    # L7-L10 idempotence gate (r2842 pattern, ported r2843): the ruler is one cheap csv,
+    # an unreadable ruler is None (never a date), and "not stale" must not be the default.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        probe = os.path.join(td, "panel.csv")
+        with open(probe, "w", encoding="utf-8") as fh:
+            fh.write("2026-01-02,1.0\n2026-01-05,1.1\n")
+        if panel_bar(probe) != "2026-01-05":
+            fails.append("L7 panel_bar did not read the last bar off a cheap csv")
+        if panel_bar(os.path.join(td, "nope.csv")) is not None:
+            fails.append("L8 an absent ruler came back as a date")
+    if not (staleness_note("2026-12-10", "2026-12-11") or "").startswith("STALE"):
+        fails.append("L9 a face behind the panel did not say STALE")
+    if not (staleness_note("2026-12-11", "2026-12-11") is None
+            and staleness_note(None, "2026-12-11") is None
+            and staleness_note("2026-12-11", None) is None):
+        fails.append("L10 equal bars or an unknown side was called stale")
+    if current_noop_reason(force=True) is not None:
+        fails.append("L11 --force did not override the no-op facts")
+
     if fails:
-        print("selftest FAIL %d/%d" % (len(fails), 6))
+        print("selftest FAIL %d/11" % len(fails))
         for x in fails:
             print("  -", x)
         return 1
-    print("selftest 6/6 (default==lag0, both arms==engine, switch moves, "
-          "hand-checked first bars, class split adds up)")
+    print("selftest 11/11 (default==lag0, both arms==engine, switch moves, "
+          "hand-checked first bars, class split adds up, idempotence gate)")
     return 0
 
 
 if __name__ == "__main__":
-    arg = sys.argv[1].lstrip("-") if len(sys.argv) > 1 else "run"
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    force = "--force" in sys.argv[1:]
+    arg = args[0].lstrip("-") if args else "run"
     if arg == "check":
         raise SystemExit(check())
     if arg == "selftest":
         raise SystemExit(selftest())
-    main()
+    main(force=force)

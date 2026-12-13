@@ -188,7 +188,25 @@ def verdict_of(rows, incomplete=False):
     return "CHECKONLY_NO_FREEZE_TODAY"
 
 
-def _load_progress(path, chain_sha):
+def classifier_fingerprint():
+    """The ruler itself, so a cached reading cannot outlive the rules that made it.
+
+    r1934 keys a cached reading on the script it measured and on the chain table; the
+    reading is produced by THIS classifier.  r2843 is the case in point -- SOURCE_WORDS
+    was added in r2842, `lane_source_truth` re-probes as SOURCE_BLOCKED today, and the
+    sweep still published UNEXPLAINED_RED for it because nothing in the cache key had
+    changed.  A red that has a name must not keep its old nameless reading.
+    """
+    import inspect
+    parts = [repr(tuple(CONTRACT)), repr(tuple(DRIFT_WORDS)), repr(tuple(SOURCE_WORDS))]
+    try:
+        parts.append(inspect.getsource(classify_checkonly))
+    except (OSError, TypeError):
+        parts.append(classify_checkonly.__doc__ or "")
+    return hashlib.sha256("\x00".join(parts).encode("utf-8")).hexdigest()
+
+
+def _load_progress(path, chain_sha, classifier_sha=None):
     if not path or not os.path.exists(path):
         return {}
     try:
@@ -197,17 +215,21 @@ def _load_progress(path, chain_sha):
         return {}
     if d.get("chain_sha256") != chain_sha:
         return {}                        # r1934: a reading under another table proves nothing
+    if classifier_sha is not None and d.get("classifier_sha256") != classifier_sha:
+        return {}                        # r2843: a reading under another ruler proves nothing
     return {k: v for k, v in (d.get("probed") or {}).items() if isinstance(v, dict)}
 
 
-def _save_progress(path, chain_sha, probed):
+def _save_progress(path, chain_sha, probed, classifier_sha=None):
     if not path:
         return
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     tmp = path + ".tmp"
+    doc = {"chain_sha256": chain_sha, "saved": _now_iso(), "probed": probed}
+    if classifier_sha is not None:
+        doc["classifier_sha256"] = classifier_sha
     with open(tmp, "w", encoding="utf-8") as fh:
-        json.dump({"chain_sha256": chain_sha, "saved": _now_iso(),
-                   "probed": probed}, fh, ensure_ascii=False, indent=1)
+        json.dump(doc, fh, ensure_ascii=False, indent=1)
     os.replace(tmp, path)
 
 
@@ -233,7 +255,8 @@ def run(root=ROOT, chain=CHAIN, budget_sec=None, progress=PROGRESS_JSON,
     deadline = (time.monotonic() + float(budget_sec)) if budget_sec is not None else None
     per_leg, default_tb = wa.budgets_from(_read(os.path.join(root, chain)))
     rows = [dict(r) for r in s["rows"]]
-    probed = _load_progress(progress, s["chain_sha256"])
+    _fp = classifier_fingerprint()
+    probed = _load_progress(progress, s["chain_sha256"], classifier_sha=_fp)
     resumed = 0
     incomplete = False
     for i, row in enumerate(rows, 1):
@@ -275,7 +298,7 @@ def run(root=ROOT, chain=CHAIN, budget_sec=None, progress=PROGRESS_JSON,
                               "first_line": row["first_line"],
                               "check_cmd": cmd, "script_digest": _sd,
                               "budget": _probe_tb}
-        _save_progress(progress, s["chain_sha256"], probed)
+        _save_progress(progress, s["chain_sha256"], probed, classifier_sha=_fp)
         if not quiet:
             print("PROGRESS %d/%d %-40s %s" % (i, len(rows), row["leg"], row["state"]),
                   flush=True)
@@ -293,6 +316,7 @@ def run(root=ROOT, chain=CHAIN, budget_sec=None, progress=PROGRESS_JSON,
                      "why": "a check-only leg has no refresh command: the word cannot pay"},
         "chain": chain,
         "chain_sha256": s["chain_sha256"],
+        "classifier_sha256": _fp,
         "n_legs": s["n_legs"],
         "n_writer_legs": s["n_writer_legs"],
         "n_checkonly": len(rows),
@@ -519,6 +543,26 @@ def selftest():
             "# moved\n")
         leg("a moved script digest makes the face STALE",
             lambda: eq(check(td, os.path.join("Tools", "s6_chain_bmc.py"), outj), 1))
+
+        # r2843: the cache key includes the ruler.  Same ruler -> resumed reading is
+        # reused; a different classifier digest -> every old reading is re-probed.
+        outj3 = os.path.join(td, "face3.json")
+        run(td, os.path.join("Tools", "s6_chain_bmc.py"), budget_sec=None,
+            progress=prog, out_json=outj3, out_md=outm, quiet=True)
+        face3 = json.load(open(outj3, encoding="utf-8"))
+        leg("same ruler reuses every unchanged leg's reading (only the moved script re-probes)",
+            lambda: eq((face3["resumed"], face3["n_probed"]), (1, 2)))
+        doc = json.load(open(prog, encoding="utf-8"))
+        leg("the progress face publishes the ruler it was read with",
+            lambda: eq(doc.get("classifier_sha256"), classifier_fingerprint()))
+        doc["classifier_sha256"] = "0" * 64
+        json.dump(doc, open(prog, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        outj4 = os.path.join(td, "face4.json")
+        run(td, os.path.join("Tools", "s6_chain_bmc.py"), budget_sec=None,
+            progress=prog, out_json=outj4, out_md=outm, quiet=True)
+        face4 = json.load(open(outj4, encoding="utf-8"))
+        leg("a different ruler re-probes every leg instead of trusting old words",
+            lambda: eq((face4["resumed"], face4["n_probed"]), (0, 2)))
 
         # A budget of zero must publish INCOMPLETE, never a partial red list.
         outj2 = os.path.join(td, "face2.json")

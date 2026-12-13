@@ -5,10 +5,10 @@
   "census_generated_at": "2026-12-12T11:08:31+0800",
   "census_head_sha": "283305ef81e14118dc231516fcccf427e23351a2",
   "census_verdict": "UNSHIPPED_FACES_PRESENT",
-  "producer_references": 6627,
-  "producer_stems": 20940,
-  "writer_shapes": 9631,
-  "writer_dirs": 7073
+  "producer_references": 6669,
+  "producer_stems": 21064,
+  "writer_shapes": 9745,
+  "writer_dirs": 7123
  },
  "counts": {
   "faces_in": 765,
@@ -1214,7 +1214,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "full_path",
-    "where": "scripts/block_board.py:734"
+    "where": "scripts/block_board.py:749"
    }
   },
   {
@@ -4130,7 +4130,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "basename",
-    "where": "scripts/exchange_calendar_audit.py:54"
+    "where": "scripts/exchange_calendar_audit.py:59"
    }
   },
   {
@@ -5342,7 +5342,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "basename",
-    "where": "scripts/etf_sign_cells.py:61"
+    "where": "scripts/etf_sign_cells.py:66"
    }
   },
   {
@@ -5994,7 +5994,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "full_path",
-    "where": "scripts/etf_book_ticket_band.py:649"
+    "where": "scripts/etf_book_signed_capital_origin.py:62"
    }
   },
   {
@@ -6124,7 +6124,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "basename",
-    "where": "scripts/etf_book_day_delta.py:52"
+    "where": "scripts/etf_book_day_delta.py:53"
    }
   },
   {
@@ -6164,7 +6164,7 @@
    "large": false,
    "shell_evidence": {
     "tier": "basename",
-    "where": "scripts/etf_book_day_delta.py:51"
+    "where": "scripts/etf_book_day_delta.py:52"
    }
   },
   {
@@ -7602,5 +7602,5 @@
    "large": false
   }
  ],
- "method": "one rule per bucket, ordered NEVER_SHIP>SHARED_CODE>REGENERABLE_PANEL>LEDGER>REGENERABLE_DERIVED>CANON_CANDIDATE>UNCLASSIFIED; producer test = literal filename reference in any .py under scripts/, Tools/, firm/ (<=3MB files); a writer that assembles its path from variables is found by two weaker shapes, each carrying a file:line -- masked basename (f-string/%s/<...>/digit runs -> '*', pure '*.ext' refused) and owning directory ('results/<dir>' named in a file that also writes data); what neither shape catches stays UNCLASSIFIED and is grouped into families so a human spot-checks one member instead of every file"
+ "method": "one rule per bucket, ordered NEVER_SHIP>SHARED_CODE>REGENERABLE_PANEL>LEDGER>REGENERABLE_DERIVED>CANON_CANDIDATE>UNCLASSIFIED; producer test = literal filename reference in any .py under scripts/, Tools/, firm/ (<=3MB files); a writer that assembles its path from variables is found by two weaker shapes, each carrying a file:line -- masked basename (f-string/printf-token/<...>/digit runs -> '*', pure '*.ext' refused) and owning directory ('results/<dir>' named in a file that also writes data); what neither shape catches stays UNCLASSIFIED and is grouped into families so a human spot-checks one member instead of every file"
 }

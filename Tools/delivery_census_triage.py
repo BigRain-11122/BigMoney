@@ -396,7 +396,7 @@ def cmd_run() -> int:
             "literal filename reference in any .py under scripts/, Tools/, firm/ "
             "(<=3MB files); a writer that assembles its path from variables is found by "
             "two weaker shapes, each carrying a file:line -- masked basename "
-            "(f-string/%s/<...>/digit runs -> '*', pure '*.ext' refused) and owning "
+            "(f-string/printf-token/<...>/digit runs -> '*', pure '*.ext' refused) and owning "
             "directory ('results/<dir>' named in a file that also writes data); what "
             "neither shape catches stays UNCLASSIFIED and is grouped into families so "
             "a human spot-checks one member instead of every file"

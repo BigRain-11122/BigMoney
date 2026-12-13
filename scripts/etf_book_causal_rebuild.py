@@ -66,6 +66,62 @@ import etf_book_vol_window_phase as PH
 
 OUT_JSON = os.path.join(ROOT, "results", "etf_book_causal_rebuild.json")
 OUT_MD = os.path.join(ROOT, "research", "ETF_BOOK_CAUSAL_REBUILD.md")
+
+# The chain pays a full phase-by-arm re-price on every pass unless the leg can say
+# "already priced on this bar".  The ruler is one daily csv, not the whole ETF panel: a
+# file that cannot be read is None (unknown), never a date (r1850/r2762, r2842 pattern).
+PANEL_PROBE = os.path.join(ROOT, "data", "daily", "sh510300.csv")
+
+
+def panel_bar(path=None):
+    try:
+        with open(path or PANEL_PROBE, "r", encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
+def staleness_note(face_cutoff, panel_cutoff):
+    """A face priced before the panel's own last bar is STALE, not wrong (r1850/r2576)."""
+    if not face_cutoff or not panel_cutoff:
+        return None
+    if str(panel_cutoff) > str(face_cutoff):
+        return ("STALE face cutoff %s is older than the panel's last bar %s -- every "
+                "phase x arm has to be repriced on the new bar" % (face_cutoff, panel_cutoff))
+    return None
+
+
+def script_digest():
+    """sha256 of this file: a re-specified run must not be skipped as a no-op."""
+    import hashlib
+    try:
+        with open(os.path.abspath(__file__), "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+def current_noop_reason(force=False):
+    """Three independent facts must agree before a re-price is skipped: the face is
+    readable, it was priced on the panel's current bar, and it was priced by this exact
+    script.  Any change on any of them = recompute."""
+    if force:
+        return None
+    if not os.path.exists(OUT_JSON):
+        return None
+    try:
+        with io.open(OUT_JSON, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if staleness_note(payload.get("evidence_cutoff"), panel_bar()):
+        return None
+    stored = payload.get("script_digest")
+    if not stored or stored != script_digest():
+        return None
+    return ("no-op: face already priced on panel bar %s by this script (r%s)"
+            % (payload.get("evidence_cutoff"), stored or "?"))
 PRODUCTION_JSON = os.path.join(ROOT, "results", "etf_book_production", "latest.json")
 FACTORS_PY = os.path.join(ROOT, "engine", "factors.py")
 
@@ -297,8 +353,12 @@ def decide(rows, criteria=CRITERIA):
 
 
 # ---------------------------------------------------------------- run
-def run():
+def run(force=False):
     t0 = time.time()
+    reason = current_noop_reason(force=force)
+    if reason:
+        print(reason, flush=True)
+        return None
     close, openp, amt, feats, score, _cls, _flip = F.build_inputs()
     scores = arm_scores(score)
 
@@ -370,6 +430,7 @@ def run():
         "ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "script": os.path.relpath(os.path.abspath(__file__), ROOT),
         "evidence_cutoff": str(pd.Timestamp(close.index[-1]).date()),
+        "script_digest": script_digest(),
         "prereg": "research/CASE_PREREG_E25_CAUSAL_REBUILD.md",
         "criteria": CRITERIA,
         "config": {"n_hold": N_HOLD, "rebal": REBAL, "cost_per_side": COST,
@@ -549,6 +610,10 @@ def read_published(path=None):
 
 def check(path=None):
     p = read_published(path)
+    stale = staleness_note(p.get("evidence_cutoff"), panel_bar())
+    if stale:
+        print(stale)
+        return 3
     fresh = decide(p["rows"])
     published = p["verdict"]
     drift = {k: (published.get(k), fresh.get(k)) for k in
@@ -679,6 +744,25 @@ def selftest():
     v = decide([{"phase": 0, "arm": "smooth_k2", "cagr": 0.09, "sharpe": 1.0, "maxdd": -0.1}])
     leg("L10: missing declared arm is INCOMPLETE", v["state"] == "INCOMPLETE", v["state"])
 
+    # L11-L14: idempotence gate (r2842 pattern, ported r2843).  The ruler is one cheap csv;
+    # an unreadable ruler is None, never a date; "not stale" is never the default.
+    import tempfile as _tf
+    with _tf.TemporaryDirectory() as td:
+        probe = os.path.join(td, "panel.csv")
+        with open(probe, "w", encoding="utf-8") as fh:
+            fh.write("2026-01-02,1.0\n2026-01-05,1.1\n")
+        leg("L11: panel_bar reads the last bar off a cheap csv",
+            panel_bar(probe) == "2026-01-05", str(panel_bar(probe)))
+        leg("L12: an absent ruler comes back None, not a date",
+            panel_bar(os.path.join(td, "nope.csv")) is None)
+    leg("L13: a face behind the panel says STALE in its first word",
+        (staleness_note("2026-12-10", "2026-12-11") or "").startswith("STALE"))
+    leg("L14: equal bars or an unknown side are not stale; --force overrides everything",
+        staleness_note("2026-12-11", "2026-12-11") is None
+        and staleness_note(None, "2026-12-11") is None
+        and staleness_note("2026-12-11", None) is None
+        and current_noop_reason(force=True) is None)
+
     failed = [n for n, ok, _ in legs if not ok]
     for n, ok, detail in legs:
         print("%s %s%s" % ("[PASS]" if ok else "[FAIL]", n, (" | " + detail) if detail else ""))
@@ -693,7 +777,7 @@ def main(argv):
     if "--check" in argv:
         return check()
     if "run" in argv or not argv:
-        run()
+        run(force="--force" in argv)
         return 0
     print(__doc__)
     return 2

@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2842,
+  "round_no": 2844,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4910,5 +4910,38 @@
       "下个里程碑": "下一次分离扫采信（活面出现 SOURCE_BLOCKED 而非 UNEXPLAINED_RED）＋把同一道幂等门移植到另外三条 192 臂腿（≤48h）"
     },
     "delivery": "state heartbeat + round report + qa card; commit under round 2842"
+  },
+  "r2843": {
+    "ts": "2026-12-13T17:14:50+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 16:52 face re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 159792a19c 0/0 vs origin after fetch; orphan_face_probe orphans=0 py_faces=4 resident_servers=1 killed=[]; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid=94932, 12 write patterns excluded); tree dirty (data faces written by other lanes / S6 chain, none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are other-machine history); fleet inbox unread 0; group decisions blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == self-held watermark -> zero new decisions (path note: docs/decisions.md does not exist at repo root, the canon path is subsidiaries/cph4/docs/)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Ported the r2842 idempotence gate to the other three 192-arm legs (etf_sign_pit_combo / etf_equity_alpha / etf_book_causal_rebuild) and back-filled the missing script_digest on etf_sign_cells. Same three independent facts (readable face / face on the panel's current bar / face priced by this exact script); check() now speaks STALE + rc3 (r2576) and run --force is the only escape. Measured: 156.8s->1.28s, 249.9s->1.52s, 100.1s->1.74s, 154.8s->1.30s. Chain four legs now 5.5s total, 4/4 rc0 no-op (was 4x 75s UNPROBED_TIMEOUT in the checkonly audit).",
+    "product_read": "s6_chain_bmc.py 2843 --only=etf_equity_alpha,etf_sign_cells,etf_sign_pit_combo,etf_book_causal_rebuild -> 0/0/0/0 rc0 in 5.5s. Readings unchanged after the real recompute (no drift hidden by the gate): equity_alpha production 8.53%->7.00% penalty 1.53pp CALIBER_COSTS_MONEY; causal_rebuild IRRECOVERABLE drift={} A3/A4/A5 True; sign_pit_combo pit_combo_no_value gate all_ok.",
+    "adopted_prev": "r2842 leftover (a) closed: the detached full checkonly sweep finished INCOMPLETE_SWEEP (101/262 probed, budget 1800s, n_red=1) and its single red was the PRE-edit lane_source_truth reading. Re-classified it live with the new classifier: rc3 -> SOURCE_BLOCKED (was UNEXPLAINED_RED); moneyflow panel_tail 2026-11-20 vs expected 2026-12-11, log_fail 33/40. The fourth red now has a name on the live face.",
+    "verify": "selftest 23/23 (pit_combo) | 11/11 (equity_alpha) | 18/18 (causal_rebuild) | chain --only 4/4 rc0 | pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45) | attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed) | compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar, named: 4 candidates refused/undecidable) | py_watermark insufficient_history n=1",
+    "not_done": "(a) only 4 of 580 chain legs ran this round; (b) the remaining 10 UNPROBED_TIMEOUT rows in the checkonly sweep were not attributed one by one; (c) any future leg copying this gate must run a real pass once to write its script_digest, otherwise it stays one fact short forever",
+    "next": "first: re-run the checkonly sweep detached (the four 192-arm legs should now read CURRENT instead of UNPROBED_TIMEOUT) and attribute the remaining UNPROBED_TIMEOUT rows; then extend the same gate to the next family of always-recompute legs (<=48h)",
+    "CEO 三行": {
+      "当前活": "把上轮只修了一条的『每轮重算 192 条回测』的坑填平——另外三条腿学会说『我已经算过了』，链上四腿从 4 次 75 秒超时变成 5.5 秒",
+      "最近实物": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\qa\\\\idempotent-arms-ported-r2843.md + scripts/etf_sign_pit_combo.py / etf_equity_alpha.py / etf_book_causal_rebuild.py（自检 23/23·11/11·18/18；run 156.8/249.9/100.1 秒 → 1.28/1.52/1.74 秒）+ 四张面补上 script_digest",
+      "下个里程碑": "分离重扫 checkonly 审计，确认四条腿由 UNPROBED_TIMEOUT 转为 CURRENT，并给余下 10 条超时腿归因（≤48h）"
+    },
+    "delivery": "state heartbeat + round report + qa card; commit under round 2843"
+  },
+  "r2844": {
+    "watermark": "GREEN (red=false; lane healthy, not re-probed this round -- carried from r2838 11:48 face)",
+    "s0": "machine_id=bm-c (fleet/machine.json); fetch 0/0; orphan_face_probe orphans=0 (py_faces 5, resident 2, killed=[]); repo_write_contention rc0 CLEAN single-host pid 88248",
+    "s05": "fleet/orders 119 orders x bm-c orders_ack -> diff 0; inbox 0",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (14:09:13) -- adopted, not re-run",
+    "s3": "two live-face reader-text defects fixed at their birth sites (delivery_census_triage printed a printf shape as prose; vol_estimator_floor printed a doubled percent), both faces regenerated with unchanged verdicts, reader_text_audit live-face 2->0 verdict FAIL->PASS rc0",
+    "s3adopt": "r2480 rule applied to r2843's unlanded green faces: pit_combo/equity_alpha/causal_rebuild idempotence gates ran their own judges (selftest 23/23, 11/11, 18/18; pit_combo check rc0) and were claimed",
+    "s3b": "the checkonly sweep cache key now includes the classifier fingerprint (r1934 sibling: the reading is produced by THIS classifier); lane_source_truth re-probes SOURCE_BLOCKED today while the face still published UNEXPLAINED_RED for it",
+    "s6": "pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar: candidates refused/undecidable, not a missing topic); py_watermark py_low_with_work_cands (local_batch=1 = the in-flight separated sweep, not idling); update_daily rc0 (cutoff 2026-12-11, zero new rows, weekend no-op); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed)",
+    "s7": "git hooks pre-commit/pre-push byte-equal to Tools/git-hooks (CR-normalized); NO scheduled task touched (CEO 2026-10-17 cleanup order stands)",
+    "todo_next": "(1) let the in-flight separated sweep (pid 134616, pre-r2843 module) finish, then re-run chain_contract_checkonly_audit with the new ruler so SOURCE_BLOCKED readings land; (2) 6 UNPROBED_TIMEOUT legs (scorecard, etf_book_overnight_gap, open_slicing, min_capital, entry_gate, concentration) still get 75s though they are not 75s legs",
+    "ts": "2026-12-13T18:10:44+0800"
   }
 }

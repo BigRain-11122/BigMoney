@@ -60,6 +60,76 @@ import etf_composite_pf as F  # noqa: E402
 
 OUT_JSON = ROOT / "results" / "etf_sign_pit_combo.json"
 
+# The chain pays 192 in-sample backtests (3 cells x 64 vectors) on every pass unless the
+# leg can say "already priced on this bar".  The ruler is one daily csv, not the 1,659-symbol
+# panel: a file that cannot be read is None (unknown), never a date (r1850/r2762 kinship).
+PANEL_PROBE = ROOT / "data" / "daily" / "sh510300.csv"
+
+
+def panel_bar(path=None):
+    try:
+        with open(path or PANEL_PROBE, "r", encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
+def staleness_note(face_cutoff, panel_cutoff):
+    """A face priced before the panel's own last bar is STALE, not wrong (r1850/r2576).
+
+    Equal bars, or an unknown on either side, are not stale.  The word matters: the
+    chain pays a declared refresh only when the probe says STALE.
+    """
+    if not face_cutoff or not panel_cutoff:
+        return None
+    if str(panel_cutoff) > str(face_cutoff):
+        return ("STALE face cutoff %s is older than the panel's last bar %s -- the 192 "
+                "arms have to be repriced on the new bar" % (face_cutoff, panel_cutoff))
+    return None
+
+
+def script_digest():
+    """sha256 of this file: a re-specified 192-arm run must not be skipped as a no-op."""
+    import hashlib
+    try:
+        return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+def _face_state():
+    """(payload, None) when a readable face is on disk, (None, reason) otherwise."""
+    if not OUT_JSON.exists():
+        return None, "MISSING %s" % OUT_JSON
+    try:
+        return json.loads(OUT_JSON.read_text(encoding="utf-8")), None
+    except (OSError, ValueError) as exc:
+        return None, "UNREADABLE %s (%s)" % (OUT_JSON, exc)
+
+
+def current_noop_reason(force=False):
+    """Why this pass can be a no-op, or None when the arms must be repriced.
+
+    Three independent facts, all of which must agree before 192 in-sample backtests may
+    be skipped: the face is readable, it was priced on the panel's current bar, and it
+    was priced by this exact script.  Any change on any of them = recompute.
+    """
+    if force:
+        return None
+    payload, _why = _face_state()
+    if payload is None:
+        return None
+    panel = panel_bar()
+    if staleness_note(payload.get("evidence_cutoff"), panel):
+        return None
+    stored = payload.get("script_digest")
+    if not stored or stored != script_digest():
+        return None
+    return ("no-op: face already priced on panel bar %s by this script (r%s)"
+            % (payload.get("evidence_cutoff"), stored or "?"))
+
+
 COST = E.COST
 START = E.START
 MIN_TRADED_BARS = E.MIN_TRADED_BARS
@@ -282,8 +352,12 @@ def gate(payload: dict) -> dict:
 
 
 # --- run ---------------------------------------------------------------------------
-def run() -> dict:
+def run(force=False) -> dict:
     t0 = time.time()
+    reason = current_noop_reason(force=force)
+    if reason:
+        print(reason, flush=True)
+        return None
     close, openp, amt, feats = P.load_panel()
     elig = P.eligibility(close, amt)
     zs = E.z_mats(close, feats)
@@ -374,6 +448,7 @@ def run() -> dict:
               if isinstance(cells[t]["prod"].get("cagr"), (int, float))]
     payload = {
         "evidence_cutoff": str(pd.Timestamp(close.index[-1]).date()),
+        "script_digest": script_digest(),
         "universe": int(close.shape[1]),
         "question": "E205 priced a per-factor IC sign; E208 priced all 64 vectors on one window. "
                     "The operator's actual procedure is neither: pick one vector from history "
@@ -420,13 +495,18 @@ def run() -> dict:
 
 
 def check() -> int:
-    if not OUT_JSON.exists():
-        print("MISSING %s" % OUT_JSON)
+    payload, why = _face_state()
+    if payload is None:
+        print("%s -- no face to judge" % why)
         return 2
-    payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    stale = staleness_note(payload.get("evidence_cutoff"), panel_bar())
+    if stale:
+        print(stale)
+        return 3
     g = gate(payload)
     bad = [c for c in g["checks"] if not c["ok"]]
-    print(json.dumps({"verdict": g["verdict"], "all_ok": g["all_ok"], "failed": bad},
+    print(json.dumps({"verdict": g["verdict"], "all_ok": g["all_ok"], "failed": bad,
+                      "evidence_cutoff": payload.get("evidence_cutoff")},
                      ensure_ascii=False, indent=1))
     return 0 if g["all_ok"] else 1
 
@@ -572,21 +652,41 @@ def selftest() -> int:
     p_noev["cells"][CELLS[0][0]]["variants"]["S60_L250"]["events"] = []
     leg("gate refuses a variant with no selection events", not gate(p_noev)["all_ok"])
 
+    # --- idempotence gate (r2842 pattern, ported r2843) ------------------------------
+    # A check that cannot read its ruler must not read clean: panel_bar returns None,
+    # and an unknown on either side of the comparison is never "stale".
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        probe = Path(td) / "panel.csv"
+        probe.write_text("2026-01-02,1.0\n2026-01-05,1.1\n", encoding="utf-8")
+        leg("panel_bar reads the last bar off a cheap csv", panel_bar(str(probe)) == "2026-01-05")
+        leg("panel_bar returns None (not a date) when the file is absent",
+            panel_bar(str(Path(td) / "nope.csv")) is None)
+    leg("a face behind the panel is STALE, and the word is in the sentence",
+        (staleness_note("2026-12-10", "2026-12-11") or "").startswith("STALE"))
+    leg("equal bars, and an unknown on either side, are not stale",
+        staleness_note("2026-12-11", "2026-12-11") is None
+        and staleness_note(None, "2026-12-11") is None
+        and staleness_note("2026-12-11", None) is None)
+    leg("--force overrides every no-op fact", current_noop_reason(force=True) is None)
+
     print("selftest %d/%d" % (n_ok, total))
     return 0 if n_ok == total else 1
 
 
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
+    force = "--force" in argv
+    argv = [a for a in argv if a != "--force"]
     cmd = argv[0] if argv else "run"
     if cmd == "run":
-        run()
+        run(force=force)
         return 0
     if cmd == "check":
         return check()
     if cmd == "selftest":
         return selftest()
-    print("usage: etf_sign_pit_combo.py [run|check|selftest]")
+    print("usage: etf_sign_pit_combo.py [run|check|selftest] [--force]")
     return 2
 
 

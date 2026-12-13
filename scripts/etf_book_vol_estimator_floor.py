@@ -634,7 +634,7 @@ def run(shards_only=None):
         "elapsed_sec": round(time.time() - t0, 1),
         "evidence_cutoff": str(pd.Timestamp(close.index[-1]).date()),
         "production_evidence_cutoff": prod.get("evidence_cutoff"),
-        "question": ("the shipped 8%% vol target reads its covariance from a window the "
+        "question": ("the shipped 8% vol target reads its covariance from a window the "
                      "engine refuses to estimate below 20 bars; the best runnable window "
                      "sits exactly on that floor. Is the floor the promise, or can it be "
                      "lowered?"),

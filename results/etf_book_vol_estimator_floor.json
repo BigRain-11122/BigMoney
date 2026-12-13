@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-12 03:34:22",
- "elapsed_sec": 52.0,
+ "generated": "2026-12-13 18:01:56",
+ "elapsed_sec": 236.2,
  "evidence_cutoff": "2026-12-11",
  "production_evidence_cutoff": "2026-12-11",
- "question": "the shipped 8%% vol target reads its covariance from a window the engine refuses to estimate below 20 bars; the best runnable window sits exactly on that floor. Is the floor the promise, or can it be lowered?",
+ "question": "the shipped 8% vol target reads its covariance from a window the engine refuses to estimate below 20 bars; the best runnable window sits exactly on that floor. Is the floor the promise, or can it be lowered?",
  "criteria": {
   "windows": [
    10,
@@ -1303,11 +1303,11 @@
    "structural": true,
    "passes": true,
    "note": "window 10 at the engine floor is the overlay-off arm by construction: zero estimates, scale 1.0 everywhere",
-   "parent_sharpe": 0.993,
-   "parent_cutoff": "2026-12-10",
-   "gap": 0.0030000000000000027,
-   "comparable": false,
-   "note_same_sample": "parent priced on an older bar; the parent sharpe is printed as a reference, not as a tolerance check"
+   "parent_sharpe": 0.99,
+   "parent_cutoff": "2026-12-11",
+   "gap": 0.0,
+   "comparable": true,
+   "note_same_sample": "same cutoff -- a gap above 1e-4 would fail"
   }
  },
  "identity_all_pass": true,
