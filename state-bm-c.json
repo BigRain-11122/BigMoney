@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2833,
+  "round_no": 2834,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4835,5 +4835,14 @@
         "now": "OK NONE_PASSES_THE_FIRST_DOOR candidates=4 (already green on re-run; not rebuilt here)"
       }
     ]
+  },
+  "r2834": {
+    "watermark": "GREEN (red=false lane=healthy; 11:48 face; next_pick claimed by another lane, untouched)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 2ed094ec63 0/0 vs origin after fetch; orphan_face_probe orphans=0 py_faces=3 resident_servers=0; repo_write_contention rc0 PEER_IDLE_ALIVE (2 hosts, peer pid 30184 idle 0.0s/3s, 0 face writes inside overlap)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are historical other-machine orders); fleet inbox unread 0; the 11-xx O-files are bm-c-signed bank orders already reflected in the ack set",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED adopted from r2832's full suite (963 legs / 959 pass / 4 fail @22:33:40). All four reds were STALE-family (freshness), none a regression. Each red was healed by its own writer: day_delta run->check OK DATA_ADVANCED moved=11114 unexplained=0; admission_gap run->check OK NONE_PASSES_THE_FIRST_DOOR rows_re-derive_from_receipts; kallow_independent_ruler run->check CHECK OK k_allow 5.582325013 paths_rel_diff 0.000e+00; money_face_witness run->check CHECK OK rows=9 divergences=0 witnessed=6 sole=3. No threshold loosened (r2522).",
+    "s1b": "self-caught: `python -m smoke_test --help` is not a recognised flag and executed the full suite in the foreground; the tool-call cancel killed it via the job object -> smoke_reuse_probe read SMOKE_STALE_STAMP (pid gone). Same family as r2445/r2579. Fixed by starting Tools/run_smoke_detached.py via Start-Process pythonw.exe -> results/_smoke_r2833b.out.txt, pid 1364 live at 176/176 legs when this round closed; its full verdict is next round's to adopt (r2412: never a second suite).",
+    "s6": "s6_chain_bma.py 2834 --only=etf_book_day_delta,etf_book_admission_gap,etf_book_kallow_independent_ruler,etf_book_money_face_witness -> 4/4 rc0 (chain record results/_r2834bma_s6_chain.only-*.json); full chain deferred to a detached run next round; pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed)",
+    "verdict": "round product = four stale faces rebuilt by their own writers and re-verified on the chain (4/4 rc0); the detached full suite is in flight and unadopted"
   }
 }
