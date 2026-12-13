@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2844,
+  "round_no": 2845,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -768,10 +768,10 @@
   "last_closeout_utc": 1794784912,
   "last_decisions_at": "2026-11-18T13:19:09+08:00",
   "last_decisions_check": "2026-11-07T16:37:02+08:00",
-  "last_decisions_checked_at": "2026-12-12T14:48:31+08:00",
+  "last_decisions_checked_at": "2026-12-13T19:34:22+08:00",
   "last_decisions_consumed_at": "2026-11-16T00:40:00+08:00",
   "last_decisions_max_day": "20261119",
-  "last_decisions_note": "blob byte hash 250,586B sha256 79e3083b85c1 == self watermark -> zero new decisions, zero action; orders_ack_scan unacked=[] (119 orders / 337 acks)",
+  "last_decisions_note": "r2845: origin blob 29c35176b6 / 256527B / sha16 1915b1bb5e78460c == self watermark -> zero new decisions, zero action; orders_ack_scan unacked=[] (119 orders / 380 acks)",
   "last_decisions_read_at": "2026-12-07T10:54:53+08:00",
   "last_decisions_read_note": "r2566: docs/decisions.md origin blob raw sha256 79e3083b85c1 (250,586B) == 回锚后的水位；上一轮存的 692fc771fb84 在任何提交里都找不到对应 blob = 伪哈希（r1911 族），已回锚真值；最新决策日 2026-11-24，无 12 月行 -> 零动作。fleet/orders 119 文件/109 号 vs ack 380：归一化(去 .md、去 -bm-x、8-8-4 数字式对齐)后未回执 0；裸集差会报 109 假未回执。",
   "last_decisions_seen": "2026-12-11T20:25:34+08:00 decisions face absent in floodgroup origin/main (no docs/decisions.md among 10737 files); watermark kept",
@@ -4943,5 +4943,25 @@
     "s7": "git hooks pre-commit/pre-push byte-equal to Tools/git-hooks (CR-normalized); NO scheduled task touched (CEO 2026-10-17 cleanup order stands)",
     "todo_next": "(1) let the in-flight separated sweep (pid 134616, pre-r2843 module) finish, then re-run chain_contract_checkonly_audit with the new ruler so SOURCE_BLOCKED readings land; (2) 6 UNPROBED_TIMEOUT legs (scorecard, etf_book_overnight_gap, open_slicing, min_capital, entry_gate, concentration) still get 75s though they are not 75s legs",
     "ts": "2026-12-13T18:10:44+0800"
+  },
+  "r2845": {
+    "ts": "2026-12-13T19:34:22+0800",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 19:32 face re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 330b01120e, fetch 0/0 vs origin; orphan_face_probe orphans=0 py_faces=3 resident_servers=0 killed=[]; repo_write_contention PEER_IDLE_ALIVE rc0 (two idle interactive peers, 0 face writes inside the overlap); tree dirty ~765 faces (other lanes + S6 live faces), none staged",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions blob 29c35176b6 256527B sha16 1915b1bb5e78460c == self watermark (path subsidiaries/cph4/docs/decisions.md) -> zero new decisions; fleet inbox unread 0. NOTE: a PowerShell Out-String round-trip read the same blob as 256966B -- the raw git cat-file/hashlib read is the ruler (r1911 family).",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "claim": "r2480 fired a THIRD time today: the r2845 faces were complete on disk but uncommitted (scripts/chain_contract_word_audit.py, scripts/chain_contract_checkonly_audit.py, Tools/run_checkonly_sweep_detached.py, qa/checkonly-ladder-r2845.md, research/CHAIN_CONTRACT_CHECKONLY_AUDIT.md, knowledge/METHODOLOGY_ASSETS.md +14 lines, both audit JSONs). Claimed by running their own judges: word --selftest 14/14 + check rc0; checkonly --selftest 29/29 + check rc0; two chain legs 0/0.",
+    "product": "The check-only half of the chain is priced for the first time, and the 'nobody can probe it' reading is gone. Three fixes in the single source shared by both auditors: (1) PROBE_CAP 75->120 -- the eight legs the face printed as UNPROBED_TIMEOUT (TIMEOUT after 75s) actually finish in 64.2/65.3/65.9/68.3/70.1/77.7/97.2/105.7s, so the wall cut the middle of a legitimate distribution (3 killed, 5 coin flips); (2) the climb is now PROBE_CAP*2**attempts capped only by the leg's own declared budget -- the old min(declared, max(CAP, prev*2)) returned the first rung forever when declared=900, i.e. the ladder's ceiling was the knife that timed it out -- and after MAX_PROBE_ATTEMPTS=4 the wall itself is the answer; (3) deleted the unconditional early-reuse that sat before the climb in the writer path, so the writer face and the check-only face now share one rule (its ladder was dead code). A bare run (no total budget) now also retries cached timeouts instead of reprinting yesterday.",
+    "product_read": "Full sweep 262/262 probed (previous sweep: 101/262, 8 UNPROBED_TIMEOUT): 261 CURRENT + 1 SOURCE_BLOCKED (lane_source_truth, source side: moneyflow panel_tail 2026-11-20 vs expected 2026-12-11), zero UNPROBED_TIMEOUT; slowest five legs 108.0/98.2/87.7/81.3/78.9s all CURRENT. Word face re-derived after the new leg joined the table: 580 legs / 318 writer legs / 30 candidates / n_permanent_red 0, check rc0 23.0s. Two chain legs 0/0 in 0.3s/0.5s.",
+    "verify": "word --selftest 14/14 | checkonly --selftest 29/29 | word check rc0 (n_current 30) | checkonly check rc0 (CHECKONLY_SOURCE_BLOCKED 262/262) | s6 --only two legs 0/0 | pool_dualrun ZERO-DRIFT (751 entries, streak 51) | attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed) | py_watermark insufficient_history n=1 | saturation_engine status rc0 | orphan 0",
+    "not_done": "(a) only 2 of 580 chain legs ran this round; (b) word audit --deep (318 writer legs, ~28 min) not re-run after the ladder change; (c) the 8 formerly stuck legs will use the ladder only when the chain next pays them -- unobserved; (d) the sweep transcript (results/_checkonly_sweep_r2845.out.txt) and progress checkpoints were left out of the commit -- evidence of record is the face JSON",
+    "next": "first: run the word audit --deep once detached and adopt its verdict (318 writer legs); then give the remaining always-recompute families (scorecard / overnight_gap / open_slicing / min_capital / entry_gate / concentration) the same idempotence gate (<=48h)",
+    "CEO 三行": {
+      "当前活": "拆掉「8 条腿谁也探不到」的假象——它们都跑得完（64–106 秒），是 75 秒的墙切在合法检查中间；顺带给链上「只有检查、没有写者」的 262 条腿第一次定价",
+      "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\checkonly-ladder-r2845.md ＋ research\\CHAIN_CONTRACT_CHECKONLY_AUDIT.md ＋ results\\chain_contract_checkonly_audit.json（262/262 探完·261 CURRENT + 1 SOURCE_BLOCKED·0 UNPROBED_TIMEOUT）",
+      "下个里程碑": "分离跑一次词审计深审（318 条写手腿）并采信；再给其余常重算族同一道幂等门（≤48h）"
+    },
+    "delivery": "state heartbeat + round report + qa card + methodology card; commit under round 2845"
   }
 }

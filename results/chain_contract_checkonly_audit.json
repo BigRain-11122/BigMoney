@@ -1,0 +1,4953 @@
+{
+ "artifact": "chain_contract_checkonly_audit",
+ "face": "results/chain_contract_checkonly_audit.json",
+ "script": "scripts/chain_contract_checkonly_audit.py",
+ "generated": "2026-12-13T19:27:43+0800",
+ "evidence_cutoff": "2026-12-13T17:36:26+0800",
+ "contract": {
+  "word": "stale / face missing",
+  "source": "Tools/s6_chain_bmc.py::run_leg::_repairable",
+  "why": "a check-only leg has no refresh command: the word cannot pay"
+ },
+ "chain": "Tools\\s6_chain_bmc.py",
+ "chain_sha256": "e2f76247f2420efb9bc463ff719da1ae16e49dfb6bd5677cfc71559730cc3e44",
+ "classifier_sha256": "c640e9a7e96b120cc59de30297ad56f35451c263d71c0cad653288f5890009f9",
+ "n_legs": 580,
+ "n_writer_legs": 318,
+ "n_checkonly": 262,
+ "n_probed": 262,
+ "n_red": 1,
+ "resumed": 262,
+ "budget_sec": null,
+ "incomplete": false,
+ "n_unprobed_timeout": 0,
+ "n_source_blocked": 1,
+ "verdict": "CHECKONLY_SOURCE_BLOCKED",
+ "elapsed_sec": 0.1,
+ "rows": [
+  {
+   "leg": "dualrun",
+   "script": "scripts/pool_dualrun_reconcile.py",
+   "check_cmd": [
+    "python",
+    "scripts/pool_dualrun_reconcile.py",
+    "run"
+   ],
+   "script_sha256": "eae9b03ccbae44385cdc2a5ee81a3e178932bc9e272a6f392b2873adc9481373",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[pool_dualrun] ZERO-DRIFT (merged view == shared blob, 751 entries, drift-free streak 51, cutoff 2026-12-11T10:45:00+08:00)",
+   "secs": 0.2
+  },
+  {
+   "leg": "supply_calendar",
+   "script": "scripts/supply_calendar_face.py",
+   "check_cmd": [
+    "python",
+    "scripts/supply_calendar_face.py",
+    "run"
+   ],
+   "script_sha256": "fb4c68c778bfb5453fcea4548285329066683bc74519e3f87175718f26215125",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share, C1_capacity (phase spread 12.16pp vs margin 7.38pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2",
+   "secs": 0.9
+  },
+  {
+   "leg": "supply_candidates",
+   "script": "scripts/supply_candidate_face.py",
+   "check_cmd": [
+    "python",
+    "scripts/supply_candidate_face.py",
+    "run"
+   ],
+   "script_sha256": "3e995f6b92c35f6c842fafa68b117abd6cacf3b87a77addb3804d1f6b846e448",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "supply_candidate_face: AGENDA_DEBT ready=0 startable=0 shortfall=3",
+   "secs": 1.0
+  },
+  {
+   "leg": "compute_audit",
+   "script": "scripts/compute_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/compute_audit.py"
+   ],
+   "script_sha256": "838904f3529100fb47a16e411b06dcf54871d44122acf5aa75379c5ead28b262",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ts\": \"2026-12-13 18:35:42\", \"machine\": \"bm-c\", \"audit_version\": \"v2.4.3\", \"cpu_total_pct\": 19.0, \"py_cpu_pct\": 0.0, \"cores\": 32, \"py_procs\": 7, \"result_stale_min\": 0.1, \"fleet_open_tasks\": 0, \"pool_ready_count\": 0, \"pool_ready_unclaimed\": 0, \"pool_claim_by_file\": {\"ids\": [], \"ages_min\": {}, \"stale",
+   "secs": 9.0
+  },
+  {
+   "leg": "ladder_write",
+   "script": "Tools/fill_ladder.py",
+   "check_cmd": [
+    "python",
+    "Tools/fill_ladder.py"
+   ],
+   "script_sha256": "5e7e9e13ae47a4c2b38b5588945bb1c261316a2343a4838d148963fcb3992d74",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[ladder] machine=bm-c compatible_ready=0 floor=3",
+   "secs": 0.2
+  },
+  {
+   "leg": "ladder_face",
+   "script": "Tools/fill_ladder.py",
+   "check_cmd": [
+    "python",
+    "Tools/fill_ladder.py",
+    "explain"
+   ],
+   "script_sha256": "5e7e9e13ae47a4c2b38b5588945bb1c261316a2343a4838d148963fcb3992d74",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[ladder-face] ready=0 floor=3 | catalog 23 rows: spent 22 / blocked 1 / lane_foreign 0 / available 0 -> EXHAUSTED_NO_LAWFUL_SUPPLY | calendar: NO_CANDIDATE_PASSES_CALENDAR (4 candidates, 4 refused) | reason (years_for_half): nobond_vt08_adopted refused at years_for_half median 2 vs line 3 (FAIL) -- ",
+   "secs": 0.9
+  },
+  {
+   "leg": "py_watermark",
+   "script": "scripts/py_watermark.py",
+   "check_cmd": [
+    "python",
+    "scripts/py_watermark.py",
+    "probe"
+   ],
+   "script_sha256": "249ec78ce4d1f6c46142cea8a02167ccd685db036bee24e267bfae20115c0e3b",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ts\": \"2026-12-13 18:35:50\", \"epoch\": 1797158144.0, \"machine\": \"bm-c\", \"cpu_total_pct\": 30.0, \"cores\": 32, \"py_cpu_pct\": 0.0, \"py_procs\": 8, \"top_proc_cores\": 0.01, \"local_batch_running\": false, \"refresh_lock_lanes\": [], \"open_tickets\": 0, \"open_ticket_ids\": [], \"bandit_open\": 0, \"pool_ready_ids\": ",
+   "secs": 6.7
+  },
+  {
+   "leg": "update_daily",
+   "script": "scripts/update_daily.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_daily.py"
+   ],
+   "script_sha256": "10f85936608d9b4c90d2d3ee29b6772495b49efc9bdfdaf5fb3f1255301cc467",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "=== Bigmoney daily update 2026-12-13 18:35:50 ===",
+   "secs": 2.1
+  },
+  {
+   "leg": "cal_audit",
+   "script": "scripts/exchange_calendar_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/exchange_calendar_audit.py",
+    "run"
+   ],
+   "script_sha256": "b705a451c2709dd02d0ad37f95c67f3a37181adccd60761a88f3f41e86dd0914",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "data_lag_audit: in_sync | calendar 1990-12-19..2026-12-31 (8797d) | expected 2026-12-11 | active 1719/1725 syms effective 2026-12-11 | missing none | stale cohort 6 (undeclared 0)",
+   "secs": 1.8
+  },
+  {
+   "leg": "data_lane_tail_certification",
+   "script": "scripts/data_lane_freshness.py",
+   "check_cmd": [
+    "python",
+    "scripts/data_lane_freshness.py",
+    "certify"
+   ],
+   "script_sha256": "64d815d0e0dd8901cffd6f5fda9ef8b86c6a9f3b7989bc2a04a47b17ff551bcf",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "certified  futures        full=2026-12-11  sample=2026-12-11  files=10/10 holders=10 laggards=0 (carried, scanned 2026-12-12T02:53:12)",
+   "secs": 0.5
+  },
+  {
+   "leg": "data_lane_freshness",
+   "script": "scripts/data_lane_freshness.py",
+   "check_cmd": [
+    "python",
+    "scripts/data_lane_freshness.py",
+    "run"
+   ],
+   "script_sha256": "64d815d0e0dd8901cffd6f5fda9ef8b86c6a9f3b7989bc2a04a47b17ff551bcf",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "retired  options        tail=2026-09-30 missing=47",
+   "secs": 1.9
+  },
+  {
+   "leg": "lane_source_truth",
+   "script": "scripts/lane_source_truth.py",
+   "check_cmd": [
+    "python",
+    "scripts/lane_source_truth.py",
+    "--check",
+    "--json",
+    "results/lane_source_truth.json"
+   ],
+   "script_sha256": "7c092071527355cebd9fd655291ca30778ef16623d3f0a1a7d887dc8be907a09",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "SOURCE_BLOCKED",
+   "rc": 3,
+   "first_line": "astock_daily   PASS                   panel_tail=2026-12-11 expected=2026-12-11 files=40/5221 log_fail=0/0",
+   "secs": 1.1
+  },
+  {
+   "leg": "etf_equity_alpha",
+   "script": "scripts/etf_equity_alpha.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_equity_alpha.py",
+    "run"
+   ],
+   "script_sha256": "b1ab57459709b9963aaa31215bc175319b72b7542e7aff7159fd27feb6e56567",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (rb1ab57459709b996)",
+   "secs": 0.8
+  },
+  {
+   "leg": "lane_ownership_declaration",
+   "script": "scripts/lane_ownership_declaration.py",
+   "check_cmd": [
+    "python",
+    "scripts/lane_ownership_declaration.py",
+    "run"
+   ],
+   "script_sha256": "294a57d170fc3729e3338fee03091484a0f3fcd84753f0d336e3cd5528e85237",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane ownership declaration -> docs\\lane_ownership\\DECLARATION-2026-12-13.md",
+   "secs": 0.2
+  },
+  {
+   "leg": "lane_silence",
+   "script": "scripts/lane_silence_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/lane_silence_audit.py",
+    "--heal"
+   ],
+   "script_sha256": "7163b8444dc760e3be6511ec1a0b3ba4385187974b29323cf4c09aa334a2a821",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_silence[bm-c] SILENT_GAP rounds=191/410 median_gap=6.0min longest=2026-12-12T22:00..2026-12-13T11:00 (gap 771.0..789.0 min, unexplained 771.0..789.0 min) over_threshold=5",
+   "secs": 2.4
+  },
+  {
+   "leg": "market_regime",
+   "script": "scripts/market_regime.py",
+   "check_cmd": [
+    "python",
+    "scripts/market_regime.py"
+   ],
+   "script_sha256": "40d254c602b969cd3490b148d674e29a3261be0819c6061ca5a280e2fe6df9ed",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "regime state -> K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\regime_state.json",
+   "secs": 1.0
+  },
+  {
+   "leg": "scorecard",
+   "script": "scripts/strategy_scorecard.py",
+   "check_cmd": [
+    "python",
+    "scripts/strategy_scorecard.py"
+   ],
+   "script_sha256": "8f478979c46a93b772bb1ed241e66903da6206a029e7a0d968520f099465698d",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/strategy_scorecard.json host=bm-a heartbeat stale 35923min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 27.8
+  },
+  {
+   "leg": "market_clock",
+   "script": "scripts/market_clock_call.py",
+   "check_cmd": [
+    "python",
+    "scripts/market_clock_call.py",
+    "run"
+   ],
+   "script_sha256": "d44c16fce35ab996e0e28437749260c7f42a7ff8a902d5524faf0031a2f28a64",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "call written: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\market_clock\\CALL-2026-12-11.md cell=RED_COOL sleeves=1 activated=1",
+   "secs": 5.8
+  },
+  {
+   "leg": "update_lhb",
+   "script": "scripts/update_lhb.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_lhb.py",
+    "--takeover"
+   ],
+   "script_sha256": "f867deb3d3873c690de673c462d204cb589b3926aa54721d6107390b373ef6f4",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-a's lhb lane by bm-c -- owner bm-a silent 598.7h >= 120min | rows land in this machine's workspace and the envelope publishes authority.took_over_by=bm-c",
+   "secs": 0.8
+  },
+  {
+   "leg": "update_lhb_inst",
+   "script": "scripts/update_lhb_inst.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_lhb_inst.py",
+    "run"
+   ],
+   "script_sha256": "3e3973c0ed91b76ff6186fa6c61dacbd25b5d52a31988b432d3d8b50f0ef9337",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lhb_inst: no-op (cutoff 2026-12-11 == expected 2026-12-11)",
+   "secs": 0.7
+  },
+  {
+   "leg": "update_zt_pool",
+   "script": "scripts/update_zt_pool.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_zt_pool.py"
+   ],
+   "script_sha256": "adb30587b6f0267511306251aba54fac566fd8dd19523aae5b1bfb15b658edc4",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: panel covers all bar-landed trading days",
+   "secs": 0.7
+  },
+  {
+   "leg": "update_heat",
+   "script": "scripts/update_heat.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_heat.py",
+    "--takeover"
+   ],
+   "script_sha256": "fc151a5da8e814c8ff3d5245b5482619d536cd2423ef99b6d894a5afa5272e69",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "advanced",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-a's heat lane by bm-c -- owner bm-a heartbeat silent 598.7h >= 120min | rows land in this machine's data/heat (gitignored, machine-local) and the status envelope now names bm-c as the data face",
+   "secs": 0.6
+  },
+  {
+   "leg": "update_futures",
+   "script": "scripts/update_futures.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_futures.py",
+    "--takeover"
+   ],
+   "script_sha256": "63b5306e072c5f36d4cc2f05968477f4d1b8e5fd749f62fce81383e7d9ecb624",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-a's futures lane by bm-c -- owner bm-a silent 598.7h >= 120min | rows land in this machine's panels and the envelope publishes authority.took_over_by=bm-c",
+   "secs": 0.4
+  },
+  {
+   "leg": "idx_fut_basis",
+   "script": "scripts/idx_fut_basis.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_basis.py"
+   ],
+   "script_sha256": "17a4fbba06b39c6b864be15772f2b8c740bc092697bf6014e7359d0c163eb188",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict=OPEN C1=True C2=True C3=True",
+   "secs": 0.3
+  },
+  {
+   "leg": "idx_fut_basis_timing",
+   "script": "scripts/idx_fut_basis_timing.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_basis_timing.py"
+   ],
+   "script_sha256": "5f11976c8f1f93f5781b40cff021919db0e8d295c170de11d30962362a68a46c",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"RULE\", \"passing\": [\"IF\", \"IC\", \"IH\", \"IM\"], \"out\": \"K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\idx_fut_basis_timing.json\"}",
+   "secs": 0.4
+  },
+  {
+   "leg": "idx_fut_basis_wait",
+   "script": "scripts/idx_fut_basis_wait.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_basis_wait.py"
+   ],
+   "script_sha256": "79404e70eeb7bb809f89a4ec016557ce331474f5527e434768908f35c42ed160",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"pooled\": \"HOLD-ALWAYS\", \"waiting\": [\"IH\"], \"out\": \"K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\idx_fut_basis_wait.json\"}",
+   "secs": 0.5
+  },
+  {
+   "leg": "treasury_curve_spread",
+   "script": "scripts/treasury_curve_spread.py",
+   "check_cmd": [
+    "python",
+    "scripts/treasury_curve_spread.py"
+   ],
+   "script_sha256": "3c75c04631f7e1d6c757518ad1a0cfb794448eaa9db3a160040074f5805ce968",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.4
+  },
+  {
+   "leg": "treasury_curve_mask_audit",
+   "script": "scripts/treasury_curve_mask_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/treasury_curve_mask_audit.py"
+   ],
+   "script_sha256": "b491c57331192123b9b148d558db58f38a17fced78f4dda29dac633d72bdb189",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "rendered K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\TREASURY_CURVE_MASK_AUDIT.md",
+   "secs": 0.6
+  },
+  {
+   "leg": "smoke_red_triage",
+   "script": "scripts/smoke_red_triage.py",
+   "check_cmd": [
+    "python",
+    "scripts/smoke_red_triage.py"
+   ],
+   "script_sha256": "c03bfe7cca179ee3a4d82d3fae2879aa32217edaeb5cad6a625e418c844cbf97",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "smoke red triage: 0 red of 965 legs (face ts 2026-12-13T14:09:13)",
+   "secs": 0.1
+  },
+  {
+   "leg": "idx_fut_roll_gap",
+   "script": "scripts/idx_fut_roll_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_roll_gap.py"
+   ],
+   "script_sha256": "d57f81cc72fca771cf9fa1b67e1f233d690cf749b5750834e969e3dc7350d357",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.7
+  },
+  {
+   "leg": "idx_fut_contract_roll",
+   "script": "scripts/idx_fut_contract_roll.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_contract_roll.py",
+    "--max-pull=6",
+    "--write-doc"
+   ],
+   "script_sha256": "4bc8fd7e41e3c07ab09b3a90f0f13a2682c03f1a0fc4aa33801bb7484eb718fb",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "contract roll: cutoff=2026-12-11 recall_size=16.2 recall_cal=49.6 admitted=['IC', 'IF', 'IM'] -> K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\idx_fut_contract_roll.json",
+   "secs": 0.5
+  },
+  {
+   "leg": "idx_fut_real_nav",
+   "script": "scripts/idx_fut_real_nav.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_real_nav.py",
+    "--write-doc"
+   ],
+   "script_sha256": "65f85e7132ff157a71a161b4d073e35544994775a4d806ff81bba942c16303c8",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "real-roll book: admitted gross=['IC', 'IF', 'IM'] net=['IC', 'IF', 'IM'] weakest breakeven=7.7bp (cutoff 2026-12-11)",
+   "secs": 0.4
+  },
+  {
+   "leg": "idx_fut_roll_cost",
+   "script": "scripts/idx_fut_roll_cost.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_roll_cost.py",
+    "--write-doc"
+   ],
+   "script_sha256": "84407126da8c0c7df5abe9e59a05305c16b4a85bf286e785e3aa67721f097296",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "roll cost: measured median {'IF': 19.843, 'IC': 30.792, 'IH': 21.071, 'IM': 28.232} | admitted floor=['IC', 'IF', 'IM'] measured=['IC', 'IM'] flips=['IF'] (cutoff 2026-12-11)",
+   "secs": 2.6
+  },
+  {
+   "leg": "idx_fut_carry_risk",
+   "script": "scripts/idx_fut_carry_risk.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_risk.py",
+    "run",
+    "--write-doc"
+   ],
+   "script_sha256": "292be5e3d4e58388583078b75c45884096073b0e63830cfdb8599f4aa9129be3",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "carry risk: cutoff=2026-12-11 elapsed=39.1s candidates=['IC', 'IM']",
+   "secs": 39.4
+  },
+  {
+   "leg": "idx_fut_carry_capital",
+   "script": "scripts/idx_fut_carry_capital.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_capital.py",
+    "run",
+    "--write-doc"
+   ],
+   "script_sha256": "e761c5cd20f5c431a21b79d8b356c7a4c63429fa02f05e3fecb2e33abd6a9bfb",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cash 1.319% (2026)  evidence_cutoff 2026-12-11",
+   "secs": 0.2
+  },
+  {
+   "leg": "etf_book_ih_hedge",
+   "script": "scripts/etf_book_ih_hedge.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_ih_hedge.py",
+    "run"
+   ],
+   "script_sha256": "f65e8ab6ddd59e69d45dd672c94eb23779a7925ff21af375c3d73ea5b043d712",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "beta=0.0747 corr=0.142 removable=2.0% -> UNEXECUTABLE_AT_THIS_SIZE",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_ih_tail_ci",
+   "script": "scripts/etf_book_ih_tail_ci.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_ih_tail_ci.py",
+    "run"
+   ],
+   "script_sha256": "ed30d7c0e9371af0d0120a57b900e09537547b652c49819b8cb618d6fb0a35e4",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tail TAIL_BETA_IS_REAL | hedge HEDGE_NOT_MEASURABLE | dsharpe -0.023 [-0.101, 0.068]",
+   "secs": 14.3
+  },
+  {
+   "leg": "etf_book_lot_floor",
+   "script": "scripts/etf_book_lot_floor.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lot_floor.py",
+    "run"
+   ],
+   "script_sha256": "1057ad7acb24ec4e911898cb31c4db300bf1d4462be4a5f0ce0371437219c047",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "1,000,000 元账户上，15 个可测品种里有 9 个没法定大小——一手就已经超过账户的 30%（最大的一手是 TS 的 2,056,960 元；最小的是 588000 的 143 元）",
+   "secs": 0.1
+  },
+  {
+   "leg": "lane_roster_disk_audit",
+   "script": "scripts/lane_roster_disk_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/lane_roster_disk_audit.py",
+    "run"
+   ],
+   "script_sha256": "00b83e704cd16da1c0044dc808c12ee9958d302c5ca66d614ff486876dc94d40",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lanes=9 defects=['astock_daily'] cutoff=2026-12-11",
+   "secs": 1.5
+  },
+  {
+   "leg": "count_only_claims",
+   "script": "scripts/count_only_claims.py",
+   "check_cmd": [
+    "python",
+    "scripts/count_only_claims.py",
+    "run"
+   ],
+   "script_sha256": "19af7cb5d466f7abe3d582bbf523859bc4471d73277cef1ce6d94729abd5eb0a",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"host\": \"bm-c\", \"verdict_counts\": {\"NAMES_PARTIAL\": 3, \"COUNT_DISAGREES\": 1, \"COUNT_CHECKED_LOCAL\": 1, \"COUNT_CHECKED_TRACKED\": 1, \"NO_MEMBER_LAYOUT\": 2, \"NO_COVERAGE_CLAIM\": 2, \"NAMES_IN_FACE\": 1, \"COUNT_RECONCILED\": 1}, \"unchecked\": [\"moneyflow\", \"sina_mf\"]}",
+   "secs": 1.1
+  },
+  {
+   "leg": "event_exec_gate",
+   "script": "scripts/event_exec_gate.py",
+   "check_cmd": [
+    "python",
+    "scripts/event_exec_gate.py",
+    "refresh"
+   ],
+   "script_sha256": "789b3182a965018ac619ba301496c971e994f7a14591e8efa21b423d041feb83",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "fresh: panel_last_bar=2026-12-11 evidence_cutoff=2026-12-04 (page re-derived, no rebuild)",
+   "secs": 0.8
+  },
+  {
+   "leg": "event_exec_gate_audit",
+   "script": "scripts/event_exec_gate.py",
+   "check_cmd": [
+    "python",
+    "scripts/event_exec_gate.py",
+    "audit"
+   ],
+   "script_sha256": "789b3182a965018ac619ba301496c971e994f7a14591e8efa21b423d041feb83",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"scanned\": 4743, \"claiming_admission\": {\"published\": 5, \"probe\": 252}, \"unpriced\": {\"published_trading\": 0, \"published_registration\": 2, \"probe\": 0}, \"out_of_scope\": {\"protocol_seats\": 252, \"protocol_seats_by_tier\": {\"published\": 0, \"probe\": 252}, \"protocol_seats_subject_confirmed\": 252, \"seat_shap",
+   "secs": 2.5
+  },
+  {
+   "leg": "divlowvol_live_track",
+   "script": "scripts/divlowvol_live_track.py",
+   "check_cmd": [
+    "python",
+    "scripts/divlowvol_live_track.py",
+    "run"
+   ],
+   "script_sha256": "d27241f2af80247129c93900b027aa79b51a6929f6a539c36a19b2db5654c635",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"face\": \"DIVLOWVOL-LIVE-TRACK\", \"list_as_of\": \"2026-12-02\", \"entry_bar\": \"2026-12-03\", \"cutoff\": \"2026-12-11\", \"window_sessions\": 7, \"n_measured\": 20, \"n_unbuyable\": 0, \"portfolio_ret_pct\": 3.3732, \"benchmark\": {\"what\": \"equal weight of every symbol with a bar on both entry_bar and cutoff\", \"n\": 52",
+   "secs": 14.5
+  },
+  {
+   "leg": "divlowvol_live_track_check",
+   "script": "scripts/divlowvol_live_track.py",
+   "check_cmd": [
+    "python",
+    "scripts/divlowvol_live_track.py",
+    "check"
+   ],
+   "script_sha256": "d27241f2af80247129c93900b027aa79b51a6929f6a539c36a19b2db5654c635",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK DIVLOWVOL-LIVE-TRACK window 2026-12-03..2026-12-11 n=20 ret=+3.37% net=+3.28% (cost ROTATION 9.38bp) bench=-1.37%",
+   "secs": 15.5
+  },
+  {
+   "leg": "idx_fut_leverage_washout",
+   "script": "scripts/idx_fut_leverage_washout.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_leverage_washout.py",
+    "run"
+   ],
+   "script_sha256": "996312d2e23e4edc4b68c4eea00c3e2c6c7e2a84bf4512493799f61ce101616c",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote results\\idx_fut_leverage_washout.json",
+   "secs": 0.2
+  },
+  {
+   "leg": "etf_book_idle_cash",
+   "script": "scripts/etf_book_idle_cash.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_idle_cash.py"
+   ],
+   "script_sha256": "7aaa23de9bb28c0480e4a72ce8977b005d320ba31451fb2c12a824f7862119d5",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "bond-free universe 1550, flips repaired 169",
+   "secs": 40.4
+  },
+  {
+   "leg": "etf_book_cash_caliber_band",
+   "script": "scripts/etf_book_cash_caliber_band.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cash_caliber_band.py"
+   ],
+   "script_sha256": "73b421f81d199ade28aafe1045f8a43daa7027c632d103a74b1b33d6ae0cdab9",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "repo bars 2020-01-03..2026-12-11 n=1682",
+   "secs": 1.4
+  },
+  {
+   "leg": "update_index_daily",
+   "script": "scripts/update_index_daily.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_index_daily.py"
+   ],
+   "script_sha256": "211d60209eb32b54e42e1ee95fe930cb8038be30ba89e5e4388b23ea5785d46c",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "index_daily: no-op (all 4 codes cover 2026-12-11)",
+   "secs": 0.3
+  },
+  {
+   "leg": "idx_fut_desk_sheet",
+   "script": "scripts/idx_fut_desk_sheet.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_desk_sheet.py",
+    "--write-doc"
+   ],
+   "script_sha256": "7993203446b34eb51859e6d97edc54602cfbce66b529b70129177e1c21793584",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\idx_fut_desk_sheet.json (cutoff=2026-12-11 capital=1000000 candidates=IC,IM)",
+   "secs": 0.4
+  },
+  {
+   "leg": "idx_fut_carry_paper",
+   "script": "scripts/idx_fut_carry_paper.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_paper.py",
+    "run"
+   ],
+   "script_sha256": "6891fd8aa63c5d15f4fc632e7e2864ac00631dce173a336719e8bc030a5e2c82",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "idx_fut_carry_paper: 0 bar(s) appended",
+   "secs": 0.3
+  },
+  {
+   "leg": "update_futures_contracts",
+   "script": "scripts/update_futures_contracts.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_futures_contracts.py",
+    "run"
+   ],
+   "script_sha256": "e227c7097ba2f7c93d030bf61c34b52c14c15d93dd36d528aab9462c86c86dba",
+   "contract_in_source": false,
+   "drift_words": [
+    "advanced"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"ALREADY_CURRENT\", \"panel_max_before\": \"2026-12-11\", \"panel_max_after\": \"2026-12-11\", \"live\": [\"IC2612\", \"IF2612\", \"IH2612\", \"IM2612\"], \"appended_rows\": 0, \"mismatch\": []}",
+   "secs": 8.9
+  },
+  {
+   "leg": "futures_panel_provenance",
+   "script": "scripts/futures_panel_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_panel_provenance.py"
+   ],
+   "script_sha256": "6432695108542679c8537914fe7680dfd096ba31a99db01e26bf65201dac78cf",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel data/futures_contracts cutoff 2026-12-11 | writer scripts/update_futures_contracts.py (every S6 chain pass (Tools/s6_chain_bmc.py leg update_futures_contracts))",
+   "secs": 0.3
+  },
+  {
+   "leg": "futures_panel_gaps",
+   "script": "scripts/futures_panel_gaps.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_panel_gaps.py",
+    "--write"
+   ],
+   "script_sha256": "0749e264bfbcf726b94474ae64d070e6c2ef7b6afb1e67f75776276ada989752",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict=SOURCE_SERVES_NONE_CONTROL_HELD",
+   "secs": 0.2
+  },
+  {
+   "leg": "futures_book_marks",
+   "script": "scripts/futures_book_marks.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_book_marks.py",
+    "run"
+   ],
+   "script_sha256": "54dc5942206b97001fbb713155a892999648cd38ba51acaf5d8401c3d2022b00",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "futures_book_marks: verdict BOOK_MARKS_SUPPORTED | 0 unbacked mark(s) | CNY 0",
+   "secs": 0.2
+  },
+  {
+   "leg": "idx_fut_carry_capital_ladder",
+   "script": "scripts/idx_fut_carry_capital_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_capital_ladder.py",
+    "run"
+   ],
+   "script_sha256": "ea435a8edc58f1b1b472139d2282fbbaffb4b13b093c36b926a37dbba8f2239b",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "IC: 1 lot = 94,999 CNY/yr (9.4999% of 1,000,000) | budget at 8% = 80,000 | readings 0/1/4 -> THE_RULER_DECIDES_THE_LOTS",
+   "secs": 0.1
+  },
+  {
+   "leg": "idx_fut_carry_sizing_spec",
+   "script": "scripts/idx_fut_carry_sizing_spec.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_sizing_spec.py",
+    "run"
+   ],
+   "script_sha256": "c6e2560760f3b22c7679d85c170a14bbbb92a1375ee6bdb9a775e3f251d33d53",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "IC rule=0 lots (0.8421) state=BELOW_FIRST_RUNG ticket=4/OUT_OF_RULER first_rung=1,187,485",
+   "secs": 0.1
+  },
+  {
+   "leg": "idx_fut_carry_open_capital",
+   "script": "scripts/idx_fut_carry_open_capital.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_open_capital.py",
+    "run"
+   ],
+   "script_sha256": "6f6253537f5f8ca0f325f1ceefe50a46cd63ae251f7b88a3ef34abac598ec37d",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "IC capital=1,000,000 short=187,485 first_rung=1,187,485 desk=4 executable=0 (WITHDRAWN)",
+   "secs": 0.1
+  },
+  {
+   "leg": "idx_fut_carry_margin",
+   "script": "scripts/idx_fut_carry_margin.py",
+   "check_cmd": [
+    "python",
+    "scripts/idx_fut_carry_margin.py",
+    "run"
+   ],
+   "script_sha256": "f4de08784e01a381947c898981d9ca1bde829f07da3b8561fa216cec4b1bbe96",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\idx_fut_carry_margin.json",
+   "secs": 0.1
+  },
+  {
+   "leg": "futures_tsmom_signal",
+   "script": "scripts/futures_tsmom_signal.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_tsmom_signal.py",
+    "run"
+   ],
+   "script_sha256": "e7ecfe54885314db83be0c76da8a76a666b46bf74e060f7ff3da8a7961474a01",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[tsmom] bar=2026-12-11 legs=10 gross=3.00 long=3/short=7/flat=0 stale=False",
+   "secs": 0.9
+  },
+  {
+   "leg": "futures_overlay_sweep",
+   "script": "scripts/futures_overlay_sweep.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_overlay_sweep.py"
+   ],
+   "script_sha256": "a8733d0527fc14870b72b1a0c639079d10e5f74bd6ae581d9d059d49f6e21457",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tsmom60  window 2020-01-06..2026-12-11  bars 1681  corr 0.072",
+   "secs": 41.2
+  },
+  {
+   "leg": "futures_overlay_fliprate",
+   "script": "scripts/futures_overlay_fliprate.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_overlay_fliprate.py"
+   ],
+   "script_sha256": "6ce8c1597ff4892a9f202c7b3c311268b410decc5933ef06bd8f7dd1d2f51751",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tsmom60 lookback=60",
+   "secs": 41.6
+  },
+  {
+   "leg": "futures_overlay_fliprate_paths",
+   "script": "scripts/futures_overlay_fliprate_paths.py",
+   "check_cmd": [
+    "python",
+    "scripts/futures_overlay_fliprate_paths.py"
+   ],
+   "script_sha256": "6f44bf94f505520c9f5f9ae01e9bb3e9bab2bd4bbf3e0bdfc8c6b18dd998d424",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cells: full, is, oos, lag2, lag3, loo_AU, loo_IC, loo_IF, loo_IH, loo_IM, loo_RB, loo_SC, loo_T, loo_TF, loo_TS",
+   "secs": 48.3
+  },
+  {
+   "leg": "update_repo",
+   "script": "scripts/update_repo.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_repo.py",
+    "--takeover"
+   ],
+   "script_sha256": "645c2ab19cbf646fb6908844c61b45c467d86a52acbe2b82c68a2cbe0ce44ed3",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-a repo-rates lane by bm-c -- owner bm-a heartbeat silent 598.8h >= 120min",
+   "secs": 0.5
+  },
+  {
+   "leg": "update_options",
+   "script": "scripts/update_options.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_options.py"
+   ],
+   "script_sha256": "e9ea59cd4c11fb8e700864d1a85dcdf977e2be07802140d5b11af3a47a89307f",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[RETIRED] update_options: options face closed per O-20261009-1105 (consumer audit: historical wave-2 batch only, zero forward consumers; anti-waste law) -- honest no-op, no collection.",
+   "secs": 0.2
+  },
+  {
+   "leg": "update_moneyflow",
+   "script": "scripts/update_moneyflow.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_moneyflow.py"
+   ],
+   "script_sha256": "8817c745f5e8c1fd1541176492114348996c1f3c8e819b709893bd7705a775d0",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "spawned detached rank pass: rank stamp 2026-11-20 lags expected 2026-12-11",
+   "secs": 0.3
+  },
+  {
+   "leg": "update_sina_mf",
+   "script": "scripts/update_sina_mf.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_sina_mf.py"
+   ],
+   "script_sha256": "714ed739b33596c2c174fdc4e0aec97a00a98b4729eda5307d87cc309ae4e287",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: panel cutoff 2026-11-24 within 20 trading days of 2026-12-11 (rolling 250td window keeps it gapless) -> zero network",
+   "secs": 0.2
+  },
+  {
+   "leg": "update_astock_daily",
+   "script": "scripts/update_astock_daily.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_astock_daily.py",
+    "--takeover"
+   ],
+   "script_sha256": "892b97e68bc2cde3020c3f905e1abf0d9a4cb304828be82b5eb96fcbff758ad2",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-b lane by bm-c -- owner bm-b silent 1062.0h >= 120min",
+   "secs": 1.6
+  },
+  {
+   "leg": "update_etf_daily",
+   "script": "scripts/update_etf_daily.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_etf_daily.py",
+    "--takeover"
+   ],
+   "script_sha256": "a7205b1e903ccee85282024fec56b23bbaa3a5daf586ac0b2283b525f6fd1dcb",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "TAKEOVER: declared stale takeover of bm-b lane by bm-c -- owner bm-b silent 1062.0h >= 120min",
+   "secs": 0.2
+  },
+  {
+   "leg": "update_etf_wide_quote",
+   "script": "scripts/update_etf_wide.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_etf_wide.py",
+    "--quote-only"
+   ],
+   "script_sha256": "7dc66d11fe49435d338ea2b5bb1582e8cbf8d2ff2f1ecc32727b1694ea74fa66",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.5
+  },
+  {
+   "leg": "update_etf_wide",
+   "script": "scripts/update_etf_wide.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_etf_wide.py",
+    "run"
+   ],
+   "script_sha256": "7dc66d11fe49435d338ea2b5bb1582e8cbf8d2ff2f1ecc32727b1694ea74fa66",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.5
+  },
+  {
+   "leg": "etf_book_forward",
+   "script": "scripts/etf_book_forward.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_forward.py"
+   ],
+   "script_sha256": "2474837a201df35cd886c5f5a2bac87f0be006f6ca6875be25fd7c48adb898d9",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ledger history: 22 of 36 published bar(s) restated after publication | 2026-10-29 1.0145364760 -> 1.0145314121 (factor 0.9999950087, later rows rescaled: not recorded, row predates this record) | 2026-11-03 1.0037553579 -> 1.0037561821 (factor 1.0000008211, later rows rescaled: not recorded, row pre",
+   "secs": 47.5
+  },
+  {
+   "leg": "json_face_guard",
+   "script": "Tools/json_face_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/json_face_guard.py"
+   ],
+   "script_sha256": "c630f43e4558eab6d949b844f6d2fdfce7fceefa454db2d563ae284562dd4325",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"scope\": \"results\", \"checked\": 11231, \"clean\": 11227, \"verdict\": \"CLEAN\"}",
+   "secs": 18.8
+  },
+  {
+   "leg": "chain_writer_audit",
+   "script": "Tools/chain_writer_audit.py",
+   "check_cmd": [
+    "python",
+    "Tools/chain_writer_audit.py"
+   ],
+   "script_sha256": "6a83029504ebf5ac8c0a1fedb4870aaca6b6ea75b1722460a0e2c3124cc427f1",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict                                        CHECK_WITHOUT_WRITER",
+   "secs": 0.1
+  },
+  {
+   "leg": "chain_writer_audit_check",
+   "script": "Tools/chain_writer_audit.py",
+   "check_cmd": [
+    "python",
+    "Tools/chain_writer_audit.py",
+    "--check"
+   ],
+   "script_sha256": "6a83029504ebf5ac8c0a1fedb4870aaca6b6ea75b1722460a0e2c3124cc427f1",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check: 8 faces checked, 8 known check-only, 0 newly paired",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_settle_audit",
+   "script": "scripts/etf_book_forward_settle_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_forward_settle_audit.py",
+    "run"
+   ],
+   "script_sha256": "f6c821e4cdd0daf4fe3471d24eadb368c05822cf7c7b21b862189e985f572ca1",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "VERDICT no_drift | ledger live | ledger re-derives clean | 22 published bar(s) restated after publication, 22 of them inside today's settled partition; chain verified on 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-26, 2026-11-27",
+   "secs": 5.3
+  },
+  {
+   "leg": "etf_book_spanning",
+   "script": "scripts/etf_book_spanning.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_spanning.py"
+   ],
+   "script_sha256": "75fdcfc2c6da7092ba399f293f97fb85ed7dc62049b617da089bf7cde2b33991",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 61.0
+  },
+  {
+   "leg": "etf_book_pre2020_write",
+   "script": "scripts/etf_book_pre2020.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_pre2020.py",
+    "refresh"
+   ],
+   "script_sha256": "fe1a698aed76567a9af539997a0adc08f28cfba547ebb9798f5fa3014dd69f9c",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"mode\": \"refresh\", \"status\": \"REFRESH_NOOP\", \"face_bar\": \"2026-12-11\", \"upstream_bar\": \"2026-12-11\", \"ran\": false}",
+   "secs": 0.8
+  },
+  {
+   "leg": "etf_book_universe_lock_write",
+   "script": "scripts/etf_book_universe_lock.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_universe_lock.py",
+    "refresh"
+   ],
+   "script_sha256": "39090def2fdd4de14fb0cd39799eb92cfd75a870cd7bc67c685699f34c060c42",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"mode\": \"refresh\", \"status\": \"REFRESH_NOOP\", \"face_bar\": \"2026-12-11\", \"upstream_bar\": \"2026-12-11\", \"ran\": false}",
+   "secs": 0.8
+  },
+  {
+   "leg": "etf_book_universe_lock",
+   "script": "scripts/etf_book_universe_lock.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_universe_lock.py",
+    "--check"
+   ],
+   "script_sha256": "39090def2fdd4de14fb0cd39799eb92cfd75a870cd7bc67c685699f34c060c42",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: MIXED_ACROSS_PHASES (delta +0.14pp over 4 phases, control reproduces both published arms)",
+   "secs": 0.8
+  },
+  {
+   "leg": "etf_sign_pit",
+   "script": "scripts/etf_sign_pit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_pit.py",
+    "run"
+   ],
+   "script_sha256": "cd24953d21d973611d832f5e49878bdeac6d2d52038aef73f904867b33bff235",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 69.0
+  },
+  {
+   "leg": "etf_sign_enum",
+   "script": "scripts/etf_sign_enum.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_enum.py",
+    "run"
+   ],
+   "script_sha256": "ada8728d2f5e8aac7f6695cfb4e9a541d1be7f71ee965f01cfb9181bf18d5663",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5300 bars x 1659 symbols loaded in 28.8s",
+   "secs": 58.7
+  },
+  {
+   "leg": "etf_sign_stability",
+   "script": "scripts/etf_sign_stability.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_stability.py",
+    "run"
+   ],
+   "script_sha256": "6c93103b225594fc5140e24ebe57310bee0d2b7dd7177bb988682fdce3e56293",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5300 bars x 1659 symbols, cutoff 2026-12-11 (29.6s)",
+   "secs": 65.0
+  },
+  {
+   "leg": "etf_sign_cells",
+   "script": "scripts/etf_sign_cells.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_cells.py",
+    "run"
+   ],
+   "script_sha256": "c4efac62d72dbfb70b60c80fd24329713c2f77aebf435c27225201daa4a7361a",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (rc4efac62d72dbfb7)",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_lowvol_book",
+   "script": "scripts/etf_lowvol_book.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_lowvol_book.py",
+    "run"
+   ],
+   "script_sha256": "056562261d6d68c7c89d649b534bdc8b5d1786624a77f71ff50c11bca26303f4",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5300 bars x 1659 symbols in 30.9s",
+   "secs": 39.8
+  },
+  {
+   "leg": "etf_sign_pit_combo",
+   "script": "scripts/etf_sign_pit_combo.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_pit_combo.py",
+    "run"
+   ],
+   "script_sha256": "a521df192dfd285c810ba3d7cd47adaec5ab2165bfe63056ed9d08877ab23181",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (ra521df192dfd285c)",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_book_block_write",
+   "script": "scripts/etf_book_nav_envelope.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_nav_envelope.py",
+    "blocks"
+   ],
+   "script_sha256": "55059efcd50b5e38f952079063920a888a8c8b9532d59d2f66bca322ea86e5b1",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 47.6 to 51.6, CAGR p50 9.32 to 9.78%/yr) while the TAIL is not (CAGR p5 2.81 to 3.63%, maxDD p5 -24.61 to -18.24%, share breaking -20% 2.1% to 14.9%); the worst 1% reads maxDD p1 -30.47 to -21.37% and CAGR p1 0.26 ",
+   "secs": 1.1
+  },
+  {
+   "leg": "etf_book_production",
+   "script": "scripts/etf_book_production.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_production.py"
+   ],
+   "script_sha256": "ec6883213d965db15223dcfc7455dfb4d355b47a54be1fb1a79e91afd36010e9",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "n5_base {'cagr': 0.1574, 'sharpe': 1.012, 'maxdd': -0.1577, 'vol': 0.1634, 'years': 6.94}",
+   "secs": 54.6
+  },
+  {
+   "leg": "etf_book_causal_headline",
+   "script": "scripts/etf_book_causal_headline.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_causal_headline.py",
+    "run"
+   ],
+   "script_sha256": "665bcaa4ca1767250712bc757cdd91a21f9f88b445840a29e82071423f2aec70",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "causal headline: TABLE_PRINTS_BOTH_ARMS | printed 9.5% vs declared 8.23% vs as-coded 9.54% | cutoff 2026-12-11 | 49.1s",
+   "secs": 50.3
+  },
+  {
+   "leg": "etf_book_causal_rebuild",
+   "script": "scripts/etf_book_causal_rebuild.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_causal_rebuild.py",
+    "run"
+   ],
+   "script_sha256": "4bf135a2f55edbc4da8537ef7832d20c0f93b09eda3ecc3692ab72203b54f3d2",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r4bf135a2f55edbc4)",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_overnight_gap",
+   "script": "scripts/etf_book_overnight_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_overnight_gap.py",
+    "run"
+   ],
+   "script_sha256": "5f1affefbf42194bd11a88d784608dd5ccb55fe59270b5fc0cf79f693c8b6dff",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r5f1affefbf42194b)",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_open_slicing",
+   "script": "scripts/etf_book_open_slicing.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_slicing.py",
+    "run"
+   ],
+   "script_sha256": "6307ce38620cffac7a0e313286d26bb3be1d36a33b8637ba681ad96d9f94b98e",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r6307ce38620cffac)",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_exit_liquidity",
+   "script": "scripts/etf_book_exit_liquidity.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exit_liquidity.py",
+    "run"
+   ],
+   "script_sha256": "d52112320dab77269db128a9c0a8337f09a61b5977a6eb188050b9dfcf93702e",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel (5300, 1550) first=2005-02-23 last=2026-12-11 flips=169  38.3s",
+   "secs": 46.9
+  },
+  {
+   "leg": "etf_book_forced_hold",
+   "script": "scripts/etf_book_forced_hold.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_forced_hold.py",
+    "run"
+   ],
+   "script_sha256": "08eb5cb0a52113eaefdce856b44d10ffcb0076325c438af4d8a6071a6469a452",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel (5300, 1550) first=2005-02-23 last=2026-12-11 flips=169  38.6s",
+   "secs": 48.1
+  },
+  {
+   "leg": "etf_book_min_capital",
+   "script": "scripts/etf_book_min_capital.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_min_capital.py",
+    "run"
+   ],
+   "script_sha256": "ab415e45baf53b19544a7adb01e678f79cc9727aed73882a4ec1996bda1e7bda",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r?)",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_entry_gate",
+   "script": "scripts/etf_book_entry_gate.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_entry_gate.py",
+    "run"
+   ],
+   "script_sha256": "75189b7fb9360e3604066f9f3b45ea696e8b943432bc1936bf3ac6427c1e0bf2",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r75189b7fb9360e36)",
+   "secs": 0.8
+  },
+  {
+   "leg": "etf_book_underwater",
+   "script": "scripts/etf_book_underwater.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_underwater.py",
+    "run"
+   ],
+   "script_sha256": "3476363c1e01c135b49647cbf1e9ef5ce9b2c182c967ef0c0d288953174eb820",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 42.2
+  },
+  {
+   "leg": "etf_book_lookahead_write",
+   "script": "scripts/etf_book_lookahead_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lookahead_audit.py",
+    "refresh"
+   ],
+   "script_sha256": "c1f452d611189a16d935e99089bbd5fc43304e4c6c76bdbe5681603c5e139432",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"mode\": \"refresh\", \"status\": \"REFRESH_NOOP\", \"face_bar\": \"2026-12-11\", \"upstream_bar\": \"2026-12-11\", \"ran\": false, \"face_bar_after\": \"2026-12-11\"}",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_lookahead",
+   "script": "scripts/etf_book_lookahead_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lookahead_audit.py",
+    "--check"
+   ],
+   "script_sha256": "c1f452d611189a16d935e99089bbd5fc43304e4c6c76bdbe5681603c5e139432",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: LOOKAHEAD_PRESENT · one-bar price 1.31 pp/yr · mark basis -0.32 pp/yr · 192 faces inherit it",
+   "secs": 0.9
+  },
+  {
+   "leg": "etf_book_return_regime",
+   "script": "scripts/etf_book_return_regime.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_return_regime.py",
+    "run"
+   ],
+   "script_sha256": "39cd054c2a0c57489887a71992d23249346d40c4752dd638aa5bfde9319b5191",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cutoff 2026-12-11 | cash rate observed 1.968% -> today 1.075% (2026-12-11) | quote lag 0 bar(s)",
+   "secs": 41.3
+  },
+  {
+   "leg": "etf_book_bets_face",
+   "script": "scripts/etf_book_bets_face.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_bets_face.py",
+    "run"
+   ],
+   "script_sha256": "d69bb56561948263b7b197c47aef2b9ebc3cb83ddab7fb84099dfd24aaf2de23",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.2
+  },
+  {
+   "leg": "etf_book_concentration",
+   "script": "scripts/etf_book_concentration.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration.py",
+    "run"
+   ],
+   "script_sha256": "4d7b8e56b4fd6d5209530464c215628fc8bc55b597981d62c5f945a86f76523b",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-11 by this script (r4d7b8e56b4fd6d52)",
+   "secs": 0.9
+  },
+  {
+   "leg": "phase_depth_write",
+   "script": "scripts/etf_book_phase_depth.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_depth.py",
+    "refresh"
+   ],
+   "script_sha256": "6474481f90d73647a756216872494381af9051008b6fc397f7f833fce02f4e40",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.4
+  },
+  {
+   "leg": "phase_depth",
+   "script": "scripts/etf_book_phase_depth.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_depth.py",
+    "check"
+   ],
+   "script_sha256": "6474481f90d73647a756216872494381af9051008b6fc397f7f833fce02f4e40",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; trends SAMPLING_IS_NOT_THE_LIMIT",
+   "secs": 0.9
+  },
+  {
+   "leg": "y4_denominator_refresh",
+   "script": "scripts/etf_book_y4_denominator.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_y4_denominator.py",
+    "refresh"
+   ],
+   "script_sha256": "43f8a67d4682f3754466a85b77366525d46c6619c3751f7cd920a892102b0d0b",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical",
+   "secs": 0.9
+  },
+  {
+   "leg": "y4_denominator",
+   "script": "scripts/etf_book_y4_denominator.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_y4_denominator.py",
+    "check"
+   ],
+   "script_sha256": "43f8a67d4682f3754466a85b77366525d46c6619c3751f7cd920a892102b0d0b",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical",
+   "secs": 0.9
+  },
+  {
+   "leg": "phase_stub_write",
+   "script": "scripts/etf_book_phase_stub.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_stub.py",
+    "refresh"
+   ],
+   "script_sha256": "67d45cb4141274bf2839f493e263a0499e4ef025e6c5ea7dadc568ddf38b967c",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.3
+  },
+  {
+   "leg": "phase_stub",
+   "script": "scripts/etf_book_phase_stub.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_stub.py",
+    "check"
+   ],
+   "script_sha256": "67d45cb4141274bf2839f493e263a0499e4ef025e6c5ea7dadc568ddf38b967c",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; words STUB_IS_THE_SPREAD",
+   "secs": 0.9
+  },
+  {
+   "leg": "positions_ledger_write",
+   "script": "scripts/etf_book_positions.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_positions.py",
+    "run"
+   ],
+   "script_sha256": "7d02d532c2820c328022a55d2b619e4d475e32242e233735e98318e5083f0dfc",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict=PRINTED_ROWS_REBUILD_THE_BOOK unexplained_cny=0 rows=0 ledger=kept base_gap_cny=0.0",
+   "secs": 1.0
+  },
+  {
+   "leg": "premium_percentile_write",
+   "script": "scripts/etf_book_premium_percentile.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_percentile.py",
+    "--no-fetch",
+    "run"
+   ],
+   "script_sha256": "1d5cf2aaab6cb639c7d0f11dfb963684174a8fe3b64820ea79feb27a63ef47ec",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "history: union -- 4653 published row(s) this build could not see are kept",
+   "secs": 1.4
+  },
+  {
+   "leg": "etf_book_order",
+   "script": "scripts/etf_book_order.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_order.py",
+    "run"
+   ],
+   "script_sha256": "0ba1f6e7a4fc29468d34be117d292e7b0b55206295538876653469e41f41d9c0",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "price basis: repaired 165 flip prints on 156 symbols before any measurement",
+   "secs": 43.2
+  },
+  {
+   "leg": "etf_book_base_basis_audit",
+   "script": "scripts/etf_book_base_basis_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_base_basis_audit.py",
+    "run"
+   ],
+   "script_sha256": "ca9d3a8829e2cd361f3bbfb3f217a23deb8a0cc04e6f5406c86108abb688ec78",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane guard: docs/live_book is bm-a's face; this machine (bm-c) stdout-only, zero writes",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_exec_delta",
+   "script": "scripts/etf_book_exec_delta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exec_delta.py",
+    "run"
+   ],
+   "script_sha256": "de40c33fe10bb7a62a6c4837425de694c2993b1761ebadd25457e9bfa2cc7e2e",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "账上 4 只（**2026-11-10 那本**，不是今天的账） → 票面 5 只：从 2026-11-10 到 2026-12-11 要 卖 **392,404.90 元**、买 **401,918.80 元**，合计动 **794,323.70 元**（相当于那本账风险腿的 202.4%）——这张单是 相隔 31 个自然日的累计差，不是今天一天的换仓。 账上现金 607,595.10 → 动作后 **598,081.20**，与票面自己写的现金 **598,081.20** 对得上。",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_exec_delta_check",
+   "script": "scripts/etf_book_exec_delta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exec_delta.py",
+    "check"
+   ],
+   "script_sha256": "de40c33fe10bb7a62a6c4837425de694c2993b1761ebadd25457e9bfa2cc7e2e",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rows=9 turnover=794323.70 verdict=SHEET_IMPLIES_A_SWAP",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_order_card",
+   "script": "scripts/etf_book_order.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_order.py",
+    "card"
+   ],
+   "script_sha256": "0ba1f6e7a4fc29468d34be117d292e7b0b55206295538876653469e41f41d9c0",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "card-config ticket: 2026-12-11 | NAV 1,000,000 | 12 names | k=0.843 | cash 15.9%",
+   "secs": 1.1
+  },
+  {
+   "leg": "etf_book_size_rulers_write",
+   "script": "scripts/etf_book_size_rulers_decision.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_size_rulers_decision.py",
+    "run"
+   ],
+   "script_sha256": "f51a417dc18a672a9bb56f1eb5a21e567a7a518dfeb5c0c99f482086f88b6d33",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel: loading",
+   "secs": 44.6
+  },
+  {
+   "leg": "etf_book_restatement_shadow",
+   "script": "scripts/etf_book_restatement_shadow.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_restatement_shadow.py",
+    "run"
+   ],
+   "script_sha256": "1898ac435dc1d3d782adc2f13112c5d53dc5f6c81885080ddb3daa2678e5a324",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "shadow on real products: bar 2026-12-10 published nav=1.45867879 ret=0.00242028 -> settled nav=1.46200113 ret=+0.00470343 | factor 1.002277636463 | later rows rescaled=1 | chain_intact=True",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_premium",
+   "script": "scripts/etf_premium_face.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_face.py",
+    "fetch"
+   ],
+   "script_sha256": "492f90221f3d2549fdc92ec29273dd6158e270e6f6f229648c151767d8f9bbf3",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "fetch: no-op -- not a trading session (2026-12-13)",
+   "secs": 0.7
+  },
+  {
+   "leg": "etf_premium_universe_audit_write",
+   "script": "scripts/etf_premium_universe_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_universe_audit.py",
+    "run",
+    "--probe"
+   ],
+   "script_sha256": "47f58c32d53c200ded17da446af99e68e21892579af1ffe35151cff3745103c4",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "universe 24 sessions: 1670 -> 1509 (max 1670 @ 2026-11-20), decay 161 (9.64%)",
+   "secs": 1.5
+  },
+  {
+   "leg": "etf_book_flip_contamination",
+   "script": "scripts/etf_book_flip_contamination.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_flip_contamination.py",
+    "run"
+   ],
+   "script_sha256": "4800cfc9797a630375a5d6b84b1d974a721602f25daf53270305b4b6234e8b76",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote results\\etf_book_flip_contamination.json (verdict MATERIAL)",
+   "secs": 58.0
+  },
+  {
+   "leg": "etf_book_shock_day",
+   "script": "scripts/etf_book_shock_day.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_shock_day.py",
+    "run"
+   ],
+   "script_sha256": "e266d7c2e89e8483d7c8431d004123dddbd836bddfee20a4873bf272ae8f20be",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote results\\etf_book_shock_day.json (verdict BETA_MATCHED)",
+   "secs": 40.0
+  },
+  {
+   "leg": "etf_book_card_track",
+   "script": "scripts/etf_book_card_track.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_card_track.py",
+    "run"
+   ],
+   "script_sha256": "86250e27b3c94a3ccae39ef398ff8bd810c7ebc09c9f2440f08a7a93c781f3ab",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CARD-TRACK 2026-12-11 card=12 ledger=12 agreement=AGREE | weights maxdiff=3.2e-05 scale=0.8428/0.8428 cash=0.1572/0.1572",
+   "secs": 40.7
+  },
+  {
+   "leg": "etf_book_volgate",
+   "script": "scripts/etf_book_volgate.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_volgate.py"
+   ],
+   "script_sha256": "9058d6d26a5ff23108f2649f540a28e93636238c911f70e3f3660b75e8156314",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"REFUSE_AS_OVERLAY\", \"excess_pp\": {\"gate_long\": -9.96, \"gate_mid\": -10.54, \"gate_half\": -4.99, \"gate_long_x\": -11.28, \"gate_long_base\": -6.69}, \"null\": {\"draws\": 200, \"mean_pp\": -11.617, \"p95_pp\": -8.769, \"p_value\": 0.18}, \"elapsed_sec\": 80.4}",
+   "secs": 81.3
+  },
+  {
+   "leg": "etf_book_width_audit",
+   "script": "scripts/etf_book_width_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_audit.py",
+    "run"
+   ],
+   "script_sha256": "d159c8778128d01b0fe29145a988adb03669437924c061772768819fb4389ad7",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "n=5   CAGR 10.47%  Sharpe 1.300  DD  -5.89%  cash 55.1%  excess +7.74pp  turn 1.51",
+   "secs": 47.7
+  },
+  {
+   "leg": "etf_book_capacity_rule",
+   "script": "scripts/etf_book_capacity_rule.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_rule.py",
+    "run"
+   ],
+   "script_sha256": "6317d7d9df599208eb7005c0b67cceb1d8193e52fc22cedd69574269b903004d",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "window 2020-01-01 -> 2026-12-11 | rule live from 2020-07-15 | k mean 0.714 (min 0.309)",
+   "secs": 56.7
+  },
+  {
+   "leg": "etf_book_capacity_floor_gap",
+   "script": "scripts/etf_book_capacity_floor_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_floor_gap.py"
+   ],
+   "script_sha256": "ee9c542941d4aa5cd1e4d3f882c26e471fe05cde0852f0ad7437407a079024f9",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_book_capacity_floor_gap: FLOOR_BEYOND_PRICED_ENVELOPE | floor 20000000 | best 13794151 (priced_envelope_R20) | gap 6205849 | 69.0% of floor | needs ~29.6 names at R20 (OUTSIDE_PRICED_ENVELOPE) | widest priced width costs 2.92pp cagr / -5.97pp dd | measured: N35_R20 carries the floor (FLOOR_REACH",
+   "secs": 0.1
+  },
+  {
+   "leg": "capital_placement",
+   "script": "scripts/capital_placement.py",
+   "check_cmd": [
+    "python",
+    "scripts/capital_placement.py",
+    "run"
+   ],
+   "script_sha256": "db4964a623726ba07b9253caa8a3eeb03070d45c8f192729fb7219a3b2a9ae00",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cap=300,000      best=etf_book         spread=CNY 12,150",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_phase_atlas_write",
+   "script": "scripts/etf_book_phase_atlas.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_atlas.py",
+    "refresh"
+   ],
+   "script_sha256": "9cd0c134eed919f92e5aade9b381eee81930f45bea07c34c14bcf0443d068a48",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.5
+  },
+  {
+   "leg": "etf_book_phase_atlas",
+   "script": "scripts/etf_book_phase_atlas.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_atlas.py",
+    "--check"
+   ],
+   "script_sha256": "9cd0c134eed919f92e5aade9b381eee81930f45bea07c34c14bcf0443d068a48",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 12 cells re-derived from 280 rows; verdict=CONFIG_ORDER_WITHIN_PHASE_NOISE; spread 4.79pp vs band 6.73pp",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_book_live_quote",
+   "script": "scripts/etf_book_live_quote.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_quote.py"
+   ],
+   "script_sha256": "2d079c2b7813d025275943b3283465ebaaacb5593aa7448f0528268115e4f9c2",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "host=bm-c: etf_book_live_quote is bm-a's face -- honest no-op",
+   "secs": 0.2
+  },
+  {
+   "leg": "etf_book_premium_leak_write",
+   "script": "scripts/etf_book_premium_leak.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_leak.py",
+    "run"
+   ],
+   "script_sha256": "b87739a4d155e649592522b766d59174e836788672eeb93a5a9cb6dd3c613d6f",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[run] verdict=PARTIAL  premium CNY 190.88 = 0.05% of the order / 0.02% of NAV",
+   "secs": 1.0
+  },
+  {
+   "leg": "lane_roster_disk_audit_pre_page",
+   "script": "scripts/lane_roster_disk_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/lane_roster_disk_audit.py",
+    "run"
+   ],
+   "script_sha256": "00b83e704cd16da1c0044dc808c12ee9958d302c5ca66d614ff486876dc94d40",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lanes=9 defects=['astock_daily'] cutoff=2026-12-11",
+   "secs": 1.6
+  },
+  {
+   "leg": "etf_book_ceo_page",
+   "script": "scripts/etf_book_ceo_page.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_ceo_page.py",
+    "run"
+   ],
+   "script_sha256": "100e6234a8ba0ef6c984bccd3ddf9875c76c46e636565a631dda09c706d7f5d3",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_book_ceo_page: no new bar -- today is 2026-12-13, the pricing day is 2026-12-11 and that page already exists; nothing written (a page named for a day its own closes did not price would call yesterday today)",
+   "secs": 40.2
+  },
+  {
+   "leg": "etf_book_day_delta_write",
+   "script": "scripts/etf_book_day_delta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_day_delta.py",
+    "run"
+   ],
+   "script_sha256": "d74ec42a00bfdb22003e1540acaf3f2b3650ac954d2206cb50b60d94c1a0feff",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "DATA_ADVANCED moved=11114 clock=7 explained=0 unexplained=0 appeared=427 vanished=617",
+   "secs": 0.6
+  },
+  {
+   "leg": "page_repeat_guard",
+   "script": "Tools/page_repeat_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/page_repeat_guard.py",
+    "scan"
+   ],
+   "script_sha256": "b71a1867cce649a624e2a4532ce7913ff8577a030d3a09edd4114301ca55989f",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[repeat] 4 face(s) scanned, 0 repeated sentence(s)",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_book_width_null_production",
+   "script": "scripts/etf_book_width_null_production.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_null_production.py"
+   ],
+   "script_sha256": "6fc10b4bff4b4090fa3c5baf573d919f21005e88297d00edb385d3e6b235164c",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "real n=3 cagr=0.1495",
+   "secs": 65.1
+  },
+  {
+   "leg": "etf_book_width_positive_control",
+   "script": "scripts/etf_book_width_positive_control.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_positive_control.py"
+   ],
+   "script_sha256": "ab8d5c92aac8f153bc685e1ce5ffe026cd0206e431de3385226659639cf36818",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "oracle n=3 cagr=4.4627 sharpe=4.446",
+   "secs": 66.7
+  },
+  {
+   "leg": "etf_paper_signal",
+   "script": "scripts/etf_paper_signal.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_paper_signal.py"
+   ],
+   "script_sha256": "d1e3b7577f1498edf0a84d00a4bf50f82628db2cd38f36acf41b76bed9a52f77",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "as_of 2026-12-11 nav 1.0 period_ret None vol 0.0958 scale 0.8351",
+   "secs": 38.0
+  },
+  {
+   "leg": "etf_book_size_rulers",
+   "script": "scripts/etf_book_size_rulers_decision.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_size_rulers_decision.py",
+    "check"
+   ],
+   "script_sha256": "f51a417dc18a672a9bb56f1eb5a21e567a7a518dfeb5c0c99f482086f88b6d33",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 7 field(s) re-derived, 0 mismatch",
+   "secs": 0.1
+  },
+  {
+   "leg": "rebalance_permission_write",
+   "script": "scripts/etf_book_rebalance_permission.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebalance_permission.py",
+    "run"
+   ],
+   "script_sha256": "fbff7881880ecdb059ef5cebaafd7ad3c7fa27d1ee225719752dd8c2175eee96",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.1
+  },
+  {
+   "leg": "rebalance_permission",
+   "script": "scripts/etf_book_rebalance_permission.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebalance_permission.py",
+    "check"
+   ],
+   "script_sha256": "fbff7881880ecdb059ef5cebaafd7ad3c7fa27d1ee225719752dd8c2175eee96",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 6/6 OK",
+   "secs": 0.1
+  },
+  {
+   "leg": "cut_gate_pass_write",
+   "script": "scripts/etf_book_cut_gate_pass.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_gate_pass.py",
+    "run"
+   ],
+   "script_sha256": "6c8754f5c8e3673f672251472f1e3c1a53ddcbeb01832741dc4ea06921b7d21d",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: receipt already priced at permission k=0.402137 on decision date 2026-12-09 (panel cutoff 2026-12-11) -- same inputs, nothing to rebuild",
+   "secs": 0.9
+  },
+  {
+   "leg": "cut_gate_pass",
+   "script": "scripts/etf_book_cut_gate_pass.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_gate_pass.py",
+    "--check"
+   ],
+   "script_sha256": "6c8754f5c8e3673f672251472f1e3c1a53ddcbeb01832741dc4ea06921b7d21d",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS three arms published (got 3)",
+   "secs": 0.9
+  },
+  {
+   "leg": "cut_order_gap_write",
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_order_gap.py",
+    "run"
+   ],
+   "script_sha256": "a3c93e6eb661ff3987659385f1b0c2cecc43836c49ffa4848765796745f366e5",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 3.0
+  },
+  {
+   "leg": "cut_order_gap",
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_order_gap.py",
+    "check"
+   ],
+   "script_sha256": "a3c93e6eb661ff3987659385f1b0c2cecc43836c49ffa4848765796745f366e5",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 9/9 OK",
+   "secs": 3.0
+  },
+  {
+   "leg": "open_gap_write",
+   "script": "scripts/etf_book_open_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_gap.py",
+    "run"
+   ],
+   "script_sha256": "6eebeea2bf8004eeef78a11724b3b677c693480e895c53221fc87137ffb7a7b2",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 0.7
+  },
+  {
+   "leg": "open_gap",
+   "script": "scripts/etf_book_open_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_gap.py",
+    "check"
+   ],
+   "script_sha256": "6eebeea2bf8004eeef78a11724b3b677c693480e895c53221fc87137ffb7a7b2",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[PASS] C1 verdict matches",
+   "secs": 0.7
+  },
+  {
+   "leg": "capacity_at_size_write",
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_at_size.py",
+    "run"
+   ],
+   "script_sha256": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0",
+   "contract_in_source": true,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"artifact\": \"etf_book_capacity_at_size\", \"ok\": true, \"no_op\": false, \"reason\": \"INPUTS_CHANGED\", \"input_key\": \"602cf3485d229424810a37a2852bd4643d17befc5401de0eeaa249d779fe0b47\", \"problems\": [], \"verdict\": \"ADMIT_AT_THIS_SIZE\", \"reading_pct\": 0.1626, \"binding\": \"159758\", \"same_book\": false}",
+   "secs": 32.8
+  },
+  {
+   "leg": "capacity_at_size",
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_at_size.py",
+    "check"
+   ],
+   "script_sha256": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0",
+   "contract_in_source": true,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"ADMIT_AT_THIS_SIZE\", \"reading_pct\": 0.1626}",
+   "secs": 0.2
+  },
+  {
+   "leg": "decision_line_write",
+   "script": "scripts/etf_book_decision_line.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_decision_line.py",
+    "run"
+   ],
+   "script_sha256": "962b6869787e5ca8561b5335a52254a2a3f94df897b5b5ca86d26fa00785625e",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "NO_CUT_OWED",
+   "secs": 0.1
+  },
+  {
+   "leg": "decision_line",
+   "script": "scripts/etf_book_decision_line.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_decision_line.py",
+    "--check"
+   ],
+   "script_sha256": "962b6869787e5ca8561b5335a52254a2a3f94df897b5b5ca86d26fa00785625e",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK 4 fields re-derived from the same receipts",
+   "secs": 0.1
+  },
+  {
+   "leg": "floor_toll_write",
+   "script": "scripts/etf_book_floor_toll.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_toll.py",
+    "run"
+   ],
+   "script_sha256": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTINUOUS_EQUALS_DECISIONS\", \"control_ok\": true, \"control_gap\": 0.0, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1555, \"elapsed_sec\": 37.9}",
+   "secs": 38.8
+  },
+  {
+   "leg": "floor_toll",
+   "script": "scripts/etf_book_floor_toll.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_toll.py",
+    "check"
+   ],
+   "script_sha256": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK  verdict=CONTINUOUS_EQUALS_DECISIONS  |dk|=0.0  price_of_obedience=0.56pp/yr",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_book_registry",
+   "script": "scripts/etf_book_registry.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_registry.py",
+    "run"
+   ],
+   "script_sha256": "07cc1ceabd8f4abf4b6cc6261065c1eabf8c54fc1d7320fa6c0cb3743a9263c4",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ETF book faces: 5 registered, 5 live, 3 distinct config(s) -> multi-config",
+   "secs": 0.2
+  },
+  {
+   "leg": "regime_thermo",
+   "script": "scripts/regime_thermo_build.py",
+   "check_cmd": [
+    "python",
+    "scripts/regime_thermo_build.py"
+   ],
+   "script_sha256": "78af6e527f4ebbc985ecdcb18fcb1266f3729e32c87ff8ee236de00e624dfefb",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "regime_thermo_build: Money02 bars panel absent on this machine -- stdout-only honest no-op",
+   "secs": 0.6
+  },
+  {
+   "leg": "regime_dualarm",
+   "script": "scripts/regime_gate_dualarm.py",
+   "check_cmd": [
+    "python",
+    "scripts/regime_gate_dualarm.py",
+    "run"
+   ],
+   "script_sha256": "055a50c8a542f5e0e51951d05d0e8eee04d7012aeaf84564863cbce5c4b13abc",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "regime_gate_dualarm: not lane owner (bm-b), honest no-op",
+   "secs": 0.1
+  },
+  {
+   "leg": "rev_osc_export",
+   "script": "scripts/rev_osc_signal_export.py",
+   "check_cmd": [
+    "python",
+    "scripts/rev_osc_signal_export.py",
+    "run"
+   ],
+   "script_sha256": "9853ff3c037926c84b93bf28a9e70e517d1edc25e600e833abb53a8e2e381e5f",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "rev_osc_signal_export: lane guard (owner=bm-b, this=bm-c) -- stdout-only honest no-op",
+   "secs": 0.7
+  },
+  {
+   "leg": "minute_feed",
+   "script": "scripts/update_minute_feed.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_minute_feed.py"
+   ],
+   "script_sha256": "13278d6fd731ab3e506cc4bf114f992c3ca5318979d273ef13505ef8535b4233",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "update_minute_feed: non-workday -- no-op",
+   "secs": 0.1
+  },
+  {
+   "leg": "ths_panel",
+   "script": "scripts/update_ths_panel.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_ths_panel.py"
+   ],
+   "script_sha256": "817f19b3bae6540e866d911cabf619af89e5a7e8531f896bd46373fc3c83a2f7",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: daily 2026-12-11.csv already collected (same-day idempotent) -> zero network",
+   "secs": 0.3
+  },
+  {
+   "leg": "ah_panel",
+   "script": "scripts/ah_panel_puller.py",
+   "check_cmd": [
+    "python",
+    "scripts/ah_panel_puller.py"
+   ],
+   "script_sha256": "e6f967b5c15b251a0acbfee4167023d22374e39b86f0c3609ab60f9f65dea280",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel fresh: panel cutoff 2026-12-11 covers target 2026-12-11 -- no-op",
+   "secs": 0.2
+  },
+  {
+   "leg": "fund_premium",
+   "script": "scripts/update_fund_premium.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_fund_premium.py",
+    "snapshot"
+   ],
+   "script_sha256": "506438170354f30bef201dfc94c962130bfa70667ad71830107bec7912d077fa",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: weekend (NAV publishes on trading days only)",
+   "secs": 0.1
+  },
+  {
+   "leg": "fundamental",
+   "script": "scripts/update_fundamental.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_fundamental.py"
+   ],
+   "script_sha256": "f4debabaa8919eee95bfd9186f79d9035693495e60841ba07229304a0fe8b729",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "snapshot fresh (6.5h < 24h) -> skip",
+   "secs": 0.7
+  },
+  {
+   "leg": "b_layer",
+   "script": null,
+   "check_cmd": [
+    "python",
+    "-m",
+    "firm.risk.b_layer_filter"
+   ],
+   "why": "no script in the check command",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "mask: 5222 codes | ok_static 3380 | excluded 1842 {'r1_loss': 1643, 'r2_st': 25, 'r1_loss+r2_st': 167, 'not_in_snapshot': 7}",
+   "secs": 0.7
+  },
+  {
+   "leg": "fund_statements",
+   "script": "scripts/update_fund_statements.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_fund_statements.py"
+   ],
+   "script_sha256": "36a0d885aba1e057585fac20db40b1b75cb4e44774b6c27c23b37c6c5f8553de",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: panel complete: 87 periods x 3 faces cover latest statutory-complete 20260930 -> zero network",
+   "secs": 1.8
+  },
+  {
+   "leg": "t24_paper",
+   "script": "scripts/t24_prospect_paper.py",
+   "check_cmd": [
+    "python",
+    "scripts/t24_prospect_paper.py",
+    "run"
+   ],
+   "script_sha256": "a3c4265a1196216691e8410368cd436ba46c94b8ced36c17ac6605ed99f5053f",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/prospect_paper/* host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 1.6
+  },
+  {
+   "leg": "t24_promote",
+   "script": "scripts/t24_prospect_promotion.py",
+   "check_cmd": [
+    "python",
+    "scripts/t24_prospect_promotion.py",
+    "run"
+   ],
+   "script_sha256": "727587fc5e9d1a243027a688890e164112bb775f92184846037a08cfd21c4828",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/prospect_promotion/* host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 0.3
+  },
+  {
+   "leg": "aggr_paper",
+   "script": "scripts/aggressive_lab.py",
+   "check_cmd": [
+    "python",
+    "scripts/aggressive_lab.py",
+    "paper"
+   ],
+   "script_sha256": "3d5efcf0255249b5fd4884cfdad28af9c9d7409dfb6b0c4c6ec922977e9e1127",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "aggr paper: marks already at panel cutoff 2026-12-11 -- no-op (idempotent)",
+   "secs": 17.4
+  },
+  {
+   "leg": "alloc_paper",
+   "script": "scripts/alloc_paper.py",
+   "check_cmd": [
+    "python",
+    "scripts/alloc_paper.py",
+    "run"
+   ],
+   "script_sha256": "49cb77bacc488b97b2de2da2f295127e33217db1de0ddeb8131312ac8e41f6e8",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: alloc_paper lane owned by bm-b, not this machine (bm-c)",
+   "secs": 0.7
+  },
+  {
+   "leg": "grid_paper",
+   "script": "scripts/grid_paper.py",
+   "check_cmd": [
+    "python",
+    "scripts/grid_paper.py",
+    "run"
+   ],
+   "script_sha256": "d7a3e8cc3b000273f419abc4a6357cb12baf8edfddba1bf798400fe901bc1aae",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "grid paper: marks already at panel cutoff 2026-12-11 -- no-op (idempotent)",
+   "secs": 0.7
+  },
+  {
+   "leg": "system_v1",
+   "script": "scripts/system_v1_paper.py",
+   "check_cmd": [
+    "python",
+    "scripts/system_v1_paper.py",
+    "run"
+   ],
+   "script_sha256": "1a3721996b1b614474f61dd123cc920fc1d330c790e08ee51410dabd700c3ca4",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "system_v1_paper: lane guard (owner=bm-a, this=bm-c) -- stdout-only honest no-op",
+   "secs": 0.7
+  },
+  {
+   "leg": "marks_capture",
+   "script": "scripts/update_intraday_marks.py",
+   "check_cmd": [
+    "python",
+    "scripts/update_intraday_marks.py",
+    "--takeover"
+   ],
+   "script_sha256": "e3d57a7486ce2df5ec8242c279117530285a914ad0660df8666befd3afdf70e0",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "intraday_marks: no-op (outside trading window, 19:05)",
+   "secs": 0.1
+  },
+  {
+   "leg": "marks_coverage",
+   "script": "scripts/marks_coverage.py",
+   "check_cmd": [
+    "python",
+    "scripts/marks_coverage.py"
+   ],
+   "script_sha256": "98c01d752bf98075ea72b1dc1036e387ffc0a0a93f5210e004d0d16f8efa0b22",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "marks_coverage: holes=21 captured 30/51 closed days (58.82%), pending 0, last captured 2026-12-11 -> K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\marks_coverage.json",
+   "secs": 0.2
+  },
+  {
+   "leg": "t35_export",
+   "script": "scripts/t35_paper_export.py",
+   "check_cmd": [
+    "python",
+    "scripts/t35_paper_export.py",
+    "run"
+   ],
+   "script_sha256": "784b01ce177f3378ba5a7a5a710d9379aa69208620036b10547478243d85383c",
+   "contract_in_source": true,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/paper_export/* host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 0.3
+  },
+  {
+   "leg": "scorecard_daily",
+   "script": "scripts/daily_scorecard.py",
+   "check_cmd": [
+    "python",
+    "scripts/daily_scorecard.py"
+   ],
+   "script_sha256": "f3e768086f0fc6ea6ece907f13b4d435c474ecd0d29837bc0d37e03a7412413e",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/daily_scorecard.json host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 0.5
+  },
+  {
+   "leg": "paper_equity_recheck",
+   "script": "scripts/paper_equity_recheck.py",
+   "check_cmd": [
+    "python",
+    "scripts/paper_equity_recheck.py",
+    "run"
+   ],
+   "script_sha256": "526789b9cc0b4224c334e50f1cf9be907d3392b9de31f3faac87e4133edcd55e",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "paper_equity_recheck: verdict=PASS traders=6 total_equity=5954114.11 problems=0 price_lags=0 unverified=0 reader_stale=0 export_stale=0 -> results/paper_equity_recheck.json",
+   "secs": 0.2
+  },
+  {
+   "leg": "data_lane_freshness_close",
+   "script": "scripts/data_lane_freshness.py",
+   "check_cmd": [
+    "python",
+    "scripts/data_lane_freshness.py",
+    "run"
+   ],
+   "script_sha256": "64d815d0e0dd8901cffd6f5fda9ef8b86c6a9f3b7989bc2a04a47b17ff551bcf",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "retired  options        tail=2026-09-30 missing=47",
+   "secs": 1.9
+  },
+  {
+   "leg": "regime_cap_vs_book",
+   "script": "scripts/regime_cap_vs_book.py",
+   "check_cmd": [
+    "python",
+    "scripts/regime_cap_vs_book.py",
+    "run"
+   ],
+   "script_sha256": "1238178d9f25d7f7befb12d39364909b144f5f12a5fea1f94aab2379a68eac21",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 76.6%（超 56.6pp，是帽子的 3.83 倍）。该户上一交易日 86.8%；当日有 1 笔新开仓（510050）。按帽子折算，已能折算的 3 户合计高出 1199173 元（其中 COMPOSITE-CE-01 一户 564547 元）。帽子只挡新开仓，并不",
+   "secs": 0.7
+  },
+  {
+   "leg": "paper_cash_value",
+   "script": "scripts/paper_cash_value.py",
+   "check_cmd": [
+    "python",
+    "scripts/paper_cash_value.py",
+    "run"
+   ],
+   "script_sha256": "67cd0c12f8929608231ec1d357bd397c52ba683b9b0162285bd8d44285f2bb5b",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "六员共 4,110,615 元现金（占权益 69.0%）在模型里按 0 计息；按桌面已发布的 GC001 daily roll 车 1.7646%/年折算约 72,536 元/年。",
+   "secs": 0.1
+  },
+  {
+   "leg": "machine_health_write",
+   "script": "Tools/machine_health_face.py",
+   "check_cmd": [
+    "python",
+    "Tools/machine_health_face.py",
+    "rebuild"
+   ],
+   "script_sha256": "7003dfb258fd0b5a29457219403d4f9d5028dd9ab54723047f4cade095d6b9e1",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "machine-health: rebuilt 3 entries (was=ok) kept=- gaps=-",
+   "secs": 0.1
+  },
+  {
+   "leg": "machine_health_face",
+   "script": "Tools/machine_health_face.py",
+   "check_cmd": [
+    "python",
+    "Tools/machine_health_face.py",
+    "check"
+   ],
+   "script_sha256": "7003dfb258fd0b5a29457219403d4f9d5028dd9ab54723047f4cade095d6b9e1",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "machine-health: OK machines=3 dropped_junk=0 fields=8/8 bm-a,bm-b,bm-c",
+   "secs": 0.1
+  },
+  {
+   "leg": "t35_open_fill_verify",
+   "script": "scripts/t35_open_fill_verify.py",
+   "check_cmd": [
+    "python",
+    "scripts/t35_open_fill_verify.py"
+   ],
+   "script_sha256": "69c1c09a5489c4e652b65a2a97df8b4fc2a842a01f4f76ed12bb1fde472c9eae",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/t35_open_fill_verify.json host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 0.3
+  },
+  {
+   "leg": "face_input_staleness",
+   "script": "Tools/face_input_staleness.py",
+   "check_cmd": [
+    "python",
+    "Tools/face_input_staleness.py",
+    "run"
+   ],
+   "script_sha256": "33d050f0652367b8bdaf137e3a45ebc1e8a9d7df2bb95f45c3e2ab515d6dcaf0",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict=FRESH compared=3 stale=0 unreadable=0 -> results/face_input_staleness.json",
+   "secs": 0.1
+  },
+  {
+   "leg": "build_status",
+   "script": null,
+   "check_cmd": [
+    "python",
+    "-m",
+    "monitor.build_status"
+   ],
+   "why": "no script in the check command",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/dashboard_status.json host=bm-a heartbeat stale 35952min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "secs": 19.5
+  },
+  {
+   "leg": "token_meter",
+   "script": "scripts/token_meter.py",
+   "check_cmd": [
+    "python",
+    "scripts/token_meter.py"
+   ],
+   "script_sha256": "cf7c0d08fd71feab39f44b27fb8a8a4b5c81ee2682dee5e004cf44c77c71e9a7",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "saved: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\token_usage.json",
+   "secs": 0.1
+  },
+  {
+   "leg": "gpu_face",
+   "script": "Tools/gpu_face.py",
+   "check_cmd": [
+    "python",
+    "Tools/gpu_face.py",
+    "apply"
+   ],
+   "script_sha256": "5e18f94fcb68e1f627a6d9de05a54298250040cd420050771e7be96a91946ba0",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ack_after\": 380, \"ack_before\": 380, \"applied\": [\"gpu_face\", \"gpu_note\", \"gpu_face_ts\", \"gpu_util_pct\", \"gpu_free_mib\", \"gpu_free_mb\", \"gpu_free_vram_mb\", \"gpu_free_vram_mib\", \"gpu_free_mem_mib\", \"gpu_free_vram_gb\", \"gpu_free_gb\", \"gpu_idle_mb\", \"gpu_idle_mib\", \"gpu_idle_vram_mb\", \"gpu_idle_vram_mi",
+   "secs": 0.7
+  },
+  {
+   "leg": "tree_shrink",
+   "script": "Tools/tree_shrink_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check",
+    "--repo",
+    ".",
+    "--commits",
+    "20"
+   ],
+   "script_sha256": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink guard CLEAN: 20 commit(s) in K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney, tip has 39060 file(s), no unrepaired loss > 0",
+   "secs": 6.7
+  },
+  {
+   "leg": "tree_shrink_group",
+   "script": "Tools/tree_shrink_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check_group"
+   ],
+   "script_sha256": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink guard CLEAN: group origin/main @ K:\\Fluxgroup\\FluxGroup, 8 commit(s), tip 10737 file(s)",
+   "secs": 2.9
+  },
+  {
+   "leg": "tree_shrink_gates",
+   "script": "Tools/tree_shrink_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check_gates"
+   ],
+   "script_sha256": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink gates wired: bigmoney pre-push installed+matches source, canonical gate 4 tokens present | group gate present at K:\\Fluxgroup\\FluxGroup\\Tools\\hooks\\pre-push (hooksPath=Tools/hooks)",
+   "secs": 0.2
+  },
+  {
+   "leg": "group_root_sweep",
+   "script": "scripts/group_root_sweep.py",
+   "check_cmd": [
+    "python",
+    "scripts/group_root_sweep.py",
+    "run"
+   ],
+   "script_sha256": "add9f649ac3e8d98b253119981e2c0e42bc5da84423c0d2bf6731430c34f2142",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "group_root_sweep: PASS files=3172 hits=804 counts={'bare-root-literal': 2, 'deployment-root-literal': 2, 'exempt-resolver': 20, 'group-root-hint': 7, 'one-off': 217, 'repo-root-literal': 544, 'sibling-repo-literal': 11, 'validated-walk': 1}",
+   "secs": 5.6
+  },
+  {
+   "leg": "group_root_dialect_census",
+   "script": "scripts/group_root_dialect_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/group_root_dialect_census.py"
+   ],
+   "script_sha256": "9cb79b996487fe6ecbb6aea32ddd65f25f814fd60353c41a360bc41afd67e1bf",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[d11] shape A: 275 ps files / 0 hits / 275 unaffected",
+   "secs": 2.7
+  },
+  {
+   "leg": "etf_pool_survival",
+   "script": "scripts/etf_pool_survival.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_pool_survival.py",
+    "run"
+   ],
+   "script_sha256": "3646b7f29c2a0bad0bbfafe4ccc8331a8d0bcc3d2e3311561a0c1bc58e68bf0d",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_pool_survival: cutoff=2026-12-11 files=1725 sessions=5300",
+   "secs": 1.7
+  },
+  {
+   "leg": "reader_text_audit",
+   "script": "scripts/reader_text_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/reader_text_audit.py",
+    "run"
+   ],
+   "script_sha256": "0c12cd458c67dfc121e3d118143ecc788ec70321230c48aa283f20f4afed2138",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "files 16926  hits 1135  verdict PASS",
+   "secs": 98.2
+  },
+  {
+   "leg": "half_year_provenance_write",
+   "script": "scripts/etf_book_half_year_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_half_year_provenance.py"
+   ],
+   "script_sha256": "08edef82c414db725753f2617b0f5831c1baf6a748b748e0c3f3fb04d2387b21",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "nobond_vt08_adopted: half of its 7-year net (+81.95pp) is supplied by 2025 +43.06pp, which is the newest FULL year (the last row is a partial year) (dominant year 2025 = +43.06pp = 52.5% of net) -> one year supplies the half [phase set: one_year 2/5 phases]",
+   "secs": 52.1
+  },
+  {
+   "leg": "half_year_provenance",
+   "script": "scripts/etf_book_half_year_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_half_year_provenance.py",
+    "check"
+   ],
+   "script_sha256": "08edef82c414db725753f2617b0f5831c1baf6a748b748e0c3f3fb04d2387b21",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check PASS: 3 book(s), 0 problem(s)",
+   "secs": 0.9
+  },
+  {
+   "leg": "supply_calendar_refresh",
+   "script": "scripts/supply_calendar_face.py",
+   "check_cmd": [
+    "python",
+    "scripts/supply_calendar_face.py",
+    "run"
+   ],
+   "script_sha256": "fb4c68c778bfb5453fcea4548285329066683bc74519e3f87175718f26215125",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share, C1_capacity (phase spread 12.16pp vs margin 7.38pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2",
+   "secs": 0.9
+  },
+  {
+   "leg": "calendar_distance",
+   "script": "scripts/etf_book_calendar_distance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_calendar_distance.py",
+    "run"
+   ],
+   "script_sha256": "f7afdcbb22481e011913244b43bd29002939a980f031ad6051a54a2105c353c5",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"WAIT_ON_A_WATCHABLE_NUMBER\", \"sentence\": \"nobond_base is 0.31pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.30%\", \"n_candidates\": 4, \"n_finite\": 2, \"n_unreachable\": 0, \"n_admit_now\": 0, \"n_readings_disagree\": 0, \"nearest\": \"nobond_base\", \"nearest_distance_pp\"",
+   "secs": 0.3
+  },
+  {
+   "leg": "concentration_levers_write",
+   "script": "scripts/etf_book_concentration_levers.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration_levers.py",
+    "refresh"
+   ],
+   "script_sha256": "f9f10cbf26a4a3f61eae44824162b80ae0938676817d279d879477acad3aa56f",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel and the quoted receipt are unmoved)",
+   "secs": 8.8
+  },
+  {
+   "leg": "concentration_levers",
+   "script": "scripts/etf_book_concentration_levers.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration_levers.py",
+    "check"
+   ],
+   "script_sha256": "f9f10cbf26a4a3f61eae44824162b80ae0938676817d279d879477acad3aa56f",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK  verdict=Y4_PASSABLE_WITHOUT_A_TOLL  arms=7  control_cagr=11.4200",
+   "secs": 0.9
+  },
+  {
+   "leg": "admit_cost_ladder_write",
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admit_cost_ladder.py",
+    "refresh"
+   ],
+   "script_sha256": "b51bd262abbd4afe5f1233cc99b0b73ee5d31bd1a67b5f3e9ac13e4a9e5a3155",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel and both quoted faces are unmoved)",
+   "secs": 35.9
+  },
+  {
+   "leg": "admit_cost_ladder",
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admit_cost_ladder.py",
+    "check"
+   ],
+   "script_sha256": "b51bd262abbd4afe5f1233cc99b0b73ee5d31bd1a67b5f3e9ac13e4a9e5a3155",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] OK | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=[] | problems=[]",
+   "secs": 1.0
+  },
+  {
+   "leg": "premium_leak",
+   "script": "scripts/etf_book_premium_leak.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_leak.py",
+    "check"
+   ],
+   "script_sha256": "b87739a4d155e649592522b766d59174e836788672eeb93a5a9cb6dd3c613d6f",
+   "contract_in_source": true,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK verdict=PARTIAL premium=CNY 190.88 (0.05% of the order) names>=95.0 pctile: -",
+   "secs": 0.1
+  },
+  {
+   "leg": "etf_premium_universe_audit",
+   "script": "scripts/etf_premium_universe_audit.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_universe_audit.py",
+    "check"
+   ],
+   "script_sha256": "47f58c32d53c200ded17da446af99e68e21892579af1ffe35151cff3745103c4",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK OK sessions=24 latest=2026-12-11 n=1509 max=1670 decay=161 verdict=UNIVERSE_DECAY_IS_SELF_FEEDING",
+   "secs": 0.9
+  },
+  {
+   "leg": "premium_session_delta_write",
+   "script": "scripts/etf_premium_session_delta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_session_delta.py",
+    "run"
+   ],
+   "script_sha256": "0d19075cb94994cc2e9f21647e0f303d1a24ae22be9ce60ff283221367eb41d0",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-10,2026-12-11 verdict=PREMIUM_FLAT total_delta=90.83",
+   "secs": 0.1
+  },
+  {
+   "leg": "premium_session_delta",
+   "script": "scripts/etf_premium_session_delta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_session_delta.py",
+    "check"
+   ],
+   "script_sha256": "0d19075cb94994cc2e9f21647e0f303d1a24ae22be9ce60ff283221367eb41d0",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rows=3 sessions=2026-12-10,2026-12-11 verdict=PREMIUM_FLAT total_delta=90.83 excluded=0/0",
+   "secs": 0.1
+  },
+  {
+   "leg": "premium_choice_write",
+   "script": "scripts/etf_book_premium_choice.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_choice.py",
+    "--if-stale"
+   ],
+   "script_sha256": "82b8a9a7a99bfa7a4a8801c8cb23d29ef4dc8c837d1f104f5beb1f9e12969889",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "premium_choice: INPUTS_CHANGED key=b77a10fbeac87fa6 -- rebuilding",
+   "secs": 39.2
+  },
+  {
+   "leg": "premium_choice",
+   "script": "scripts/etf_book_premium_choice.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_choice.py",
+    "--check"
+   ],
+   "script_sha256": "82b8a9a7a99bfa7a4a8801c8cb23d29ef4dc8c837d1f104f5beb1f9e12969889",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"UNPRICED\", \"moved_inputs\": [], \"tenure_windows\": 1.5799, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cny\", \"stretched\", \"saving CNY\", \"per-window give-up\", \"break-even windows/years\", \"p*\", \"window-ruler word\", \"annual-ruler word\", \"billing on the publ",
+   "secs": 1.0
+  },
+  {
+   "leg": "positions_unpriced_bar",
+   "script": "scripts/etf_book_positions_unpriced_repro.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_positions_unpriced_repro.py"
+   ],
+   "script_sha256": "df22a3437eb7ab8643ec0524f027a5ca891e6b4b8c269f6ba70b11ee1592f59e",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "secs": 1.1
+  },
+  {
+   "leg": "floor_memory_write",
+   "script": "scripts/etf_book_floor_memory.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_memory.py",
+    "run"
+   ],
+   "script_sha256": "3362c35fea690e227e897ed6a9c99a73fea41f2e01812f320743a273357968fd",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "bond-free universe 1550 (flips repaired 169) floor_k=0.402137",
+   "secs": 61.5
+  },
+  {
+   "leg": "floor_memory",
+   "script": "scripts/etf_book_floor_memory.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_memory.py",
+    "check"
+   ],
+   "script_sha256": "3362c35fea690e227e897ed6a9c99a73fea41f2e01812f320743a273357968fd",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK verdict=REJECT cells=20",
+   "secs": 1.0
+  },
+  {
+   "leg": "floor_provenance_write",
+   "script": "scripts/etf_book_floor_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_provenance.py",
+    "refresh"
+   ],
+   "script_sha256": "da7ea91f823b5c01200ae916bd04ebf0b71f315ac532c7e29efd5abe9fa93d75",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (0.0s)",
+   "secs": 0.1
+  },
+  {
+   "leg": "floor_provenance",
+   "script": "scripts/etf_book_floor_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_provenance.py",
+    "check"
+   ],
+   "script_sha256": "da7ea91f823b5c01200ae916bd04ebf0b71f315ac532c7e29efd5abe9fa93d75",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK floor=0.402137 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=2.95 universe_pp=0.96",
+   "secs": 0.1
+  },
+  {
+   "leg": "execution_admission_gap",
+   "script": "scripts/etf_book_execution_admission_gap.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_execution_admission_gap.py",
+    "run"
+   ],
+   "script_sha256": "1bac8bda0a784a7b9c05a1ed73e384d786c9055d011d0bbec0be2b3e7622038a",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict: EXECUTES_REFUSED_BOOK",
+   "secs": 0.1
+  },
+  {
+   "leg": "partial_year_caliber",
+   "script": "scripts/etf_book_partial_year_caliber.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_partial_year_caliber.py",
+    "run"
+   ],
+   "script_sha256": "8124e74d6ee123b028b69791de6dae015d64e55c777949a73831b8a18ed1f8da",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[caliber] 26 books  A={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 14, 'ADMIT': 7, 'REFUSE': 4} P={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 15, 'ADMIT': 6, 'REFUSE': 4}",
+   "secs": 0.1
+  },
+  {
+   "leg": "supply_gate_decision",
+   "script": "scripts/etf_book_supply_gate_decision.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_supply_gate_decision.py",
+    "run"
+   ],
+   "script_sha256": "bdc1e721553e4f6c3437abcc06f29d8574518f855d9dfaa3ad938311f61a9bbe",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[supply_gate_decision] CALIBER_IRRELEVANT_TO_MONEY  executed=nobond_vt08_adopted class=INVARIANT  gifts=3  floored=0  0.0s",
+   "secs": 0.2
+  },
+  {
+   "leg": "permission_vs_size_write",
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_permission_vs_size.py",
+    "run"
+   ],
+   "script_sha256": "520310ccb210c484a2129aabbb53d318ea4fb4dee41c36cdec7f529ccc20fbbf",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"face\": \"etf_book_permission_vs_size\", \"verdict\": \"SIZE_IS_THE_ONLY_KNOB\", \"permission\": \"ADMIT\", \"lot\": \"TRADABLE_AT_1000000\", \"share_identical\": true, \"money_linear\": true}",
+   "secs": 1.0
+  },
+  {
+   "leg": "permission_vs_size",
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_permission_vs_size.py",
+    "check"
+   ],
+   "script_sha256": "520310ccb210c484a2129aabbb53d318ea4fb4dee41c36cdec7f529ccc20fbbf",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5",
+   "secs": 1.0
+  },
+  {
+   "leg": "year_line_reach_write",
+   "script": "scripts/etf_book_year_line_reach.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_year_line_reach.py",
+    "run"
+   ],
+   "script_sha256": "b9dd3f2321e6dce393d2e6ab9c1dd7048a4d61707556f2bf230623efad8a7e8e",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[cell] N3_R10_10bp cagr=11.08 top2=0.67967",
+   "secs": 51.9
+  },
+  {
+   "leg": "year_line_reach",
+   "script": "scripts/etf_book_year_line_reach.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_year_line_reach.py",
+    "check"
+   ],
+   "script_sha256": "b9dd3f2321e6dce393d2e6ab9c1dd7048a4d61707556f2bf230623efad8a7e8e",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK (12 cells, verdict REACHED_IN_SHAPE_NOT_IN_CAPACITY)",
+   "secs": 0.9
+  },
+  {
+   "leg": "live_size_provenance_write",
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_size_provenance.py",
+    "run"
+   ],
+   "script_sha256": "2f7d4f3e47fb66fba171512c96ab76ee2c65fcb6f0a6f66629d9794f6826a3d2",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel: loading",
+   "secs": 43.5
+  },
+  {
+   "leg": "live_size_provenance",
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_size_provenance.py",
+    "--check"
+   ],
+   "script_sha256": "2f7d4f3e47fb66fba171512c96ab76ee2c65fcb6f0a6f66629d9794f6826a3d2",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ok   ticket file matches the newest on disk",
+   "secs": 0.2
+  },
+  {
+   "leg": "punctuality_write",
+   "script": "scripts/etf_book_punctuality.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_punctuality.py",
+    "refresh"
+   ],
+   "script_sha256": "347d240636ac59091e171d0b83b4995144e4b108e0ae293e249a479b311ed44e",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.3
+  },
+  {
+   "leg": "punctuality",
+   "script": "scripts/etf_book_punctuality.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_punctuality.py",
+    "check"
+   ],
+   "script_sha256": "347d240636ac59091e171d0b83b4995144e4b108e0ae293e249a479b311ed44e",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS control_replays_the_engine",
+   "secs": 0.9
+  },
+  {
+   "leg": "derisk_rule_write",
+   "script": "scripts/etf_book_derisk_rule.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_derisk_rule.py",
+    "run"
+   ],
+   "script_sha256": "a0d447c07d3ef9acf3918d38ad1a231d8f237150bdb550a39341bee7b6f839e3",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "none          top2=0.7019 cagr=0.1574 mdd=-0.1577 de_risk=0.00 verdict=CONDITIONAL",
+   "secs": 70.4
+  },
+  {
+   "leg": "derisk_rule",
+   "script": "scripts/etf_book_derisk_rule.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_derisk_rule.py",
+    "check"
+   ],
+   "script_sha256": "a0d447c07d3ef9acf3918d38ad1a231d8f237150bdb550a39341bee7b6f839e3",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rules=5 answer=NO_RULE_CLEARS_BOTH",
+   "secs": 1.3
+  },
+  {
+   "leg": "cash_vehicle_write",
+   "script": "scripts/etf_book_cash_vehicle.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cash_vehicle.py",
+    "run"
+   ],
+   "script_sha256": "9aafdef9a74cbc3f1d0a2e0d60295e0880a7cf27634fd83287e83384ce383101",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[cash_vehicle] {'start': '2020-07-16', 'end': '2026-12-11', 'bars': 1555} (1555 bars)",
+   "secs": 1.6
+  },
+  {
+   "leg": "cash_vehicle",
+   "script": "scripts/etf_book_cash_vehicle.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cash_vehicle.py",
+    "check"
+   ],
+   "script_sha256": "9aafdef9a74cbc3f1d0a2e0d60295e0880a7cf27634fd83287e83384ce383101",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS every vehicle is on the receipt (got 4)",
+   "secs": 0.9
+  },
+  {
+   "leg": "vt_ladder",
+   "script": "scripts/etf_book_vt_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_vt_ladder.py",
+    "refresh"
+   ],
+   "script_sha256": "eb087e6e1a75f1f54f5ee7160c671852b2c461e9c8859f91eb4100ba8e7df412",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.3
+  },
+  {
+   "leg": "vt_ladder_check",
+   "script": "scripts/etf_book_vt_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_vt_ladder.py",
+    "check"
+   ],
+   "script_sha256": "eb087e6e1a75f1f54f5ee7160c671852b2c461e9c8859f91eb4100ba8e7df412",
+   "contract_in_source": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rungs=7 answer=LADDER_HAS_RUNG",
+   "secs": 0.9
+  },
+  {
+   "leg": "vt_phases",
+   "script": "scripts/etf_book_vt_phases.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_vt_phases.py",
+    "refresh"
+   ],
+   "script_sha256": "12bb147d714be2069a552264cd4a40cc41b3a39492df938bc152b520247c40e3",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "NO-OP panel has not moved past 2026-12-11 since the face was priced (pid 142872)",
+   "secs": 8.4
+  },
+  {
+   "leg": "vt_phases_check",
+   "script": "scripts/etf_book_vt_phases.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_vt_phases.py",
+    "check"
+   ],
+   "script_sha256": "12bb147d714be2069a552264cd4a40cc41b3a39492df938bc152b520247c40e3",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK books=7 answer=NO_RUNG_SURVIVES",
+   "secs": 0.9
+  },
+  {
+   "leg": "weight_provenance_write",
+   "script": "scripts/etf_book_weight_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_weight_provenance.py",
+    "refresh"
+   ],
+   "script_sha256": "862f8a3c96148385f6ea57bfebf74b1b191a32d5c34490b94c40f5385403ace8",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP asof=2026-12-11 (the panel has not moved)",
+   "secs": 8.5
+  },
+  {
+   "leg": "weight_provenance",
+   "script": "scripts/etf_book_weight_provenance.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_weight_provenance.py",
+    "--check"
+   ],
+   "script_sha256": "862f8a3c96148385f6ea57bfebf74b1b191a32d5c34490b94c40f5385403ace8",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS C1 case rules echo the frozen constants",
+   "secs": 1.0
+  },
+  {
+   "leg": "admission_eta_write",
+   "script": "scripts/etf_book_admission_eta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_eta.py",
+    "run"
+   ],
+   "script_sha256": "b65da890af14e353f67647f62d79911cb4481dfb857a0462b326e2ee8203ad71",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "nobond_vt08_adopted      today failing=Y4_top2_share  eta(Y-GATE|median, worst phase)=2",
+   "secs": 51.6
+  },
+  {
+   "leg": "admission_eta",
+   "script": "scripts/etf_book_admission_eta.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_eta.py",
+    "check"
+   ],
+   "script_sha256": "b65da890af14e353f67647f62d79911cb4481dfb857a0462b326e2ee8203ad71",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "eta check: identity_ok=True max|d|=0.0 books=3",
+   "secs": 0.9
+  },
+  {
+   "leg": "ruler_election_write",
+   "script": "scripts/etf_book_admission_ruler_election.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_ruler_election.py"
+   ],
+   "script_sha256": "b2aa8fa945e4d6f8e59099bb756efc80075b0dc83512abc5e9677ab7b060cfbe",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "election: years_for_half | survived the fixture disqualification and answered 8/8 fixtures correctly",
+   "secs": 0.9
+  },
+  {
+   "leg": "ruler_election",
+   "script": "scripts/etf_book_admission_ruler_election.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_ruler_election.py",
+    "check"
+   ],
+   "script_sha256": "b2aa8fa945e4d6f8e59099bb756efc80075b0dc83512abc5e9677ab7b060cfbe",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK | elected years_for_half | witness REFUSE | floor {'effective_years': 3, 'years_for_half': 5} | refusals surviving 3/3",
+   "secs": 0.9
+  },
+  {
+   "leg": "refusal_caliber_adoption_write",
+   "script": "scripts/etf_book_admission_refusal_caliber_adoption.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_refusal_caliber_adoption.py",
+    "run"
+   ],
+   "script_sha256": "ffff0944a68f62415418a8323581fb251a89f248ff0a70053e750b1bb6b51be3",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "adoption: ADOPT reason_after=years_for_half failing=- books=6 cells=22 identity_max=0.0",
+   "secs": 0.9
+  },
+  {
+   "leg": "refusal_caliber_adoption",
+   "script": "scripts/etf_book_admission_refusal_caliber_adoption.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admission_refusal_caliber_adoption.py",
+    "check"
+   ],
+   "script_sha256": "ffff0944a68f62415418a8323581fb251a89f248ff0a70053e750b1bb6b51be3",
+   "contract_in_source": false,
+   "drift_words": [
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK: verdict=ADOPT derived from 5 conditions",
+   "secs": 1.0
+  },
+  {
+   "leg": "beta_paths_write",
+   "script": "scripts/etf_book_beta_paths.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_beta_paths.py",
+    "refresh"
+   ],
+   "script_sha256": "aa9c0b899f0495a7cd5694319ec2a44964aa6e460a215300708162e1980baeea",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.1
+  },
+  {
+   "leg": "beta_paths",
+   "script": "scripts/etf_book_beta_paths.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_beta_paths.py",
+    "check"
+   ],
+   "script_sha256": "aa9c0b899f0495a7cd5694319ec2a44964aa6e460a215300708162e1980baeea",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK UNDECIDABLE @ 2026-12-11 :: the two windows differ by 0.0164 beta=1.64pp of size, and the same book over another stretch of this world moves the rea",
+   "secs": 0.1
+  },
+  {
+   "leg": "sizing_prereg_write",
+   "script": "scripts/etf_book_sizing_prereg.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_sizing_prereg.py",
+    "refresh"
+   ],
+   "script_sha256": "48ccdb3d52091360312316a8ed5aedc27f89ede4abb8e6fb7450dc4290fc31e6",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 8.2
+  },
+  {
+   "leg": "sizing_prereg",
+   "script": "scripts/etf_book_sizing_prereg.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_sizing_prereg.py",
+    "check"
+   ],
+   "script_sha256": "48ccdb3d52091360312316a8ed5aedc27f89ede4abb8e6fb7450dc4290fc31e6",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK PREREG_PINNED @ 2026-12-11 :: the floor is signed by a 306-bar window and the reading carries 12.12pp of its own k-noise, so the band is fixed at +/-1",
+   "secs": 0.1
+  },
+  {
+   "leg": "ladderdropcarrier",
+   "script": "scripts/e39_panel_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/e39_panel_census.py",
+    "tilt3ladderdropcarrier"
+   ],
+   "script_sha256": "b57a89e87ce8baf39d5509fe927d45ae32523d1c7cd31a1aa64a79d26bc12334",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"leg\": \"tilt3ladderdropcarrier\", \"file\": \"results\\\\e43_tilt_4member\\\\LADDERDROPCARRIER-20261027.json\", \"verdict\": \"review_window_suggestive + month_close_rule_holds_at_k2\", \"calendar_verdict\": \"review_window_suggestive\", \"rule_verdict\": \"month_close_rule_holds_at_k2\", \"distinct_carrier_months\": [\"2",
+   "secs": 1.0
+  },
+  {
+   "leg": "reviewwindowcross",
+   "script": "scripts/e39_panel_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/e39_panel_census.py",
+    "reviewwindowcross"
+   ],
+   "script_sha256": "b57a89e87ce8baf39d5509fe927d45ae32523d1c7cd31a1aa64a79d26bc12334",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"leg\": \"reviewwindowcross\", \"file\": \"results\\\\reviewwindow_cross\\\\REVIEWWINDOWCROSS-20261211.json\", \"verdict\": \"no_outside_family_signal\", \"cells\": 17, \"cells_sig\": 2, \"pooled\": {\"perm_p\": 0.201, \"ratio\": 1.131553, \"n_months\": 1384, \"n_cells\": 17, \"draws\": 4000, \"seed\": 20261029}, \"dispersion\": {\"n",
+   "secs": 3.6
+  },
+  {
+   "leg": "card_ledger_guard",
+   "script": "Tools/card_ledger_guard.py",
+   "check_cmd": [
+    "python",
+    "Tools/card_ledger_guard.py",
+    "check"
+   ],
+   "script_sha256": "85ca11979c2c9e711a2e0991db413253fbb4253689a0e880cb974f4d96358af2",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "card_ledger_guard: CLEAN head=656 tree=656 max=692->692 lost=[] levels={'##': 376, '###': 280}  | out-of-order pairs in the ledger: 27 (pre-existing history, reported not enforced); duplicate numbers in the ledger: [100, 103, 104, 106, 108, 109, 162, 176, 184, 186, 188, 190, 191, 192, 193, 195, 199,",
+   "secs": 0.2
+  },
+  {
+   "leg": "reviewwindowfloor",
+   "script": "scripts/e39_panel_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/e39_panel_census.py",
+    "reviewwindowfloor"
+   ],
+   "script_sha256": "b57a89e87ce8baf39d5509fe927d45ae32523d1c7cd31a1aa64a79d26bc12334",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"leg\": \"reviewwindowfloor\", \"file\": \"results\\\\reviewwindow_floor\\\\REVIEWWINDOWFLOOR-20261211.json\", \"verdict\": \"negative_is_below_the_detection_floor\", \"months\": 1384, \"window_months\": 440, \"observed\": {\"pooled_perm_p\": 0.201, \"observed_ratio\": 1.131553}, \"floor\": {\"alpha\": 0.01, \"power\": 0.8, \"eff",
+   "secs": 4.9
+  },
+  {
+   "leg": "premium_percentile",
+   "script": "scripts/etf_book_premium_percentile.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_percentile.py",
+    "check"
+   ],
+   "script_sha256": "1d5cf2aaab6cb639c7d0f11dfb963684174a8fe3b64820ea79feb27a63ef47ec",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check: OK (5 legs, 6579 observations)",
+   "secs": 0.2
+  },
+  {
+   "leg": "premium_persistence_write",
+   "script": "scripts/etf_book_premium_persistence.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_persistence.py",
+    "run"
+   ],
+   "script_sha256": "bb8b406296d7b8a85726d74b0e776ce07a9baf40d00838346d374e49f81714b6",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[persistence] TODAYS_PREMIUM_IS_A_CONVENTION -- 1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print",
+   "secs": 1.6
+  },
+  {
+   "leg": "premium_persistence",
+   "script": "scripts/etf_book_premium_persistence.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_persistence.py",
+    "check"
+   ],
+   "script_sha256": "bb8b406296d7b8a85726d74b0e776ce07a9baf40d00838346d374e49f81714b6",
+   "contract_in_source": false,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[persistence] CHECK_OK verdict=TODAYS_PREMIUM_IS_A_CONVENTION (1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print) legs=512040=LAG_DOMINATED, 159209=UNPRICED, 510100=UNPRICED, 159207=UNPRICED, 159758=UNPRICED",
+   "secs": 0.2
+  },
+  {
+   "leg": "premium_forward_write",
+   "script": "scripts/etf_book_premium_forward.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_forward.py",
+    "run"
+   ],
+   "script_sha256": "02c15741ec0f316cad526452999b60917eaae1e1048ccf02ce2ef4da4607fc74",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "sample: 3600c87ce854 (5 legs) already on the ledger",
+   "secs": 3.2
+  },
+  {
+   "leg": "premium_forward",
+   "script": "scripts/etf_book_premium_forward.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_forward.py",
+    "check"
+   ],
+   "script_sha256": "02c15741ec0f316cad526452999b60917eaae1e1048ccf02ce2ef4da4607fc74",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "OK: published face re-derives from premium_history.csv (3 horizons, 5 legs each, verdict HIGH_PREMIUM_PAYS)",
+   "secs": 3.1
+  },
+  {
+   "leg": "premium_subscription_write",
+   "script": "scripts/etf_book_premium_subscription.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_subscription.py",
+    "run",
+    "--if-stale"
+   ],
+   "script_sha256": "712a2d3d223fe46956e45cbe116d71fbb37d574ae0a58f671f8b2935ff8be5b7",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "rebuild: leg 159209: published None, its price panel ends 2026-12-11",
+   "secs": 108.0
+  },
+  {
+   "leg": "premium_subscription",
+   "script": "scripts/etf_book_premium_subscription.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_subscription.py",
+    "check"
+   ],
+   "script_sha256": "712a2d3d223fe46956e45cbe116d71fbb37d574ae0a58f671f8b2935ff8be5b7",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "advanced",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK",
+   "secs": 0.2
+  },
+  {
+   "leg": "face_consumer_census",
+   "script": "scripts/face_consumer_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/face_consumer_census.py",
+    "run"
+   ],
+   "script_sha256": "0e8b6e171b3a412b8d70adfb987c09bd0cf3e983ad776238cf58749785049635",
+   "contract_in_source": true,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "faces=8638 undated=7463 ORPHAN=390 PROSE_ONLY=81 CODE_SINGLE=1121 CODE_MULTI=986 DATED_ORPHAN=753",
+   "secs": 24.4
+  },
+  {
+   "leg": "e33_ladder_census",
+   "script": "scripts/e33_ladder_census.py",
+   "check_cmd": [
+    "python",
+    "scripts/e33_ladder_census.py",
+    "run"
+   ],
+   "script_sha256": "3dde5922858610c614138f4a640c66c6c2566a2fb55cacbd01c300bac4f7da70",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "read 15 faces (cutoff 2026-10-20)",
+   "secs": 0.3
+  },
+  {
+   "leg": "etf_book_lot_ladder",
+   "script": "scripts/etf_book_lot_ladder.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lot_ladder.py",
+    "run"
+   ],
+   "script_sha256": "6cef0131d88825efa42973391de1d47da7d5982bf71dc0d936ceef4dce880210",
+   "contract_in_source": false,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"evidence_cutoff\": \"2026-12-11\", \"verdict\": \"FRICTION_IS_FLAT\", \"qualifying_rungs\": [20000, 50000, 100000, 300000, 1000000, 5000000], \"caliber_gap_pp\": 1.63}",
+   "secs": 78.9
+  },
+  {
+   "leg": "etf_book_entry_lag",
+   "script": "scripts/etf_book_entry_lag.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_entry_lag.py",
+    "run"
+   ],
+   "script_sha256": "17ab053820dc2c03c04e5839fdb9dbad4ccc4e12dcdb8449aef3a1e12d22a1bc",
+   "contract_in_source": false,
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"evidence_cutoff\": \"2026-12-11\", \"cell\": \"N5_R20_10bp\", \"verdict\": \"EXCESS_SURVIVES_CALIBER_FIX\", \"excess_printed_pp\": 8.74, \"excess_corrected_pp\": 7.21}",
+   "secs": 87.7
+  },
+  {
+   "leg": "etf_nobond_vt",
+   "script": "scripts/etf_nobond_vt.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_nobond_vt.py"
+   ],
+   "script_sha256": "ec294f64befa8f012c84bedf36283a291d880fe32a6185518c04111b997d26ed",
+   "contract_in_source": false,
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "bond-free universe 1550 flips repaired 169",
+   "secs": 55.3
+  },
+  {
+   "leg": "rebal_adoption_write",
+   "script": "scripts/etf_book_rebal_adoption.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebal_adoption.py",
+    "refresh"
+   ],
+   "script_sha256": "a1ee030471bfbf8a80245b5186d3b419a897948260a1f756c1cdd3923cc8f692",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-11 (the panel has not moved)",
+   "secs": 9.9
+  },
+  {
+   "leg": "rebal_adoption",
+   "script": "scripts/etf_book_rebal_adoption.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebal_adoption.py",
+    "check"
+   ],
+   "script_sha256": "a1ee030471bfbf8a80245b5186d3b419a897948260a1f756c1cdd3923cc8f692",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK  verdict=PHASE_DEPENDENT  cells=20  phases=5  pass_share_10bp=0.40",
+   "secs": 1.0
+  },
+  {
+   "leg": "etf_book_preflight",
+   "script": "scripts/etf_book_preflight.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_preflight.py"
+   ],
+   "script_sha256": "4e38bc546005abb39b32f9b2ab29cbb1a17dea8b67d796def79f9e26db841f80",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PREFLIGHT WARN_PASS rc=0 -> results\\etf_book_preflight.json",
+   "secs": 0.1
+  },
+  {
+   "leg": "ceo_live_usage",
+   "script": "scripts/ceo_live_usage.py",
+   "check_cmd": [
+    "python",
+    "scripts/ceo_live_usage.py"
+   ],
+   "script_sha256": "7e96015efbbc06920a065ddafcb00df8560a1f103126ab89674551a9e5c61027",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ceo_live_usage: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-13.md (+ .json twin + LIVE-latest pointers) written (state=RED, rung=RED, cap=20%, heat=COOL, 6 members, intraday=PREV_SESSION live=0, 4 version rows)",
+   "secs": 1.5
+  },
+  {
+   "leg": "daily_report",
+   "script": "scripts/daily_report.py",
+   "check_cmd": [
+    "python",
+    "scripts/daily_report.py",
+    "run"
+   ],
+   "script_sha256": "e686fddb78325ceacbabfea68e0f91859fea2cb989ce3635f4b8f1ff03d21499",
+   "contract_in_source": true,
+   "drift_words": [
+    "behind",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "daily report written: REPORT-2026-12-13.md/.json faces=5 token=1",
+   "secs": 2.4
+  }
+ ]
+}

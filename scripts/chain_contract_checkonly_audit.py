@@ -277,27 +277,38 @@ def run(root=ROOT, chain=CHAIN, budget_sec=None, progress=PROGRESS_JSON,
             if _left <= 0:
                 incomplete = True
                 break
-        if reuse and _prev.get("state") == "UNPROBED_TIMEOUT" and _left is not None \
-                and _left > 2 * float(_prev.get("budget") or 0):
-            reuse = False                # a timeout is worth retrying when twice the time is left
+        if reuse and _prev.get("state") == "UNPROBED_TIMEOUT":
+            _att = int(_prev.get("attempts") or 0)
+            _exhausted = _att >= wa.MAX_PROBE_ATTEMPTS - 1
+            _room = _left is None or _left > 2 * float(_prev.get("budget") or 0)
+            if not _exhausted and _room:
+                reuse = False            # r2845: a wall is climbed, not printed again
         if reuse:
-            row.update({k: _prev[k] for k in ("state", "rc", "first_line") if k in _prev})
+            row.update({k: _prev[k] for k in ("state", "rc", "first_line", "secs")
+                        if k in _prev})
             resumed += 1
             continue
         _tb = per_leg.get(row["leg"], default_tb)
-        _prev_budget = float(_prev.get("budget") or 0) if _prev else 0.0
-        _cap = PROBE_CAP
+        _attempts = int(_prev.get("attempts") or 0) if _prev else 0
         if _prev and _prev.get("state") == "UNPROBED_TIMEOUT":
-            _cap = min(_tb, max(PROBE_CAP, _prev_budget * 2))    # 75 -> 150 -> 300 -> ...
-        _probe_tb = _tb if _left is None else min(_tb, max(1.0, _left), _cap)
+            _attempts += 1
+        _cap = wa.ladder_budget(_tb, _attempts)       # 75 -> 150 -> 300 -> 600 -> 900
+        _probe_tb = _cap if _left is None else min(_cap, max(1.0, _left))
+        _t0_leg = time.time()
         rc, first, text = wa.probe(cmd, timeout=_probe_tb, cwd=root)
+        _secs = round(time.time() - _t0_leg, 1)
         row["state"] = classify_checkonly(rc, text)
         row["rc"] = rc
+        row["secs"] = _secs
         row["first_line"] = first[:300]
+        if row["state"] == "UNPROBED_TIMEOUT":
+            row["first_line"] = ("TIMEOUT after %ds (attempt %d of %d)"
+                                 % (_probe_tb, _attempts + 1, wa.MAX_PROBE_ATTEMPTS))
         probed[row["leg"]] = {"state": row["state"], "rc": rc,
                               "first_line": row["first_line"],
                               "check_cmd": cmd, "script_digest": _sd,
-                              "budget": _probe_tb}
+                              "budget": _probe_tb, "attempts": _attempts,
+                              "secs": _secs}
         _save_progress(progress, s["chain_sha256"], probed, classifier_sha=_fp)
         if not quiet:
             print("PROGRESS %d/%d %-40s %s" % (i, len(rows), row["leg"], row["state"]),
@@ -563,6 +574,38 @@ def selftest():
         face4 = json.load(open(outj4, encoding="utf-8"))
         leg("a different ruler re-probes every leg instead of trusting old words",
             lambda: eq((face4["resumed"], face4["n_probed"]), (0, 2)))
+
+        # r2845: the rung a timed-out leg climbs must be able to pass the ceiling that cut
+        # it.  The r2840 climb was `min(_tb, max(PROBE_CAP, prev*2))`, i.e. exactly
+        # PROBE_CAP for a leg whose declared budget is the 900s default -- the wall was its
+        # own ceiling, so the same 8 legs time out in every sweep forever.
+        leg("the ladder climbs past the first ceiling up to the leg's declared budget",
+            lambda: eq([wa.ladder_budget(900, k) for k in range(5)],
+                       [120.0, 240.0, 480.0, 900.0, 900.0]))
+        leg("the ladder never exceeds a leg whose declared budget is smaller",
+            lambda: eq(wa.ladder_budget(60, 3), 60.0))
+
+        # And the climb has to happen: a cached timeout must be re-probed, not re-printed,
+        # when the sweep has no total budget (the old rule only retried when a deadline
+        # existed, so `run` on its own kept publishing yesterday's wall).
+        prog5 = os.path.join(td, "p5.json")
+        run(td, os.path.join("Tools", "s6_chain_bmc.py"), budget_sec=None,
+            progress=prog5, out_json=os.path.join(td, "face5a.json"), out_md=outm,
+            quiet=True)
+        doc = json.load(open(prog5, encoding="utf-8"))
+        doc["probed"]["defect_only"] = {
+            "state": "UNPROBED_TIMEOUT", "rc": 124, "first_line": "TIMEOUT after 75s",
+            "check_cmd": ["python", "scripts/defect_only.py", "check"],
+            "script_digest": _digest(os.path.join(td, "scripts", "defect_only.py")),
+            "budget": 75.0, "attempts": 0}
+        json.dump(doc, open(prog5, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        outj5 = os.path.join(td, "face5.json")
+        run(td, os.path.join("Tools", "s6_chain_bmc.py"), budget_sec=None,
+            progress=prog5, out_json=outj5, out_md=outm, quiet=True)
+        face5 = json.load(open(outj5, encoding="utf-8"))
+        leg("a cached timeout is climbed, not reprinted, even without a sweep budget",
+            lambda: eq({r["leg"]: r["state"] for r in face5["rows"]}["defect_only"],
+                       "DEFECT_RED"))
 
         # A budget of zero must publish INCOMPLETE, never a partial red list.
         outj2 = os.path.join(td, "face2.json")

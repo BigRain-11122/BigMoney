@@ -58,8 +58,13 @@ CONTRACT = ("stale", "face missing")
 DRIFT_WORDS = ("behind", "moved", "advanced", "drift", "changed")
 CHECK_TIMEOUT = 60    # r2159: a deep sweep of 134 legs is unbounded at 180s -- the first
                       # deep run sat past 11 minutes on slow checks and was killed by hand
-PROBE_CAP = 75        # r2840: one leg may eat at most this much of a round's budget, or a
+PROBE_CAP = 120       # r2840: one leg may eat at most this much of a round's budget, or a
                       # single 900s writer starves the 200 legs nobody has looked at yet
+                      # r2845: 75 sat inside the measured spread of legitimate checks
+                      # (eight legs: 64.2s / 65.3 / 65.9 / 68.3 / 70.1 / 77.7 / ...), so
+                      # the wall cut legs that were merely slow and the face called the
+                      # result "nobody can probe it" -- a coin flip is not a finding.
+MAX_PROBE_ATTEMPTS = 4  # r2845: 120 -> 240 -> 480 -> 900, then the wall is the answer
 PROGRESS_JSON = os.path.join(ROOT, "results", "_word_audit_progress.json")
 
 
@@ -224,6 +229,26 @@ def budgets_from(src_text):
     return per, default
 
 
+def ladder_budget(declared, attempts, base=None):
+    """How long one leg gets on probe number `attempts` (0 = first), r2845.
+
+    The r2840 ceiling exists so a single slow leg cannot starve 200 others -- but the
+    r2840 climb was written `min(_tb, max(PROBE_CAP, prev_budget * 2))`, and since the
+    first rung is `min(_tb, PROBE_CAP)` the ladder could never climb above the wall that
+    timed the leg out: for a leg whose declared budget is the 900s default every rung
+    came back 75s.  Measured (r2845): two of the legs stuck behind that wall finish in
+    65.9s and 70.1s on an idle machine, i.e. they are 70-second checks, not unprobeable
+    scripts -- so a full sweep reads them as "nobody can probe this" forever.
+
+    The climb is PROBE_CAP -> 2x -> 4x -> the declared budget (120 -> 240 -> 480 -> 900 for
+    a leg the table does not name), and after `MAX_PROBE_ATTEMPTS` the wall itself is the
+    answer: the reader reuses the timeout instead of paying for it again.
+    """
+    base = float(PROBE_CAP if base is None else base)
+    rung = base * (2 ** max(0, int(attempts)))
+    return max(1.0, min(float(declared or base), rung))
+
+
 def classify(rc, text):
     """A leg that cannot say the word can only heal by a human -- name that.
 
@@ -320,10 +345,6 @@ def run(root=ROOT, chain=CHAIN, deep=False, budget_sec=None, progress=None):
         _full = os.path.join(root, _script) if _script else None
         _sd = _digest(_full) if (_full and os.path.exists(_full)) else None
         _prev = probed.get(row["leg"])
-        if _prev and _prev.get("check_cmd") == cmd and _prev.get("script_digest") == _sd:
-            row.update({k: _prev[k] for k in ("state", "rc", "first_line") if k in _prev})
-            resumed += 1
-            continue
         if not cmd:
             row["state"] = "NO_CHECK_COMMAND"
             continue
@@ -338,27 +359,38 @@ def run(root=ROOT, chain=CHAIN, deep=False, budget_sec=None, progress=None):
         reuse = bool(_prev and _prev.get("check_cmd") == cmd
                      and _prev.get("script_digest") == _sd
                      and _prev.get("budget") is not None)
-        if reuse and _prev.get("state") == "UNPROBED_TIMEOUT" and _left is not None \
-                and _left > 2 * float(_prev.get("budget") or 0):
-            reuse = False        # a timeout is worth retrying only when twice the time is left
+        if reuse and _prev.get("state") == "UNPROBED_TIMEOUT":
+            _att = int(_prev.get("attempts") or 0)
+            _exhausted = _att >= MAX_PROBE_ATTEMPTS - 1
+            _room = _left is None or _left > 2 * float(_prev.get("budget") or 0)
+            if not _exhausted and _room:
+                reuse = False    # r2845: a wall is climbed, not printed again
         if reuse:
-            row.update({k: _prev[k] for k in ("state", "rc", "first_line") if k in _prev})
+            row.update({k: _prev[k] for k in ("state", "rc", "first_line", "secs")
+                        if k in _prev})
             resumed += 1
             continue
-        _prev_budget = float(_prev.get("budget") or 0) if _prev else 0.0
-        _cap = PROBE_CAP
+        _attempts = int(_prev.get("attempts") or 0) if _prev else 0
         if _prev and _prev.get("state") == "UNPROBED_TIMEOUT":
-            _cap = min(_tb, max(PROBE_CAP, _prev_budget * 2))     # 75 -> 150 -> 300 -> ...
-        _probe_tb = _tb if _left is None else min(_tb, max(1.0, _left), _cap)
+            _attempts += 1
+        _cap = ladder_budget(_tb, _attempts)                      # 75 -> 150 -> ... -> 900
+        _probe_tb = _cap if _left is None else min(_cap, max(1.0, _left))
+        _t0_leg = time.time()
         rc, first, text = probe(cmd, timeout=_probe_tb, cwd=root)
+        _secs = round(time.time() - _t0_leg, 1)
         row["state"] = classify(rc, text)
         row["rc"] = rc
+        row["secs"] = _secs
         row["first_line"] = first[:300]
+        if row["state"] == "UNPROBED_TIMEOUT":
+            row["first_line"] = ("TIMEOUT after %ds (attempt %d of %d)"
+                                 % (_probe_tb, _attempts + 1, MAX_PROBE_ATTEMPTS))
         if deep:
             probed[row["leg"]] = {"state": row["state"], "rc": rc,
                                   "first_line": row["first_line"],
                                   "check_cmd": cmd, "script_digest": _sd,
-                                  "budget": _probe_tb}
+                                  "budget": _probe_tb, "attempts": _attempts,
+                                  "secs": _secs}
             _save_progress(progress, s["chain_sha256"], probed)
             print("PROGRESS %d/%d %s %s" % (i, len(pending), row["leg"], row["state"]),
                   flush=True)
@@ -565,6 +597,21 @@ def selftest():
         assert default == 900, default
         assert per.get("slow_leg") == 2400 and per.get("sleep_fixture") == 1, per
 
+    def l3c():
+        """r2845: the climb must pass the ceiling that cut the leg.
+
+        The old climb was `min(_tb, max(PROBE_CAP, prev*2))`, i.e. exactly PROBE_CAP for a
+        leg whose declared budget is the 900s default -- so the rung could never exceed the
+        wall that timed it out and the same legs were UNPROBED in every sweep.  The first
+        rung was also 75s while eight measured check-only legs finish in 64-78s, i.e. the
+        wall sat inside the distribution of legitimate checks.
+        """
+        assert [ladder_budget(900, k) for k in range(5)] == [120.0, 240.0, 480.0, 900.0,
+                                                            900.0]
+        assert ladder_budget(2400, 3) == 960.0 and ladder_budget(2400, 9) == 2400.0
+        assert ladder_budget(60, 3) == 60.0     # never past the leg's own declared budget
+        assert ladder_budget(0, 0) == 120.0     # a leg the table does not name
+
     def l4():
         rows = [{"state": "CURRENT"}] * 3
         assert verdict_of(rows)[0] == "STRUCTURAL_RISK_ONLY"
@@ -725,6 +772,7 @@ def selftest():
                      ("the contract word is a literal, not a description", l2),
                      ("a red leg without the word is a permanent red", l3),
                      ("the probe's deadline is the leg's own chain budget", l3b),
+                     ("a timed-out leg climbs past the ceiling that cut it", l3c),
                      ("the verdicts follow the rows", l4),
                      ("the script is found inside the check command", l5),
                      ("drift words are listed, not guessed", l6),

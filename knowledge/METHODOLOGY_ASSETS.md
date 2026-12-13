@@ -19079,3 +19079,17 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 同一把尺子量两遍才叫复核，换了尺子还读旧数就是把昨天的判决当今天的。
 正身=`qa/reader-text-two-live-faces-r2843.md` + `scripts/chain_contract_checkonly_audit.py` +
 `scripts/etf_book_vol_estimator_floor.py` + `Tools/delivery_census_triage.py`。
+
+**③ 墙如果落在「合法工作」的分布中间，它筛掉的是读者不是缺陷。** check-only 审计每轮印 8 条
+`UNPROBED_TIMEOUT (TIMEOUT after 75s)`，读起来像「谁也探不到这 8 条腿」。单独实测（420s 上限、独占机器）：
+**8/8 都跑得完，64.2 / 65.3 / 65.9 / 68.3 / 70.1 / 77.7 / 97.2 / 105.7 秒** —— 75 秒这把刀正好切在这群合法检查中间，
+3 条被切死、5 条是掷硬币。更隐蔽的一层：所谓「75 → 150 → 300」的爬升写成了
+`_cap = min(declared, max(PROBE_CAP, prev*2))`，在这些腿声明预算=900 时**每一级都被压回首级**，
+梯子的天花板就是切它的那把刀；另一面（写者面）还有一段无条件复用的早退排在爬升之前，
+让爬升代码**一行都执行不到**。正法三条：首级墙按实测抬到 120s（护栏仍在：一条腿不许吃掉整轮）、
+爬升改成 `PROBE_CAP * 2**attempts` 只受腿自己声明预算封顶、梯子没爬满时**无总预算也要重探**
+（旧规则只在有 deadline 时重探，于是单独跑一遍 `run` 永远复读昨天）。**更快判据**：凡是
+「超时 = 不可判」的闸，先量一遍被它挡下的对象的真实耗时分布；墙在分布中间时，
+那句「探不到」描述的是读者（r2381），不是脚本，也不是缺陷。
+正身=`qa/checkonly-ladder-r2845.md` + `scripts/chain_contract_word_audit.py::ladder_budget` +
+`results/checkonly_probe_costs.json`。
