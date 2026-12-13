@@ -1,6 +1,6 @@
 # ETF 书的熔断灵敏度：铁律那三条闸碰不碰得到这条 -26% 的回撤
 
-> 正身 = `scripts/etf_book_brake_sensitivity.py` · 结果 = `results/etf_book_brake_sensitivity.json` · 证据 cutoff = 2026-12-10 · 书 = N35_R20（r2551 的过地板格）
+> 正身 = `scripts/etf_book_brake_sensitivity.py` · 结果 = `results/etf_book_brake_sensitivity.json` · 证据 cutoff = 2026-12-11 · 书 = N35_R20（r2551 的过地板格）
 
 ## 一、读数（同一引擎、同一池子、同一成本；裸臂与 r2551 发布面逐位复现）
 

@@ -17192,7 +17192,7 @@ CEO 一页纸 ③ 节把六个在册纸盘户各印一行「权重 X%」——3.
 
 ## E-20261120-r1865 · 同一个信号换一种表达：不能做空的那一半，可以变成「不要买」
 
-**来源**：r1865 bm-c \scripts/astock_resid_veto_layer.py\（selftest 9/9）+ results/astock_resid_veto_layer.json\（5,181 只×1,667 日·77 次调仓·cutoff 2026-11-19）+ research/ASTOCK_RESID_VETO_LAYER.md\；上游 E-20261120-r1862。
+**来源**：r1865 bm-c `scripts/astock_resid_veto_layer.py`（selftest 9/9）+ `results/astock_resid_veto_layer.json`（5,181 只×1,667 日·77 次调仓·cutoff 2026-11-19）+ `research/ASTOCK_RESID_VETO_LAYER.md`；上游 E-20261120-r1862。
 
 **判例**：r1862 已经证明残差排序有效但多空不可实现，钱全在做空那条腿。本卡记的是下一步：**同一信号改成可实现表达**——不是做空最高档，而是**不持有**它。同池、同调仓日、同成本三臂 + 随机对照（净年化）：全池 6.92% / 剔残差 top20% 10.34% / 剔 top40% 9.61% / **随机剔掉同样多的名字 6.89%**；逐期配对 B−A +0.245%/期 t=+3.51、B−R +0.248%/期 t=+3.54。B 逐年都不劣于 A，而 R 逐年几乎与 A 重合。
 

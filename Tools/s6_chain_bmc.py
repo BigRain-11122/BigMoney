@@ -2614,7 +2614,6 @@ LEGS = [
     # reader faces above (paper_export -> this -> ceo_live_usage order, r1318 class).
     # Reads paper_export/latest.json + etf_book_idle_cash.json only; ~0.1s, no network.
     ("paper_cash_value", ["python", "scripts/paper_cash_value.py", "run"]),
-    ("daily_report", ["python", "scripts/daily_report.py", "run"]),
     # r2766: the page and its day-word audit moved to the END of this table. Three faces the
     # page quotes (punctuality_write / late_sheet_price / do_or_wait) are refreshed at
     # positions 3089-3129, i.e. AFTER this line -- so on every full chain run the page was
@@ -2985,17 +2984,6 @@ LEGS = [
     # number was Friday's. The rules here are this page's own (24 of them), and a printed date
     # no rule claims stays unmapped, so a reworded sentence turns this leg red and names the
     # line rather than passing quietly. Reads the published artifact only (0.2s).
-    # r2766: moved with `ceo_live_usage` to the end of the table (it must read the page that
-    # the final producer wrote, not one from 300 lines earlier).
-    # r1674: the third paper, and the one that asks the question hardest (37 claimed dates,
-    # 48 more sorted into buckets, 7 day words on 2026-11-14). Two things differ from the two
-    # shorter papers and both are pinned by this leg: the bar is read per SENTENCE (this page
-    # prints today's floor-compliance count next to Friday's book price), and a printed date
-    # the twin JSON never mentions is a named finding rather than an unread rule. Reads the
-    # published pair only (0.3s).
-    ("daily_report_day_words",
-     ["python", "scripts/daily_report_day_words.py", "check"],
-     ["python", "scripts/daily_report_day_words.py", "run"]),
     # r1464: premium_leak priced WHAT the ticket pays above the basket but could not answer
     # "is 23% high?" (one observation of history). The answerable question is relative: the
     # same basket is sold under several tickers on the same board. `check` re-reads the board
@@ -4417,6 +4405,23 @@ LEGS = [
     ("live_usage_day_words",
      ["python", "scripts/live_usage_day_words.py", "check"],
      ["python", "scripts/live_usage_day_words.py", "run"]),
+    # r2835: the report is the page's consumer, not its sibling. Section 二 prints
+    # whether today's LIVE-*.json exists, so while the report ran ~300 lines before
+    # `ceo_live_usage` it could only print 「未生成」 on every full-chain run; re-running
+    # it by hand after the page existed turned the same face green (36/36 claims, r2835).
+    # It now rides after the page; its day-word audit rides after the report.
+    ("daily_report", ["python", "scripts/daily_report.py", "run"]),
+    # r2766: moved with `ceo_live_usage` to the end of the table (it must read the page that
+    # the final producer wrote, not one from 300 lines earlier).
+    # r1674: the third paper, and the one that asks the question hardest (37 claimed dates,
+    # 48 more sorted into buckets, 7 day words on 2026-11-14). Two things differ from the two
+    # shorter papers and both are pinned by this leg: the bar is read per SENTENCE (this page
+    # prints today's floor-compliance count next to Friday's book price), and a printed date
+    # the twin JSON never mentions is a named finding rather than an unread rule. Reads the
+    # published pair only (0.3s).
+    ("daily_report_day_words",
+     ["python", "scripts/daily_report_day_words.py", "check"],
+     ["python", "scripts/daily_report_day_words.py", "run"]),
     # r2803: delivery census (r2799) went green with no driver. It belongs at the very
     # end of the table: its whole reading is "what has origin never seen", so it must
     # observe the tree AFTER every other leg has written its face. It is not a consumer
