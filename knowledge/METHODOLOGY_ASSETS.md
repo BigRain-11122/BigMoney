@@ -19009,3 +19009,21 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   **坑**：一次性摸底探针用严格正则 `^\s*CAPITAL_CNY\s*=\s*[0-9_.]+\s*$` 只数出 7 个模块，
   漏掉行尾带注释的那一个；面内正则容许行尾注释才数对 8。凡「数声明处」必须容许行尾注释。
   正身=qa/signed-capital-origin-r2833.md + scripts/etf_book_signed_capital_origin.py。
+
+### E-20261213-r2840 陈旧这条腿要两个问题：有没有，指的是谁
+  r2840 三处同族修复合成一条：`etf_book_delivery_arm_excess` 的 check 只重算已发布算术，
+  从不拿自己的 cutoff 比面板最后一根 bar → 每轮读 `check ok` 而面停在两天前（链只在 STALE
+  上付 refresh）；深审 317 条写手腿里 8 条「PERMANENT_RED」有 7 条是**探针自己的 60s 超时**
+  （rc124），不是面说过的任何一句红；`astock_veto_coverage_noise` 判「同 bar 两个计数」
+  （1030 vs 4996），真相是我读数时那根 bar 只写好 20.4%——面自己记着 coverage。
+  正法四条：①check 的陈旧腿由**输入时钟**驱动（面板最后一根 bar），不是自己的 mtime；
+  ②汇总/探针面把「对象自己说的话」与「探针没跑完」分成两个词（超时≠红）；
+  ③同 bar 两计数不等先读**读数时的覆盖面**（<98% = 还在写 = STALE，≥98% 才是两个定义）；
+  ④残余小差用**被量对象自己的粒度**收口（veto 名单=20%×池 → k≤4 名移动不足一名 → OK 但把
+  两个数都印出来），容差由面的算术推出，不看结果调。实测：交付臂 12-09→12-11（lag1 10.35%/
+  夏普 1.019/中位 +8.78pp≈¥1,756,220 每年），CEO 页口径散布 2 天→0 天；覆盖噪声面 drop_share
+  缺口 16.03pp→**0.74pp**（99.88% 覆盖），selftest 30/30。
+  **更快判据**：看到 `check ok` 而面很久没动，先问它有没有陈旧腿；看到「永久红」先看 rc 是
+  124 还是面自己吐的词；看到两个计数不等，先问读数时覆盖面。
+  正身=qa/stale-word-two-arms-r2840.md + scripts/etf_book_delivery_arm_excess.py +
+  scripts/astock_veto_coverage_noise.py。

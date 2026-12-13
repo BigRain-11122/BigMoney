@@ -98,6 +98,19 @@ VETO_SHARE = 0.20     # frozen in the veto face (q < 4 of 5)
 # upstream said "orderable").
 UNSETTLED_STATUS = "unsettled_panel"
 
+# r2840: my own face records the share of the universe it could price
+# (`a_arithmetic.coverage`).  A count taken on a 20%-priced bar is a reading of
+# a bar that was still being written, not a second opinion about a finished one
+# -- so a mismatch against a settled upstream is STALE, not CHECK FAILED.  Only
+# a mismatch on a bar I could see almost whole is a contradiction of two counts
+# (r2475: a red the chain can never heal is a red nobody owns).
+SETTLED_COVERAGE = 0.98
+# A count gap this small cannot move any reading the face publishes: the veto
+# list is VETO_SHARE of the pool, so k names of gap shift it by VETO_SHARE*k,
+# and k <= TAIL_GAP keeps that below one name.  Derived from the face's own
+# arithmetic, not from a result (r2840).
+TAIL_GAP = int(1.0 / VETO_SHARE) - 1
+
 
 def last_reference_day(close, universe, coverage=REF_COVERAGE):
     """Last row index t with >= `coverage` of the universe priced.
@@ -309,9 +322,31 @@ def check(noise_path=None, veto_path=None):
                        "scored %d, and the upstream says %s -- one of us read "
                        "the bar while it was still being written; re-read when "
                        "it settles" % (my_cut, int(mine_n), int(up_n), status))
-        return 1, ("CHECK FAILED: on %s I scored %d eligible names but the veto "
-                   "face scored %d -- same bar, two counts (rebuilding would "
-                   "hide it)" % (my_cut, int(mine_n), int(up_n)))
+        # r2840: my own face records how much of the universe it could price.
+        # At 20% coverage the bar was still being written when I read it, so my
+        # count is a partial read, not a second opinion about a finished bar.
+        cov = (mine.get("a_arithmetic") or {}).get("coverage")
+        if cov is not None and float(cov) < SETTLED_COVERAGE:
+            return 3, ("STALE: on %s I scored %d eligible names at %.1f%% coverage "
+                       "(the bar was still being written when I read it); the veto "
+                       "face now scores %d -- rebuild pays for the settled bar"
+                       % (my_cut, int(mine_n), 100.0 * float(cov), int(up_n)))
+        # r2840: a gap smaller than one name of the published list cannot move
+        # any reading this face publishes -- the list is VETO_SHARE of the pool,
+        # so k names of count gap shift it by VETO_SHARE*k, and k <= TAIL_GAP
+        # keeps that under one name.  Those are the bar's last arriving names,
+        # not two different quantities; the counts are printed either way.
+        if abs(int(mine_n) - int(up_n)) <= TAIL_GAP:
+            tail_note = (" [tail: I score %d, the veto face %d -- %d name(s), "
+                         "under the list's own granularity]"
+                         % (int(mine_n), int(up_n), abs(int(mine_n) - int(up_n))))
+        else:
+            tail_note = ""
+            return 1, ("CHECK FAILED: on %s I scored %d eligible names but the veto "
+                       "face scored %d -- same bar, two counts (rebuilding would "
+                       "hide it)" % (my_cut, int(mine_n), int(up_n)))
+    else:
+        tail_note = ""
 
     # An unsettled panel is not my drift, but it is the reader's problem: the
     # face is a reading of a bar the upstream itself marks unsettled (r2479's
@@ -325,8 +360,8 @@ def check(noise_path=None, veto_path=None):
             # r2562: "orderable" / "no_eligible_names" are settled readings --
             # naming the word is honest, calling the bar unfinished is not.
             note = " [upstream self-reports %s (a settled word, not an unfinished bar)]" % status
-    return 0, ("OK cutoff %s == veto face cutoff, eligible names %s agree%s"
-               % (my_cut, "n/a" if mine_n is None else int(mine_n), note))
+    return 0, ("OK cutoff %s == veto face cutoff, eligible names %s agree%s%s"
+               % (my_cut, "n/a" if mine_n is None else int(mine_n), note, tail_note))
 
 
 def selftest() -> int:
@@ -394,10 +429,13 @@ def selftest() -> int:
     def _up(cut, n, status="ok"):
         return {"evidence_cutoff": cut, "current": {"eligible": n, "status": status}}
 
-    def _mine(cut, n, priced=None):
-        return {"evidence_cutoff": cut,
-                "a_arithmetic": {"eligible_scored": n,
-                                 "priced_today": n if priced is None else priced}}
+    def _mine(cut, n, priced=None, coverage=None):
+        out = {"evidence_cutoff": cut,
+               "a_arithmetic": {"eligible_scored": n,
+                                "priced_today": n if priced is None else priced}}
+        if coverage is not None:
+            out["a_arithmetic"]["coverage"] = coverage
+        return out
 
     with tempfile.TemporaryDirectory() as d:
         rc, w = check(os.path.join(d, "absent.json"), _write(d, "u.json", _up("2026-12-04", 10)))
@@ -408,7 +446,8 @@ def selftest() -> int:
         leg("an older cutoff says STALE in so many words", rc == 3 and w.startswith("STALE"))
         rc, w = check(_write(d, "m3.json", _mine("2026-12-04", 10)), _write(d, "u3.json", _up("2026-12-04", 10)))
         leg("the same bar with the same count is OK", rc == 0 and w.startswith("OK"))
-        rc, w = check(_write(d, "m4.json", _mine("2026-12-04", 11)), _write(d, "u4.json", _up("2026-12-04", 10)))
+        rc, w = check(_write(d, "m4.json", _mine("2026-12-04", 10 + TAIL_GAP + 5)),
+                      _write(d, "u4.json", _up("2026-12-04", 10)))
         leg("one bar, two counts is a FAILED check not a stale face",
             rc == 1 and "CHECK FAILED" in w and "STALE" not in w)
         # The trap this leg exists for: "names with a bar today" (3904) and
@@ -444,6 +483,32 @@ def selftest() -> int:
                       _write(d, "u10.json", _up("2026-12-04", 4959, status="orderable")))
         leg("a count gap under a settled word is a FAILED check, not STALE",
             rc == 1 and "CHECK FAILED" in w and "STALE" not in w)
+        # r2840: my own coverage says whether I read a finished bar at all.  At
+        # 20% the count is a partial read -> STALE (the chain can heal it); at
+        # 99% the same gap is a real contradiction of two counts on one bar.
+        rc, w = check(_write(d, "m11.json", _mine("2026-12-04", 1030, coverage=0.2036)),
+                      _write(d, "u11.json", _up("2026-12-04", 4996, status="orderable")))
+        leg("a count taken at 20% coverage says STALE, not FAILED",
+            rc == 3 and w.startswith("STALE") and "20.4%" in w)
+        rc, w = check(_write(d, "m12.json", _mine("2026-12-04", 4990, coverage=0.99)),
+                      _write(d, "u12.json", _up("2026-12-04", 4996, status="orderable")))
+        leg("a count taken at 99% coverage keeps the FAILED word",
+            rc == 1 and "CHECK FAILED" in w)
+        rc, w = check(_write(d, "m13.json", _mine("2026-12-04", 10)),
+                      _write(d, "u13.json", _up("2026-12-04", 10)))
+        leg("a face with no coverage reading still passes when counts agree",
+            rc == 0 and w.startswith("OK"))
+        # r2840: a gap under the list's own granularity is the bar's last names,
+        # and the counts are printed; one name more is a contradiction again.
+        rc, w = check(_write(d, "m14.json", _mine("2026-12-04", 4997, coverage=0.9988)),
+                      _write(d, "u14.json", _up("2026-12-04", 4996, status="orderable")))
+        leg("a one-name gap at settled coverage reads OK and prints both counts",
+            rc == 0 and "4997" in w and "4996" in w and "tail" in w)
+        rc, w = check(_write(d, "m15.json", _mine("2026-12-04", 4996 + TAIL_GAP + 1,
+                                                  coverage=0.9988)),
+                      _write(d, "u15.json", _up("2026-12-04", 4996, status="orderable")))
+        leg("one name past the tail is a FAILED check again",
+            rc == 1 and "CHECK FAILED" in w)
 
     passed = sum(1 for _, ok in legs if ok)
     for name, ok in legs:

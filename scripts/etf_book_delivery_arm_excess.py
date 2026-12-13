@@ -96,6 +96,11 @@ VOL_TARGET = 0.08
 ENTRY_LAG = 1
 
 CAPITAL_TARGET = 20_000_000.0       # the capital r2697/r2698 were asked about
+# r2840: the panel's own last bar, read off the daily csv the chain's first leg
+# keeps current (0.01s, no panel build).  Without this ruler the check could
+# never say STALE, so the chain never paid the refresh and the face sat two
+# bars behind its own panel while reading perfectly (r1850/r2762 kinship).
+PANEL_PROBE = os.path.join(ROOT, "data", "daily", "sh510300.csv")
 
 # reproduction tolerance, read at published precision (r2533/r2708 rule)
 TOL_CAGR = 5e-5        # published to 4 decimals
@@ -120,6 +125,34 @@ def _read_json(path):
 
 def _r(x, n=6):
     return None if x is None else round(float(x), n)
+
+
+def panel_bar(path=None):
+    """The panel's own last bar, read off a daily csv (no panel build).
+
+    Missing or unreadable file = None (never a date): a check that cannot read
+    its ruler does not read clean (r1850/r2762 kinship).
+    """
+    try:
+        with open(path or PANEL_PROBE, "r", encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
+def staleness_note(face_cutoff, panel_cutoff):
+    """A face priced before the panel's own last bar is STALE, not wrong (r1850).
+
+    The word matters: the chain pays a declared refresh only when the probe says
+    STALE.  Equal bars, or an unknown on either side, are not stale.
+    """
+    if not face_cutoff or not panel_cutoff:
+        return None
+    if str(panel_cutoff) > str(face_cutoff):
+        return ("STALE face cutoff %s is older than the panel's last bar %s"
+                % (face_cutoff, panel_cutoff))
+    return None
 
 
 def published_caliber(face):
@@ -457,9 +490,23 @@ def render(p):
 
 
 def check():
+    """Re-read the published face and assert the arithmetic it claims holds.
+
+    The stale arm comes first: a face behind the panel must say STALE (rc2),
+    because that is the only word the chain pays a refresh on (r1850/r2762).
+    """
     face = _read_json(RESULT)
     if not face:
         print("check FAIL: %s missing" % RESULT)
+        return 2
+    panel = panel_bar()
+    if panel is None:
+        print("CHECK UNVERIFIED: panel probe %s unreadable "
+              "(a check that cannot read its ruler does not read clean)" % PANEL_PROBE)
+        return 1
+    note = staleness_note(face.get("evidence_cutoff"), panel)
+    if note:
+        print(note)
         return 2
     probs = []
     if face.get("schema") != SCHEMA:
@@ -528,8 +575,10 @@ def check():
 
 def selftest():
     errs = []
+    ran = [0]
 
     def _chk(cond, label):
+        ran[0] += 1
         if not cond:
             errs.append(label)
 
@@ -605,12 +654,33 @@ def selftest():
     _chk(whole["n"] == 3 and abs(whole["mean_scale"] - 2.0 / 3.0) < 1e-4,
          "no range = the whole diag")
 
+    # 7) the check can say STALE -- otherwise the chain never pays the refresh
+    _chk("STALE" in (staleness_note("2026-12-09", "2026-12-11") or ""),
+         "a face behind the panel's last bar must say STALE")
+    _chk(staleness_note("2026-12-11", "2026-12-11") is None,
+         "a face at the panel's last bar is not stale")
+    _chk(staleness_note(None, "2026-12-11") is None
+         and staleness_note("2026-12-11", None) is None,
+         "an unknown on either side is not stale (it is unverified, a different word)")
+    _chk(panel_bar(os.path.join(ROOT, "data", "daily", "_no_such_probe_.csv")) is None,
+         "a missing ruler reads None, never a date")
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False,
+                                     encoding="utf-8") as fh:
+        fh.write("date,open,high,low,close,volume,amount\n"
+                 "2026-12-10,1,1,1,1,1,1\n2026-12-11,1,1,1,1,1,1\n")
+        tmp = fh.name
+    try:
+        _chk(panel_bar(tmp) == "2026-12-11", "the ruler is the last row's date")
+    finally:
+        os.unlink(tmp)
+
     if errs:
         print("selftest FAIL (%d):" % len(errs))
         for e in errs:
             print("  -", e)
         return 1
-    print("selftest PASS (6 groups, %d checks)" % 18)
+    print("selftest PASS (7 groups, %d checks)" % ran[0])
     return 0
 
 

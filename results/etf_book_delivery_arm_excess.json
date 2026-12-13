@@ -1,7 +1,7 @@
 {
  "schema": "etf-book-delivery-arm-excess/v1",
- "generated": "2026-12-10T18:46:04+08:00",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-13T15:03:41+08:00",
+ "evidence_cutoff": "2026-12-11",
  "params": {
   "n_hold": 5,
   "rebal": 20,
@@ -21,8 +21,8 @@
  },
  "panel": {
   "flips_repaired": 169,
-  "last_bar": "2026-12-09",
-  "n_names": 1548
+  "last_bar": "2026-12-11",
+  "n_names": 1550
  },
  "join": {
   "ok": true,
@@ -30,11 +30,11 @@
    "cagr": 5e-05,
    "sharpe": 0.0005
   },
-  "cagr_published": 0.1044,
-  "cagr_rerun": 0.1044,
+  "cagr_published": 0.1035,
+  "cagr_rerun": 0.1035,
   "cagr_drift": 0.0,
-  "sharpe_published": 1.027,
-  "sharpe_rerun": 1.027,
+  "sharpe_published": 1.019,
+  "sharpe_rerun": 1.019,
   "sharpe_drift": 0.0,
   "caliber": "entry_lag=1 (next open) -- the published lag1 block"
  },
@@ -43,32 +43,32 @@
    "label": "delivery",
    "vol_target": 0.08,
    "entry_lag": 1,
-   "cagr": 0.1044,
-   "sharpe": 1.027,
+   "cagr": 0.1035,
+   "sharpe": 1.019,
    "maxdd": -0.0986,
-   "vol": 0.1061,
-   "turnover": 1.069,
-   "n_bars": 1680
+   "vol": 0.106,
+   "turnover": 1.071,
+   "n_bars": 1682
   },
   "no_vt": {
    "label": "no_vt",
    "vol_target": null,
    "entry_lag": 1,
-   "cagr": 0.1544,
-   "sharpe": 0.988,
+   "cagr": 0.1532,
+   "sharpe": 0.981,
    "maxdd": -0.1623,
-   "vol": 0.1652,
-   "turnover": 1.512,
-   "n_bars": 1680
+   "vol": 0.1651,
+   "turnover": 1.513,
+   "n_bars": 1682
   }
  },
  "bench": {
   "pool_eq": {
-   "n_bars": 1680,
-   "n_turn_rows": 84
+   "n_bars": 1682,
+   "n_turn_rows": 85
   },
   "hs300": {
-   "n_bars": 1680
+   "n_bars": 1682
   }
  },
  "rolling": {
@@ -2039,8 +2039,8 @@
  },
  "scale_profile": {
   "overall": {
-   "n": 84,
-   "mean_scale": 0.6967,
+   "n": 85,
+   "mean_scale": 0.6964,
    "min_scale": 0.2975,
    "max_scale": 1.0
   },
@@ -2082,13 +2082,13 @@
  },
  "verdict": "DELIVERY_SHAPE_DIFFERS_FROM_WIDTH",
  "verdict_hs300": "DELIVERY_SHAPE_DIFFERS_FROM_WIDTH",
- "elapsed_sec": 50.09,
+ "elapsed_sec": 38.21,
  "sentences": [
-  "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。宽度书的形状是研究臂的性质，不该当成桌面上的承诺。",
+  "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。「每个两年段都为正」这半句话属于不控波动的研究臂，不属于要下单的那本书——超额本身在，形状不是全程。",
   "不重叠两年段里 2/3 段为正（这是有效独立样本，滚动窗口的 57 个高度重叠）。",
   "对照臂（同宇宙、同口径、只是关掉 8% 波动目标）：不控波动：57 个窗口里 100% 为正、中位 +11.77pp（约 2,353,800 元/年）、合计 +715.4pp -> ARM_EDGE_THROUGHOUT。",
   "那 -8.09pp 是从哪来的：8% 波动目标在最差那一段（2020-01-03 → 2022-01-28）把仓位平均压到 58%（最低 30%），同段不控波动的臂是 +2.38pp。差额是仓位，不是选股。",
-  "复现：重建的次日开盘曲线 10.44% CAGR / 夏普 1.027，与发布面 10.44% / 1.027 对齐（同口径 1.02pp 的代价已含在里面）。"
+  "复现：重建的次日开盘曲线 10.35% CAGR / 夏普 1.019，与发布面 10.35% / 1.019 对齐（同口径 1.02pp 的代价已含在里面）。"
  ],
- "sentence": "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。宽度书的形状是研究臂的性质，不该当成桌面上的承诺。"
+ "sentence": "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。「每个两年段都为正」这半句话属于不控波动的研究臂，不属于要下单的那本书——超额本身在，形状不是全程。"
 }

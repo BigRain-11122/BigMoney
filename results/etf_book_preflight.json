@@ -1,6 +1,6 @@
 {
  "schema": "etf-book-preflight/v1",
- "generated": "2026-12-12T15:13:24+08:00",
+ "generated": "2026-12-13T15:03:56+08:00",
  "overall": "WARN_PASS",
  "rc": 0,
  "checks": [
@@ -79,7 +79,7 @@
     "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
     "strict_ceiling_cny": 13881650.0,
     "marginal_investable_per_cny": 0.402137,
-    "evidence_cutoff": "2026-12-09"
+    "evidence_cutoff": "2026-12-11"
    },
    "why": "signed capital sits inside the strict ceiling at 5% participation",
    "source": "results/etf_book_capital_confirmation.json"
@@ -141,18 +141,38 @@
    "state": "PASS",
    "reading": {
     "newest": "2026-12-11",
-    "oldest": "2026-12-09",
-    "gap_days": 2,
+    "oldest": "2026-12-11",
+    "gap_days": 0,
     "oldest_faces": [
+     {
+      "face": "order",
+      "field": "as_of",
+      "date": "2026-12-11"
+     },
+     {
+      "face": "year_gate",
+      "field": "asof",
+      "date": "2026-12-11"
+     },
      {
       "face": "capital",
       "field": "evidence_cutoff",
-      "date": "2026-12-09"
+      "date": "2026-12-11"
+     },
+     {
+      "face": "brake",
+      "field": "evidence_cutoff",
+      "date": "2026-12-11"
+     },
+     {
+      "face": "do_or_wait",
+      "field": "evidence_cutoff",
+      "date": "2026-12-11"
      },
      {
       "face": "delivery",
       "field": "evidence_cutoff",
-      "date": "2026-12-09"
+      "date": "2026-12-11"
      }
     ],
     "faces": [
@@ -169,7 +189,7 @@
      {
       "face": "capital",
       "field": "evidence_cutoff",
-      "date": "2026-12-09"
+      "date": "2026-12-11"
      },
      {
       "face": "brake",
@@ -184,7 +204,7 @@
      {
       "face": "delivery",
       "field": "evidence_cutoff",
-      "date": "2026-12-09"
+      "date": "2026-12-11"
      }
     ]
    },
@@ -196,7 +216,7 @@
   "order": {
    "path": "results/etf_book_order/latest.json",
    "state": "read",
-   "sha16": "7e303452bcb4ab13"
+   "sha16": "4f411358cc20d62c"
   },
   "year_gate": {
    "path": "results/etf_book_year_gate/YEAR-GATE.json",
@@ -206,27 +226,27 @@
   "admission_gap": {
    "path": "results/etf_book_admission_gap.json",
    "state": "read",
-   "sha16": "ab819646f469894f"
+   "sha16": "b65d9bee6aa5a4ea"
   },
   "capital": {
    "path": "results/etf_book_capital_confirmation.json",
    "state": "read",
-   "sha16": "c942601dd9af41cf"
+   "sha16": "ca1f2cbb0e3452de"
   },
   "brake": {
    "path": "results/etf_book_brake_sensitivity.json",
    "state": "read",
-   "sha16": "2f58dbce47f686ec"
+   "sha16": "7a698084c4bfbb2d"
   },
   "do_or_wait": {
    "path": "results/etf_book_do_or_wait.json",
    "state": "read",
-   "sha16": "b98f3af46fd5b1e4"
+   "sha16": "ccc841755f50ad8b"
   },
   "delivery": {
    "path": "results/etf_book_delivery_arm_excess.json",
    "state": "read",
-   "sha16": "382ab844bada2117"
+   "sha16": "7bee913f5fae7a03"
   }
  },
  "caliber": {
