@@ -58,6 +58,47 @@ CONTRACT = ("stale", "face missing")
 DRIFT_WORDS = ("behind", "moved", "advanced", "drift", "changed")
 CHECK_TIMEOUT = 60    # r2159: a deep sweep of 134 legs is unbounded at 180s -- the first
                       # deep run sat past 11 minutes on slow checks and was killed by hand
+PROBE_CAP = 75        # r2840: one leg may eat at most this much of a round's budget, or a
+                      # single 900s writer starves the 200 legs nobody has looked at yet
+PROGRESS_JSON = os.path.join(ROOT, "results", "_word_audit_progress.json")
+
+
+def _load_progress(path, chain_sha):
+    """Readings already taken on this exact leg table, so a killed sweep is not re-paid.
+
+    r2840: the first --deep attempt (r2839) ran 5 minutes inline, got cancelled with the
+    tool call, and left two empty logs -- 317 probes paid for nothing.  A sweep is only
+    resumable if every reading is on disk before the next one starts, and if a reading
+    taken against a different LEGS table is thrown away (the leg may now be a different
+    script -- r1934: a digest that predates its source proves nothing).
+    """
+    if not path or not os.path.exists(path):
+        return {}
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (ValueError, OSError):
+        return {}
+    if d.get("chain_sha256") != chain_sha:
+        return {}
+    # A reading taken under the old flat 60s ceiling says "timed out", not "carries no
+    # word" -- keep it out so the leg is re-probed with its own budget.  Real readings
+    # (rc != 124) do not depend on the ceiling and stay reusable.
+    return {k: v for k, v in (d.get("probed") or {}).items()
+            if isinstance(v, dict) and (v.get("rc") != 124 or v.get("budget") is not None)}
+
+
+def _save_progress(path, chain_sha, probed):
+    """Atomic: the file a later run reads is never a half-written one."""
+    if not path:
+        return
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump({"chain_sha256": chain_sha,
+                   "saved": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                   "probed": probed}, fh, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
 
 
 def _digest(path):
@@ -156,10 +197,42 @@ def probe(cmd, timeout=CHECK_TIMEOUT, cwd=None):
     return rc, first, text
 
 
+def budgets_from(src_text):
+    """The wall clock the chain itself grants each leg, read as data (never hand-copied).
+
+    r2840: this face used one flat 60s ceiling while the chain pays `DEFAULT_LEG_TIMEOUT`
+    (900s) and up to 2400s for the long writers.  A check that needs three minutes was
+    therefore reported as a permanent red -- "I did not wait long enough" printed as "it can
+    never heal itself", which is the r2381 family.  The probe now uses the leg's own budget,
+    and a leg that still times out is UNPROBED, not red.
+    """
+    per, default = {}, 900
+    for node in ast.parse(src_text).body:
+        if not isinstance(node, ast.Assign):
+            continue
+        for target in node.targets:
+            name = getattr(target, "id", None)
+            try:
+                value = ast.literal_eval(node.value)
+            except (ValueError, SyntaxError):
+                continue
+            if name == "LEG_TIMEOUT" and isinstance(value, dict):
+                per = {str(k): float(v) for k, v in value.items()
+                       if isinstance(v, (int, float))}
+            elif name == "DEFAULT_LEG_TIMEOUT" and isinstance(value, (int, float)):
+                default = int(value)
+    return per, default
+
+
 def classify(rc, text):
-    """A leg that cannot say the word can only heal by a human -- name that."""
+    """A leg that cannot say the word can only heal by a human -- name that.
+
+    A timeout says nothing about the script's words: it says the reader gave up.
+    """
     if rc == 0:
         return "CURRENT"
+    if rc == 124:
+        return "UNPROBED_TIMEOUT"
     if speaks_contract(text):
         return "WORD_APPEARS_AT_RUNTIME"
     return "PERMANENT_RED"
@@ -172,12 +245,53 @@ def verdict_of(rows):
     return ("STRUCTURAL_RISK_ONLY" if rows else "NO_PERMANENT_RED"), 0
 
 
-def run(root=ROOT, chain=CHAIN, deep=False):
+def _self_ref(root):
+    """This script's path inside `root`; the basename when root is on another drive.
+
+    The selftest sweeps a fixture tree under %TEMP% (C:), and ntpath.relpath raises across
+    drives.  A leg names its script, so the basename is enough to recognise this face.
+    """
+    me = os.path.abspath(__file__)
+    try:
+        return os.path.relpath(me, root)
+    except ValueError:
+        return os.path.basename(me)
+
+
+def mark_self(rows, self_rel):
+    """The audit's own leg cannot be measured while this run is writing its face.
+
+    r2841: this face has a leg on the chain, and --deep probed it like any other.  That leg
+    reads the face on disk (the one from the previous run, 31 candidates) and compares it
+    with what the current table derives (30), so the sweep printed PERMANENT_RED for the
+    audit itself -- a defect named by the reader's own ordering, not by the script.  r1850:
+    an instrument that recomputes itself and calls the difference a failure is measuring its
+    own clock.  The leg is still checked by the chain, after this run has written the face.
+    """
+    hit = 0
+    me = os.path.basename(self_rel)
+    for row in rows:
+        sc = (row.get("script") or "").replace("\\", "/")
+        cmd_script = (script_of(row.get("check_cmd") or []) or "").replace("\\", "/")
+        # Basenames, not relpaths: the selftest runs the sweep against a fixture tree on
+        # another drive, where relpath() raises (r2841), and a leg always names its script.
+        if os.path.basename(sc) == me or os.path.basename(cmd_script) == me:
+            row["state"] = "SELF_NOT_PROBED"
+            row["rc"] = None
+            row["first_line"] = ("this is the audit itself; the chain runs its check after "
+                                 "this face is written, so a sweep may not read it mid-run")
+            hit += 1
+    return hit
+
+
+def run(root=ROOT, chain=CHAIN, deep=False, budget_sec=None, progress=None):
     s = scan(root, chain)
     if not s.get("ok"):
         print(json.dumps(s, ensure_ascii=False))
         return 2
     t0 = time.time()
+    deadline = (time.monotonic() + float(budget_sec)) if budget_sec is not None else None
+    per_leg, default_tb = budgets_from(_read(os.path.join(root, chain)))
     rows = [dict(r) for r in s["candidates"]]
     if deep:
         # The static filter cannot see which *branch* the word sits on: a script can carry
@@ -189,17 +303,73 @@ def run(root=ROOT, chain=CHAIN, deep=False):
                 continue
             rows.append({"leg": name, "script": script_of(chk), "check_cmd": chk,
                          "contract_in_source": True})
-    for row in rows:
+    mark_self(rows, _self_ref(root))
+    probed = _load_progress(progress, s["chain_sha256"]) if deep else {}
+    resumed = 0
+    incomplete = False
+    # Cheap first: a leg already known to blow through its budget must never stand in front
+    # of the 200 legs nobody has looked at yet -- one 15-minute probe at row 3 would burn the
+    # whole round's budget on every attempt (r2840: three slow legs froze the sweep at 104).
+    pending = [r for r in rows if not r.get("state")]
+    pending.sort(key=lambda r: 0 if r["leg"] not in probed else 1)
+    for i, row in enumerate(pending, 1):
         if row.get("state"):
             continue
         cmd = list(row.get("check_cmd") or [])
+        _script = row.get("script") or script_of(cmd)
+        _full = os.path.join(root, _script) if _script else None
+        _sd = _digest(_full) if (_full and os.path.exists(_full)) else None
+        _prev = probed.get(row["leg"])
+        if _prev and _prev.get("check_cmd") == cmd and _prev.get("script_digest") == _sd:
+            row.update({k: _prev[k] for k in ("state", "rc", "first_line") if k in _prev})
+            resumed += 1
+            continue
         if not cmd:
             row["state"] = "NO_CHECK_COMMAND"
             continue
-        rc, first, text = probe(cmd, cwd=root)
+        _tb = per_leg.get(row["leg"], default_tb)
+        _left = None
+        if deadline is not None:
+            _left = deadline - time.monotonic()
+            if _left <= 0:
+                incomplete = True
+                break
+        _prev = probed.get(row["leg"])
+        reuse = bool(_prev and _prev.get("check_cmd") == cmd
+                     and _prev.get("script_digest") == _sd
+                     and _prev.get("budget") is not None)
+        if reuse and _prev.get("state") == "UNPROBED_TIMEOUT" and _left is not None \
+                and _left > 2 * float(_prev.get("budget") or 0):
+            reuse = False        # a timeout is worth retrying only when twice the time is left
+        if reuse:
+            row.update({k: _prev[k] for k in ("state", "rc", "first_line") if k in _prev})
+            resumed += 1
+            continue
+        _prev_budget = float(_prev.get("budget") or 0) if _prev else 0.0
+        _cap = PROBE_CAP
+        if _prev and _prev.get("state") == "UNPROBED_TIMEOUT":
+            _cap = min(_tb, max(PROBE_CAP, _prev_budget * 2))     # 75 -> 150 -> 300 -> ...
+        _probe_tb = _tb if _left is None else min(_tb, max(1.0, _left), _cap)
+        rc, first, text = probe(cmd, timeout=_probe_tb, cwd=root)
         row["state"] = classify(rc, text)
         row["rc"] = rc
         row["first_line"] = first[:300]
+        if deep:
+            probed[row["leg"]] = {"state": row["state"], "rc": rc,
+                                  "first_line": row["first_line"],
+                                  "check_cmd": cmd, "script_digest": _sd,
+                                  "budget": _probe_tb}
+            _save_progress(progress, s["chain_sha256"], probed)
+            print("PROGRESS %d/%d %s %s" % (i, len(pending), row["leg"], row["state"]),
+                  flush=True)
+    if incomplete:
+        n_done = sum(1 for r in rows if r.get("state"))
+        print(json.dumps({"verdict": "INCOMPLETE", "n_probed": n_done,
+                          "n_rows": len(rows), "resumed": resumed,
+                          "progress": progress,
+                          "elapsed_sec": round(time.time() - t0, 1)},
+                         ensure_ascii=False), flush=True)
+        return 3
     state, n_red = verdict_of(rows)
     out = {
         "artifact": "chain_contract_word_audit",
@@ -215,6 +385,9 @@ def run(root=ROOT, chain=CHAIN, deep=False):
         "n_candidates": len([r for r in rows if r.get("script_sha256")]),
         "n_probed": len([r for r in rows if r.get("state")]),
         "deep": bool(deep),
+        "resumed": resumed,
+        "budget_sec": budget_sec,
+        "n_unprobed_timeout": len([r for r in rows if r.get("state") == "UNPROBED_TIMEOUT"]),
         "n_permanent_red": n_red,
         "verdict": state,
         "elapsed_sec": round(time.time() - t0, 1),
@@ -350,6 +523,7 @@ def check():
 
 def selftest():
     legs = []
+    PROBE_SLEEP = 0.08   # one fake probe; a budget below this stops after exactly one leg
 
     def leg(name, fn):
         try:
@@ -379,7 +553,17 @@ def selftest():
         assert classify(0, "") == "CURRENT"
         assert classify(1, "the ledger moved") == "PERMANENT_RED"
         assert classify(1, "STALE the ledger moved") == "WORD_APPEARS_AT_RUNTIME"
-        assert classify(124, "TIMEOUT") == "PERMANENT_RED"
+        # r2840: running out of patience is not a verdict on the script's words
+        assert classify(124, "TIMEOUT after 60s") == "UNPROBED_TIMEOUT"
+        assert verdict_of([{"state": "UNPROBED_TIMEOUT"}])[0] == "STRUCTURAL_RISK_ONLY"
+
+    def l3b():
+        """The probe's clock is the chain's own budget, read from the chain source."""
+        src = ('DEFAULT_LEG_TIMEOUT = 900\n'
+               'LEG_TIMEOUT = {"slow_leg": 2400, "sleep_fixture": 1}\n')
+        per, default = budgets_from(src)
+        assert default == 900, default
+        assert per.get("slow_leg") == 2400 and per.get("sleep_fixture") == 1, per
 
     def l4():
         rows = [{"state": "CURRENT"}] * 3
@@ -443,15 +627,113 @@ def selftest():
         assert not problems, problems
         assert moved and "joined [c]" in moved[0], moved
 
+    def _sweep_fixture(d):
+        """Three writer legs whose check never says the word -- the defect this face counts."""
+        os.makedirs(os.path.join(d, "scripts"), exist_ok=True)
+        with open(os.path.join(d, "chain.py"), "w", encoding="utf-8") as fh:
+            fh.write('DEFAULT_LEG_TIMEOUT = 900\n'
+                     'LEG_TIMEOUT = {"a": 0.1, "b": 0.1, "c": 0.1}\n'
+                     'LEGS = [\n'
+                     '    ("a", ["python", "scripts/a.py", "check"],\n'
+                     '     ["python", "scripts/a.py", "run"]),\n'
+                     '    ("b", ["python", "scripts/b.py", "check"],\n'
+                     '     ["python", "scripts/b.py", "run"]),\n'
+                     '    ("c", ["python", "scripts/c.py", "check"],\n'
+                     '     ["python", "scripts/c.py", "run"]),\n'
+                     ']\n')
+        for nm in ("a", "b", "c"):
+            with open(os.path.join(d, "scripts", nm + ".py"), "w", encoding="utf-8") as fh:
+                fh.write("COUNTER = 0   # the panel moved\n")
+
+    def _sweep(d, **kw):
+        import contextlib
+        import io as _io
+        global OUT_JSON, OUT_MD, probe
+        calls = {"n": 0}
+
+        def fake_probe(cmd, timeout=None, cwd=None):
+            calls["n"] += 1
+            t = float(timeout) if timeout is not None else 1e6
+            time.sleep(PROBE_SLEEP)
+            if t < PROBE_SLEEP:          # the budget cannot hold one leg: the probe times out
+                return 124, "TIMEOUT after %.2fs" % t, "TIMEOUT"
+            return 1, "the panel moved", "the panel moved"
+
+        old = (probe, OUT_JSON, OUT_MD)
+        probe = fake_probe
+        OUT_JSON = os.path.join(d, "face.json")
+        OUT_MD = os.path.join(d, "face.md")
+        buf = _io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = run(root=d, chain="chain.py", deep=True,
+                         progress=os.path.join(d, "p.json"), **kw)
+        finally:
+            probe, OUT_JSON, OUT_MD = old
+        return rc, calls["n"], os.path.join(d, "face.json"), buf.getvalue()
+
+    def l10():
+        """Running out of budget is INCOMPLETE: readings stay on disk, nothing is published."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            _sweep_fixture(d)
+            rc, n, face, out = _sweep(d, budget_sec=0.15)
+            assert rc == 3, (rc, out)
+            assert n >= 1, (n, out)
+            assert "INCOMPLETE" in out, out
+            assert not os.path.exists(face), "an incomplete sweep must not publish a face"
+            with open(os.path.join(d, "p.json"), "r", encoding="utf-8") as fh:
+                prog = json.load(fh)
+            assert prog["probed"], "readings must survive the stop"
+
+    def l11():
+        """A resumed sweep pays only for what is missing -- and a changed script is missing."""
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            _sweep_fixture(d)
+            rc, _n, _face, _out = _sweep(d, budget_sec=0)
+            assert rc == 3, rc
+            rc, n, face, out = _sweep(d)
+            assert rc == 0, (rc, out)
+            with open(face, "r", encoding="utf-8") as fh:
+                pub = json.load(fh)
+            assert pub["n_permanent_red"] == 3, pub["n_permanent_red"]
+            assert pub["resumed"] + n == 3, (pub["resumed"], n)
+            rc, n, face, out = _sweep(d)
+            assert rc == 0 and n == 0, (n, out)
+            with open(face, "r", encoding="utf-8") as fh:
+                assert json.load(fh)["resumed"] == 3, "every reading must be reused"
+            with open(os.path.join(d, "scripts", "a.py"), "w", encoding="utf-8") as fh:
+                fh.write("COUNTER = 1   # the panel moved\n")
+            rc, n, _face, out = _sweep(d)
+            assert rc == 0 and n == 1, (n, out)
+
+    def l12():
+        """The audit's own leg is never graded by the sweep that is writing its face."""
+        rows = [{"leg": "me",
+                 "script": "scripts/chain_contract_word_audit.py",
+                 "check_cmd": ["python", "scripts/chain_contract_word_audit.py", "check"]},
+                {"leg": "other", "script": "scripts/x.py",
+                 "check_cmd": ["python", "scripts\\x.py", "check"]}]
+        n = mark_self(rows, "scripts/chain_contract_word_audit.py")
+        assert n == 1, n
+        assert rows[0]["state"] == "SELF_NOT_PROBED", rows[0]
+        assert "state" not in rows[1], rows[1]
+        assert verdict_of(rows)[0] == "STRUCTURAL_RISK_ONLY"
+
     for name, fn in (("the LEGS table is read as data", l1),
                      ("the contract word is a literal, not a description", l2),
                      ("a red leg without the word is a permanent red", l3),
+                     ("the probe's deadline is the leg's own chain budget", l3b),
                      ("the verdicts follow the rows", l4),
                      ("the script is found inside the check command", l5),
                      ("drift words are listed, not guessed", l6),
                      ("a changed check script makes the live column STALE", l7),
                      ("a disagreeing count with still digests is a defect", l8),
-                     ("a candidate leaving the list is a fix, not a defect", l9)):
+                     ("a candidate leaving the list is a fix, not a defect", l9),
+                     ("a sweep that runs out of budget keeps its readings", l10),
+                     ("a resumed sweep pays only for what is missing", l11),
+                     ("the audit does not grade its own leg mid-sweep", l12)):
         leg(name, fn)
     npass = sum(1 for x in legs if x["pass"])
     for x in legs:
@@ -468,12 +750,20 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--deep", action="store_true",
                     help="probe every writer leg, not only the statically flagged ones")
+    ap.add_argument("--budget-sec", type=float, default=None,
+                    help="stop after this many seconds and keep the readings taken so far "
+                         "(exit 3 = INCOMPLETE, rerun the same command to continue)")
+    ap.add_argument("--progress", default=None,
+                    help="checkpoint file (default results/_word_audit_progress.json; "
+                         "a reading is reused only while the LEGS table and script digest match)")
+    ap.add_argument("--no-progress", action="store_true", help="never read or write a checkpoint")
     args = ap.parse_args(argv)
     if args.selftest or args.cmd == "selftest":
         return selftest()
     if args.check or args.cmd == "check":
         return check()
-    return run(deep=args.deep)
+    prog = None if args.no_progress else (args.progress or (PROGRESS_JSON if args.deep else None))
+    return run(deep=args.deep, budget_sec=args.budget_sec, progress=prog)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-13T14:44:25+0800",
+ "generated": "2026-12-13T15:39:28+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
@@ -11,12 +11,15 @@
  "chain_sha256": "efe5b8e45472560708cf5faf8e95476f327a76ab4071ad87e5707258739bb57f",
  "n_legs": 579,
  "n_writer_legs": 317,
- "n_candidates": 31,
+ "n_candidates": 30,
  "n_probed": 317,
  "deep": true,
- "n_permanent_red": 8,
- "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 1700.0,
+ "resumed": 316,
+ "budget_sec": 900.0,
+ "n_unprobed_timeout": 4,
+ "n_permanent_red": 0,
+ "verdict": "STRUCTURAL_RISK_ONLY",
+ "elapsed_sec": 0.1,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -490,22 +493,6 @@
    "first_line": "selftest 12/12 PASS"
   },
   {
-   "leg": "etf_book_delivery_arm_excess",
-   "script": "scripts/etf_book_delivery_arm_excess.py",
-   "check_cmd": [
-    "python",
-    "scripts/etf_book_delivery_arm_excess.py",
-    "check"
-   ],
-   "script_sha256": "079d25eb073ff86249f8ef86db00ce99351bbd0770722af566468bacf64eab36",
-   "drift_words": [
-    "drift"
-   ],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "check ok: DELIVERY_SHAPE_DIFFERS_FROM_WIDTH, delivery ARM_MIXED, 57 windows, reproduction drift cagr 0.0e+00"
-  },
-  {
    "leg": "etf_book_voltarget_dial",
    "script": "scripts/etf_book_voltarget_dial.py",
    "check_cmd": [
@@ -550,7 +537,7 @@
    "contract_in_source": true,
    "state": "WORD_APPEARS_AT_RUNTIME",
    "rc": 3,
-   "first_line": "CHECK STALE: egress matrix from 2026-12-12T15:10:37 is 23.1h old while the panel is 21 session(s) behind -- re-probe the source"
+   "first_line": "CHECK STALE: egress matrix from 2026-12-12T15:10:37 is 23.4h old while the panel is 21 session(s) behind -- re-probe the source"
   },
   {
    "leg": "etf_book_forward_vs_cash",
@@ -809,9 +796,9 @@
     "--check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
-   "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "rebal20 plain cagr 16.8900%"
   },
   {
    "leg": "etf_book_ladder_ticket_impact",
@@ -1238,9 +1225,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
-   "rc": 1,
-   "first_line": "CHECK FAILED: on 2026-12-11 I scored 1030 eligible names but the veto face scored 4996 -- same bar, two counts (rebuilding would hide it)"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "OK cutoff 2026-12-11 == veto face cutoff, eligible names 4997 agree [upstream self-reports orderable (a settled word, not an unfinished bar)] [tail: I score 4997, the veto face 4996 -- 1 name(s), under the list's own granularity]"
   },
   {
    "leg": "limitup_gapdown_t1_rule",
@@ -1355,9 +1342,9 @@
     "--check"
    ],
    "contract_in_source": true,
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"STRUCTURAL_RISK_ONLY\", \"moved_inputs\": [], \"n_current\": 31}"
+   "state": "SELF_NOT_PROBED",
+   "rc": null,
+   "first_line": "this is the audit itself; the chain runs its check after this face is written, so a sweep may not read it mid-run"
   },
   {
    "leg": "face_orphan_census",
@@ -1368,9 +1355,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "CHECK_OK EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN cited=1930 orphan=0 hard=0 deleted=0 dead_advisory=1"
+   "state": "WORD_APPEARS_AT_RUNTIME",
+   "rc": 3,
+   "first_line": "STALE published face disagrees with the worktree: verdict, counts, soft_orphans, rows"
   },
   {
    "leg": "etf_sign_prior",
@@ -1485,9 +1472,9 @@
     "panel-check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
+   "state": "UNPROBED_TIMEOUT",
    "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "first_line": "TIMEOUT after 66s"
   },
   {
    "leg": "card12_capacity_toll",
@@ -1849,9 +1836,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
-   "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK (0 problem(s), verdict NO_GATE)"
   },
   {
    "leg": "etf_book_sleeve_paths",
@@ -1901,9 +1888,9 @@
     "--check"
    ],
    "contract_in_source": true,
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "vol-window phases: ADOPT_WINDOW | best 30d 4/4 phases | paired MIXED_ACROSS_PHASES | identity PASS | 2026-12-11"
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 5s"
   },
   {
    "leg": "etf_book_vol_window_edge",
@@ -3296,7 +3283,7 @@
    "contract_in_source": true,
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "OK page is at least as new as the ride face (57829s margin)"
+   "first_line": "OK page is at least as new as the ride face (60683s margin)"
   },
   {
    "leg": "etf_book_leverage_budget",
@@ -3320,9 +3307,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
-   "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "state": "WORD_APPEARS_AT_RUNTIME",
+   "rc": 3,
+   "first_line": "STALE results\\import_git_coverage.json moved since the face was written (scanned set, ref HEAD, ref origin/main)"
   },
   {
    "leg": "panel_consumer_staleness",
@@ -3335,7 +3322,7 @@
    "contract_in_source": true,
    "state": "WORD_APPEARS_AT_RUNTIME",
    "rc": 3,
-   "first_line": "STALE: 1 consumer script(s) changed after this census: scripts/etf_book_capacity_at_question.py"
+   "first_line": "STALE: 2 consumer script(s) changed after this census: scripts/etf_book_capacity_at_question.py, scripts/etf_book_delivery_arm_excess.py"
   },
   {
    "leg": "bench_face_verdict_cost",
@@ -3426,7 +3413,7 @@
    "contract_in_source": true,
    "state": "WORD_APPEARS_AT_RUNTIME",
    "rc": 3,
-   "first_line": "STALE: LIVE-BOOK-20261211.json is older than 3 of the 68 faces it quotes -- worst results/etf_book_k_gap.json by 973.4 min"
+   "first_line": "STALE: LIVE-BOOK-20261211.json is older than 3 of the 68 faces it quotes -- worst results/etf_book_grid_ladder.json by 983.2 min"
   },
   {
    "leg": "etf_book_headline_phase_band",
@@ -3450,9 +3437,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "WORD_APPEARS_AT_RUNTIME",
-   "rc": 3,
-   "first_line": "ceo_live_usage: STALE -- results/market_clock/call_latest.json written 2026-12-13 14:18:59, page drawn 2026-12-13 14:16:24"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ceo_live_usage: OK -- the page is at least as new as all 59 face(s) it quotes"
   },
   {
    "leg": "etf_book_drawdown_horizon",
@@ -3567,9 +3554,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
+   "state": "UNPROBED_TIMEOUT",
    "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "first_line": "TIMEOUT after 75s"
   },
   {
    "leg": "limitup_broken_board_w2_tradable",
@@ -3996,9 +3983,9 @@
     "check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
-   "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK: verdict=MIX_GAIN_IS_ARITHMETIC p=0.8904109589041096 rotations=73"
   },
   {
    "leg": "astock_resid_veto_book_sticky",
@@ -4074,9 +4061,9 @@
     "--check"
    ],
    "contract_in_source": true,
-   "state": "PERMANENT_RED",
+   "state": "UNPROBED_TIMEOUT",
    "rc": 124,
-   "first_line": "TIMEOUT after 60s"
+   "first_line": "TIMEOUT after 23s"
   },
   {
    "leg": "etf_book_drawdown_mechanism",
@@ -4144,6 +4131,19 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "CHECK OK verdict=TOP_HALF_RULER_CUTS_BUT_KEEPS_FLIP books=3 cells=270 cutoff=2026-12-04"
+  },
+  {
+   "leg": "etf_book_delivery_arm_excess",
+   "script": "scripts/etf_book_delivery_arm_excess.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_delivery_arm_excess.py",
+    "check"
+   ],
+   "contract_in_source": true,
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check ok: DELIVERY_SHAPE_DIFFERS_FROM_WIDTH, delivery ARM_MIXED, 57 windows, reproduction drift cagr 0.0e+00"
   },
   {
    "leg": "etf_book_dca_day_offset",

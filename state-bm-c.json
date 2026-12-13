@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2840,
+  "round_no": 2841,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4878,5 +4878,17 @@
       "knowledge/METHODOLOGY_ASSETS.md"
     ],
     "verdict": "两条链腿由红/静默转为 STALE->refresh->OK"
+  },
+  "r2841": {
+    "watermark": "GREEN (red=false lane=healthy; face carried over from r2840 scheduler probe, not re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD da13af7ac7 (round 2840) with 0/0 vs origin; orphan_face_probe orphans=0 py_faces=3 killed=[]; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 119464, 12 write patterns excluded); tree dirty 760 faces (Money02 lhb / repo_daily / ETF snapshots / docs chain live faces, other lanes, none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are other-machine history); group origin/main:subsidiaries/cph4/docs/decisions.md blob 29c35176b6 256527B sha16 1915b1bb5e78460c == self-held watermark -> zero new decisions; inbox 0",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "r2480 fired a second time this day: r2841 (a complete, green audit face) died at the delivery door -- scripts/chain_contract_word_audit.py (+297/-7), qa/chain-contract-ruler-r2841.md, results/chain_contract_word_audit.json (generated 15:39:28) all sat uncommitted. Claimed by running its own judges: --selftest 13/13 rc0; check rc0 {ok:true, verdict:STRUCTURAL_RISK_ONLY, n_current:300}. Face reading: n_legs 579 / n_writer_legs 317 / n_probed 317 / n_permanent_red 0 (8 -> 0: 1 was a writer-healed old reading, 7 were the probe own 60s timeout, 1 was the audit scoring itself). Also claimed r2836 leftover: the chain leg for etf_book_ceiling_binding_quality (face already in HEAD since r2811, leg never committed) -- check --deep 3.8s rc0 CEILING_SITS_ON_A_RECURRING_DRY_NAME; ran on chain via --only, rc0.",
+    "verify": "chain_contract_word_audit --selftest 13/13 | check rc0 | chain leg --only rc0 0.3s | etf_book_ceiling_binding_quality --deep rc0 3.8s | chain leg --only rc0 3.8s | smoke 965/965 (adopted 14:09)",
+    "guards": "attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrink rows healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); saturation_engine status rc0; compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar: 4 candidates refused/undecidable, not missing topics)",
+    "not_done": "(a) full 579-leg chain not run this round (only 2 targeted legs); (b) chain_contract_word_audit --deep not re-run after the leg commit (317 legs re-probe takes ~28min, belongs to a detached window); (c) the 4 UNPROBED_TIMEOUT legs keep their doubled budgets only on their next chain turn -- unobserved",
+    "next": "first: adopt the next detached --deep run and confirm the 4 UNPROBED_TIMEOUT legs either clear or keep honest words; then audit the remaining 262 non-writer legs against the same word contract (current coverage is the 317 writer legs only)",
+    "CEO 三行": "当前活=把上一轮死在交付门前的绿面（317 写手腿契约词深审）认领上链，并补掉 r2836 漏掉的产能面链腿；最近实物=K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\qa\\\\chain-contract-ruler-r2841.md（永久红 8→0：1 条写手已治愈的旧读数+7 条探针 60s 自罚+1 条审计给自己打分）+ results/chain_contract_word_audit.json（n_probed 317/317 · n_permanent_red 0）；下个里程碑=下一次分离深审采信（4 条 UNPROBED_TIMEOUT 腿按双倍预算复探）并把余下 262 条非写手腿过同一词契约（≤48h）"
   }
 }

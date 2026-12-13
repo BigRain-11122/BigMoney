@@ -251,6 +251,15 @@ LEGS = [
     ("etf_book_ceiling_flip_calendar",
      ["python", "scripts/etf_book_ceiling_flip_calendar.py", "check"],
      ["python", "scripts/etf_book_ceiling_flip_calendar.py", "run"]),
+    # r2836 (r2833's next-pointer): r2811 asked whether the binding print is a recurring dry
+    # name or a one-off, published the answer, and never put the face on the chain -- so when
+    # the live book's priced bar advances the face keeps printing 2026-12-11 while every
+    # other ceiling face moves (r2766 family: a published face with no leg cannot notice it
+    # went stale). The leg runs `check --deep` (~6s) so both doors are closed: a moved priced
+    # bar is STALE (the chain buys the rebuild) and the same bar with moved numbers is red.
+    ("etf_book_ceiling_binding_quality",
+     ["python", "scripts/etf_book_ceiling_binding_quality.py", "check", "--deep"],
+     ["python", "scripts/etf_book_ceiling_binding_quality.py", "run"]),
     # r2699: the page has been printing two different books side by side -- the 12-name
     # ledger (34 forward bars, the only real track record) and a 5-name ticket it does not
     # own. This face converts the ledger's own `pending_fill` into lots (target sheet) and
