@@ -1,0 +1,928 @@
+{
+ "ok": true,
+ "tool": "dead_face_retire_readiness",
+ "generated": "2026-12-13T21:20:01",
+ "evidence_cutoff": "23a165d232ebc31e",
+ "inputs": {
+  "triage": "results/chain_contract_candidate_triage.json",
+  "triage_sha256": "a4a7c9ed9d04973a4e8ad59962b546be74b1bc3c7bcc201918213273654d0217"
+ },
+ "n_dead": 13,
+ "counts": {
+  "CONSUMED": 5,
+  "RING_ONLY": 2,
+  "MENTIONED": 6
+ },
+ "retire_ready": 0,
+ "rows": [
+  {
+   "leg": "etf_book_capacity_worst_day",
+   "face": "results/etf_book_capacity_worst_day.json",
+   "script": "scripts/etf_book_capacity_worst_day.py",
+   "secs": 1.0,
+   "verdict": "CONSUMED",
+   "retire": "KEEP",
+   "hits": {
+    "value": [
+     [
+      "2000000000.0",
+      [
+       "scripts/sina_mf_accept.py",
+       "results/etf_book_seat_alarm_reach.json"
+      ],
+      2
+     ],
+     [
+      "4000000000.0",
+      [
+       "results/etf_book_seat_alarm_reach.json"
+      ],
+      1
+     ],
+     [
+      "800000000.0",
+      [
+       "qa/capacity-impact-pricing-r2568.md",
+       "results/etf_book_capacity_floor_book.json",
+       "results/etf_book_capacity_impact_pricing.json"
+      ],
+      3
+     ]
+    ],
+    "key": [
+     [
+      "floors_cny",
+      [
+       "scripts/etf_book_capacity_floor_book.py",
+       "results/etf_book_capacity_floor_book.json"
+      ],
+      2
+     ],
+     [
+      "scale_gate_cny",
+      [
+       "scripts/etf_book_capacity_floor_book.py",
+       "results/etf_book_capacity_floor_book.json"
+      ],
+      2
+     ]
+    ],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_capacity_worst_day.json",
+      [
+       "qa/capacity-worst-day-r2567.md",
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      3
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "100000000.0",
+     "20000000.0",
+     "200000000.0",
+     "2000000000.0",
+     "400000000.0",
+     "4000000000.0",
+     "50000000.0",
+     "800000000.0"
+    ],
+    "key": [
+     "cost_per_side",
+     "floors_cny",
+     "gates_cny",
+     "identity",
+     "n_rebalances",
+     "scale_gate_cny"
+    ],
+    "text": [
+     "run 1 printed a four-word verdict set an",
+     "at a rebalance whose intended trade has "
+    ]
+   },
+   "consumers": [
+    "qa/capacity-impact-pricing-r2568.md",
+    "results/etf_book_capacity_floor_book.json",
+    "results/etf_book_capacity_impact_pricing.json",
+    "results/etf_book_seat_alarm_reach.json",
+    "scripts/etf_book_capacity_floor_book.py",
+    "scripts/sina_mf_accept.py"
+   ],
+   "n_value": 3,
+   "n_key": 2,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 16,
+   "ring_consumers": [],
+   "outside_consumers": [
+    "qa/capacity-impact-pricing-r2568.md",
+    "results/etf_book_capacity_floor_book.json",
+    "results/etf_book_capacity_impact_pricing.json",
+    "results/etf_book_seat_alarm_reach.json",
+    "scripts/etf_book_capacity_floor_book.py",
+    "scripts/sina_mf_accept.py"
+   ]
+  },
+  {
+   "leg": "etf_book_ladder_year_axis",
+   "face": "results/etf_book_ladder_year_axis.json",
+   "script": "scripts/etf_book_ladder_year_axis.py",
+   "secs": 1.4,
+   "verdict": "CONSUMED",
+   "retire": "KEEP",
+   "hits": {
+    "value": [
+     [
+      "0.0702320405",
+      [
+       "results/etf_book_binding_leg_swap.json",
+       "results/etf_book_capacity_ladder.json"
+      ],
+      2
+     ],
+     [
+      "12329961.0",
+      [
+       "results/etf_book_binding_leg_swap.json",
+       "results/etf_book_capacity_ladder.json"
+      ],
+      2
+     ]
+    ],
+    "key": [],
+    "text": [
+     [
+      "the rebuilt rungs do not reproduce the p",
+      [
+       "scripts/etf_book_ladder_benchmark_ruler.py",
+       "results/etf_book_ladder_benchmark_ruler.json"
+      ],
+      2
+     ]
+    ],
+    "path": [
+     [
+      "etf_book_ladder_year_axis.json",
+      [
+       "results/etf_book_money_face_witness.json"
+      ],
+      1
+     ],
+     [
+      "results/etf_book_ladder_year_axis.json",
+      [
+       "qa/ladder-year-axis-r2704.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "0.0702320405",
+     "12329961.0",
+     "1792252.0000",
+     "20000000.0",
+     "2517470.0000",
+     "6304470.0000",
+     "8778017.0000",
+     "8855516.0000"
+    ],
+    "key": [
+     "criteria",
+     "sentence",
+     "sentences",
+     "stop_reason",
+     "target_rung",
+     "width_contrast",
+     "year_shift_vs_base"
+    ],
+    "text": [
+     "只差一项 Y4_top2_share：最差年 -1.75pp（线 -15.0），",
+     "the rebuilt rungs do not reproduce the p"
+    ]
+   },
+   "consumers": [
+    "results/etf_book_binding_leg_swap.json",
+    "results/etf_book_capacity_ladder.json",
+    "results/etf_book_ladder_benchmark_ruler.json",
+    "scripts/etf_book_ladder_benchmark_ruler.py"
+   ],
+   "n_value": 2,
+   "n_key": 0,
+   "n_text": 1,
+   "n_path": 2,
+   "n_words": 17,
+   "ring_consumers": [],
+   "outside_consumers": [
+    "results/etf_book_binding_leg_swap.json",
+    "results/etf_book_capacity_ladder.json",
+    "results/etf_book_ladder_benchmark_ruler.json",
+    "scripts/etf_book_ladder_benchmark_ruler.py"
+   ]
+  },
+  {
+   "leg": "etf_book_voltarget_dial",
+   "face": "results/etf_book_voltarget_dial.json",
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "secs": 1.0,
+   "verdict": "CONSUMED",
+   "retire": "KEEP",
+   "hits": {
+    "value": [
+     [
+      "506.9949",
+      [
+       "results/etf_book_delivery_arm_excess.json"
+      ],
+      1
+     ],
+     [
+      "715.3552",
+      [
+       "results/etf_book_delivery_arm_excess.json"
+      ],
+      1
+     ]
+    ],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_voltarget_dial.json",
+      [
+       "qa/voltarget-dial-r2716.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "-1000000.0",
+     "1756220.0000",
+     "20000000.0",
+     "2124840.0000",
+     "2353800.0000",
+     "506.9949",
+     "632.3214",
+     "715.3552"
+    ],
+    "key": [
+     "flips_repaired",
+     "sentence",
+     "sentences",
+     "universe"
+    ],
+    "text": [
+     "滚动 24 个月超额（对同池等权）：不控波动 ARM_EDGE_THROUGHO",
+     "同一把尺子上，8% 档与 12% 档不是同一类东西：不控波动 15.44%/夏普"
+    ]
+   },
+   "consumers": [
+    "results/etf_book_delivery_arm_excess.json"
+   ],
+   "n_value": 2,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 14,
+   "ring_consumers": [],
+   "outside_consumers": [
+    "results/etf_book_delivery_arm_excess.json"
+   ]
+  },
+  {
+   "leg": "etf_book_width_gate_headroom",
+   "face": "results/etf_book_width_gate_headroom.json",
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "secs": 1.0,
+   "verdict": "CONSUMED",
+   "retire": "KEEP",
+   "hits": {
+    "value": [],
+    "key": [
+     [
+      "production_face",
+      [
+       "scripts/cb_gate_transfer_audit.py",
+       "scripts/innovation_quota_w8.py",
+       "results/innovation_quota/COV-SHRINK-AB-P1.json"
+      ],
+      3
+     ],
+     [
+      "production_line_source",
+      [
+       "qa/width-gate-headroom-r2709.md"
+      ],
+      1
+     ]
+    ],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_width_gate_headroom.json",
+      [
+       "qa/width-gate-headroom-r2709.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "20000000.0",
+     "20808745.0",
+     "21342302.56",
+     "21903942.11",
+     "22495940.54",
+     "23120827.78",
+     "23781422.86",
+     "24480876.47"
+    ],
+    "key": [
+     "artifact",
+     "baseline",
+     "capacity_source",
+     "cash_leg",
+     "gate_lines",
+     "production_face",
+     "production_line_cagr",
+     "production_line_source",
+     "w_star_cagr",
+     "w_star_capacity_cny"
+    ],
+    "text": [
+     "cash blend is applied on daily returns (",
+     "how much of the 35-name width's calendar"
+    ]
+   },
+   "consumers": [
+    "qa/width-gate-headroom-r2709.md",
+    "results/innovation_quota/COV-SHRINK-AB-P1.json",
+    "scripts/cb_gate_transfer_audit.py",
+    "scripts/innovation_quota_w8.py"
+   ],
+   "n_value": 0,
+   "n_key": 2,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 20,
+   "ring_consumers": [],
+   "outside_consumers": [
+    "qa/width-gate-headroom-r2709.md",
+    "results/innovation_quota/COV-SHRINK-AB-P1.json",
+    "scripts/cb_gate_transfer_audit.py",
+    "scripts/innovation_quota_w8.py"
+   ]
+  },
+  {
+   "leg": "trial_labor_direction_audit",
+   "face": "results/trial_labor_direction_audit.json",
+   "script": "scripts/trial_labor_direction_audit.py",
+   "secs": 0.2,
+   "verdict": "CONSUMED",
+   "retire": "KEEP",
+   "hits": {
+    "value": [
+     [
+      "0.006200000000000001",
+      [
+       "results/trial_labor_w20/w20_reform_face.json"
+      ],
+      1
+     ],
+     [
+      "0.23718709677419356",
+      [
+       "results/trial_labor_w20/w20_intake.json",
+       "results/trial_labor_w20/w20_reform_face.json"
+      ],
+      2
+     ],
+     [
+      "0.2397677419354839",
+      [
+       "results/trial_labor_w20/w20_intake.json",
+       "results/trial_labor_w20/w20_reform_face.json"
+      ],
+      2
+     ]
+    ],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/trial_labor_direction_audit.json",
+      [
+       "results/chain_silent_stale_witness.json"
+      ],
+      1
+     ],
+     [
+      "trial_labor_direction_audit.json",
+      [
+       "results/results_face_dating_census.json"
+      ],
+      1
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "0.006200000000000001",
+     "0.23718709677419356",
+     "0.2397677419354839"
+    ],
+    "key": [
+     "faces_missing_ret_dimension",
+     "known_defect",
+     "n_eligible_reform_total",
+     "n_negative_total",
+     "n_positive_total",
+     "n_unknown_total",
+     "waves_onboarding_negative",
+     "waves_with_negative_admissions",
+     "why_it_matters"
+    ],
+    "text": [
+     "g2_reform_fdr4d's p-values are two-sided",
+     "results/trial_labor_w17/w17_reform_face."
+    ]
+   },
+   "consumers": [
+    "results/trial_labor_w20/w20_intake.json",
+    "results/trial_labor_w20/w20_reform_face.json"
+   ],
+   "n_value": 3,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 2,
+   "n_words": 14,
+   "ring_consumers": [],
+   "outside_consumers": [
+    "results/trial_labor_w20/w20_intake.json",
+    "results/trial_labor_w20/w20_reform_face.json"
+   ]
+  },
+  {
+   "leg": "etf_book_class_cap_year_axis",
+   "face": "results/etf_book_class_cap_year_axis.json",
+   "script": "scripts/etf_book_class_cap_year_axis.py",
+   "secs": 1.0,
+   "verdict": "RING_ONLY",
+   "retire": "BREAK_RING_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [
+     [
+      "cheapest_clearing_rung",
+      [
+       "scripts/etf_book_industry_neutral_year_axis.py",
+       "results/etf_book_industry_neutral_year_axis.json"
+      ],
+      2
+     ]
+    ],
+    "text": [
+     [
+      "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年",
+      [
+       "research/ETF_BOOK_INDUSTRY_NEUTRAL_YEAR_AXIS.md",
+       "results/etf_book_industry_neutral_year_axis.json"
+      ],
+      2
+     ]
+    ],
+    "path": [
+     [
+      "results/etf_book_class_cap_year_axis.json",
+      [
+       "qa/class-cap-year-axis-r2710.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "11378787.0",
+     "12641996.0",
+     "15048941.0",
+     "20808745.0",
+     "5952068.0000",
+     "9090896.0000"
+    ],
+    "key": [
+     "cheapest_clearing_rung",
+     "criteria",
+     "sentence",
+     "sentences"
+    ],
+    "text": [
+     "但它修好了另一个门：最差年从 -15.46pp 抬到 -11.80pp，5 个封",
+     "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年"
+    ]
+   },
+   "consumers": [
+    "research/ETF_BOOK_INDUSTRY_NEUTRAL_YEAR_AXIS.md",
+    "results/etf_book_industry_neutral_year_axis.json",
+    "scripts/etf_book_industry_neutral_year_axis.py"
+   ],
+   "n_value": 0,
+   "n_key": 1,
+   "n_text": 1,
+   "n_path": 1,
+   "n_words": 12,
+   "ring_consumers": [
+    "research/ETF_BOOK_INDUSTRY_NEUTRAL_YEAR_AXIS.md",
+    "results/etf_book_industry_neutral_year_axis.json",
+    "scripts/etf_book_industry_neutral_year_axis.py"
+   ],
+   "outside_consumers": []
+  },
+  {
+   "leg": "etf_book_industry_neutral_year_axis",
+   "face": "results/etf_book_industry_neutral_year_axis.json",
+   "script": "scripts/etf_book_industry_neutral_year_axis.py",
+   "secs": 1.0,
+   "verdict": "RING_ONLY",
+   "retire": "BREAK_RING_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [
+     [
+      "cheapest_clearing_rung",
+      [
+       "scripts/etf_book_class_cap_year_axis.py",
+       "results/etf_book_class_cap_year_axis.json"
+      ],
+      2
+     ]
+    ],
+    "text": [
+     [
+      "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年",
+      [
+       "research/ETF_BOOK_CLASS_CAP_YEAR_AXIS.md",
+       "results/etf_book_class_cap_year_axis.json"
+      ],
+      2
+     ]
+    ],
+    "path": [
+     [
+      "results/etf_book_industry_neutral_year_axis.json",
+      [
+       "qa/industry-neutral-year-axis-r2711.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "11580069.0",
+     "17575047.0",
+     "20103919.0",
+     "20114495.0",
+     "20678113.0",
+     "20808745.0"
+    ],
+    "key": [
+     "cheapest_clearing_rung",
+     "coverage",
+     "criteria",
+     "sentence",
+     "sentences"
+    ],
+    "text": [
+     "这几年的钱按行业拆开：2024 年 +17.03%（broad +5.64pp、",
+     "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年"
+    ]
+   },
+   "consumers": [
+    "research/ETF_BOOK_CLASS_CAP_YEAR_AXIS.md",
+    "results/etf_book_class_cap_year_axis.json",
+    "scripts/etf_book_class_cap_year_axis.py"
+   ],
+   "n_value": 0,
+   "n_key": 1,
+   "n_text": 1,
+   "n_path": 1,
+   "n_words": 13,
+   "ring_consumers": [
+    "research/ETF_BOOK_CLASS_CAP_YEAR_AXIS.md",
+    "results/etf_book_class_cap_year_axis.json",
+    "scripts/etf_book_class_cap_year_axis.py"
+   ],
+   "outside_consumers": []
+  },
+  {
+   "leg": "etf_book_bond_bear_stress",
+   "face": "results/etf_book_bond_bear_stress.json",
+   "script": "scripts/etf_book_bond_bear_stress.py",
+   "secs": 1.0,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "etf_book_bond_bear_stress.json",
+      [
+       "results/results_face_dating_census.json"
+      ],
+      1
+     ],
+     [
+      "results/etf_book_bond_bear_stress.json",
+      [
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "1000000.0000",
+     "1270847.0000",
+     "1464619.0000",
+     "1687912.0000",
+     "1825345.0000",
+     "78706.0000"
+    ],
+    "key": [
+     "bond_market_census",
+     "dependency",
+     "equivalence_gate",
+     "execution",
+     "headline",
+     "parent_anchor",
+     "provenance",
+     "rule_aware_reading",
+     "vol_target"
+    ],
+    "text": [
+     "both are different books, not stress arm",
+     "windows before first_active_bar have no "
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 2,
+   "n_words": 17
+  },
+  {
+   "leg": "etf_book_capacity_partial_fill",
+   "face": "results/etf_book_capacity_partial_fill.json",
+   "script": "scripts/etf_book_capacity_partial_fill.py",
+   "secs": 1.0,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_capacity_partial_fill.json",
+      [
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "0.04973275901392858",
+     "0.7869665874477273",
+     "0.9279848389134555",
+     "1000000.0000",
+     "10000000.0",
+     "2000000.0000",
+     "20000000.0",
+     "5000000.0000"
+    ],
+    "key": [
+     "identity"
+    ],
+    "text": [
+     "r2567 left one capacity lever unmeasured",
+     "partial fill is not free money: it holds"
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 11
+  },
+  {
+   "leg": "etf_book_factor_survival",
+   "face": "results/etf_book_factor_survival.json",
+   "script": "scripts/etf_book_factor_survival.py",
+   "secs": 2.2,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_factor_survival.json",
+      [
+       "qa/factor-survival-r2802.md",
+       "results/chain_silent_stale_witness.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "20261212"
+    ],
+    "key": [
+     "pool_shift",
+     "repro_diffs",
+     "survivors"
+    ],
+    "text": [
+     "results/factor_ic.json carries no eviden",
+     "do the book's six faces still carry rank"
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 6
+  },
+  {
+   "leg": "etf_book_fill_venue",
+   "face": "results/etf_book_fill_venue.json",
+   "script": "scripts/etf_book_fill_venue.py",
+   "secs": 1.1,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "etf_book_fill_venue.json",
+      [
+       "results/results_face_dating_census.json"
+      ],
+      1
+     ],
+     [
+      "results/etf_book_fill_venue.json",
+      [
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [],
+    "key": [
+     "criteria",
+     "cross_artifact",
+     "reconciliation"
+    ],
+    "text": [
+     "FILL_PRICE_DOMINATES iff filling at the ",
+     "FILL_PRICE_DOMINATES iff filling at the "
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 2,
+   "n_words": 4
+  },
+  {
+   "leg": "etf_book_rank_ladder_width",
+   "face": "results/etf_book_rank_ladder_width.json",
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "secs": 1.1,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_rank_ladder_width.json",
+      [
+       "qa/rank-ladder-width-r2561.md",
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      3
+     ]
+    ]
+   },
+   "fp": {
+    "value": [
+     "2.0816681711721685e-17",
+     "6.661338147750939e-15"
+    ],
+    "key": [
+     "alignment",
+     "blend_identity",
+     "depth_ladder",
+     "engine_identity",
+     "head_sleeve_identity",
+     "verdict_detail"
+    ],
+    "text": [
+     "the published 10.22pp width spread is a ",
+     "research/ETF_BOOK_DRAWDOWN_MECHANISM.md "
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 10
+  },
+  {
+   "leg": "etf_book_veto_window_sweep",
+   "face": "results/etf_book_veto_window_sweep.json",
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "secs": 1.1,
+   "verdict": "MENTIONED",
+   "retire": "EDIT_REFS_THEN_RETIRE",
+   "hits": {
+    "value": [],
+    "key": [],
+    "text": [],
+    "path": [
+     [
+      "results/etf_book_veto_window_sweep.json",
+      [
+       "results/chain_silent_stale_witness.json",
+       "results/etf_book_face_readers.json"
+      ],
+      2
+     ]
+    ]
+   },
+   "fp": {
+    "value": [],
+    "key": [
+     "conditioned",
+     "cost_bp_side",
+     "era_split",
+     "n_windows",
+     "reproduction",
+     "rulers_agree",
+     "step_bars",
+     "universe",
+     "verdict_block",
+     "veto_pickable_share"
+    ],
+    "text": [
+     "carry 读的是从 2020-01-01 一直跑到今天的那一本书的切片；fre",
+     "本面量的是「这条闸在别的时段帮不帮忙」，不是它的置信区间；窗口互相重叠（step"
+    ]
+   },
+   "consumers": [],
+   "n_value": 0,
+   "n_key": 0,
+   "n_text": 0,
+   "n_path": 1,
+   "n_words": 12
+  }
+ ]
+}
