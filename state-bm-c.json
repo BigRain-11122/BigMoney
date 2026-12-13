@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2835,
+  "round_no": 2836,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -181,7 +181,7 @@
     "next": "(a) fix regime_cap_binding_days' STALE ruler in a CLEAN window (cap-face generation must be compared, not just evidence_cutoff) and re-derive the face; (b) the atlas family's 5 stale arm faces need an engine re-price -> runnable pool; (c) register etf_book_cash_carry as a chain + smoke leg when contention clears"
   },
   "?λ": "healthy",
-  "CEO 三行": "当前活=把反转面的尺子修对：面板在发布后又补写 772 只票，旧检查把「输入移动」读成 30 条「读数错」；现在面里记内容指纹、check 三态（STALE/缺陷/OK）、链上挂 2 分钟的 panel-check 而不是 17 分钟的重推｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\stock_industry_neutral_reversal.json（09:52 重推，digest 9cc14de801c01304，判词 REVERSAL_HAS_NO_EDGE_ANYWHERE 不变）｜下个里程碑=分离 check（pid 18192）出词确认逐位一致 + 把 r2736 链波 711 面入库后的链复跑（≤48h）",
+  "CEO 三行": "当前活=修掉每小时看板任务把自己当修复命令的自噬环（12:21 起一小时长出 4,949 个 block_board 进程，smoke 探针被压到 5 分钟无输出）；最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md（+ scripts/block_board.py fix guard，自检 33/33，实弹 --fix-safe 1s、跑后进程=0）；下个里程碑=13:21 计划任务自主跑一轮后复查进程数仍为 0，并把 QUANT-BLOCKS 注册表里其余 auto_fix 命令逐条过一遍自引用（≤48h）",
   "artifacts_r2694": {
     "result": "results/etf_book_today_capacity.json",
     "doc": "research/ETF_BOOK_TODAY_CAPACITY.md",
@@ -209,8 +209,8 @@
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2777",
-  "activity_now": "r2825: 签字钱字段单声=红 + witness 接链",
-  "activity_now_round": 2825,
+  "activity_now": "r2836: block_board 自噬环根除（auto_fix 指向自己→4478 进程）",
+  "activity_now_round": 2836,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -372,7 +372,7 @@
     "task": "HQ-ProductionClaim"
   },
   "cli_read": "2026-12-10T15:00:00+08:00",
-  "clock_read": "2026-12-11T01:35:03+08:00",
+  "clock_read": "2026-12-13T13:16:36+08:00",
   "clock_read_source": "system clock at round close (bm-c)",
   "clock_tz": "+08:00",
   "codely_live_count": 2,
@@ -3291,12 +3291,12 @@
   },
   "timestamp": "2026-12-06T05:29:52+0800",
   "total_ram_gb": 55.9,
-  "ts": "2026-12-13T12:06:30+08:00",
+  "ts": "2026-12-13T13:16:36+08:00",
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
   "updated": "2026-12-13T12:06:30+08:00",
-  "updated_at": "2026-12-12T13:52:10+08:00",
+  "updated_at": "2026-12-13T13:16:36+08:00",
   "updated_by": "session r2813 (capital yield stale-order fix)",
   "vcpu": 32,
   "verdict": "GREEN",
@@ -3429,8 +3429,8 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "S6 链 538 腿收口（results/_s6_r2736.log）+ 下一轮采纳冒烟 916 腿全绿",
-  "下个里程碑_due": "2026-12-12",
+  "下个里程碑": "13:21 计划任务自主跑一轮后复查 block_board 进程数仍为 0；其余 auto_fix 逐条过自引用检查（≤48h）",
+  "下个里程碑_due": "2026-12-15",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3445,9 +3445,9 @@
   "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
   "孤儿面": 0,
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
-  "当前任务": "r2758 消费银行第 32 卡：月内注资日敏感度（DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER）",
-  "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
-  "当前活": "护栏一的「注资日随便哪天都行」已量出来：57 个公共起投月 × 5 档月内日期（1/5/10/15/20），中位 IRR 跨度仅 0.057pp、无一个起点出现 >2pp 的最好−最差、最坏单起点 0.74pp（银行第 32 卡答案）",
+  "当前任务": "r2836：block_board 自噬环根除——G5_idle_sentinel.auto_fix 摘除、fix_safe 自引用跳过、自检 33/33、实弹 --fix-safe 1s 零递归",
+  "当前任务_en": "r2836 kills the block-board self-fix loop: registry auto_fix nulled, fix_safe skips self-referential commands, selftest 33/33, live --fix-safe runs 1s with zero spawned processes",
+  "当前活": "修掉每小时看板任务的自噬环：注册表 auto_fix 指向看板自身 + 代码层加自引用守卫",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3457,8 +3457,8 @@
     "spread_pp_hedged": 11.25
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
-  "最新实物": "results/etf_book_dca_day_offset.json（2026-12-11 15:1x）+ scripts/etf_book_dca_day_offset.py",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_phase_first_year.json",
+  "最新实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md",
+  "最近实物": "qa/block-board-self-fix-storm-r2836.md + scripts/block_board.py（fix guard·33/33）+ research/QUANT-BLOCKS.json（G5_idle_sentinel.auto_fix=null）",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -3740,7 +3740,7 @@
   "round_t2567_verify": "selftest 12/12 rc0; run rc0; --check rc0 ok=true verdict=NO_REBALANCE_CLEARS_THE_GATE; negative control (miss_count=0 + worst_day_misses=false) rc1 naming 'no worst-day miss evidence', restored rc0; floor=0 and defer-gate=0 both bit-identical to run_book (max_abs_dev 0.0); all 12 r2566 rows re-derive dev=0.0; s6 leg etf_book_capacity_worst_day rc0 0.9s (chain selftest 20/20, legs 505->507); contract word audit re-paid (n_legs 507 / 248 writer / 20 candidates / 0 permanent red); smoke legs registered but full smoke NOT run this round",
   "round_t2567_next": "(a) price the partial-fill arm (buy what the gate bears, keep the rest in cash) -- the one capacity lever not yet measured, and the only one that keeps every rebalance alive; (b) r2566's item 3 is answered for the day-to-day channel only: the ladder's own capacity rise (name bigger vs turnover lower) still is not split -- needs a forced-turnover control on the floored book; (c) r2548 chain still has ~380 legs left (Tools/s6_chain_resume.py)",
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
-  "水印": "GREEN red=false lane=healthy",
+  "水印": "GREEN (red=false lane=healthy; face not re-probed this round)",
   "ceo_lines": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
   "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
   "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
@@ -3986,7 +3986,7 @@
   "notes_r2649": "new face cb_dual_low_credit_face: selftest 13/13, run rc0, check OK; top10 low/spec=0 today vs 11/12 recent rebalances holding 1-5 (mean 2.75); 20-bar medians: AA- +0.118% best, low/spec -0.155% win 46.6% (only sub-50% bucket)",
   "delivery_r2649": "commit c12be7f70e pushed origin/main (e74717b1c0..c12be7f70e); rev-list --left-right --count origin/main...HEAD = 0/0; 9 files path-limited",
   "guard_r2649": "attrition CLEAN (4 ledgers, 3 healed); pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar: 4 candidates refused/undecidable, capacity gap = width not years); py_watermark insufficient_history (n=1, py 3.5%, astock_daily refresh in flight)",
-  "竞争": "rc0 PEER_IDLE_ALIVE（3 宿主、两交互 peer 全 idle、0 repo writer、0 重叠写）",
+  "竞争": "CLEAN (repo_write_contention rc0, single host pid 172016)",
   "s1_r2655": "SMOKE_FINISHED 889/882/7 @2026-12-09T12:44:39 adopted (no re-run); all 7 reds are ETF-book faces owned by the peer host -> untouched under CONTENTION",
   "s05_r2655": "orders 119 vs ack 380 -> unacked=[]; group decisions.md sha16 79e3083b85c130b8 == watermark -> zero action; inbox 0",
   "s6_note_r2655": "S6 chain SKIPPED: r1907 CONTENTION forbids touching shared faces; previous chain round 2647 IN_FLIGHT 362/513",
@@ -4319,7 +4319,7 @@
     "qa": "qa/lane-freshness-close-r2730.md",
     "verdict": "ALL_LANES_FRESH"
   },
-  "轮报告": "round_reports-bm-c.md r2758",
+  "轮报告": "round_reports-bm-c.md (2026-12-13T13:2x | 2836 | bm-c)",
   "watermark_r2736": "GREEN (red=false lane=healthy from the 00:00 face; not re-probed)",
   "smoke_note_r2736": "adopted SMOKE_FINISHED 916/918 PASS, 0 FAIL, 2 UNVERIFIED @05:35 (results/_smoke_r2736.out.txt); both reds fixed and re-verified in a detached re-run results/_smoke_r2737.out.txt (916/918, 0 FAIL, 2 UNVERIFIED -- the two UNVERIFIED are the honest 'a face these legs compare was rewritten mid-run' product legs, idx_fut_proxy_noise and idx_fut_roll_tenor)",
   "s7_r2736": "state round_no 2735->2736 (value-matched patch, insertion order kept, CRLF kept, json.loads verified); orders_ack_scan rc0 CLEAN (119 orders, 380 acks, 0 unacked); repo_write_contention rc0 CLEAN (2 peers idle, 0 repo writers); orphan_face_probe orphans=0; smoke 0 FAIL",
@@ -4844,5 +4844,7 @@
     "s1b": "self-caught: `python -m smoke_test --help` is not a recognised flag and executed the full suite in the foreground; the tool-call cancel killed it via the job object -> smoke_reuse_probe read SMOKE_STALE_STAMP (pid gone). Same family as r2445/r2579. Fixed by starting Tools/run_smoke_detached.py via Start-Process pythonw.exe -> results/_smoke_r2833b.out.txt, pid 1364 live at 176/176 legs when this round closed; its full verdict is next round's to adopt (r2412: never a second suite).",
     "s6": "s6_chain_bma.py 2834 --only=etf_book_day_delta,etf_book_admission_gap,etf_book_kallow_independent_ruler,etf_book_money_face_witness -> 4/4 rc0 (chain record results/_r2834bma_s6_chain.only-*.json); full chain deferred to a detached run next round; pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed)",
     "verdict": "round product = four stale faces rebuilt by their own writers and re-verified on the chain (4/4 rc0); the detached full suite is in flight and unadopted"
-  }
+  },
+  "当前活_round": 2836,
+  "watermark_r2836": "GREEN (red=false lane=healthy; not re-probed); guards: attrition CLEAN (4 ledgers, 3 historical shrinks healed) / orders_ack CLEAN (119 orders, 380 acks, unacked=[]) / decisions sha16 1915b1bb5e78460c == water level (zero new) / block_board selftest 33/33 + live --fix-safe 1s procs=0"
 }

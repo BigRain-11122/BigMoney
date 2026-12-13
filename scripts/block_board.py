@@ -701,6 +701,18 @@ def render_md(payload):
     return "\n".join(lines) + "\n"
 
 
+def _is_self_fix(cmd):
+    """True when the declared fix invokes this board itself (r2836).
+
+    The registry once declared `auto_fix = python scripts/block_board.py --fix-safe`
+    on a row that is red exactly when the board itself is stale.  Each invocation
+    found the same red and spawned the next one: 4,478 processes in 39 minutes.
+    A fixer that re-runs its own fixer is a loop, not a fix.
+    """
+    norm = str(cmd).lower().replace("\\", "/")
+    return "block_board.py" in norm
+
+
 def fix_safe(payload):
     """Run only the deterministic local fixes declared in the registry."""
     done = []
@@ -708,6 +720,9 @@ def fix_safe(payload):
         if r["status"] != "RED" or not r.get("auto_fix"):
             continue
         cmd = r["auto_fix"]
+        if _is_self_fix(cmd):
+            done.append({"block": r["id"], "cmd": cmd, "skipped": "self_referential"})
+            continue
         t0 = time.time()
         try:
             env = dict(os.environ)
@@ -822,6 +837,53 @@ def _selftest_duty_na():
     return fails
 
 
+def _selftest_fix_guard():
+    """The fixer must never invoke itself (r2836: 4,478 processes in one tick).
+
+    Legs: a self-referential fix is skipped without spawning anything (both
+    slash and backslash spellings), a normal fix still runs, and the skipped
+    row is reported rather than silently dropped.
+    """
+    fails = []
+    calls = []
+    orig_run = silent_run.run
+
+    class R:
+        returncode = 0
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        return R()
+
+    silent_run.run = fake_run
+    try:
+        payload = {"rows": [
+            {"id": "self", "status": "RED",
+             "auto_fix": "python scripts/block_board.py --fix-safe"},
+            {"id": "self2", "status": "RED",
+             "auto_fix": "python scripts\\block_board.py"},
+            {"id": "real", "status": "RED", "auto_fix": "python scripts/ok.py run"},
+            {"id": "green", "status": "GREEN",
+             "auto_fix": "python scripts/skipped.py"},
+        ]}
+        done = fix_safe(payload)
+        if calls != ["python scripts/ok.py run"]:
+            fails.append("only the non-self fix may run, got %r" % (calls,))
+        if len(done) != 3:
+            fails.append("every red row must appear in the report: %r" % (done,))
+        if not any(x["block"] == "self" and x.get("skipped") == "self_referential"
+                   for x in done):
+            fails.append("the self-referential row must be reported as skipped")
+        if not any(x["block"] == "self2" and x.get("skipped") == "self_referential"
+                   for x in done):
+            fails.append("a backslash path that runs the board is still the board")
+        if any(x["block"] == "green" for x in done):
+            fails.append("a green row is never fixed")
+    finally:
+        silent_run.run = orig_run
+    return fails
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fix-safe", action="store_true")
@@ -835,15 +897,16 @@ def main():
         ingest_fails, n_ingest = _selftest_ingest_probe()
         supply_fails = _selftest_supply_probe()
         duty_fails = _selftest_duty_na()
-        fails += git_fails + ingest_fails + supply_fails + duty_fails
-        total = 11 + 2 + n_ingest + 4 + 4
+        fix_guard_fails = _selftest_fix_guard()
+        fails += git_fails + ingest_fails + supply_fails + duty_fails + fix_guard_fails
+        total = 11 + 2 + n_ingest + 4 + 4 + 4
         if fails:
             print("SELFTEST FAILED (%d):" % len(fails))
             for x in fails:
                 print("  -", x)
             return 3
         print("SELFTEST %d/%d PASS (cost stamp guard 11, git reach 2, handover probe %d, "
-              "supply vocabulary 4, duty N/A 4) + %s"
+              "supply vocabulary 4, duty N/A 4, fix guard 4) + %s"
               % (total, total, n_ingest, git_note))
         return 0
 
