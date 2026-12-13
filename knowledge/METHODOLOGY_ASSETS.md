@@ -19027,3 +19027,26 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   124 还是面自己吐的词；看到两个计数不等，先问读数时覆盖面。
   正身=qa/stale-word-two-arms-r2840.md + scripts/etf_book_delivery_arm_excess.py +
   scripts/astock_veto_coverage_noise.py。
+
+### E-20261213-r2842 幂等门要三道独立事实；「源关了」是第四种红
+  r2842 两条修合成一条。①`etf_sign_cells` 每次链过都重算 3 格 × 64 臂 = **192 条**样本内回测，
+  面明明已经在面板当日 bar 上——这就是 checkonly 审计给它 75s 预算却永远 `UNPROBED_TIMEOUT`
+  的原因（探针等不到一个不需要跑的写手）。②审计面只有两套红词表（`stale`/`face missing` 与
+  `behind`/`moved`/`advanced`/`drift`），而 `lane_source_truth --check` 印的是 `SOURCE_DOWN …
+  33 of 40 logged lines are source-failure verbs`——两表都不中，于是落进 `UNEXPLAINED_RED`
+  （「一条没人能命名的红」）。可它有名字。
+  正法四条：①**幂等门要三道独立事实**——面可读、面在面板**当前** bar 上、面由**本脚本**算的；
+  三者全一致才准跳，任何一条变了都要重算（脚本改了就重算，是 `script_digest` 的意义）；
+  ②**尺子要便宜**——`panel_bar()` 只读一个日线 csv 尾行，不构 1,659 条面板；读不到返回 None
+  （未知），**永不返回日期**（读不到尺子的检查不算通过，r1850）；③**STALE 必须带非零退出**
+  （rc3），链只在「词 + 非零」上付刷新（r2576）——只印词不清算是永远治不好的面；
+  ④**红要按可操作性分词**，并且**可付的优先**：同时印出 stale 与 source 的腿仍判
+  `STALE_UNPAYABLE`（欠的重建先还），否则「源关了」会把该重写的东西藏起来。
+  实测：`run` 75s+ rc124 → **1.41s no-op**（约 50×），`--check` 1.57s rc0；
+  活面 `SOURCE_DOWN` → `SOURCE_BLOCKED`（改前 `UNEXPLAINED_RED`），且源关经 r2594 取证为
+  真事（`moneyflow_egress_truth` = `EGRESS_LEVEL_BLOCK`，6/6 端点全拒）。
+  **更快判据**：一条腿老是超时，先问它有没有幂等门（是不是每次都在重算同一件事）；
+  看到「没人能命名的红」，先问这个词表里有没有「上游拒绝」这一类；看到 `check ok` 却从不付
+  刷新，去查它有没有把 STALE 写成非零退出。
+  正身=qa/idempotent-arms-r2842.md + scripts/etf_sign_cells.py +
+  scripts/chain_contract_checkonly_audit.py。
