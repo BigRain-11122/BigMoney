@@ -43,5 +43,14 @@ CPU 每个 ~0.3s（都在等下一层）。`smoke_reuse_probe` 在这种负载�
 - 没有给 `Bigmoney-BlockBoard` 任务本身加并发上限（`MultipleInstances` 仍为默认）；
   真正的护栏在本轮加在「自引用修复」这唯一已知入口上。若以后出现别的自我重入（例如某行 fix
   调用了会再触发看板的脚本），仍要靠人读 `fixes` 里的 `skipped` 发现。
-- 13:21 那次计划任务尚未到点，本轮未观测「任务自主跑一轮不递归」——只观测了等价动作
-  （同参数 `--fix-safe` 的 `fix_safe` 路径由自检腿 + 手工 run 覆盖）。
+- ~~13:21 那次计划任务尚未到点~~ → 见 §6，已实弹观测。
+
+## 6. 13:21 任务自主点火回归（收轮前补测）
+
+| 项 | 读数 |
+|---|---|
+| 任务 | `Bigmoney-BlockBoard` 13:21:07 自主起跑，`LastTaskResult=1`（唯一红 `G6_ingest`，合法红灯） |
+| 看板面 | `results/quant_block_board.json` `generated=2026-12-13T13:21:07+08:00`，`green=24 / red=1`，`fixes_applied=[]` |
+| 进程 | 13:22:02 复查 `block_board` 进程 **0**；全机 python 进程 **1**（saturation tick） |
+| 判据 | 与 12:21 那轮（4,949 进程）同一任务、同一参数，现在跑完即退——递归入口已关 |
+
