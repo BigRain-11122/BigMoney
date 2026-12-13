@@ -19050,3 +19050,32 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   刷新，去查它有没有把 STALE 写成非零退出。
   正身=qa/idempotent-arms-r2842.md + scripts/etf_sign_cells.py +
   scripts/chain_contract_checkonly_audit.py。
+
+
+### E-20261213-r2844 · 读者面会原样印出模板记号；缓存键要包含「量它的尺子」
+
+两张实弹卡片（同一轮两种「面说了不该说的话」）：
+
+**① 普通字符串里的模板记号会原样印给读者。** `reader_text_audit` 报了 1140 处文本缺陷，
+分桶后发现**只有 2 处落在活面上**（其余是历史证据 / 冻结证据 / 池记录 / 普查自引，按设计不改写）：
+`results/etf_book_vol_estimator_floor.json` 的问题句印成 `the shipped 8%% vol target`，
+`results/delivery_census_triage.json` 的方法句印成 `(f-string/.../digit runs` 的 printf 形状。
+两处都在**普通字符串**里（所在的 enclosing string 没有任何 `%` 运算），所以 `%%` 与 `%s`
+不会被解码而是原样落盘——r1320 那一类。修在出生地（两个生成器各一行），面重跑后**判词零变**
+（`FLOOR_CAN_DROP` / `ACTIONABLE_FACES_PRESENT`），普查 `live-face 2→0`、`verdict FAIL→PASS`、`rc 0`。
+**更快判据**：写读者文案时问一句「这个百分号/花括号/百分号-s 会被谁解码」；如果没有解码者，
+它就是正文的一部分，写成正文该有的样子。普查面要**按桶分开**看：1140 处里 1138 处是历史，
+只有活面那 2 处是缺陷——把桶加总当工作量会去改写不该动的证据（r2789 族）。
+
+**② 缓存的朗读数不能比产生它的分类器活得久。** checkonly 审计的进度缓存键只有
+`chain_sha256` + 每条腿的 `check_cmd`/`script_digest`/`budget`；而判词是
+`classify_checkonly(rc, text)` 给的。r2842 给分类器加了 `SOURCE_WORDS`（「源关了」是第四种命名红），
+`lane_source_truth` 今天实探**已经**返回 `SOURCE_BLOCKED`，面里却仍印 `UNEXPLAINED_RED`——
+一条**已经有名字的红**顶着旧名字挂了一天，因为缓存键里没有任何东西变了。
+正法=`classifier_fingerprint()` = sha256(三张词表 + 分类函数源码)，写进进度面与发布面，
+不匹配 = 全部旧朗读数作废、重探。自检三腿钉死（同尺复用 / 面公布尺子 / 换尺全重探）。
+**更快判据**：凡是「一次昂贵扫描 + 磁盘缓存」的工具，先问缓存键里有没有**产生判词的那段代码**；
+只按「被量的对象」做键，等于假设尺子永远不会变。这是 r1934「一把尺子」的第三面：
+同一把尺子量两遍才叫复核，换了尺子还读旧数就是把昨天的判决当今天的。
+正身=`qa/reader-text-two-live-faces-r2843.md` + `scripts/chain_contract_checkonly_audit.py` +
+`scripts/etf_book_vol_estimator_floor.py` + `Tools/delivery_census_triage.py`。
