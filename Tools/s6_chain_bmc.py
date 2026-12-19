@@ -4247,6 +4247,12 @@ LEGS = [
     ("etf_book_rank_ladder_width",
      ["python", "scripts/etf_book_rank_ladder_width.py", "run", "--check"],
      ["python", "scripts/etf_book_rank_ladder_width.py", "run"]),
+    # r2857: the top-5 pricing face was published since r2561 with NO leg on either the
+    # chain or the smoke -- nothing ever asked it whether it was current, and its bare
+    # `check` word fell into the writer (r2782 family). Gate installed this round.
+    ("etf_book_top5_pricing",
+     ["python", "scripts/etf_book_top5_pricing.py", "check"],
+     ["python", "scripts/etf_book_top5_pricing.py", "run"]),
     # r2563: r2559's +4.43pp was read inside ONE drawdown window and its own milestone asked
     # for a second one. Sweep 24 one-year windows (step 60 bars) with the frozen rules: 9 of
     # 21 live windows helped >=0.5pp, median +0.19pp, median window pays 1.92pp of return

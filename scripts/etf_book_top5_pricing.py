@@ -38,6 +38,18 @@ import etf_composite_pf as E
 import etf_equity_alpha as A
 import etf_walkforward_capacity as W
 
+
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers (r2857)
+
+# r2857: this face read results/etf_book_resid_repair.json but its check() only re-added its own arithmetic --
+# it could not see an input move (r1311). Same bar + pin rulers as r2855/r2856.
+INPUTS = [
+    "results/etf_book_resid_repair.json",
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_walkforward_capacity.py",
+]
+
 COST = W.COST            # 8bp/side, the production cell
 REBAL = 20
 START = W.START          # 2020-01-01
@@ -398,15 +410,54 @@ def selftest():
     # L12: pp-per-pp reading is an absolute ratio (a cheaper repair -> a bigger number).
     chk(abs(abs(12.44 / -7.86) - 1.5827) < 1e-3, "L12 pp/pp arithmetic")
 
+    # L13-L17 the face gate (r2857): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    chk(FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [],
+        "L13 a face priced on the panel's own bar is current")
+    chk(any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)),
+        "L14 an older cutoff is STALE")
+    chk(any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)),
+        "L15 a null cutoff is UNREADABLE, not current")
+    chk(any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)),
+        "L16 a face without a pin map says NO_INPUT_FINGERPRINT")
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    chk(any("moved" in x for x in FIG.stale_reasons(
+        movedface, INPUTS, script=__file__, panel=pb)),
+        "L17 a moved input is caught by the pin, not the bar")
     ok = not fails
-    print(json.dumps({"selftest": "PASS" if ok else "FAIL", "legs": 12, "fails": fails},
+    print(json.dumps({"selftest": "PASS" if ok else "FAIL", "legs": 17, "fails": fails},
                      ensure_ascii=False))
     return 0 if ok else 1
 
 
+def check(out_path=OUT):
+    """The face gate (r2857): bar ruler + pin ruler; rc3 when any input moved (r2576)."""
+    if not os.path.exists(out_path):
+        print("CHECK STALE: no face on disk (face missing) %s" % out_path)
+        return 3
+    with open(out_path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    stale = FIG.stale_reasons(doc, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
+    print("CHECK OK: verdict=%s cutoff=%s" % (doc.get("verdict"), doc.get("evidence_cutoff")))
+    return 0
+
+
 def main():
-    if "--selftest" in sys.argv:
+    args = sys.argv[1:]
+    if "--selftest" in args:
         return selftest()
+    if "--check" in args or (args and args[0] == "check"):
+        return check()
+    if args and args[0] != "run":
+        print("unknown mode %r -- modes: run | check | --check | --selftest" % (args[0],))
+        return 2
 
     close, openp, amt, score, n_flip = build_universe()
     print("universe %d names, flips repaired %d, panel %s..%s"
@@ -456,6 +507,7 @@ def main():
     payload = {
         "generated": pd.Timestamp.now().isoformat(timespec="seconds"),
         "evidence_cutoff": evidence_cutoff,
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "machine": "bm-c",
         "engine": "etf_walkforward_capacity.run_book (imported; N35_R20 reproduced bit-for-bit)",
         "books": books,

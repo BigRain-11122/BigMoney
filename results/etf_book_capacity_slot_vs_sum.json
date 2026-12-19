@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-12 05:48:41",
+ "ts": "2026-12-19 20:09:23",
  "face": "etf_book_capacity_slot_vs_sum",
  "script": "scripts/etf_book_capacity_slot_vs_sum.py",
  "sources": {
@@ -10,7 +10,7 @@
   },
   "fills": {
    "path": "results/etf_book_capacity_production_fills.json",
-   "evidence_cutoff": "2026-12-08",
+   "evidence_cutoff": "2026-12-11",
    "verdict": "FLOOR_IS_MULTI_PERCENT"
   }
  },
@@ -57,15 +57,15 @@
  "ledger": {
   "gate_sum_capacity_cny": 5704149.0,
   "slot_live_capacity_cny": 5704018.49,
-  "fills_average_capacity_cny": 9382584.0,
-  "fills_mean_scale": 0.696658,
-  "fills_full_scale_capacity_cny": 6536452.2,
+  "fills_average_capacity_cny": 9375734.4,
+  "fills_mean_scale": 0.696362,
+  "fills_full_scale_capacity_cny": 6528905.16,
   "factors": {
    "sum_to_slot": 1.000023,
-   "live_picks_to_average_rebalance": 0.872647,
-   "full_scale_to_observed_scale": 1.435425
+   "live_picks_to_average_rebalance": 0.873656,
+   "full_scale_to_observed_scale": 1.436035
   },
-  "closes_to": 9382584.0,
+  "closes_to": 9375734.4,
   "abs_gap_cny": 0.0,
   "identity": "sum / (sum_to_slot * live_to_average / (1/mean_scale)) == fills capacity",
   "closes": true
