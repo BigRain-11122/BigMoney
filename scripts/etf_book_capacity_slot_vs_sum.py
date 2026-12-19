@@ -50,6 +50,15 @@ OUT_PATH = os.path.join(ROOT, "results", "etf_book_capacity_slot_vs_sum.json")
 PARTICIPATION = 0.05          # the gate's own capacity line is derived at 5% of ADV
 FLOOR_CNY = 20_000_000.0      # candidate_year_gate.CAPACITY_FLOOR_CNY
 
+# r2858: this face read two receipts and compared mtime/numbers, but did not pin inputs or
+# check the bar ruler through the shared gate (r1311).
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import face_input_gate as FIG                            # noqa: E402
+INPUTS = [
+    "results/etf_book_year_gate/YEAR-GATE.json",
+    "results/etf_book_capacity_production_fills.json",
+]
+
 
 def _read(path: str) -> dict:
     with open(path, encoding="utf-8") as f:
@@ -136,6 +145,7 @@ def derive(gate: dict, fills: dict) -> dict:
         },
         "evidence_cutoff": max(str((gate.get("asof") or "")[:10]),
                                str(fills.get("evidence_cutoff") or "")),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "floor_cny": FLOOR_CNY,
         "participation_cap": PARTICIPATION,
         "live_picks": picks,
@@ -242,6 +252,10 @@ def check() -> int:
         print("STALE: no face at %s -- run it" % os.path.relpath(OUT_PATH, ROOT))
         return 2
     face = _read(OUT_PATH)
+    stale = FIG.stale_reasons(face, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     fresh = derive(_read(GATE_PATH), _read(FILLS_PATH))
     diffs = []
     for key in ("verdict", "sum_over_slot", "n_slots"):
@@ -348,12 +362,31 @@ def selftest() -> int:
     chk(adv["lens_spread"] is not None and adv["lens_spread"] > 0.1,
         "L8 a two-lens disagreement must show up in lens_spread")
 
+    # L9 the face gate (r2858): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    chk(FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [],
+        "L9 a face priced on the panel's own bar is current")
+    chk(any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)),
+        "L9 an older cutoff is STALE")
+    chk(any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)),
+        "L9 a null cutoff is UNREADABLE, not current")
+    chk(any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)),
+        "L9 a face without a pin map says NO_INPUT_FINGERPRINT")
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    chk(any("moved" in x for x in FIG.stale_reasons(
+        movedface, INPUTS, script=__file__, panel=pb)),
+        "L9 a moved input is caught by the pin, not the bar")
+
     if errs:
         for e in errs:
             print("SELFTEST FAIL:", e)
-        print("selftest %d/%d" % (8 - len(errs), 8))
+        print("selftest %d/%d" % (13 - len(errs), 13))
         return 1
-    print("selftest 8/8 PASS")
+    print("selftest 13/13 PASS")
     return 0
 
 

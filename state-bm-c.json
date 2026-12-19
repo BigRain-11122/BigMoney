@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2857,
+  "round_no": 2858,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,8 +3444,8 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "把仍印着 12-04 旧数的下游面逐张重导，其余 S6 面补齐 pin（≤48h）",
-  "下个里程碑_due": "2026-12-15",
+  "下个里程碑": "下次全量冒烟确认 967 腿新腿入列 + 回读下游面是否到 CEO 页（≤48h）",
+  "下个里程碑_due": "2026-12-21",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3460,9 +3460,9 @@
   "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
   "孤儿面": 0,
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
-  "当前任务": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
-  "当前任务_en": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
-  "当前活": "给 r2854 量出的七张 DRIFT 面装同款门（cutoff + pin 尺 + STALE）并按 12-11 面板全部重发",
+  "当前任务": "r2858: 六张下游面接 face_input_gate 双尺（bar+pin）+ top5 冒烟腿 2 条",
+  "当前任务_en": "r2858: pin the six remaining downstream faces (bar+pin through face_input_gate) and add top5 smoke legs",
+  "当前活": "给六张遗留下游面装共享输入指纹双尺（bar + pin）并给 top5 补冒烟腿",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3473,7 +3473,7 @@
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
   "最新实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md",
-  "最近实物": "qa/face-input-gate-seven-r2856.md + 七个 scripts/etf_book_*.py（selftest 各 +5 腿）+ 七个 results/*.json（cutoff 2026-12-11）",
+  "最近实物": "qa/face-pin-six-r2858.md + 六个 scripts/etf_book_*.py + 六张 results/*.json + smoke_test.py +2 腿",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -5099,5 +5099,20 @@
     "CEO 三行": "当前活=把读着新上游的十张下游面按 12-11 面板全部重发，并给四张「上游动了还报绿」的检查装上输入指纹门 | 最近实物=qa/face-input-gate-downstream-r2857.md ＋ scripts/etf_book_top5_pricing.py 等四张（自检 17/27/35/28）＋ 十张 results/*.json（cutoff 全 2026-12-11·全 rc0）＋ scripts/face_input_gate.py 补交上链 | 下个里程碑=其余六张下游面补 pin 与 top5 冒烟腿（≤48h）",
     "delivery": "commit e59fc85988 (23 files, +958/-410) pushed origin/main 624c499840..e59fc85988; rev-list origin/main...HEAD = 0/0; 20 faces hit by ls-tree; local-commits-not-on-origin = 0",
     "commit": "e59fc85988"
+  },
+  "r2858": {
+    "ts": "2026-12-19T20:48:49+0800",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 20:01 scheduler probe wrote watermark_red.json, not re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 0e4ddd55d6 (round 2857 delivery); fetch 0/0; orphan_face_probe orphans=0 py_faces=4; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 13028) -> shared-face writes allowed this round; tree dirty with hundreds of other-lane faces (none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0; group decisions.md absent on origin -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "r2857 left six downstream faces (target_price / deploy_price / closed_axes / admission_gap / brake_sensitivity / capacity_slot_vs_sum) with only their own local staleness checks and no pin. This round wired the shared scripts/face_input_gate.py bar+pin rulers into all six: INPUTS declaration + inputs_digest (sha16 of each upstream face and the script itself) recorded at write time + stale_reasons at the top of check() (CHECK STALE rc3; old checks kept). Negative control: all six old faces printed CHECK STALE: NO_INPUT_FINGERPRINT rc3 before rebuild; after rebuild all six check rc0 and their numbers equal r2857's 12-11 values (only inputs_digest added). Also committed research/ETF_BOOK_ADMISSION_GAP.md (12-04 old text that r2857's run rewrote but never committed) and added two smoke legs for etf_book_top5_pricing (--selftest and check) in smoke_test.py.",
+    "product_read": "six faces' readings unchanged vs r2857 (12-11): target_price 5 rows 0 mismatch; deploy_price 3 scenarios 0 mismatch; closed_axes NO_AXIS_REACHES_THE_FLOOR 4/4; admission_gap NONE_PASSES_THE_FIRST_DOOR 4 candidates; brake_sensitivity IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT 6 arms; capacity_slot_vs_sum C1_FAILS_ON_BOTH_RULERS sum 5704149 vs slot 5704018",
+    "verify": "selftests 21/21, 18/18, 24/24, 36/36, 27/27, 13/13; pre-gate negative control six old faces CHECK STALE rc3; post-rebuild six checks rc0; S6 chain --round 2858 --only=six legs all rc0 (brake 66.3s, rest 1.0s); top5 smoke legs rc0 (selftest PASS 17 legs / CHECK OK cutoff 2026-12-11); attribution: reading selftest numbers of HEAD versions confirm 16/13/19/31/22/8 before +5 legs; attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed); idle_trigger --worked cleared idle_rounds",
+    "self_caught": "research/ETF_BOOK_ADMISSION_GAP.md was stale at 12-04 in HEAD: r2857's run() rewrote the doc beside the JSON but only the JSON was committed; landed with the six faces this round",
+    "not_done": "(a) full 580+ leg S6 chain not run (only six targeted legs); (b) smoke not re-run (adopted 12-13 965/965; the two new top5 legs verified standalone, will enter the count at the next full smoke); (c) target_price/deploy_price sentence template still hard-codes 13.6 years while wait_years is 14.2",
+    "next": "next full smoke should show 967 legs with two etf_book_top5_pricing legs; then read whether the rebuilt 12-11 downstream faces reach the CEO page (host bm-a) -- <=48h",
+    "CEO 三行": "当前活=给六张遗留下游面装上共享输入指纹双尺（bar + pin）+ 给 top5 补冒烟腿 | 最近实物=qa/face-pin-six-r2858.md ＋ 六个 scripts/etf_book_*.py（自检 21/18/24/36/27/13）＋ 六张 results/*.json + research/ETF_BOOK_ADMISSION_GAP.md（cutoff 全 2026-12-11）＋ smoke_test.py +2 腿 | 下个里程碑=下次全量冒烟确认 967 腿新腿入列，并确认下游面数到 CEO 页（≤48h）"
   }
 }

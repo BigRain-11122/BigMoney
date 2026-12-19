@@ -43,6 +43,14 @@ HORIZONS_YEARS = (2.0, 5.0, 10.0)       # what a fixed wait buys instead
 RATIO_FAIR = 10.0                       # 10x headroom before "the wait is the mistake"
 TOL = 1e-9
 
+# r2858: this face read results/etf_book_seat_mde.json but its check() only compared cutoffs --
+# it could not see the input's bytes move under the same cutoff (r1311). Same bar + pin rulers
+# as r2855-r2857 (face_input_gate).
+sys.path.insert(0, os.path.join(BASE, "scripts"))
+import face_input_gate as FIG                            # noqa: E402
+
+INPUTS = ["results/etf_book_seat_mde.json"]
+
 
 def _read_json(rel):
     path = rel if os.path.isabs(rel) else os.path.join(BASE, rel)
@@ -321,6 +329,10 @@ def check():
     if not face:
         print("[check] STALE: face missing %s" % SEAT_FACE)
         return 2
+    stale = FIG.stale_reasons(rec, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     if rec.get("evidence_cutoff") != face.get("evidence_cutoff"):
         print("[check] STALE: receipt priced cutoff %r, upstream face is now %r" % (
             rec.get("evidence_cutoff"), face.get("evidence_cutoff")))
@@ -474,7 +486,26 @@ def selftest():
     leg(d["input_face"] == SEAT_FACE and d["evidence_cutoff"] == "2026-11-13",
         "L16 provenance")
 
-    print("[selftest] %d/%d PASS" % (16 - len(fails), 16))
+    # L17 the face gate (r2858): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    leg(FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [],
+        "L17 a face priced on the panel's own bar is current")
+    leg(any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)),
+        "L17 an older cutoff is STALE")
+    leg(any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)),
+        "L17 a null cutoff is UNREADABLE, not current")
+    leg(any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)),
+        "L17 a face without a pin map says NO_INPUT_FINGERPRINT")
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    leg(any("moved" in x for x in FIG.stale_reasons(
+        movedface, INPUTS, script=__file__, panel=pb)),
+        "L17 a moved input is caught by the pin, not the bar")
+
+    print("[selftest] %d/%d PASS" % (21 - len(fails), 21))
     for f in fails:
         print("  FAIL " + f)
     return 0 if not fails else 1
@@ -486,6 +517,7 @@ def run():
         raise SystemExit("[run] missing %s" % SEAT_FACE)
     d = price(face)
     d["script"] = "scripts/etf_book_target_price.py"
+    d["inputs_digest"] = FIG.pins(INPUTS, script=__file__)
     return d
 
 

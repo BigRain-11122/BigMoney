@@ -49,6 +49,17 @@ TARGET_PP = 5.0            # the published target the three axes were all measur
 BASE_SEATS = 5             # the book the company actually runs
 EPS = 1e-9
 
+# r2858: this face quotes four upstream receipts; its _check() re-compared payload keys but
+# could not see an input's bytes move without its printed numbers moving (r1311). Same
+# bar + pin rulers as r2855-r2857.
+import face_input_gate as FIG                            # noqa: E402
+INPUTS = [
+    "results/etf_book_seat_mde.json",
+    "results/etf_book_corr_select.json",
+    "results/etf_book_tilt_neutral.json",
+    "results/etf_book_era_roster.json",
+]
+
 
 def _load(path):
     with open(path, encoding="utf-8") as fh:
@@ -223,6 +234,7 @@ def build_payload():
             "script": _rel(os.path.abspath(__file__)),
             "generated": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
             "evidence_cutoff": max(cutoffs) if cutoffs else None,
+            "inputs_digest": FIG.pins(INPUTS, script=__file__),
             "target_pp": TARGET_PP, "base_seats": BASE_SEATS,
             "axes": axes,
             "n_readable": sum(1 for a in axes if a.get("readable")),
@@ -287,6 +299,10 @@ def _pp(x, signed=False):
 
 def _check():
     d = _load(OUT_JSON)
+    stale = FIG.stale_reasons(d, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     fresh = build_payload()
     a = _payload_key(d)
     b = _payload_key(fresh)
@@ -393,6 +409,24 @@ def selftest():
     k1 = {k: 1 for k in ("face", "target_pp", "verdict")}
     chk("L11 payload key excludes generated", "generated" not in _payload_key(
         {"face": "f", "generated": "now"}))
+
+    # L12 the face gate (r2858): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    chk("L12 a face priced on the panel's own bar is current",
+        FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [])
+    chk("L12 an older cutoff is STALE", any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)))
+    chk("L12 a null cutoff is UNREADABLE, not current",
+        any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+            dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)))
+    chk("L12 a face without a pin map says NO_INPUT_FINGERPRINT",
+        any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+            {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    chk("L12 a moved input is caught by the pin, not the bar",
+        any("moved" in x for x in FIG.stale_reasons(
+            movedface, INPUTS, script=__file__, panel=pb)))
 
     total = n[0]
     print("selftest %d/%d PASS" % (total - len(fails), total))

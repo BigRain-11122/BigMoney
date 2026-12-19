@@ -47,6 +47,8 @@ import etf_composite_pf as E
 import etf_equity_alpha as A
 import etf_walkforward_capacity as W
 
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers (r2858)
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "results", "etf_book_brake_sensitivity.json")
 DOC = os.path.join(ROOT, "research", "ETF-BOOK-BRAKE-SENSITIVITY.md")
@@ -57,6 +59,10 @@ UPSTREAM = {
     "capacity": "results/etf_capacity_frontier_wide.json",
     "admission": "results/etf_book_admission_gap.json",
 }
+
+# r2858: this face read three receipts and compared their sha256, but checked nothing against
+# the panel bar and did not pin its own code/inputs through the shared gate (r1311).
+INPUTS = [UPSTREAM["width"], UPSTREAM["capacity"], UPSTREAM["admission"]]
 
 # (label, brake). brake=None is the reproduction arm.
 ARMS = (
@@ -298,6 +304,7 @@ def build():
 
     out = {
         "evidence_cutoff": str(close.index[-1].date()),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "spec": {"names": NAMES, "rebalance": REBAL, "cost_per_side": W.COST,
                  "arm": "N35_R20 (the floor-crossing cell from r2551)",
                  "brake_definition": ("a completed calendar month below the line halts the "
@@ -345,6 +352,10 @@ def check():
     if stored is None:
         print("CHECK_FAILED: results/etf_book_brake_sensitivity.json does not exist -- run it first")
         return 1
+    stale = FIG.stale_reasons(stored, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     moved = [k for k, v in (stored.get("inputs") or {}).items() if (v or {}).get("sha256") != _sha(v["path"])]
     if moved:
         print("STALE: upstream receipts moved since this face was written (%s)" % ",".join(moved))
@@ -481,6 +492,21 @@ def selftest():
         v["drawdown_line_arm"]["dd_saved_pp"] == round((-0.2561 + 0.2608) * 100.0, 4))
     leg("derisk_arm_cost_is_measured",
         v["drawdown_line_arm"]["cagr_cost_pp"] == round((0.1290 - 0.1031) * 100.0, 4))
+
+    # 9. the face gate (r2858): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    leg("gate_same_bar_is_current",
+        FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [])
+    leg("gate_older_cutoff_is_stale", any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)))
+    leg("gate_null_cutoff_is_unreadable", any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)))
+    leg("gate_no_pin_map_is_named", any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    leg("gate_moved_input_caught_by_pin", any("moved" in x for x in FIG.stale_reasons(
+        movedface, INPUTS, script=__file__, panel=pb)))
 
     print("selftest %d/%d PASS%s" % (ok, ok + len(bad), "" if not bad else " FAILED: " + ",".join(bad)))
     return 0 if not bad else 1

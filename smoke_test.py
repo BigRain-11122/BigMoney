@@ -9012,7 +9012,13 @@ def main() -> int:
             # so a face written when 1 of 4 probed days answered never said whether the
             # report's money numbers agree with the panel at all.
             ("product: moneyflow datacenter probe (a verdict never promises unmeasured fill)",
-             "scripts/moneyflow_datacenter_probe.py", ["--selftest"])):
+             "scripts/moneyflow_datacenter_probe.py", ["--selftest"]),
+            # r2858: r2857 registered the chain leg for this face but no smoke leg, so a face
+            # only the chain knew about could still rot unseen by the suite.
+            ("product: etf_book_top5_pricing (narrow book priced on return, turnover, capacity)",
+             "scripts/etf_book_top5_pricing.py", ["--selftest"]),
+            ("product: etf_book_top5_pricing (verdict and capacity ratio re-derive from the panel)",
+             "scripts/etf_book_top5_pricing.py", ["check"])):
         try:
             _r = _selftest_run(_script, _args, 300)
             _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
@@ -18563,6 +18569,13 @@ def _finish() -> int:
             # matches the live bar is STALE, a ladder that stops re-deriving is red.
             ("the ceiling flip calendar dates the wallet limit",
              [sys.executable, "scripts/etf_book_ceiling_flip_calendar.py", "check"]),
+            # r2836: r2811 asked whether the binding print is a recurring dry name or a
+            # one-off and published the answer, but nothing in the suite or the chain ran it
+            # -- a face outside both cannot notice the live bar moved under it. This leg runs
+            # the deep check (~6s): a moved priced bar is STALE, and the same bar with moved
+            # numbers is red, so the face can no longer freeze quietly on 2026-12-11.
+            ("the wallet limit's binding print is a dry name, not a one-off",
+             [sys.executable, "scripts/etf_book_ceiling_binding_quality.py", "check", "--deep"]),
             # r2699: the 12-name ledger is the only config with a forward record, and until
             # now it had no executable sheet -- the page printed a 5-name ticket for a book
             # it does not own. This face turns the ledger's own pending_fill into lots and

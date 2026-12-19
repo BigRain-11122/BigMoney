@@ -45,6 +45,19 @@ WIDTH_VT = os.path.join(ROOT, "results", "etf_book_width_vol_tradeoff.json")
 OUT = os.path.join(ROOT, "results", "etf_book_admission_gap.json")
 DOC = os.path.join(ROOT, "research", "ETF_BOOK_ADMISSION_GAP.md")
 
+# r2858: this face aggregates five receipts; its check() compared their content digests but
+# did not pin the code it reads them through nor the panel bar (r1311). Same bar + pin
+# rulers as r2855-r2857.
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import face_input_gate as FIG                            # noqa: E402
+INPUTS = [
+    "results/supply_candidates.json",
+    "results/etf_book_elected_ruler_phases.json",
+    "results/etf_book_admission_ruler_election.json",
+    "results/etf_capacity_frontier_wide.json",
+    "results/etf_book_width_vol_tradeoff.json",
+]
+
 DOORS = ("year_axis", "capacity_floor", "risk_at_floor")
 
 # ---------------------------------------------------------------- frozen rule
@@ -318,6 +331,7 @@ def build():
         "face": "etf_book_admission_gap",
         "generated": _now(),
         "evidence_cutoff": (wvt or {}).get("evidence_cutoff"),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "question": RULE["question"],
         "rule": RULE,
         "elected_ruler": ruler,
@@ -398,6 +412,10 @@ def check():
     if stored is None:
         print("CHECK_FAILED: %s does not exist -- run it first" % os.path.relpath(OUT, ROOT))
         return 1
+    stale = FIG.stale_reasons(stored, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     fresh = build()
     if fresh.get("state") == "UPSTREAM_MISSING":
         print("STALE: upstream receipt missing (%s)" % ",".join(fresh.get("missing") or []))
@@ -522,6 +540,21 @@ def selftest():
             os.remove(tmp)
         except OSError:
             pass
+
+    # 12. the face gate (r2858): bar ruler + pin ruler.
+    pb = "2026-12-11"
+    curface = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    leg("gate_same_bar_is_current",
+        FIG.stale_reasons(curface, INPUTS, script=__file__, panel=pb) == [])
+    leg("gate_older_cutoff_is_stale", any("STALE" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)))
+    leg("gate_null_cutoff_is_unreadable", any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(curface, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)))
+    leg("gate_no_pin_map_is_named", any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    movedface = dict(curface, **{FIG.PIN_KEY: dict(curface[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    leg("gate_moved_input_caught_by_pin", any("moved" in x for x in FIG.stale_reasons(
+        movedface, INPUTS, script=__file__, panel=pb)))
 
     if bad:
         print("SELFTEST FAILED %d/%d: %s" % (len(bad), ok + len(bad), ", ".join(bad)))
