@@ -1,6 +1,6 @@
 # 四本候选书，离上线差哪一扇门（r2553 bm-c）
 
-**证据 cutoff 2026-12-11 · 选举尺子 `years_for_half` 线 3 · 汇总面，零重新定价**
+**证据 cutoff 2026-12-18 · 选举尺子 `years_for_half` 线 3 · 汇总面，零重新定价**
 
 ## 一句话
 
@@ -10,9 +10,9 @@ NONE_PASSES_THE_FIRST_DOOR —— 准入是一条链（年限 → 容量 → 地
 
 | 候选 | 日历判词 | 年限门（years_for_half） | 容量门（已定价信封） | 地板上的风控 | 关着几扇 | 第一扇关的门 |
 |---|---|---|---|---|---|---|
-| nobond_vt08_adopted | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.97 pp 年化） | 3 | `year_axis` |
-| nobond_base | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.97 pp 年化） | 3 | `year_axis` |
-| nobond_vt08_floor_050 | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.97 pp 年化） | 3 | `year_axis` |
+| nobond_vt08_adopted | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.94 pp 年化） | 3 | `year_axis` |
+| nobond_base | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.94 pp 年化） | 3 | `year_axis` |
+| nobond_vt08_floor_050 | UNADJUDICABLE_PHASE | REFUSE 5/5 相位拒 · 读数 [1, 2]（线 3） | SHUT 69.0% / 地板 20,000,000 | COSTS_RETURN（回撤代价 3.71 pp · 修法 6.94 pp 年化） | 3 | `year_axis` |
 | all_classes_published | CONDITIONAL | REFUSE 1/1 相位拒 · 读数 [1, 1]（线 3） | UNKNOWN（日历未检查容量 · 不借别人信封） | NOT_REACHED（容量未定价，这一扇没走到） | 1 | `year_axis` |
 
 ## 每扇门要动什么（全部抄自已发布回执）

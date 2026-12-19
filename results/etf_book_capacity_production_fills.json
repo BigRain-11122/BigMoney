@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-19 19:46:28",
- "evidence_cutoff": "2026-12-11",
+ "ts": "2026-12-19 21:59:43",
+ "evidence_cutoff": "2026-12-18",
  "inputs_digest": {
-  "results/etf_book_capacity_ruler_matrix.json": "140d0cbe9e3e8a13",
-  "results/etf_nobond_vt.json": "20b1b261bbd2dbd0",
+  "results/etf_book_capacity_ruler_matrix.json": "50b0d456cabfee46",
+  "results/etf_nobond_vt.json": "1bdccea0df71194b",
   "scripts/etf_book_capacity_production_fills.py": "e9d726f01e7a900c",
   "scripts/etf_book_capacity_ruler_matrix.py": "6cc4b9ca621022c2",
   "scripts/etf_composite_pf.py": "ab0f8cae36075899",
@@ -14,7 +14,7 @@
  "book": {
   "label": "nobond_vt08",
   "engine": "etf_robust_pf.open_to_open_equity",
-  "universe": 1550,
+  "universe": 1563,
   "n_hold": 5,
   "rebal": 20,
   "vol_target": 0.08,
@@ -23,8 +23,8 @@
   "turnover_mean": 1.0712,
   "fills": 85,
   "fills_missing_adv_any": 0,
-  "cagr": 0.1142,
-  "sharpe": 1.125,
+  "cagr": 0.1139,
+  "sharpe": 1.124,
   "maxdd": -0.1021
  },
  "size": {
@@ -38,14 +38,14 @@
  },
  "rulers": {
   "adv_1d": {
-   "p50": 5.332915588679377e-09,
-   "p90": 8.838483758327114e-09,
-   "p99": 1.0478518741177237e-08
+   "p50": 5.3329155886793725e-09,
+   "p90": 8.838483758327109e-09,
+   "p99": 1.0478518741177232e-08
   },
   "adv_20d_median": {
-   "p50": 5.3918548745918485e-09,
-   "p90": 9.332147690118751e-09,
-   "p99": 1.2516617722822111e-08
+   "p50": 5.3918548745918576e-09,
+   "p90": 9.332147690118745e-09,
+   "p99": 1.2516617722822116e-08
   }
  },
  "capacity_cny": {
@@ -96,7 +96,7 @@
  },
  "vs_walkforward_5name": {
   "parent_path": "results/etf_book_capacity_ruler_matrix.json",
-  "parent_cutoff": "2026-12-11",
+  "parent_cutoff": "2026-12-18",
   "ratio": {
    "adv_1d": {
     "p50": 1.2405,
@@ -112,12 +112,12 @@
  },
  "reproduction": {
   "status": "REPRODUCED",
-  "mine_cagr": 0.1142,
-  "parent_cagr": 0.1142,
+  "mine_cagr": 0.1139,
+  "parent_cagr": 0.1139,
   "abs_drift": 0.0,
   "tol": 1e-06,
   "parent_path": "results/etf_nobond_vt.json",
-  "parent_cutoff": "2026-12-11"
+  "parent_cutoff": "2026-12-18"
  },
  "verdict": "FLOOR_IS_MULTI_PERCENT",
  "rule": "capacity = cap / quantile(max_i |dw_i| / adv_i); participation scales linearly in NAV",

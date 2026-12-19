@@ -1,5 +1,5 @@
 {
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-18",
  "inputs_digest": {
   "scripts/etf_book_resid_repair.py": "0265012bca9d6538",
   "scripts/etf_book_veto_decomposition.py": "e62d835473d53be3",
@@ -7,7 +7,7 @@
   "scripts/etf_equity_alpha.py": "b1ab57459709b996",
   "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
  },
- "universe": 1550,
+ "universe": 1563,
  "n_hold": 35,
  "rebal": 20,
  "cost_bp_side": 8,
@@ -38,10 +38,10 @@
    "arm": "base",
    "on_skip": "hold",
    "forced_calendar": false,
-   "cagr": 0.131,
-   "sharpe": 0.916,
+   "cagr": 0.1302,
+   "sharpe": 0.912,
    "maxdd": -0.2593,
-   "window_dd": -0.25927301625553434,
+   "window_dd": -0.25927301625553467,
    "pickable_share": 1.0,
    "skip_rate": 0.0,
    "rebalances": 85,
@@ -51,11 +51,11 @@
    "arm": "veto_hold",
    "on_skip": "hold",
    "forced_calendar": false,
-   "cagr": 0.0615,
-   "sharpe": 0.636,
+   "cagr": 0.0609,
+   "sharpe": 0.631,
    "maxdd": -0.2149,
-   "window_dd": -0.2149244435910289,
-   "pickable_share": 0.2093,
+   "window_dd": -0.21492444359102914,
+   "pickable_share": 0.2084,
    "skip_rate": 0.2353,
    "rebalances": 65,
    "skips": 20
@@ -64,11 +64,11 @@
    "arm": "veto_cash",
    "on_skip": "cash",
    "forced_calendar": false,
-   "cagr": 0.0615,
-   "sharpe": 0.636,
+   "cagr": 0.0609,
+   "sharpe": 0.631,
    "maxdd": -0.2149,
-   "window_dd": -0.2149244435910289,
-   "pickable_share": 0.2093,
+   "window_dd": -0.21492444359102914,
+   "pickable_share": 0.2084,
    "skip_rate": 0.2353,
    "rebalances": 65,
    "skips": 20
@@ -77,10 +77,10 @@
    "arm": "base_same_skip_cash",
    "on_skip": "cash",
    "forced_calendar": true,
-   "cagr": 0.0748,
-   "sharpe": 0.705,
+   "cagr": 0.0741,
+   "sharpe": 0.7,
    "maxdd": -0.2593,
-   "window_dd": -0.2592730162555351,
+   "window_dd": -0.2592730162555359,
    "pickable_share": 1.0,
    "skip_rate": 0.2353,
    "rebalances": 65,
@@ -110,9 +110,9 @@
   "r2558_reference_pp": 4.43,
   "legs": {
    "cagr_change_pp": {
-    "veto_hold": -6.95,
-    "veto_cash": -6.95,
-    "base_same_skip_cash": -5.62
+    "veto_hold": -6.93,
+    "veto_cash": -6.93,
+    "base_same_skip_cash": -5.61
    },
    "skips": {
     "base": 0,
@@ -122,9 +122,9 @@
    }
   },
   "cagr_legs_pp": {
-   "cash_leg": -5.62,
-   "selection_leg": -1.33,
-   "total": -6.95
+   "cash_leg": -5.61,
+   "selection_leg": -1.32,
+   "total": -6.93
   },
   "skip_dates": [
    "2020-01-02",

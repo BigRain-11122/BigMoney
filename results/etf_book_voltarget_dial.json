@@ -1,7 +1,17 @@
 {
  "schema": "etf-book-voltarget-dial/v1",
- "generated": "2026-12-10T19:19:10+08:00",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-19T22:14:18+08:00",
+ "evidence_cutoff": "2026-12-18",
+ "inputs_digest": {
+  "results/etf_nobond_vt.json": "1bdccea0df71194b",
+  "scripts/etf_book_rolling_excess_shape.py": "e5c2f3bd0c39ad0e",
+  "scripts/etf_book_voltarget_dial.py": "2233f707a84fdc22",
+  "scripts/etf_book_year_gate_benchmark_ruler.py": "046149e2868a7be8",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+  "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+  "scripts/etf_nobond_vt.py": "ec294f64befa8f01",
+  "scripts/etf_robust_pf.py": "b7c4ccf7fa052cb8"
+ },
  "params": {
   "n_hold": 5,
   "rebal": 20,
@@ -13,49 +23,49 @@
   "binding_eps": 1e-09,
   "repro_tol": 0.005
  },
- "universe": 1548,
+ "universe": 1563,
  "flips_repaired": 169,
  "arms": {
   "no_vt": {
    "label": "no_vt",
    "vol_target": null,
    "entry_lag": 1,
-   "cagr": 0.1544,
-   "sharpe": 0.988,
+   "cagr": 0.1528,
+   "sharpe": 0.98,
    "maxdd": -0.1623,
-   "vol": 0.1652,
-   "turnover": 1.512,
-   "n_bars": 1680,
-   "calmar": 0.951325
+   "vol": 0.1649,
+   "turnover": 1.513,
+   "n_bars": 1687,
+   "calmar": 0.941466
   },
   "vt08": {
    "label": "vt08",
    "vol_target": 0.08,
    "entry_lag": 1,
-   "cagr": 0.1044,
-   "sharpe": 1.027,
+   "cagr": 0.1032,
+   "sharpe": 1.018,
    "maxdd": -0.0986,
-   "vol": 0.1061,
-   "turnover": 1.069,
-   "n_bars": 1680,
-   "calmar": 1.058824
+   "vol": 0.1059,
+   "turnover": 1.071,
+   "n_bars": 1687,
+   "calmar": 1.046653
   },
   "vt12": {
    "label": "vt12",
    "vol_target": 0.12,
    "entry_lag": 1,
-   "cagr": 0.1257,
-   "sharpe": 0.95,
+   "cagr": 0.1242,
+   "sharpe": 0.942,
    "maxdd": -0.1413,
-   "vol": 0.14,
-   "turnover": 1.359,
-   "n_bars": 1680,
-   "calmar": 0.889597
+   "vol": 0.1397,
+   "turnover": 1.362,
+   "n_bars": 1687,
+   "calmar": 0.878981
   }
  },
  "binding": {
   "no_vt": {
-   "n": 84,
+   "n": 85,
    "binding_share": 0.0,
    "median_scale": 1.0,
    "p10_scale": 1.0,
@@ -75,10 +85,10 @@
    "concentration": 0.0
   },
   "vt08": {
-   "n": 84,
-   "binding_share": 0.845238,
-   "median_scale": 0.705338,
-   "p10_scale": 0.415526,
+   "n": 85,
+   "binding_share": 0.847059,
+   "median_scale": 0.702857,
+   "p10_scale": 0.417737,
    "min_scale": 0.297467,
    "by_year": {
     "2020": 1.0,
@@ -95,10 +105,10 @@
    "concentration": 0.167
   },
   "vt12": {
-   "n": 84,
-   "binding_share": 0.440476,
+   "n": 85,
+   "binding_share": 0.435294,
    "median_scale": 1.0,
-   "p10_scale": 0.62329,
+   "p10_scale": 0.626605,
    "min_scale": 0.4462,
    "by_year": {
     "2020": 0.923,
@@ -107,7 +117,7 @@
     "2023": 0.083,
     "2024": 0.583,
     "2025": 0.5,
-    "2026": 0.273
+    "2026": 0.25
    },
    "top_year": "2020",
    "top_year_share": 0.923,
@@ -121,22 +131,22 @@
   "arms": {
    "no_vt": {
     "joined": true,
-    "published_lag1_cagr": 0.1544,
-    "rebuilt_lag1_cagr": 0.1544,
+    "published_lag1_cagr": 0.1528,
+    "rebuilt_lag1_cagr": 0.1528,
     "rel_drift": 0.0,
     "published_label": "nobond_base"
    },
    "vt08": {
     "joined": true,
-    "published_lag1_cagr": 0.1044,
-    "rebuilt_lag1_cagr": 0.1044,
+    "published_lag1_cagr": 0.1032,
+    "rebuilt_lag1_cagr": 0.1032,
     "rel_drift": 0.0,
     "published_label": "nobond_vt08"
    },
    "vt12": {
     "joined": true,
-    "published_lag1_cagr": 0.1257,
-    "rebuilt_lag1_cagr": 0.1257,
+    "published_lag1_cagr": 0.1242,
+    "rebuilt_lag1_cagr": 0.1242,
     "rel_drift": 0.0,
     "published_label": "nobond_vt12"
    }
@@ -281,38 +291,38 @@
  },
  "money": {
   "vt08": {
-   "cagr_gap_pp_vs_no_vt": -5.0,
-   "cagr_gap_cny_vs_no_vt": -1000000.0,
+   "cagr_gap_pp_vs_no_vt": -4.96,
+   "cagr_gap_cny_vs_no_vt": -992000.0,
    "maxdd_gap_pp_vs_no_vt": 6.37,
    "maxdd_gap_cny_vs_no_vt": 1274000.0,
-   "calmar": 1.058824,
-   "calmar_gap_vs_no_vt": 0.1075
+   "calmar": 1.046653,
+   "calmar_gap_vs_no_vt": 0.1052
   },
   "vt12": {
-   "cagr_gap_pp_vs_no_vt": -2.87,
-   "cagr_gap_cny_vs_no_vt": -574000.0,
+   "cagr_gap_pp_vs_no_vt": -2.86,
+   "cagr_gap_cny_vs_no_vt": -572000.0,
    "maxdd_gap_pp_vs_no_vt": 2.1,
    "maxdd_gap_cny_vs_no_vt": 420000.0,
-   "calmar": 0.889597,
-   "calmar_gap_vs_no_vt": -0.0617
+   "calmar": 0.878981,
+   "calmar_gap_vs_no_vt": -0.0625
   },
   "vt12_vs_vt08": {
-   "cagr_gap_pp": 2.13,
-   "cagr_gap_cny": 426000.0,
+   "cagr_gap_pp": 2.1,
+   "cagr_gap_cny": 420000.0,
    "maxdd_gap_pp": -4.27,
    "maxdd_gap_cny": -854000.0,
-   "calmar_gap": -0.1692
+   "calmar_gap": -0.1677
   }
  },
  "verdict": "EIGHT_IS_A_BUDGET_TWELVE_IS_A_LABEL",
- "elapsed_sec": 53.4,
+ "elapsed_sec": 37.96,
  "sentences": [
-  "同一把尺子上，8% 档与 12% 档不是同一类东西：不控波动 15.44%/夏普 0.99/回撤 -16.23%/Calmar 0.95，8% 档 10.44%/1.03/-9.86%/1.06（绑定率 85%），12% 档 12.57%/0.95/-14.13%/0.89（绑定率 44%）。",
+  "同一把尺子上，8% 档与 12% 档不是同一类东西：不控波动 15.28%/夏普 0.98/回撤 -16.23%/Calmar 0.94，8% 档 10.32%/1.02/-9.86%/1.05（绑定率 85%），12% 档 12.42%/0.94/-14.13%/0.88（绑定率 44%）。",
   "12% 档的约束集中在 2020 年（该年绑定 92%，其余年份中位 33%）：它在自己真正做事的一年之外，基本只是满仓的别名。",
-  "在 2000 万元资本上，8% 档相对不控波动每年少 100 万元、回撤少 6.4 个百分点（约 127 万元），12% 档每年少 57 万元、回撤只少 2.1 个百分点（约 42 万元）——12% 档付了钱没买到风险。",
+  "在 2000 万元资本上，8% 档相对不控波动每年少 99 万元、回撤少 6.4 个百分点（约 127 万元），12% 档每年少 57 万元、回撤只少 2.1 个百分点（约 42 万元）——12% 档付了钱没买到风险。",
   "滚动 24 个月超额（对同池等权）：不控波动 ARM_EDGE_THROUGHOUT（正窗 100%、中位 +11.77pp），8% 档 ARM_MIXED（正窗 86%、中位 +8.78pp），12% 档 ARM_MIXED（正窗 95%、中位 +10.62pp）。波动目标限制的是暴露不是选股质量——三档的不重叠两年段符号一致。",
   "判词：8% 档是一个真的风险预算（绑定率、Calmar 都改善），12% 档是一个标签（回撤只微降、Calmar 反而低于不控波动）。要减仓就减到位，不要停在中间档。",
   "口径：收盘决策 → 次日开盘成交（entry_lag=1）、20 日调仓、5 名等权、10bp/边；所有读数在 2000 万元资本上折成元。"
  ],
- "sentence": "同一把尺子上，8% 档与 12% 档不是同一类东西：不控波动 15.44%/夏普 0.99/回撤 -16.23%/Calmar 0.95，8% 档 10.44%/1.03/-9.86%/1.06（绑定率 85%），12% 档 12.57%/0.95/-14.13%/0.89（绑定率 44%）。"
+ "sentence": "同一把尺子上，8% 档与 12% 档不是同一类东西：不控波动 15.28%/夏普 0.98/回撤 -16.23%/Calmar 0.94，8% 档 10.32%/1.02/-9.86%/1.05（绑定率 85%），12% 档 12.42%/0.94/-14.13%/0.88（绑定率 44%）。"
 }

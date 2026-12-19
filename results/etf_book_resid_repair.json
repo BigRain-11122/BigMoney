@@ -1,12 +1,12 @@
 {
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-18",
  "inputs_digest": {
   "scripts/etf_book_resid_repair.py": "0265012bca9d6538",
   "scripts/etf_composite_pf.py": "ab0f8cae36075899",
   "scripts/etf_equity_alpha.py": "b1ab57459709b996",
   "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
  },
- "universe": 1550,
+ "universe": 1563,
  "n_hold": 35,
  "rebal": 20,
  "cost_bp_side": 8,
@@ -18,10 +18,10 @@
  "rows": [
   {
    "arm": "base",
-   "cagr": 0.131,
-   "sharpe": 0.916,
+   "cagr": 0.1302,
+   "sharpe": 0.912,
    "maxdd": -0.2593,
-   "window_dd": -0.25927301625553434,
+   "window_dd": -0.25927301625553467,
    "pickable_share": 1.0,
    "skip_rate": 0.0,
    "rebalances": 85,
@@ -29,22 +29,22 @@
   },
   {
    "arm": "own_trend",
-   "cagr": 0.116,
-   "sharpe": 0.747,
+   "cagr": 0.1135,
+   "sharpe": 0.734,
    "maxdd": -0.3148,
-   "window_dd": -0.28580956641426114,
-   "pickable_share": 0.2139,
+   "window_dd": -0.28580956641426036,
+   "pickable_share": 0.2119,
    "skip_rate": 0.2,
    "rebalances": 68,
    "skips": 17
   },
   {
    "arm": "beta_veto",
-   "cagr": 0.0615,
-   "sharpe": 0.636,
+   "cagr": 0.0609,
+   "sharpe": 0.631,
    "maxdd": -0.2149,
-   "window_dd": -0.2149244435910289,
-   "pickable_share": 0.2093,
+   "window_dd": -0.21492444359102914,
+   "pickable_share": 0.2084,
    "skip_rate": 0.2353,
    "rebalances": 65,
    "skips": 20
@@ -58,22 +58,22 @@
  "verdict_block": {
   "verdict": "REPAIR_PARTIAL",
   "baseline": {
-   "window_dd": -0.25927301625553434,
-   "cagr": 0.131,
+   "window_dd": -0.25927301625553467,
+   "cagr": 0.1302,
    "maxdd": -0.2593,
-   "sharpe": 0.916,
+   "sharpe": 0.912,
    "skip_rate": 0.0
   },
   "best_arm": {
    "arm": "beta_veto",
-   "window_dd": -0.2149244435910289,
-   "cagr": 0.0615,
+   "window_dd": -0.21492444359102914,
+   "cagr": 0.0609,
    "maxdd": -0.2149,
-   "sharpe": 0.636,
+   "sharpe": 0.631,
    "skip_rate": 0.2353
   },
   "window_dd_gain_pp": 4.4349,
-  "cagr_change_pp": -6.95,
+  "cagr_change_pp": -6.93,
   "window": [
    "2021-09-14",
    "2022-11-01"

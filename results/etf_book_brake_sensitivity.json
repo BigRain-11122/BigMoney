@@ -1,9 +1,9 @@
 {
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-18",
  "inputs_digest": {
-  "results/etf_book_admission_gap.json": "6cd1f69e475d4c32",
-  "results/etf_book_width_vol_tradeoff.json": "4126798c34e1da01",
-  "results/etf_capacity_frontier_wide.json": "5d890ca2bdc59e35",
+  "results/etf_book_admission_gap.json": "cad392dcc370c596",
+  "results/etf_book_width_vol_tradeoff.json": "83fba5b9112642bb",
+  "results/etf_capacity_frontier_wide.json": "6dafbcfe9c1aee3a",
   "scripts/etf_book_brake_sensitivity.py": "813247839c7edd38"
  },
  "spec": {
@@ -18,12 +18,12 @@
   {
    "label": "raw",
    "brake": null,
-   "cagr": 0.1284,
-   "sharpe": 0.9,
+   "cagr": 0.1276,
+   "sharpe": 0.896,
    "maxdd": -0.2608,
    "worst_month": -0.0703,
-   "vol": 0.1526,
-   "bars": 1682,
+   "vol": 0.1524,
+   "bars": 1687,
    "fires_n": 0,
    "halted_days": 0,
    "fires": []
@@ -34,12 +34,12 @@
     "kind": "month",
     "line": -0.08
    },
-   "cagr": 0.1284,
-   "sharpe": 0.9,
+   "cagr": 0.1276,
+   "sharpe": 0.896,
    "maxdd": -0.2608,
    "worst_month": -0.0703,
-   "vol": 0.1526,
-   "bars": 1682,
+   "vol": 0.1524,
+   "bars": 1687,
    "fires_n": 0,
    "halted_days": 0,
    "fires": []
@@ -50,12 +50,12 @@
     "kind": "month",
     "line": -0.07
    },
-   "cagr": 0.1187,
-   "sharpe": 0.844,
+   "cagr": 0.1179,
+   "sharpe": 0.84,
    "maxdd": -0.2608,
    "worst_month": -0.0703,
-   "vol": 0.1519,
-   "bars": 1682,
+   "vol": 0.1517,
+   "bars": 1687,
    "fires_n": 1,
    "halted_days": 20,
    "fires": [
@@ -73,12 +73,12 @@
     "kind": "month",
     "line": -0.06
    },
-   "cagr": 0.1129,
-   "sharpe": 0.81,
+   "cagr": 0.1121,
+   "sharpe": 0.806,
    "maxdd": -0.2871,
    "worst_month": -0.0703,
-   "vol": 0.1515,
-   "bars": 1682,
+   "vol": 0.1513,
+   "bars": 1687,
    "fires_n": 2,
    "halted_days": 40,
    "fires": [
@@ -102,12 +102,12 @@
     "kind": "month",
     "line": -0.05
    },
-   "cagr": 0.1129,
-   "sharpe": 0.81,
+   "cagr": 0.1121,
+   "sharpe": 0.806,
    "maxdd": -0.2871,
    "worst_month": -0.0703,
-   "vol": 0.1515,
-   "bars": 1682,
+   "vol": 0.1513,
+   "bars": 1687,
    "fires_n": 2,
    "halted_days": 40,
    "fires": [
@@ -132,12 +132,12 @@
     "line": -0.2,
     "scale": 0.5
    },
-   "cagr": 0.1026,
-   "sharpe": 0.78,
+   "cagr": 0.1019,
+   "sharpe": 0.776,
    "maxdd": -0.2561,
    "worst_month": -0.0745,
-   "vol": 0.1435,
-   "bars": 1682,
+   "vol": 0.1433,
+   "bars": 1687,
    "fires_n": 25,
    "halted_days": 0,
    "fires": [
@@ -240,33 +240,33 @@
    "fires_n": 25,
    "maxdd": -0.2561,
    "dd_saved_pp": 0.47,
-   "cagr_cost_pp": 2.58,
+   "cagr_cost_pp": 2.57,
    "note": "a de-risking brake (half size below -20%) is the control the rule book does not have; it is measured here only to price it"
   }
  },
  "reproduction_gate": {
-  "raw_cagr_this_run": 0.1284,
+  "raw_cagr_this_run": 0.1276,
   "raw_cagr_published": 0.129,
-  "cagr_abs_drift_pp": 0.06,
+  "cagr_abs_drift_pp": 0.14,
   "raw_maxdd_this_run": -0.2608,
   "raw_maxdd_published": -0.2608,
   "maxdd_abs_drift_pp": 0.0,
   "reproduces_wide_face": true
  },
- "universe": 1550,
+ "universe": 1563,
  "flips_repaired": 169,
  "inputs": {
   "width": {
    "path": "results/etf_book_width_vol_tradeoff.json",
-   "sha256": "4126798c34e1da01"
+   "sha256": "83fba5b9112642bb"
   },
   "capacity": {
    "path": "results/etf_capacity_frontier_wide.json",
-   "sha256": "5d890ca2bdc59e35"
+   "sha256": "6dafbcfe9c1aee3a"
   },
   "admission": {
    "path": "results/etf_book_admission_gap.json",
-   "sha256": "6cd1f69e475d4c32"
+   "sha256": "cad392dcc370c596"
   }
  },
  "limits": [

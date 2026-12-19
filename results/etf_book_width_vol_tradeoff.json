@@ -1,5 +1,5 @@
 {
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-18",
  "inputs_digest": {
   "scripts/etf_book_width_vol_tradeoff.py": "7d2da87c417d7afd",
   "scripts/etf_composite_pf.py": "ab0f8cae36075899",
@@ -13,33 +13,33 @@
    "names": 20,
    "rebalance": 20,
    "vol_target": null,
-   "cagr": 0.1257,
-   "sharpe": 0.901,
+   "cagr": 0.1251,
+   "sharpe": 0.898,
    "maxdd": -0.2237,
    "turnover": 1.13,
-   "bars": 1682
+   "bars": 1687
   },
   {
    "label": "N35_R20_raw",
    "names": 35,
    "rebalance": 20,
    "vol_target": null,
-   "cagr": 0.1284,
-   "sharpe": 0.9,
+   "cagr": 0.1276,
+   "sharpe": 0.896,
    "maxdd": -0.2608,
    "turnover": 0.93,
-   "bars": 1682
+   "bars": 1687
   },
   {
    "label": "N35_R20_vt08",
    "names": 35,
    "rebalance": 20,
    "vol_target": 0.08,
-   "cagr": 0.0587,
-   "sharpe": 0.663,
+   "cagr": 0.0582,
+   "sharpe": 0.658,
    "maxdd": -0.2058,
    "turnover": 0.69,
-   "bars": 1682,
+   "bars": 1687,
    "scale": {
     "decisions": 85,
     "mean": 0.6672,
@@ -54,11 +54,11 @@
    "names": 20,
    "rebalance": 20,
    "vol_target": 0.08,
-   "cagr": 0.0699,
-   "sharpe": 0.764,
+   "cagr": 0.0695,
+   "sharpe": 0.761,
    "maxdd": -0.1935,
    "turnover": 0.83,
-   "bars": 1682,
+   "bars": 1687,
    "scale": {
     "decisions": 85,
     "mean": 0.7,
@@ -79,8 +79,8 @@
  "narrow_raw_dd_line": -0.2237,
  "reproduction_gate": {
   "N20_R20": {
-   "this_engine_cagr": 0.1257,
-   "wide_face_cagr": 0.1257,
+   "this_engine_cagr": 0.1251,
+   "wide_face_cagr": 0.1251,
    "cagr_rel_drift": 0.0,
    "this_engine_maxdd": -0.2237,
    "wide_face_maxdd": -0.2237,
@@ -88,8 +88,8 @@
    "curve_max_abs_rel": 0.0
   },
   "N35_R20": {
-   "this_engine_cagr": 0.1284,
-   "wide_face_cagr": 0.1284,
+   "this_engine_cagr": 0.1276,
+   "wide_face_cagr": 0.1276,
    "cagr_rel_drift": 0.0,
    "this_engine_maxdd": -0.2608,
    "wide_face_maxdd": -0.2608,
@@ -97,10 +97,10 @@
    "curve_max_abs_rel": 0.0
   },
   "rulers_agree_bitwise": true,
-  "compared_on": "2026-12-11",
+  "compared_on": "2026-12-18",
   "note": "width face entry = etf_walkforward_capacity.run_book; this face = etf_robust_pf.open_to_open_equity, both run on this panel (r2856: compared live, not against the frozen 12-04 constants). With vol_target=None the two must be bit-identical; the residual is the measurement of that claim, and the two books may only be read side by side when it is zero."
  },
- "universe": 1550,
+ "universe": 1563,
  "flips_repaired": 169,
  "limits": [
   "no capacity column here: the width face's capacity needs per-trade deltas that this engine does not record, so the floor share under vol_target is NOT measured",
@@ -110,7 +110,7 @@
  "return_kept": false,
  "width_dd_cost_pp": -3.71,
  "remaining_dd_pp": 1.79,
- "cagr_given_up_pp": 6.97,
+ "cagr_given_up_pp": 6.94,
  "turnover_raw": 0.93,
  "turnover_vt": 0.69,
  "verdict": "VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN"

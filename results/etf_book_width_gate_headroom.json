@@ -1,7 +1,18 @@
 {
  "artifact": "etf_book_width_gate_headroom",
  "question": "how much of the 35-name width's calendar refusal can a cash leg buy, and what does that cash cost in CAGR?",
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-18",
+ "inputs_digest": {
+  "data/repo_daily/GC001.csv": "b2617b06237bb51a",
+  "results/etf_capacity_frontier_wide.json": "6dafbcfe9c1aee3a",
+  "results/etf_nobond_vt.json": "1bdccea0df71194b",
+  "scripts/candidate_year_gate.py": "0ace7a51e6cd723e",
+  "scripts/etf_book_width_gate_headroom.py": "f960d9e10d910693",
+  "scripts/etf_book_width_year_gate.py": "d1db9f535552347d",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+  "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+  "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
+ },
  "cell": "N35_R20",
  "capacity_source": "results/etf_capacity_frontier_wide.json::cells[N35_R20]",
  "gate": "scripts/candidate_year_gate.py year_checks/verdict (frozen; imported)",
@@ -13,25 +24,25 @@
  "cash_leg": {
   "source": "data/repo_daily/GC001.csv",
   "day_convention": "close/100/365 per trading day",
-  "mean_daily_pct": 0.005387
+  "mean_daily_pct": 0.005378
  },
  "repro": {
   "drift": {
    "cell": {
     "cell": "N35_R20",
-    "cagr": 0.1289,
-    "sharpe": 0.903,
-    "published_cagr": 0.129,
-    "published_sharpe": 0.903,
-    "rel_drift": 0.000775
+    "cagr": 0.1276,
+    "sharpe": 0.896,
+    "published_cagr": 0.1276,
+    "published_sharpe": 0.896,
+    "rel_drift": 0.0
    },
    "parent": {
     "cell": "N20_R20",
-    "cagr": 0.1266,
-    "sharpe": 0.906,
-    "published_cagr": 0.1268,
-    "published_sharpe": 0.907,
-    "rel_drift": 0.001577
+    "cagr": 0.1251,
+    "sharpe": 0.898,
+    "published_cagr": 0.1251,
+    "published_sharpe": 0.898,
+    "rel_drift": 0.0
    }
   },
   "tol": 0.005,
@@ -39,12 +50,12 @@
  },
  "baseline": {
   "w": 1.0,
-  "cagr": 0.1289,
-  "sharpe": 0.903,
+  "cagr": 0.1276,
+  "sharpe": 0.896,
   "maxdd": -0.2608,
   "worst_year_pp": -15.4594,
-  "top2_share": 0.7952,
-  "capacity_cny": 20808745.0,
+  "top2_share": 0.7993,
+  "capacity_cny": 20812233.0,
   "checks": {
    "Y1_positive_years_share": true,
    "Y2_median_positive": true,
@@ -54,22 +65,22 @@
   },
   "headroom": {
    "top2_pp": 77.5929,
-   "rest_pp": 19.9853,
-   "sum_pp": 97.5782,
+   "rest_pp": 19.481,
+   "sum_pp": 97.0739,
    "need_rest_pp": 33.2541,
-   "need_rest_delta_pp": 13.2688,
+   "need_rest_delta_pp": 13.7731,
    "need_top2_drop_pp": null
   }
  },
  "scan": [
   {
    "w": 1.0,
-   "cagr": 0.1289,
-   "sharpe": 0.903,
+   "cagr": 0.1276,
+   "sharpe": 0.896,
    "maxdd": -0.2608,
-   "capacity_cny": 20808745.0,
+   "capacity_cny": 20812233.0,
    "worst_year_pp": -15.4594,
-   "top2_share": 0.7952,
+   "top2_share": 0.7993,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -82,10 +93,10 @@
    "verdict": "REFUSE",
    "headroom": {
     "top2_pp": 77.5929,
-    "rest_pp": 19.9853,
-    "sum_pp": 97.5782,
+    "rest_pp": 19.481,
+    "sum_pp": 97.0739,
     "need_rest_pp": 33.2541,
-    "need_rest_delta_pp": 13.2688,
+    "need_rest_delta_pp": 13.7731,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -127,7 +138,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 7.2085,
+     "net_pct": 6.7042,
      "cohorts": 4,
      "partial": true
     }
@@ -135,12 +146,12 @@
   },
   {
    "w": 0.975,
-   "cagr": 0.1261,
-   "sharpe": 0.905,
+   "cagr": 0.1249,
+   "sharpe": 0.899,
    "maxdd": -0.2547,
-   "capacity_cny": 21342302.56,
+   "capacity_cny": 21345880.0,
    "worst_year_pp": -15.0579,
-   "top2_share": 0.7933,
+   "top2_share": 0.7974,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -153,10 +164,10 @@
    "verdict": "REFUSE",
    "headroom": {
     "top2_pp": 75.517,
-    "rest_pp": 19.6789,
-    "sum_pp": 95.1959,
+    "rest_pp": 19.1885,
+    "sum_pp": 94.7055,
     "need_rest_pp": 32.3644,
-    "need_rest_delta_pp": 12.6855,
+    "need_rest_delta_pp": 13.1759,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -198,7 +209,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 7.067,
+     "net_pct": 6.5766,
      "cohorts": 4,
      "partial": true
     }
@@ -206,12 +217,12 @@
   },
   {
    "w": 0.95,
-   "cagr": 0.1234,
-   "sharpe": 0.908,
+   "cagr": 0.1222,
+   "sharpe": 0.901,
    "maxdd": -0.2486,
-   "capacity_cny": 21903942.11,
+   "capacity_cny": 21907613.68,
    "worst_year_pp": -14.6554,
-   "top2_share": 0.7913,
+   "top2_share": 0.7954,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -224,10 +235,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 73.4513,
-    "rest_pp": 19.3707,
-    "sum_pp": 92.822,
+    "rest_pp": 18.8942,
+    "sum_pp": 92.3455,
     "need_rest_pp": 31.4791,
-    "need_rest_delta_pp": 12.1084,
+    "need_rest_delta_pp": 12.5849,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -269,7 +280,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.9244,
+     "net_pct": 6.4479,
      "cohorts": 4,
      "partial": true
     }
@@ -277,12 +288,12 @@
   },
   {
    "w": 0.925,
-   "cagr": 0.1206,
-   "sharpe": 0.91,
+   "cagr": 0.1195,
+   "sharpe": 0.903,
    "maxdd": -0.2425,
-   "capacity_cny": 22495940.54,
+   "capacity_cny": 22499711.35,
    "worst_year_pp": -14.2519,
-   "top2_share": 0.7893,
+   "top2_share": 0.7933,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -295,10 +306,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 71.3962,
-    "rest_pp": 19.0609,
-    "sum_pp": 90.4571,
+    "rest_pp": 18.5981,
+    "sum_pp": 89.9943,
     "need_rest_pp": 30.5984,
-    "need_rest_delta_pp": 11.5375,
+    "need_rest_delta_pp": 12.0003,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -340,7 +351,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.7809,
+     "net_pct": 6.3181,
      "cohorts": 4,
      "partial": true
     }
@@ -348,12 +359,12 @@
   },
   {
    "w": 0.9,
-   "cagr": 0.1179,
-   "sharpe": 0.913,
+   "cagr": 0.1167,
+   "sharpe": 0.906,
    "maxdd": -0.2363,
-   "capacity_cny": 23120827.78,
+   "capacity_cny": 23124703.33,
    "worst_year_pp": -13.8474,
-   "top2_share": 0.7872,
+   "top2_share": 0.7912,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -366,10 +377,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 69.3514,
-    "rest_pp": 18.7493,
-    "sum_pp": 88.1007,
+    "rest_pp": 18.3004,
+    "sum_pp": 87.6518,
     "need_rest_pp": 29.722,
-    "need_rest_delta_pp": 10.9727,
+    "need_rest_delta_pp": 11.4216,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -411,7 +422,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.6363,
+     "net_pct": 6.1874,
      "cohorts": 4,
      "partial": true
     }
@@ -419,12 +430,12 @@
   },
   {
    "w": 0.875,
-   "cagr": 0.1151,
-   "sharpe": 0.916,
+   "cagr": 0.114,
+   "sharpe": 0.909,
    "maxdd": -0.2301,
-   "capacity_cny": 23781422.86,
+   "capacity_cny": 23785409.14,
    "worst_year_pp": -13.4421,
-   "top2_share": 0.785,
+   "top2_share": 0.789,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -437,10 +448,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 67.317,
-    "rest_pp": 18.436,
-    "sum_pp": 85.753,
+    "rest_pp": 18.0008,
+    "sum_pp": 85.3178,
     "need_rest_pp": 28.8501,
-    "need_rest_delta_pp": 10.4141,
+    "need_rest_delta_pp": 10.8493,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -482,7 +493,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.4908,
+     "net_pct": 6.0556,
      "cohorts": 4,
      "partial": true
     }
@@ -490,12 +501,12 @@
   },
   {
    "w": 0.85,
-   "cagr": 0.1123,
-   "sharpe": 0.919,
+   "cagr": 0.1112,
+   "sharpe": 0.912,
    "maxdd": -0.2238,
-   "capacity_cny": 24480876.47,
+   "capacity_cny": 24484980.0,
    "worst_year_pp": -13.0357,
-   "top2_share": 0.7828,
+   "top2_share": 0.7867,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -508,10 +519,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 65.293,
-    "rest_pp": 18.121,
-    "sum_pp": 83.414,
+    "rest_pp": 17.6995,
+    "sum_pp": 82.9925,
     "need_rest_pp": 27.9827,
-    "need_rest_delta_pp": 9.8617,
+    "need_rest_delta_pp": 10.2832,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -553,7 +564,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.3443,
+     "net_pct": 5.9228,
      "cohorts": 4,
      "partial": true
     }
@@ -561,12 +572,12 @@
   },
   {
    "w": 0.825,
-   "cagr": 0.1095,
-   "sharpe": 0.922,
+   "cagr": 0.1085,
+   "sharpe": 0.915,
    "maxdd": -0.2175,
-   "capacity_cny": 25222721.21,
+   "capacity_cny": 25226949.09,
    "worst_year_pp": -12.6284,
-   "top2_share": 0.7804,
+   "top2_share": 0.7844,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -579,10 +590,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 63.2794,
-    "rest_pp": 17.8044,
-    "sum_pp": 81.0838,
+    "rest_pp": 17.3965,
+    "sum_pp": 80.6759,
     "need_rest_pp": 27.1197,
-    "need_rest_delta_pp": 9.3153,
+    "need_rest_delta_pp": 9.7232,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -624,7 +635,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.1969,
+     "net_pct": 5.789,
      "cohorts": 4,
      "partial": true
     }
@@ -632,12 +643,12 @@
   },
   {
    "w": 0.8,
-   "cagr": 0.1067,
-   "sharpe": 0.925,
+   "cagr": 0.1057,
+   "sharpe": 0.919,
    "maxdd": -0.2111,
-   "capacity_cny": 26010931.25,
+   "capacity_cny": 26015291.25,
    "worst_year_pp": -12.2202,
-   "top2_share": 0.778,
+   "top2_share": 0.7819,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -650,10 +661,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 61.2761,
-    "rest_pp": 17.486,
-    "sum_pp": 78.7621,
+    "rest_pp": 17.0918,
+    "sum_pp": 78.3679,
     "need_rest_pp": 26.2612,
-    "need_rest_delta_pp": 8.7752,
+    "need_rest_delta_pp": 9.1694,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -695,7 +706,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 6.0484,
+     "net_pct": 5.6542,
      "cohorts": 4,
      "partial": true
     }
@@ -703,12 +714,12 @@
   },
   {
    "w": 0.775,
-   "cagr": 0.1039,
-   "sharpe": 0.929,
+   "cagr": 0.1029,
+   "sharpe": 0.922,
    "maxdd": -0.2047,
-   "capacity_cny": 26849993.55,
+   "capacity_cny": 26854494.19,
    "worst_year_pp": -11.811,
-   "top2_share": 0.7755,
+   "top2_share": 0.7793,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -721,10 +732,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 59.2832,
-    "rest_pp": 17.166,
-    "sum_pp": 76.4492,
+    "rest_pp": 16.7854,
+    "sum_pp": 76.0686,
     "need_rest_pp": 25.4071,
-    "need_rest_delta_pp": 8.2411,
+    "need_rest_delta_pp": 8.6217,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -766,7 +777,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.899,
+     "net_pct": 5.5184,
      "cohorts": 4,
      "partial": true
     }
@@ -774,12 +785,12 @@
   },
   {
    "w": 0.75,
-   "cagr": 0.1011,
-   "sharpe": 0.933,
+   "cagr": 0.1002,
+   "sharpe": 0.926,
    "maxdd": -0.1983,
-   "capacity_cny": 27744993.33,
+   "capacity_cny": 27749644.0,
    "worst_year_pp": -11.4009,
-   "top2_share": 0.7728,
+   "top2_share": 0.7767,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -792,10 +803,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 57.3007,
-    "rest_pp": 16.8443,
-    "sum_pp": 74.145,
+    "rest_pp": 16.4773,
+    "sum_pp": 73.778,
     "need_rest_pp": 24.5574,
-    "need_rest_delta_pp": 7.7131,
+    "need_rest_delta_pp": 8.0801,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -837,7 +848,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.7486,
+     "net_pct": 5.3816,
      "cohorts": 4,
      "partial": true
     }
@@ -845,12 +856,12 @@
   },
   {
    "w": 0.725,
-   "cagr": 0.0983,
-   "sharpe": 0.937,
+   "cagr": 0.0974,
+   "sharpe": 0.93,
    "maxdd": -0.1918,
-   "capacity_cny": 28701717.24,
+   "capacity_cny": 28706528.28,
    "worst_year_pp": -10.9898,
-   "top2_share": 0.7701,
+   "top2_share": 0.7739,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -863,10 +874,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 55.3286,
-    "rest_pp": 16.5213,
-    "sum_pp": 71.8499,
+    "rest_pp": 16.1679,
+    "sum_pp": 71.4965,
     "need_rest_pp": 23.7123,
-    "need_rest_delta_pp": 7.191,
+    "need_rest_delta_pp": 7.5444,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -908,7 +919,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.5973,
+     "net_pct": 5.2439,
      "cohorts": 4,
      "partial": true
     }
@@ -916,12 +927,12 @@
   },
   {
    "w": 0.7,
-   "cagr": 0.0954,
-   "sharpe": 0.941,
+   "cagr": 0.0946,
+   "sharpe": 0.934,
    "maxdd": -0.1853,
-   "capacity_cny": 29726778.57,
+   "capacity_cny": 29731761.43,
    "worst_year_pp": -10.5779,
-   "top2_share": 0.7672,
+   "top2_share": 0.7709,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -934,10 +945,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 53.3668,
-    "rest_pp": 16.1963,
-    "sum_pp": 69.5631,
+    "rest_pp": 15.8564,
+    "sum_pp": 69.2232,
     "need_rest_pp": 22.8715,
-    "need_rest_delta_pp": 6.6752,
+    "need_rest_delta_pp": 7.0151,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -979,7 +990,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.445,
+     "net_pct": 5.1051,
      "cohorts": 4,
      "partial": true
     }
@@ -987,12 +998,12 @@
   },
   {
    "w": 0.675,
-   "cagr": 0.0926,
-   "sharpe": 0.946,
+   "cagr": 0.0917,
+   "sharpe": 0.939,
    "maxdd": -0.1787,
-   "capacity_cny": 30827770.37,
+   "capacity_cny": 30832937.78,
    "worst_year_pp": -10.165,
-   "top2_share": 0.7641,
+   "top2_share": 0.7679,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1005,10 +1016,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 51.4153,
-    "rest_pp": 15.8698,
-    "sum_pp": 67.2851,
+    "rest_pp": 15.5433,
+    "sum_pp": 66.9586,
     "need_rest_pp": 22.0351,
-    "need_rest_delta_pp": 6.1653,
+    "need_rest_delta_pp": 6.4918,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1050,7 +1061,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.2918,
+     "net_pct": 4.9653,
      "cohorts": 4,
      "partial": true
     }
@@ -1058,12 +1069,12 @@
   },
   {
    "w": 0.65,
-   "cagr": 0.0897,
-   "sharpe": 0.951,
+   "cagr": 0.0889,
+   "sharpe": 0.944,
    "maxdd": -0.1721,
-   "capacity_cny": 32013453.85,
+   "capacity_cny": 32018820.0,
    "worst_year_pp": -9.7512,
-   "top2_share": 0.761,
+   "top2_share": 0.7646,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1076,10 +1087,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 49.474,
-    "rest_pp": 15.5418,
-    "sum_pp": 65.0158,
+    "rest_pp": 15.2287,
+    "sum_pp": 64.7027,
     "need_rest_pp": 21.2031,
-    "need_rest_delta_pp": 5.6613,
+    "need_rest_delta_pp": 5.9744,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1121,7 +1132,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 5.1377,
+     "net_pct": 4.8246,
      "cohorts": 4,
      "partial": true
     }
@@ -1129,12 +1140,12 @@
   },
   {
    "w": 0.625,
-   "cagr": 0.0869,
-   "sharpe": 0.956,
+   "cagr": 0.0861,
+   "sharpe": 0.95,
    "maxdd": -0.1655,
-   "capacity_cny": 33293992.0,
+   "capacity_cny": 33299572.8,
    "worst_year_pp": -9.3365,
-   "top2_share": 0.7576,
+   "top2_share": 0.7612,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1147,10 +1158,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 47.5431,
-    "rest_pp": 15.2122,
-    "sum_pp": 62.7553,
+    "rest_pp": 14.9125,
+    "sum_pp": 62.4556,
     "need_rest_pp": 20.3756,
-    "need_rest_delta_pp": 5.1634,
+    "need_rest_delta_pp": 5.4631,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1192,7 +1203,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.9826,
+     "net_pct": 4.6829,
      "cohorts": 4,
      "partial": true
     }
@@ -1200,12 +1211,12 @@
   },
   {
    "w": 0.6,
-   "cagr": 0.084,
-   "sharpe": 0.962,
+   "cagr": 0.0833,
+   "sharpe": 0.956,
    "maxdd": -0.1588,
-   "capacity_cny": 34681241.67,
+   "capacity_cny": 34687055.0,
    "worst_year_pp": -8.9209,
-   "top2_share": 0.754,
+   "top2_share": 0.7576,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1218,10 +1229,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 45.6225,
-    "rest_pp": 14.8809,
-    "sum_pp": 60.5034,
+    "rest_pp": 14.5946,
+    "sum_pp": 60.2171,
     "need_rest_pp": 19.5525,
-    "need_rest_delta_pp": 4.6716,
+    "need_rest_delta_pp": 4.9579,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1263,7 +1274,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.8265,
+     "net_pct": 4.5402,
      "cohorts": 4,
      "partial": true
     }
@@ -1271,12 +1282,12 @@
   },
   {
    "w": 0.575,
-   "cagr": 0.0811,
-   "sharpe": 0.969,
+   "cagr": 0.0804,
+   "sharpe": 0.962,
    "maxdd": -0.152,
-   "capacity_cny": 36189121.74,
+   "capacity_cny": 36195187.83,
    "worst_year_pp": -8.5043,
-   "top2_share": 0.7503,
+   "top2_share": 0.7538,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1289,10 +1300,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 43.7121,
-    "rest_pp": 14.5482,
-    "sum_pp": 58.2603,
+    "rest_pp": 14.2752,
+    "sum_pp": 57.9873,
     "need_rest_pp": 18.7338,
-    "need_rest_delta_pp": 4.1856,
+    "need_rest_delta_pp": 4.4586,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1334,7 +1345,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.6696,
+     "net_pct": 4.3966,
      "cohorts": 4,
      "partial": true
     }
@@ -1342,12 +1353,12 @@
   },
   {
    "w": 0.55,
-   "cagr": 0.0782,
-   "sharpe": 0.976,
+   "cagr": 0.0776,
+   "sharpe": 0.969,
    "maxdd": -0.1452,
-   "capacity_cny": 37834081.82,
+   "capacity_cny": 37840423.64,
    "worst_year_pp": -8.0869,
-   "top2_share": 0.7463,
+   "top2_share": 0.7498,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1360,10 +1371,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 41.812,
-    "rest_pp": 14.2139,
-    "sum_pp": 56.0259,
+    "rest_pp": 13.9542,
+    "sum_pp": 55.7662,
     "need_rest_pp": 17.9194,
-    "need_rest_delta_pp": 3.7055,
+    "need_rest_delta_pp": 3.9652,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1405,7 +1416,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.5117,
+     "net_pct": 4.252,
      "cohorts": 4,
      "partial": true
     }
@@ -1413,12 +1424,12 @@
   },
   {
    "w": 0.525,
-   "cagr": 0.0754,
-   "sharpe": 0.983,
+   "cagr": 0.0747,
+   "sharpe": 0.977,
    "maxdd": -0.1384,
-   "capacity_cny": 39635704.76,
+   "capacity_cny": 39642348.57,
    "worst_year_pp": -7.6686,
-   "top2_share": 0.742,
+   "top2_share": 0.7455,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1431,10 +1442,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 39.9222,
-    "rest_pp": 13.878,
-    "sum_pp": 53.8002,
+    "rest_pp": 13.6316,
+    "sum_pp": 53.5538,
     "need_rest_pp": 17.1095,
-    "need_rest_delta_pp": 3.2315,
+    "need_rest_delta_pp": 3.4779,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1476,7 +1487,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.3529,
+     "net_pct": 4.1065,
      "cohorts": 4,
      "partial": true
     }
@@ -1484,12 +1495,12 @@
   },
   {
    "w": 0.5,
-   "cagr": 0.0725,
-   "sharpe": 0.992,
+   "cagr": 0.0718,
+   "sharpe": 0.985,
    "maxdd": -0.1315,
-   "capacity_cny": 41617490.0,
+   "capacity_cny": 41624466.0,
    "worst_year_pp": -7.2494,
-   "top2_share": 0.7375,
+   "top2_share": 0.7408,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1502,10 +1513,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 38.0425,
-    "rest_pp": 13.5408,
-    "sum_pp": 51.5833,
+    "rest_pp": 13.3075,
+    "sum_pp": 51.35,
     "need_rest_pp": 16.3039,
-    "need_rest_delta_pp": 2.7631,
+    "need_rest_delta_pp": 2.9964,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1547,7 +1558,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.1933,
+     "net_pct": 3.96,
      "cohorts": 4,
      "partial": true
     }
@@ -1555,12 +1566,12 @@
   },
   {
    "w": 0.475,
-   "cagr": 0.0696,
-   "sharpe": 1.001,
+   "cagr": 0.069,
+   "sharpe": 0.995,
    "maxdd": -0.1246,
-   "capacity_cny": 43807884.21,
+   "capacity_cny": 43815227.37,
    "worst_year_pp": -6.8293,
-   "top2_share": 0.7326,
+   "top2_share": 0.7359,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1573,10 +1584,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 36.1731,
-    "rest_pp": 13.2019,
-    "sum_pp": 49.375,
+    "rest_pp": 12.9818,
+    "sum_pp": 49.1549,
     "need_rest_pp": 15.5028,
-    "need_rest_delta_pp": 2.3009,
+    "need_rest_delta_pp": 2.521,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1618,7 +1629,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 4.0327,
+     "net_pct": 3.8126,
      "cohorts": 4,
      "partial": true
     }
@@ -1626,12 +1637,12 @@
   },
   {
    "w": 0.45,
-   "cagr": 0.0666,
-   "sharpe": 1.012,
+   "cagr": 0.0661,
+   "sharpe": 1.005,
    "maxdd": -0.1176,
-   "capacity_cny": 46241655.56,
+   "capacity_cny": 46249406.67,
    "worst_year_pp": -6.4084,
-   "top2_share": 0.7274,
+   "top2_share": 0.7306,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1644,10 +1655,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 34.3139,
-    "rest_pp": 12.8615,
-    "sum_pp": 47.1754,
+    "rest_pp": 12.6545,
+    "sum_pp": 46.9684,
     "need_rest_pp": 14.706,
-    "need_rest_delta_pp": 1.8445,
+    "need_rest_delta_pp": 2.0515,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1689,7 +1700,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.8712,
+     "net_pct": 3.6642,
      "cohorts": 4,
      "partial": true
     }
@@ -1697,12 +1708,12 @@
   },
   {
    "w": 0.425,
-   "cagr": 0.0637,
-   "sharpe": 1.023,
+   "cagr": 0.0632,
+   "sharpe": 1.017,
    "maxdd": -0.1106,
-   "capacity_cny": 48961752.94,
+   "capacity_cny": 48969960.0,
    "worst_year_pp": -5.9865,
-   "top2_share": 0.7217,
+   "top2_share": 0.7248,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1715,10 +1726,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 32.4649,
-    "rest_pp": 12.5197,
-    "sum_pp": 44.9846,
+    "rest_pp": 12.3258,
+    "sum_pp": 44.7907,
     "need_rest_pp": 13.9135,
-    "need_rest_delta_pp": 1.3938,
+    "need_rest_delta_pp": 1.5877,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1760,7 +1771,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.7088,
+     "net_pct": 3.5149,
      "cohorts": 4,
      "partial": true
     }
@@ -1768,12 +1779,12 @@
   },
   {
    "w": 0.4,
-   "cagr": 0.0608,
-   "sharpe": 1.036,
+   "cagr": 0.0603,
+   "sharpe": 1.03,
    "maxdd": -0.1036,
-   "capacity_cny": 52021862.5,
+   "capacity_cny": 52030582.5,
    "worst_year_pp": -5.5638,
-   "top2_share": 0.7155,
+   "top2_share": 0.7186,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1786,10 +1797,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 30.6261,
-    "rest_pp": 12.1764,
-    "sum_pp": 42.8025,
+    "rest_pp": 11.9956,
+    "sum_pp": 42.6217,
     "need_rest_pp": 13.1255,
-    "need_rest_delta_pp": 0.9491,
+    "need_rest_delta_pp": 1.1299,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1831,7 +1842,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.5455,
+     "net_pct": 3.3647,
      "cohorts": 4,
      "partial": true
     }
@@ -1839,12 +1850,12 @@
   },
   {
    "w": 0.375,
-   "cagr": 0.0579,
-   "sharpe": 1.051,
+   "cagr": 0.0574,
+   "sharpe": 1.045,
    "maxdd": -0.0965,
-   "capacity_cny": 55489986.67,
+   "capacity_cny": 55499288.0,
    "worst_year_pp": -5.1403,
-   "top2_share": 0.7088,
+   "top2_share": 0.7117,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1857,10 +1868,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 28.7974,
-    "rest_pp": 11.8315,
-    "sum_pp": 40.6289,
+    "rest_pp": 11.6636,
+    "sum_pp": 40.461,
     "need_rest_pp": 12.3417,
-    "need_rest_delta_pp": 0.5102,
+    "need_rest_delta_pp": 0.6781,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1902,7 +1913,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.3814,
+     "net_pct": 3.2135,
      "cohorts": 4,
      "partial": true
     }
@@ -1910,12 +1921,12 @@
   },
   {
    "w": 0.35,
-   "cagr": 0.0549,
-   "sharpe": 1.068,
+   "cagr": 0.0545,
+   "sharpe": 1.062,
    "maxdd": -0.0893,
-   "capacity_cny": 59453557.14,
+   "capacity_cny": 59463522.86,
    "worst_year_pp": -4.7159,
-   "top2_share": 0.7014,
+   "top2_share": 0.7042,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1928,10 +1939,10 @@
    "verdict": "CONDITIONAL",
    "headroom": {
     "top2_pp": 26.9788,
-    "rest_pp": 11.4852,
-    "sum_pp": 38.464,
+    "rest_pp": 11.3303,
+    "sum_pp": 38.3091,
     "need_rest_pp": 11.5623,
-    "need_rest_delta_pp": 0.0771,
+    "need_rest_delta_pp": 0.232,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -1973,7 +1984,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.2163,
+     "net_pct": 3.0614,
      "cohorts": 4,
      "partial": true
     }
@@ -1981,12 +1992,12 @@
   },
   {
    "w": 0.325,
-   "cagr": 0.052,
-   "sharpe": 1.088,
+   "cagr": 0.0516,
+   "sharpe": 1.081,
    "maxdd": -0.0821,
-   "capacity_cny": 64026907.69,
+   "capacity_cny": 64037640.0,
    "worst_year_pp": -4.2906,
-   "top2_share": 0.6932,
+   "top2_share": 0.696,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -1999,10 +2010,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 25.1704,
-    "rest_pp": 11.1376,
-    "sum_pp": 36.308,
+    "rest_pp": 10.9957,
+    "sum_pp": 36.1661,
     "need_rest_pp": 10.7873,
-    "need_rest_delta_pp": -0.3503,
+    "need_rest_delta_pp": -0.2084,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2044,7 +2055,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 3.0504,
+     "net_pct": 2.9085,
      "cohorts": 4,
      "partial": true
     }
@@ -2052,12 +2063,12 @@
   },
   {
    "w": 0.3,
-   "cagr": 0.049,
-   "sharpe": 1.11,
+   "cagr": 0.0487,
+   "sharpe": 1.104,
    "maxdd": -0.0749,
-   "capacity_cny": 69362483.33,
+   "capacity_cny": 69374110.0,
    "worst_year_pp": -3.8645,
-   "top2_share": 0.6842,
+   "top2_share": 0.6868,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2070,10 +2081,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 23.3721,
-    "rest_pp": 10.7886,
-    "sum_pp": 34.1607,
+    "rest_pp": 10.6595,
+    "sum_pp": 34.0316,
     "need_rest_pp": 10.0166,
-    "need_rest_delta_pp": -0.772,
+    "need_rest_delta_pp": -0.6429,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2115,7 +2126,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.8837,
+     "net_pct": 2.7546,
      "cohorts": 4,
      "partial": true
     }
@@ -2123,12 +2134,12 @@
   },
   {
    "w": 0.275,
-   "cagr": 0.0461,
-   "sharpe": 1.137,
+   "cagr": 0.0457,
+   "sharpe": 1.131,
    "maxdd": -0.0676,
-   "capacity_cny": 75668163.64,
+   "capacity_cny": 75680847.27,
    "worst_year_pp": -3.4375,
-   "top2_share": 0.674,
+   "top2_share": 0.6765,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2141,10 +2152,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 21.5839,
-    "rest_pp": 10.438,
-    "sum_pp": 32.0219,
+    "rest_pp": 10.3218,
+    "sum_pp": 31.9057,
     "need_rest_pp": 9.2502,
-    "need_rest_delta_pp": -1.1878,
+    "need_rest_delta_pp": -1.0716,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2186,7 +2197,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.716,
+     "net_pct": 2.5998,
      "cohorts": 4,
      "partial": true
     }
@@ -2194,12 +2205,12 @@
   },
   {
    "w": 0.25,
-   "cagr": 0.0431,
-   "sharpe": 1.17,
+   "cagr": 0.0428,
+   "sharpe": 1.163,
    "maxdd": -0.0603,
-   "capacity_cny": 83234980.0,
+   "capacity_cny": 83248932.0,
    "worst_year_pp": -3.0097,
-   "top2_share": 0.6626,
+   "top2_share": 0.6649,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2212,10 +2223,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 19.8058,
-    "rest_pp": 10.0863,
-    "sum_pp": 29.8921,
+    "rest_pp": 9.9828,
+    "sum_pp": 29.7886,
     "need_rest_pp": 8.4882,
-    "need_rest_delta_pp": -1.5981,
+    "need_rest_delta_pp": -1.4946,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2257,7 +2268,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.5476,
+     "net_pct": 2.4441,
      "cohorts": 4,
      "partial": true
     }
@@ -2265,12 +2276,12 @@
   },
   {
    "w": 0.225,
-   "cagr": 0.0401,
-   "sharpe": 1.209,
+   "cagr": 0.0399,
+   "sharpe": 1.203,
    "maxdd": -0.0529,
-   "capacity_cny": 92483311.11,
+   "capacity_cny": 92498813.33,
    "worst_year_pp": -2.5811,
-   "top2_share": 0.6495,
+   "top2_share": 0.6517,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2283,10 +2294,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 18.0376,
-    "rest_pp": 9.7329,
-    "sum_pp": 27.7705,
+    "rest_pp": 9.6422,
+    "sum_pp": 27.6798,
     "need_rest_pp": 7.7304,
-    "need_rest_delta_pp": -2.0025,
+    "need_rest_delta_pp": -1.9118,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2328,7 +2339,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.3782,
+     "net_pct": 2.2875,
      "cohorts": 4,
      "partial": true
     }
@@ -2336,12 +2347,12 @@
   },
   {
    "w": 0.2,
-   "cagr": 0.0372,
-   "sharpe": 1.259,
+   "cagr": 0.0369,
+   "sharpe": 1.252,
    "maxdd": -0.0455,
-   "capacity_cny": 104043725.0,
+   "capacity_cny": 104061165.0,
    "worst_year_pp": -2.1516,
-   "top2_share": 0.6345,
+   "top2_share": 0.6364,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2354,10 +2365,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 16.2796,
-    "rest_pp": 9.3785,
-    "sum_pp": 25.6581,
+    "rest_pp": 9.3005,
+    "sum_pp": 25.5801,
     "need_rest_pp": 6.977,
-    "need_rest_delta_pp": -2.4015,
+    "need_rest_delta_pp": -2.3235,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2399,7 +2410,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.2081,
+     "net_pct": 2.1301,
      "cohorts": 4,
      "partial": true
     }
@@ -2407,12 +2418,12 @@
   },
   {
    "w": 0.175,
-   "cagr": 0.0342,
-   "sharpe": 1.322,
+   "cagr": 0.034,
+   "sharpe": 1.316,
    "maxdd": -0.038,
-   "capacity_cny": 118907114.29,
+   "capacity_cny": 118927045.71,
    "worst_year_pp": -1.7214,
-   "top2_share": 0.617,
+   "top2_share": 0.6187,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2425,10 +2436,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 14.5316,
-    "rest_pp": 9.0223,
-    "sum_pp": 23.5539,
+    "rest_pp": 8.957,
+    "sum_pp": 23.4886,
     "need_rest_pp": 6.2278,
-    "need_rest_delta_pp": -2.7945,
+    "need_rest_delta_pp": -2.7292,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2470,7 +2481,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 2.037,
+     "net_pct": 1.9717,
      "cohorts": 4,
      "partial": true
     }
@@ -2478,12 +2489,12 @@
   },
   {
    "w": 0.15,
-   "cagr": 0.0312,
-   "sharpe": 1.407,
+   "cagr": 0.031,
+   "sharpe": 1.4,
    "maxdd": -0.0305,
-   "capacity_cny": 138724966.67,
+   "capacity_cny": 138748220.0,
    "worst_year_pp": -1.2903,
-   "top2_share": 0.5962,
+   "top2_share": 0.5977,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2496,10 +2507,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 12.7936,
-    "rest_pp": 8.665,
-    "sum_pp": 21.4586,
+    "rest_pp": 8.6123,
+    "sum_pp": 21.4059,
     "need_rest_pp": 5.483,
-    "need_rest_delta_pp": -3.182,
+    "need_rest_delta_pp": -3.1293,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2541,7 +2552,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.8652,
+     "net_pct": 1.8125,
      "cohorts": 4,
      "partial": true
     }
@@ -2549,12 +2560,12 @@
   },
   {
    "w": 0.125,
-   "cagr": 0.0282,
-   "sharpe": 1.526,
+   "cagr": 0.028,
+   "sharpe": 1.519,
    "maxdd": -0.0229,
-   "capacity_cny": 166469960.0,
+   "capacity_cny": 166497864.0,
    "worst_year_pp": -0.8584,
-   "top2_share": 0.5712,
+   "top2_share": 0.5724,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2567,10 +2578,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 11.0656,
-    "rest_pp": 8.3063,
-    "sum_pp": 19.3719,
+    "rest_pp": 8.2662,
+    "sum_pp": 19.3318,
     "need_rest_pp": 4.7424,
-    "need_rest_delta_pp": -3.5639,
+    "need_rest_delta_pp": -3.5238,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2612,7 +2623,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.6925,
+     "net_pct": 1.6524,
      "cohorts": 4,
      "partial": true
     }
@@ -2620,12 +2631,12 @@
   },
   {
    "w": 0.1,
-   "cagr": 0.0252,
-   "sharpe": 1.703,
+   "cagr": 0.0251,
+   "sharpe": 1.697,
    "maxdd": -0.0153,
-   "capacity_cny": 208087450.0,
+   "capacity_cny": 208122330.0,
    "worst_year_pp": -0.4257,
-   "top2_share": 0.5405,
+   "top2_share": 0.5414,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2638,10 +2649,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 9.3475,
-    "rest_pp": 7.9463,
-    "sum_pp": 17.2938,
+    "rest_pp": 7.9188,
+    "sum_pp": 17.2663,
     "need_rest_pp": 4.0061,
-    "need_rest_delta_pp": -3.9402,
+    "need_rest_delta_pp": -3.9127,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2683,7 +2694,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.519,
+     "net_pct": 1.4915,
      "cohorts": 4,
      "partial": true
     }
@@ -2691,12 +2702,12 @@
   },
   {
    "w": 0.075,
-   "cagr": 0.0222,
-   "sharpe": 1.999,
+   "cagr": 0.0221,
+   "sharpe": 1.993,
    "maxdd": -0.0097,
-   "capacity_cny": 277449933.33,
+   "capacity_cny": 277496440.0,
    "worst_year_pp": 0.0078,
-   "top2_share": 0.5018,
+   "top2_share": 0.5023,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2709,10 +2720,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 7.6394,
-    "rest_pp": 7.585,
-    "sum_pp": 15.2244,
+    "rest_pp": 7.5699,
+    "sum_pp": 15.2093,
     "need_rest_pp": 3.274,
-    "need_rest_delta_pp": -4.311,
+    "need_rest_delta_pp": -4.2959,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2754,7 +2765,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.3447,
+     "net_pct": 1.3296,
      "cohorts": 4,
      "partial": true
     }
@@ -2762,12 +2773,12 @@
   },
   {
    "w": 0.05,
-   "cagr": 0.0192,
-   "sharpe": 2.591,
+   "cagr": 0.0191,
+   "sharpe": 2.585,
    "maxdd": -0.0062,
-   "capacity_cny": 416174900.0,
+   "capacity_cny": 416244660.0,
    "worst_year_pp": 0.442,
-   "top2_share": 0.4513,
+   "top2_share": 0.4514,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2780,10 +2791,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 5.9412,
-    "rest_pp": 7.2223,
-    "sum_pp": 13.1635,
+    "rest_pp": 7.2197,
+    "sum_pp": 13.1609,
     "need_rest_pp": 2.5462,
-    "need_rest_delta_pp": -4.6761,
+    "need_rest_delta_pp": -4.6735,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2825,7 +2836,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.1696,
+     "net_pct": 1.167,
      "cohorts": 4,
      "partial": true
     }
@@ -2833,12 +2844,12 @@
   },
   {
    "w": 0.025,
-   "cagr": 0.0162,
-   "sharpe": 4.359,
+   "cagr": 0.0161,
+   "sharpe": 4.353,
    "maxdd": -0.0029,
-   "capacity_cny": 832349800.0,
+   "capacity_cny": 832489320.0,
    "worst_year_pp": 0.8771,
-   "top2_share": 0.3828,
+   "top2_share": 0.3824,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2851,10 +2862,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 4.2529,
-    "rest_pp": 6.8585,
-    "sum_pp": 11.1114,
+    "rest_pp": 6.8683,
+    "sum_pp": 11.1212,
     "need_rest_pp": 1.8227,
-    "need_rest_delta_pp": -5.0358,
+    "need_rest_delta_pp": -5.0456,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2896,7 +2907,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 0.9937,
+     "net_pct": 1.0035,
      "cohorts": 4,
      "partial": true
     }
@@ -2905,11 +2916,11 @@
   {
    "w": 0.0,
    "cagr": 0.0131,
-   "sharpe": 46.428,
+   "sharpe": 46.295,
    "maxdd": 0.0,
    "capacity_cny": null,
-   "worst_year_pp": 0.8169,
-   "top2_share": 0.3405,
+   "worst_year_pp": 0.8391,
+   "top2_share": 0.3397,
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
@@ -2922,10 +2933,10 @@
    "verdict": "ADMIT",
    "headroom": {
     "top2_pp": 3.0874,
-    "rest_pp": 5.9802,
-    "sum_pp": 9.0676,
+    "rest_pp": 6.0024,
+    "sum_pp": 9.0898,
     "need_rest_pp": 1.3232,
-    "need_rest_delta_pp": -4.657,
+    "need_rest_delta_pp": -4.6792,
     "need_top2_drop_pp": null
    },
    "years": [
@@ -2967,7 +2978,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 0.8169,
+     "net_pct": 0.8391,
      "cohorts": 4,
      "partial": true
     }
@@ -2975,10 +2986,10 @@
   }
  ],
  "w_star": 0.325,
- "w_star_cagr": 0.052,
- "w_star_capacity_cny": 64026907.69,
+ "w_star_cagr": 0.0516,
+ "w_star_capacity_cny": 64037640.0,
  "w_that_clears_y3_only": 0.95,
- "production_line_cagr": 0.10439999999999999,
+ "production_line_cagr": 0.1032,
  "production_line_source": "caliber.production_cagr_lag1_pct",
  "production_face": "results/etf_nobond_vt.json",
  "verdict": "CASH_LEG_IS_TOO_EXPENSIVE",

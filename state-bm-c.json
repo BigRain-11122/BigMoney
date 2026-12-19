@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2859,
+  "round_no": 2860,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5137,5 +5137,33 @@
     "delivery": "commit 17a357b148 (12 files, +690/-488) pushed origin/main 48b41f9712..17a357b148; rev-list HEAD...origin/main = 0/0; ls-tree 7 faces; local-commits-not-on-origin = 0"
   },
   "commit_r2859": "17a357b148",
-  "delivery_r2859": "origin/main 17a357b148 (0/0), ls-tree 7 faces confirmed"
+  "delivery_r2859": "origin/main 17a357b148 (0/0), ls-tree 7 faces confirmed",
+  "r2860": {
+    "ts": "2026-12-19T22:19:42+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 22:17 scheduler probe wrote watermark_red.json, not re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 7404ee1772; fetch 0/0; orphan_face_probe orphans=0 py_faces=4 resident_servers=2; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 4888); tree dirty with thousands of other-lane faces (none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0; group origin/main has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "12-18 panel check sweep of the 22 face_input_gate faces: 19 rc3 CHECK STALE, 1 rc1 red (ladder_year_axis: CHECK FAILED cutoff vs ladder), 1 missing fingerprint (capacity_worst_day NO_INPUT_FINGERPRINT). Re-derived in dependency order: capacity_ladder (12-11->12-18, 9 rungs, peak 16.62M < 20M floor, stop=max_rungs) -> ladder_year_axis (join True, 9 rungs; verdict FLIPS THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_F vs HEAD -> LADDER_NEVER_REACHES_THE_FLOOR on the 12-18 panel; no code change; check re-derives every rung ceiling from the tape rc0); frontier_wide (12-13->12-18; N35_R20 cagr 0.1284->0.1276; repro drift 0.05%) -> width_gate_headroom INPUT_DRIFT cleared (N35 cell 12.76 vs published 12.84 = 0.62% > 0.5% tol) -> CASH_LEG_IS_TOO_EXPENSIVE; capacity_rule, nobond_vt, admission_ruler_election, width_return (CHECK_FAIL FACE_BEHIND_ANCHOR fixed); then 19 downstream faces.",
+    "product_read": "Verdicts unchanged except ladder_year_axis flip. Numbers moved with 12-18: N35_R20 cagr 0.1284->0.1276 (top5_pricing/rank_ladder_width/frontier_wide); bars 1682->1687; universe 1550->1563; width_vol_tradeoff cagr_given_up 6.97->6.94pp; width_neighbors max_delta 1.85->1.84; width_return widen cost -1.41->-1.43pp; class_weight_by_width engine cagr 0.1288->0.1282 (N5 drift 0.56pp, N20 0.18pp); commodity_floor_attribution cagr_loss_pp 0.43->0.38; resid_repair baseline cagr 0.1310->0.1302; veto_decomposition total -6.95->-6.93pp; veto_window_sweep pickable share 0.2093->0.2084; voltarget_dial no_vt cagr 0.1544->0.1528 (universe 1548->1563); brake_sensitivity raw 0.1284->0.1276; closed_axes floor 8.84->8.74pp / narrowest 6.99->6.94pp; capacity_worst_day 12-04->12-18 (N5 rebalances 83->84, N35 84->85); capacity_rule bars 1682->1688 cagr 0.0747->0.0744; capacity_ruler_matrix cagr 0.0659->0.0656; capacity_production_fills cagr 0.1142->0.1139; nobond_vt production_cagr_lag1 10.35->10.32%.",
+    "verify": "after re-derive: all 22 pinned faces check rc0 (0.8s each) + capacity_ladder check rc0 + width_return check rc0; before: 19 rc3 + ladder_year_axis rc1 + capacity_worst_day rc3; attrition_ledger_guard scan CLEAN; idle_trigger --worked cleared idle_rounds",
+    "self_caught": "(1) the check leg of etf_book_capacity_rule and etf_nobond_vt is a writer, so the initial read-only check sweep re-derived them (both at 21:50, re-derived on 12-18); (2) capacity_ladder check prints CHECK OK at its own frozen bar while the panel is newer - no freshness gate of its own (same class as r1934 ruler question, noted for next).",
+    "s6_note": "ran the individual refresh commands directly (not s6_chain_bmc --only) because the 22 faces each need their own refresh; S6 full chain not run; full smoke not re-run (adopting 12-13 965/965).",
+    "counts": "local commits not on origin = 0 (rechecked before closeout)"
+  },
+  "round_t2860": {
+    "ts": "2026-12-19T22:19:42+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 22:17 scheduler probe wrote watermark_red.json, not re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 7404ee1772; fetch 0/0; orphan_face_probe orphans=0 py_faces=4 resident_servers=2; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 4888); tree dirty with thousands of other-lane faces (none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0; group origin/main has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "12-18 panel check sweep of the 22 face_input_gate faces: 19 rc3 CHECK STALE, 1 rc1 red (ladder_year_axis: CHECK FAILED cutoff vs ladder), 1 missing fingerprint (capacity_worst_day NO_INPUT_FINGERPRINT). Re-derived in dependency order: capacity_ladder (12-11->12-18, 9 rungs, peak 16.62M < 20M floor, stop=max_rungs) -> ladder_year_axis (join True, 9 rungs; verdict FLIPS THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_F vs HEAD -> LADDER_NEVER_REACHES_THE_FLOOR on the 12-18 panel; no code change; check re-derives every rung ceiling from the tape rc0); frontier_wide (12-13->12-18; N35_R20 cagr 0.1284->0.1276; repro drift 0.05%) -> width_gate_headroom INPUT_DRIFT cleared (N35 cell 12.76 vs published 12.84 = 0.62% > 0.5% tol) -> CASH_LEG_IS_TOO_EXPENSIVE; capacity_rule, nobond_vt, admission_ruler_election, width_return (CHECK_FAIL FACE_BEHIND_ANCHOR fixed); then 19 downstream faces.",
+    "product_read": "Verdicts unchanged except ladder_year_axis flip. Numbers moved with 12-18: N35_R20 cagr 0.1284->0.1276 (top5_pricing/rank_ladder_width/frontier_wide); bars 1682->1687; universe 1550->1563; width_vol_tradeoff cagr_given_up 6.97->6.94pp; width_neighbors max_delta 1.85->1.84; width_return widen cost -1.41->-1.43pp; class_weight_by_width engine cagr 0.1288->0.1282 (N5 drift 0.56pp, N20 0.18pp); commodity_floor_attribution cagr_loss_pp 0.43->0.38; resid_repair baseline cagr 0.1310->0.1302; veto_decomposition total -6.95->-6.93pp; veto_window_sweep pickable share 0.2093->0.2084; voltarget_dial no_vt cagr 0.1544->0.1528 (universe 1548->1563); brake_sensitivity raw 0.1284->0.1276; closed_axes floor 8.84->8.74pp / narrowest 6.99->6.94pp; capacity_worst_day 12-04->12-18 (N5 rebalances 83->84, N35 84->85); capacity_rule bars 1682->1688 cagr 0.0747->0.0744; capacity_ruler_matrix cagr 0.0659->0.0656; capacity_production_fills cagr 0.1142->0.1139; nobond_vt production_cagr_lag1 10.35->10.32%.",
+    "verify": "after re-derive: all 22 pinned faces check rc0 (0.8s each) + capacity_ladder check rc0 + width_return check rc0; before: 19 rc3 + ladder_year_axis rc1 + capacity_worst_day rc3; attrition_ledger_guard scan CLEAN; idle_trigger --worked cleared idle_rounds",
+    "self_caught": "(1) the check leg of etf_book_capacity_rule and etf_nobond_vt is a writer, so the initial read-only check sweep re-derived them (both at 21:50, re-derived on 12-18); (2) capacity_ladder check prints CHECK OK at its own frozen bar while the panel is newer - no freshness gate of its own (same class as r1934 ruler question, noted for next).",
+    "s6_note": "ran the individual refresh commands directly (not s6_chain_bmc --only) because the 22 faces each need their own refresh; S6 full chain not run; full smoke not re-run (adopting 12-13 965/965).",
+    "counts": "local commits not on origin = 0 (rechecked before closeout)"
+  }
 }

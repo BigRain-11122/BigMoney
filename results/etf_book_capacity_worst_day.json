@@ -1,6 +1,14 @@
 {
- "generated": "2026-12-07T11:18:57",
- "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-19T22:01:09",
+ "evidence_cutoff": "2026-12-18",
+ "inputs_digest": {
+  "scripts/etf_book_capacity_floor_book.py": "d78d1abd989eb66c",
+  "scripts/etf_book_capacity_worst_day.py": "0041f50215c31b46",
+  "scripts/etf_book_top5_pricing.py": "f09eeb6e7611f037",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+  "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+  "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
+ },
  "machine": "bm-c",
  "engine": "etf_book_top5_pricing(panel/score/elig) + etf_walkforward_capacity.run_book + etf_book_capacity_floor_book.run_book_capped (imported, not re-implemented)",
  "scale_gate_cny": 20000000.0,
@@ -26,8 +34,8 @@
   20000000.0
  ],
  "n_rebalances": {
-  "N5": 83,
-  "N35": 84
+  "N5": 84,
+  "N35": 85
  },
  "prereg": {
   "question": "r2566 cleared the gate on the normal day but its worst rebalance reaches only 40% of the gate. Is that a tail day a higher floor could fix, or is the whole rebalance sequence short -- and what does each lever cost in CAGR?",
@@ -47,8 +55,8 @@
  "identity": {
   "floor0_matches_engine": true,
   "defer_gate0_matches_engine": true,
-  "floor0_n5_cagr": 0.1583,
-  "floor0_n35_cagr": 0.129
+  "floor0_n5_cagr": 0.157,
+  "floor0_n35_cagr": 0.1276
  },
  "books": {
   "N5": {
@@ -57,11 +65,11 @@
      "floor_cny": 0.0,
      "stats": {
       "label": "f_0",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0108,
-      "cagr": 0.1583,
-      "vol": 0.1636,
-      "sharpe": 1.017,
+      "cagr": 0.157,
+      "vol": 0.1632,
+      "sharpe": 1.011,
       "maxdd": -0.1577,
       "worst_year": 0.0233,
       "neg_years": 0,
@@ -69,11 +77,11 @@
       "pos_months_pct": 0.59
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 1262545.39,
-      "p25": 1062607.40875,
-      "p10": 859858.8979399999,
-      "p05": 759125.732,
+      "n_measured": 84,
+      "median": 1259848.803925,
+      "p25": 1038225.381875,
+      "p10": 847544.9941649999,
+      "p05": 760207.358,
       "best": 9825283.187349997,
       "worst": 621343.9165,
       "worst_share_of_gate": 0.031067195825,
@@ -88,7 +96,7 @@
       },
       "gate": 20000000.0,
       "gate_hit_rate": 0.0,
-      "miss_count": 83,
+      "miss_count": 84,
       "miss_dates": [
        "2020-01-02",
        "2020-02-07",
@@ -172,9 +180,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 83
+      "miss_off_peak": 84
      },
      "worst_row": {
       "k": 14,
@@ -194,11 +203,11 @@
      "floor_cny": 50000000.0,
      "stats": {
       "label": "f_5e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0105,
-      "cagr": 0.1581,
-      "vol": 0.1716,
-      "sharpe": 0.976,
+      "cagr": 0.1559,
+      "vol": 0.1712,
+      "sharpe": 0.966,
       "maxdd": -0.1861,
       "worst_year": 0.0165,
       "neg_years": 0,
@@ -206,11 +215,11 @@
       "pos_months_pct": 0.602
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 3422869.71,
-      "p25": 2657917.8033125,
-      "p10": 2497603.727215,
-      "p05": 2166480.1590000005,
+      "n_measured": 84,
+      "median": 3391420.311625,
+      "p25": 2666909.3341562496,
+      "p10": 2498396.3783225,
+      "p05": 2172618.3985,
       "best": 12608528.684999999,
       "worst": 1239797.3511,
       "worst_share_of_gate": 0.061989867555,
@@ -225,7 +234,7 @@
       },
       "gate": 20000000.0,
       "gate_hit_rate": 0.0,
-      "miss_count": 83,
+      "miss_count": 84,
       "miss_dates": [
        "2020-01-02",
        "2020-02-07",
@@ -309,9 +318,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 83
+      "miss_off_peak": 84
      },
      "worst_row": {
       "k": 51,
@@ -331,23 +341,23 @@
      "floor_cny": 100000000.0,
      "stats": {
       "label": "f_1e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0119,
-      "cagr": 0.1429,
-      "vol": 0.1681,
-      "sharpe": 0.911,
+      "cagr": 0.1383,
+      "vol": 0.1679,
+      "sharpe": 0.886,
       "maxdd": -0.1469,
       "worst_year": 0.0348,
       "neg_years": 0,
       "worst_month": -0.0885,
-      "pos_months_pct": 0.566
+      "pos_months_pct": 0.554
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 5944617.01955,
-      "p25": 5200249.1539875,
-      "p10": 4456020.62325,
-      "p05": 4046266.039755,
+      "n_measured": 84,
+      "median": 5961503.836025,
+      "p25": 5200813.863243749,
+      "p10": 4456768.927375,
+      "p05": 4054312.1321324995,
       "best": 18957362.4355,
       "worst": 1578683.31,
       "worst_share_of_gate": 0.0789341655,
@@ -362,7 +372,7 @@
       },
       "gate": 20000000.0,
       "gate_hit_rate": 0.0,
-      "miss_count": 83,
+      "miss_count": 84,
       "miss_dates": [
        "2020-01-02",
        "2020-02-07",
@@ -446,9 +456,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 83
+      "miss_off_peak": 84
      },
      "worst_row": {
       "k": 38,
@@ -468,11 +479,11 @@
      "floor_cny": 200000000.0,
      "stats": {
       "label": "f_2e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0102,
-      "cagr": 0.1342,
-      "vol": 0.1629,
-      "sharpe": 0.886,
+      "cagr": 0.1326,
+      "vol": 0.1627,
+      "sharpe": 0.878,
       "maxdd": -0.1936,
       "worst_year": -0.0601,
       "neg_years": 2,
@@ -480,11 +491,11 @@
       "pos_months_pct": 0.651
      },
      "capacity": {
-      "n_measured": 81,
-      "median": 10571848.201750001,
-      "p25": 9396936.695999999,
-      "p10": 7537020.203849999,
-      "p05": 5934739.95615,
+      "n_measured": 82,
+      "median": 10612881.388375,
+      "p25": 9403627.93575,
+      "p10": 7537265.1449649995,
+      "p05": 5973773.0875925,
       "best": 97683371.85145,
       "worst": 4462007.056249999,
       "worst_share_of_gate": 0.22310035281249999,
@@ -498,8 +509,8 @@
        "turnover": 0.4
       },
       "gate": 20000000.0,
-      "gate_hit_rate": 0.07407407407407407,
-      "miss_count": 75,
+      "gate_hit_rate": 0.07317073170731707,
+      "miss_count": 76,
       "miss_dates": [
        "2020-02-07",
        "2020-07-06",
@@ -575,9 +586,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 75
+      "miss_off_peak": 76
      },
      "worst_row": {
       "k": 81,
@@ -597,11 +609,11 @@
      "floor_cny": 400000000.0,
      "stats": {
       "label": "f_4e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0102,
-      "cagr": 0.1033,
-      "vol": 0.1702,
-      "sharpe": 0.686,
+      "cagr": 0.1019,
+      "vol": 0.17,
+      "sharpe": 0.678,
       "maxdd": -0.3056,
       "worst_year": -0.1741,
       "neg_years": 1,
@@ -609,11 +621,11 @@
       "pos_months_pct": 0.578
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 21226119.709999997,
-      "p25": 18874876.5919125,
-      "p10": 16120348.837219998,
-      "p05": 14960906.758139998,
+      "n_measured": 84,
+      "median": 21305286.8785,
+      "p25": 18943599.58786875,
+      "p10": 16169611.967279999,
+      "p05": 14968388.075722497,
       "best": 56338020.697500005,
       "worst": 8062258.904999999,
       "worst_share_of_gate": 0.40311294524999997,
@@ -627,7 +639,7 @@
        "turnover": 1.2000000000000002
       },
       "gate": 20000000.0,
-      "gate_hit_rate": 0.6746987951807228,
+      "gate_hit_rate": 0.6785714285714286,
       "miss_count": 27,
       "miss_dates": [
        "2020-05-07",
@@ -678,23 +690,23 @@
      "floor_cny": 800000000.0,
      "stats": {
       "label": "f_8e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0074,
-      "cagr": 0.0444,
-      "vol": 0.1814,
-      "sharpe": 0.339,
+      "cagr": 0.0412,
+      "vol": 0.181,
+      "sharpe": 0.322,
       "maxdd": -0.3813,
       "worst_year": -0.1694,
       "neg_years": 4,
       "worst_month": -0.0738,
-      "pos_months_pct": 0.506
+      "pos_months_pct": 0.494
      },
      "capacity": {
-      "n_measured": 81,
-      "median": 42254321.448374994,
-      "p25": 35800885.0819,
-      "p10": 32524180.731399998,
-      "p05": 27920615.541375004,
+      "n_measured": 82,
+      "median": 42213152.26942499,
+      "p25": 35814187.828731254,
+      "p10": 32538338.610884998,
+      "p05": 27991417.626773752,
       "best": 89074647.038575,
       "worst": 16569569.814749997,
       "worst_share_of_gate": 0.8284784907374999,
@@ -708,7 +720,7 @@
        "turnover": 0.4
       },
       "gate": 20000000.0,
-      "gate_hit_rate": 0.9876543209876543,
+      "gate_hit_rate": 0.9878048780487805,
       "miss_count": 1,
       "miss_dates": [
        "2021-10-29"
@@ -733,23 +745,23 @@
      "floor_cny": 2000000000.0,
      "stats": {
       "label": "f_2e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0055,
-      "vol": 0.1592,
-      "sharpe": 0.043,
+      "cagr": -0.0084,
+      "vol": 0.1589,
+      "sharpe": 0.024,
       "maxdd": -0.3699,
       "worst_year": -0.1856,
       "neg_years": 6,
       "worst_month": -0.0831,
-      "pos_months_pct": 0.337
+      "pos_months_pct": 0.325
      },
      "capacity": {
-      "n_measured": 73,
-      "median": 96251211.90392499,
-      "p25": 82920261.5811,
-      "p10": 67678513.527065,
-      "p05": 63105634.29812,
+      "n_measured": 74,
+      "median": 96391755.19571249,
+      "p25": 82961730.3329875,
+      "p10": 67696145.0656975,
+      "p05": 63325481.8845925,
       "best": 195088842.29999998,
       "worst": 44538167.986,
       "worst_share_of_gate": 2.2269083993,
@@ -777,32 +789,32 @@
       "binder_delta": 0.2,
       "turnover": 1.2000000000000002
      },
-     "median_cash_weight": 0.41190476190476194,
-     "mean_cash_weight": 0.41190476190476194,
-     "mean_names_held": 2.9404761904761907,
+     "median_cash_weight": 0.4070588235294118,
+     "mean_cash_weight": 0.4070588235294118,
+     "mean_names_held": 2.9647058823529413,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 4000000000.0,
      "stats": {
       "label": "f_4e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0098,
-      "vol": 0.1329,
-      "sharpe": -0.011,
+      "cagr": -0.0129,
+      "vol": 0.1331,
+      "sharpe": -0.035,
       "maxdd": -0.3319,
-      "worst_year": -0.1782,
+      "worst_year": -0.1963,
       "neg_years": 2,
       "worst_month": -0.1478,
-      "pos_months_pct": 0.205
+      "pos_months_pct": 0.193
      },
      "capacity": {
-      "n_measured": 30,
-      "median": 187923129.920825,
-      "p25": 158418681.24031872,
-      "p10": 141774342.7314,
-      "p05": 133558976.19400625,
+      "n_measured": 31,
+      "median": 188521126.66125003,
+      "p25": 158554925.58113748,
+      "p10": 142171265.3585,
+      "p05": 133981072.8206875,
       "best": 409985782.78375,
       "worst": 122332331.30765,
       "worst_share_of_gate": 6.1166165653825,
@@ -830,32 +842,32 @@
       "binder_delta": 0.2,
       "turnover": 0.4
      },
-     "median_cash_weight": 0.7071428571428572,
-     "mean_cash_weight": 0.7071428571428572,
-     "mean_names_held": 1.4642857142857142,
+     "median_cash_weight": 0.6988235294117647,
+     "mean_cash_weight": 0.6988235294117647,
+     "mean_names_held": 1.5058823529411764,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 8000000000.0,
      "stats": {
       "label": "f_8e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0147,
-      "vol": 0.0841,
-      "sharpe": -0.141,
+      "cagr": -0.0183,
+      "vol": 0.087,
+      "sharpe": -0.178,
       "maxdd": -0.2286,
-      "worst_year": -0.0743,
+      "worst_year": -0.0985,
       "neg_years": 2,
       "worst_month": -0.0901,
       "pos_months_pct": 0.133
      },
      "capacity": {
-      "n_measured": 19,
-      "median": 357531848.11160004,
-      "p25": 312728263.12385,
-      "p10": 266709590.881205,
-      "p05": 253566546.044775,
+      "n_measured": 20,
+      "median": 378289198.23436254,
+      "p25": 315519343.5603375,
+      "p10": 267420707.0529025,
+      "p05": 257293603.77620003,
       "best": 716255427.3518999,
       "worst": 186479506.87912497,
       "worst_share_of_gate": 9.32397534395625,
@@ -883,9 +895,9 @@
       "binder_delta": 0.2,
       "turnover": 0.4
      },
-     "median_cash_weight": 0.8880952380952382,
-     "mean_cash_weight": 0.8880952380952382,
-     "mean_names_held": 0.5595238095238095,
+     "median_cash_weight": 0.8776470588235296,
+     "mean_cash_weight": 0.8776470588235296,
+     "mean_names_held": 0.611764705882353,
      "identity_max_abs_dev_vs_engine": null
     }
    ],
@@ -894,20 +906,20 @@
      "gate": 1000000.0,
      "stats": {
       "label": "defer_1e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0108,
-      "cagr": 0.0243,
-      "vol": 0.1927,
-      "sharpe": 0.225,
+      "cagr": 0.0221,
+      "vol": 0.1923,
+      "sharpe": 0.214,
       "maxdd": -0.4434,
       "worst_year": -0.1836,
       "neg_years": 4,
       "worst_month": -0.081,
-      "pos_months_pct": 0.506
+      "pos_months_pct": 0.494
      },
-     "cagr_retention": 0.15350600126342387,
+     "cagr_retention": 0.14076433121019108,
      "n_executed": 10,
-     "n_deferred": 74,
+     "n_deferred": 75,
      "deferred_dates": [
       {
        "date": "2020-09-28",
@@ -1204,6 +1216,10 @@
       {
        "date": "2026-11-11",
        "capacity": 89720.8875
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 78712.435
       }
      ],
      "capacity": {
@@ -1230,25 +1246,25 @@
       "miss_dates": [],
       "miss_off_peak": 0
      },
-     "max_bars_between_trades": 1400
+     "max_bars_between_trades": 1420
     },
     {
      "gate": 2000000.0,
      "stats": {
       "label": "defer_2e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": 0.1328,
-      "vol": 0.1563,
-      "sharpe": 0.909,
+      "cagr": 0.1296,
+      "vol": 0.156,
+      "sharpe": 0.892,
       "maxdd": -0.2702,
-      "worst_year": -0.0436,
+      "worst_year": -0.0575,
       "neg_years": 1,
       "worst_month": -0.1046,
-      "pos_months_pct": 0.578
+      "pos_months_pct": 0.566
      },
-     "cagr_retention": 0.8389134554643083,
-     "n_executed": 19,
+     "cagr_retention": 0.8254777070063694,
+     "n_executed": 20,
      "n_deferred": 65,
      "deferred_dates": [
       {
@@ -1513,11 +1529,11 @@
       }
      ],
      "capacity": {
-      "n_measured": 19,
-      "median": 2953448.498025,
-      "p25": 2268828.8965,
-      "p10": 2183694.2647999995,
-      "p05": 2153752.3510424998,
+      "n_measured": 20,
+      "median": 2846329.8151375,
+      "p25": 2272898.6832500002,
+      "p10": 2186381.3899,
+      "p05": 2157974.80752125,
       "best": 9825283.187349997,
       "worst": 2077748.134425,
       "worst_share_of_gate": 1.0388740672125,
@@ -1542,20 +1558,20 @@
      "gate": 5000000.0,
      "stats": {
       "label": "defer_5e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": 0.0768,
-      "vol": 0.1191,
-      "sharpe": 0.706,
+      "cagr": 0.0736,
+      "vol": 0.1199,
+      "sharpe": 0.676,
       "maxdd": -0.2071,
       "worst_year": -0.0249,
       "neg_years": 2,
       "worst_month": -0.0759,
-      "pos_months_pct": 0.506
+      "pos_months_pct": 0.494
      },
-     "cagr_retention": 0.48515476942514213,
+     "cagr_retention": 0.46878980891719746,
      "n_executed": 7,
-     "n_deferred": 77,
+     "n_deferred": 78,
      "deferred_dates": [
       {
        "date": "2020-01-02",
@@ -1864,6 +1880,10 @@
       {
        "date": "2026-11-11",
        "capacity": 1348175.295
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 2489758.5619999995
       }
      ],
      "capacity": {
@@ -1890,13 +1910,13 @@
       "miss_dates": [],
       "miss_off_peak": 0
      },
-     "max_bars_between_trades": 480
+     "max_bars_between_trades": 500
     },
     {
      "gate": 10000000.0,
      "stats": {
       "label": "defer_1e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
       "cagr": 0.0,
       "vol": 0.0,
@@ -1909,7 +1929,7 @@
      },
      "cagr_retention": 0.0,
      "n_executed": 0,
-     "n_deferred": 84,
+     "n_deferred": 85,
      "deferred_dates": [
       {
        "date": "2020-01-02",
@@ -2246,6 +2266,10 @@
       {
        "date": "2026-11-11",
        "capacity": 1348175.295
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 2489758.5619999995
       }
      ],
      "capacity": {
@@ -2257,7 +2281,7 @@
      "gate": 20000000.0,
      "stats": {
       "label": "defer_2e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
       "cagr": 0.0,
       "vol": 0.0,
@@ -2270,7 +2294,7 @@
      },
      "cagr_retention": 0.0,
      "n_executed": 0,
-     "n_deferred": 84,
+     "n_deferred": 85,
      "deferred_dates": [
       {
        "date": "2020-01-02",
@@ -2607,6 +2631,10 @@
       {
        "date": "2026-11-11",
        "capacity": 1348175.295
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 2489758.5619999995
       }
      ],
      "capacity": {
@@ -2616,11 +2644,11 @@
     }
    ],
    "base_capacity": {
-    "n_measured": 83,
-    "median": 1262545.39,
-    "p25": 1062607.40875,
-    "p10": 859858.8979399999,
-    "p05": 759125.732,
+    "n_measured": 84,
+    "median": 1259848.803925,
+    "p25": 1038225.381875,
+    "p10": 847544.9941649999,
+    "p05": 760207.358,
     "best": 9825283.187349997,
     "worst": 621343.9165,
     "worst_share_of_gate": 0.031067195825,
@@ -2635,7 +2663,7 @@
     },
     "gate": 20000000.0,
     "gate_hit_rate": 0.0,
-    "miss_count": 83,
+    "miss_count": 84,
     "miss_dates": [
      "2020-01-02",
      "2020-02-07",
@@ -2719,9 +2747,10 @@
      "2026-08-11",
      "2026-09-08",
      "2026-10-14",
-     "2026-11-11"
+     "2026-11-11",
+     "2026-12-09"
     ],
-    "miss_off_peak": 83
+    "miss_off_peak": 84
    },
    "base_worst_row": {
     "k": 14,
@@ -2739,11 +2768,11 @@
      "floor_cny": 0.0,
      "stats": {
       "label": "f_0",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0121,
-      "cagr": 0.129,
-      "vol": 0.1527,
-      "sharpe": 0.903,
+      "cagr": 0.1276,
+      "vol": 0.1524,
+      "sharpe": 0.896,
       "maxdd": -0.2608,
       "worst_year": -0.1546,
       "neg_years": 1,
@@ -2751,11 +2780,11 @@
       "pos_months_pct": 0.578
      },
      "capacity": {
-      "n_measured": 84,
-      "median": 5732544.5625,
-      "p25": 5042905.7175,
-      "p10": 4161751.38575,
-      "p05": 3529389.2334925,
+      "n_measured": 85,
+      "median": 5766846.4,
+      "p25": 5050356.08,
+      "p10": 4162449.4135000003,
+      "p05": 3540468.97064,
       "best": 8592150.385000002,
       "worst": 1587276.18,
       "worst_share_of_gate": 0.079363809,
@@ -2770,7 +2799,7 @@
       },
       "gate": 20000000.0,
       "gate_hit_rate": 0.0,
-      "miss_count": 84,
+      "miss_count": 85,
       "miss_dates": [
        "2020-01-02",
        "2020-02-07",
@@ -2855,9 +2884,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 84
+      "miss_off_peak": 85
      },
      "worst_row": {
       "k": 8,
@@ -2877,23 +2907,23 @@
      "floor_cny": 50000000.0,
      "stats": {
       "label": "f_5e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0068,
-      "cagr": 0.0987,
-      "vol": 0.1573,
-      "sharpe": 0.701,
+      "cagr": 0.0967,
+      "vol": 0.1569,
+      "sharpe": 0.691,
       "maxdd": -0.296,
       "worst_year": -0.1792,
       "neg_years": 2,
       "worst_month": -0.0746,
-      "pos_months_pct": 0.53
+      "pos_months_pct": 0.518
      },
      "capacity": {
-      "n_measured": 84,
-      "median": 15069519.569562502,
-      "p25": 12369397.543125002,
-      "p10": 9936106.715010002,
-      "p05": 8498524.17225,
+      "n_measured": 85,
+      "median": 15059613.379125,
+      "p25": 12387003.720000003,
+      "p10": 9966432.859180002,
+      "p05": 8513120.3255,
       "best": 19696797.26,
       "worst": 7299591.529999999,
       "worst_share_of_gate": 0.36497957649999996,
@@ -2908,7 +2938,7 @@
       },
       "gate": 20000000.0,
       "gate_hit_rate": 0.0,
-      "miss_count": 84,
+      "miss_count": 85,
       "miss_dates": [
        "2020-01-02",
        "2020-02-07",
@@ -2993,9 +3023,10 @@
        "2026-08-11",
        "2026-09-08",
        "2026-10-14",
-       "2026-11-11"
+       "2026-11-11",
+       "2026-12-09"
       ],
-      "miss_off_peak": 84
+      "miss_off_peak": 85
      },
      "worst_row": {
       "k": 40,
@@ -3006,32 +3037,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.6857142857142857
      },
-     "median_cash_weight": 0.006802721088435374,
-     "mean_cash_weight": 0.006802721088435374,
-     "mean_names_held": 34.76190476190476,
+     "median_cash_weight": 0.006722689075630252,
+     "mean_cash_weight": 0.006722689075630252,
+     "mean_names_held": 34.76470588235294,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 100000000.0,
      "stats": {
       "label": "f_1e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0033,
-      "cagr": 0.0795,
-      "vol": 0.161,
-      "sharpe": 0.575,
+      "cagr": 0.0773,
+      "vol": 0.1605,
+      "sharpe": 0.562,
       "maxdd": -0.3076,
       "worst_year": -0.1769,
       "neg_years": 2,
       "worst_month": -0.0886,
-      "pos_months_pct": 0.554
+      "pos_months_pct": 0.542
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 27619793.131349996,
-      "p25": 23075908.61625,
-      "p10": 19925548.8775,
-      "p05": 15548862.039165,
+      "n_measured": 84,
+      "median": 27644679.616925,
+      "p25": 23151457.476875003,
+      "p10": 19949757.2225,
+      "p05": 15566736.4187475,
       "best": 70880071.5329,
       "worst": 7092294.2895,
       "worst_share_of_gate": 0.354614714475,
@@ -3045,7 +3076,7 @@
        "turnover": 0.05714285714285714
       },
       "gate": 20000000.0,
-      "gate_hit_rate": 0.891566265060241,
+      "gate_hit_rate": 0.8928571428571429,
       "miss_count": 9,
       "miss_dates": [
        "2020-08-31",
@@ -3069,32 +3100,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.8571428571428571
      },
-     "median_cash_weight": 0.030612244897959186,
-     "mean_cash_weight": 0.030612244897959186,
-     "mean_names_held": 33.92857142857143,
+     "median_cash_weight": 0.030252100840336138,
+     "mean_cash_weight": 0.030252100840336138,
+     "mean_names_held": 33.94117647058823,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 200000000.0,
      "stats": {
       "label": "f_2e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0023,
-      "cagr": 0.0471,
-      "vol": 0.1771,
-      "sharpe": 0.359,
+      "cagr": 0.045,
+      "vol": 0.1766,
+      "sharpe": 0.347,
       "maxdd": -0.3984,
       "worst_year": -0.1691,
       "neg_years": 3,
       "worst_month": -0.0975,
-      "pos_months_pct": 0.53
+      "pos_months_pct": 0.518
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 52759141.42694999,
-      "p25": 45532629.06395,
-      "p10": 39136469.988175005,
-      "p05": 31675500.44002751,
+      "n_measured": 84,
+      "median": 52456019.678475,
+      "p25": 45325567.450625,
+      "p10": 39174780.0607625,
+      "p05": 31867187.53644126,
       "best": 78704908.23020001,
       "worst": 25526695.4446,
       "worst_share_of_gate": 1.27633477223,
@@ -3122,20 +3153,20 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.11428571428571428
      },
-     "median_cash_weight": 0.09387755102040815,
-     "mean_cash_weight": 0.09387755102040815,
-     "mean_names_held": 31.714285714285715,
+     "median_cash_weight": 0.09277310924369746,
+     "mean_cash_weight": 0.09277310924369746,
+     "mean_names_held": 31.75294117647059,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 400000000.0,
      "stats": {
       "label": "f_4e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0017,
-      "cagr": 0.0305,
-      "vol": 0.1714,
-      "sharpe": 0.268,
+      "cagr": 0.0287,
+      "vol": 0.1711,
+      "sharpe": 0.257,
       "maxdd": -0.3648,
       "worst_year": -0.1063,
       "neg_years": 4,
@@ -3143,11 +3174,11 @@
       "pos_months_pct": 0.47
      },
      "capacity": {
-      "n_measured": 83,
-      "median": 112008417.34477499,
-      "p25": 95911966.89235,
-      "p10": 78099815.821265,
-      "p05": 58904463.94841751,
+      "n_measured": 84,
+      "median": 111824838.06243749,
+      "p25": 95325889.76491876,
+      "p10": 74747429.24033001,
+      "p05": 58931513.68512626,
       "best": 342758028.44150007,
       "worst": 49855844.237500004,
       "worst_share_of_gate": 2.4927922118750003,
@@ -3175,32 +3206,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.9142857142857143
      },
-     "median_cash_weight": 0.21156462585034014,
-     "mean_cash_weight": 0.21156462585034014,
-     "mean_names_held": 27.595238095238095,
+     "median_cash_weight": 0.20907563025210085,
+     "mean_cash_weight": 0.20907563025210085,
+     "mean_names_held": 27.68235294117647,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 800000000.0,
      "stats": {
       "label": "f_8e+08",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0006,
-      "cagr": 0.0118,
-      "vol": 0.142,
-      "sharpe": 0.157,
+      "cagr": 0.0101,
+      "vol": 0.1422,
+      "sharpe": 0.144,
       "maxdd": -0.2654,
-      "worst_year": -0.122,
+      "worst_year": -0.132,
       "neg_years": 4,
       "worst_month": -0.1091,
-      "pos_months_pct": 0.506
+      "pos_months_pct": 0.494
      },
      "capacity": {
-      "n_measured": 81,
-      "median": 236217718.10770002,
-      "p25": 187215887.60000002,
-      "p10": 150221284.911075,
-      "p05": 121570197.47250003,
+      "n_measured": 82,
+      "median": 234998712.19475,
+      "p25": 187269979.69163752,
+      "p10": 151096335.6199675,
+      "p05": 121707345.29275003,
       "best": 379601268.01730007,
       "worst": 54398373.12,
       "worst_share_of_gate": 2.719918656,
@@ -3228,32 +3259,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.11428571428571428
      },
-     "median_cash_weight": 0.4619047619047619,
-     "mean_cash_weight": 0.4619047619047619,
-     "mean_names_held": 18.833333333333332,
+     "median_cash_weight": 0.4564705882352941,
+     "mean_cash_weight": 0.4564705882352941,
+     "mean_names_held": 19.023529411764706,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 2000000000.0,
      "stats": {
       "label": "f_2e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0075,
-      "vol": 0.09,
-      "sharpe": -0.042,
+      "cagr": -0.009,
+      "vol": 0.0908,
+      "sharpe": -0.059,
       "maxdd": -0.2371,
-      "worst_year": -0.0934,
+      "worst_year": -0.1035,
       "neg_years": 5,
       "worst_month": -0.0944,
       "pos_months_pct": 0.373
      },
      "capacity": {
-      "n_measured": 74,
-      "median": 601039037.9332501,
-      "p25": 494724708.427075,
-      "p10": 398940608.93358,
-      "p05": 317087654.96533126,
+      "n_measured": 75,
+      "median": 601700300.7190001,
+      "p25": 496868980.52855,
+      "p10": 399140559.54164,
+      "p05": 317496922.5855875,
       "best": 871862549.8705502,
       "worst": 124959054.57000001,
       "worst_share_of_gate": 6.2479527285000005,
@@ -3281,32 +3312,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.2857142857142857
      },
-     "median_cash_weight": 0.7802721088435375,
-     "mean_cash_weight": 0.7802721088435375,
-     "mean_names_held": 7.690476190476191,
+     "median_cash_weight": 0.7734453781512606,
+     "mean_cash_weight": 0.7734453781512606,
+     "mean_names_held": 7.929411764705883,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 4000000000.0,
      "stats": {
       "label": "f_4e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0072,
-      "vol": 0.0421,
-      "sharpe": -0.157,
+      "cagr": -0.008,
+      "vol": 0.0425,
+      "sharpe": -0.176,
       "maxdd": -0.116,
-      "worst_year": -0.0403,
+      "worst_year": -0.0465,
       "neg_years": 3,
       "worst_month": -0.0489,
       "pos_months_pct": 0.217
      },
      "capacity": {
-      "n_measured": 32,
-      "median": 1315461909.445775,
-      "p25": 1025534813.767625,
-      "p10": 871990874.2216177,
-      "p05": 614958113.2726588,
+      "n_measured": 33,
+      "median": 1319647886.6287503,
+      "p25": 1035646799.1869999,
+      "p10": 876027526.6277852,
+      "p05": 641776802.81498,
       "best": 1936094600.1505501,
       "worst": 124959054.57000001,
       "worst_share_of_gate": 6.2479527285000005,
@@ -3334,32 +3365,32 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.34285714285714286
      },
-     "median_cash_weight": 0.9231292517006802,
-     "mean_cash_weight": 0.9231292517006802,
-     "mean_names_held": 2.6904761904761907,
+     "median_cash_weight": 0.9193277310924367,
+     "mean_cash_weight": 0.9193277310924367,
+     "mean_names_held": 2.823529411764706,
      "identity_max_abs_dev_vs_engine": null
     },
     {
      "floor_cny": 8000000000.0,
      "stats": {
       "label": "f_8e+09",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.002,
-      "vol": 0.0124,
-      "sharpe": -0.159,
+      "cagr": -0.0025,
+      "vol": 0.0128,
+      "sharpe": -0.194,
       "maxdd": -0.0362,
-      "worst_year": -0.0107,
+      "worst_year": -0.0142,
       "neg_years": 2,
       "worst_month": -0.0131,
       "pos_months_pct": 0.133
      },
      "capacity": {
-      "n_measured": 20,
-      "median": 2488828193.1948757,
-      "p25": 2112077470.2344189,
-      "p10": 1774965822.3134253,
-      "p05": 1290912667.403205,
+      "n_measured": 21,
+      "median": 2502722936.7812004,
+      "p25": 2150022715.756125,
+      "p10": 1827144630.5533752,
+      "p05": 1305356548.1538749,
       "best": 5013787991.4633,
       "worst": 1016478933.140475,
       "worst_share_of_gate": 50.823946657023754,
@@ -3387,9 +3418,9 @@
       "binder_delta": 0.02857142857142857,
       "turnover": 0.17142857142857143
      },
-     "median_cash_weight": 0.98265306122449,
-     "mean_cash_weight": 0.98265306122449,
-     "mean_names_held": 0.6071428571428571,
+     "median_cash_weight": 0.9811764705882355,
+     "mean_cash_weight": 0.9811764705882355,
+     "mean_names_held": 0.6588235294117647,
      "identity_max_abs_dev_vs_engine": null
     }
    ],
@@ -3398,11 +3429,11 @@
      "gate": 1000000.0,
      "stats": {
       "label": "defer_1e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0121,
-      "cagr": 0.129,
-      "vol": 0.1527,
-      "sharpe": 0.903,
+      "cagr": 0.1276,
+      "vol": 0.1524,
+      "sharpe": 0.896,
       "maxdd": -0.2608,
       "worst_year": -0.1546,
       "neg_years": 1,
@@ -3410,15 +3441,15 @@
       "pos_months_pct": 0.578
      },
      "cagr_retention": 1.0,
-     "n_executed": 84,
+     "n_executed": 85,
      "n_deferred": 0,
      "deferred_dates": [],
      "capacity": {
-      "n_measured": 84,
-      "median": 5732544.5625,
-      "p25": 5042905.7175,
-      "p10": 4161751.38575,
-      "p05": 3529389.2334925,
+      "n_measured": 85,
+      "median": 5766846.4,
+      "p25": 5050356.08,
+      "p10": 4162449.4135000003,
+      "p05": 3540468.97064,
       "best": 8592150.385000002,
       "worst": 1587276.18,
       "worst_share_of_gate": 1.58727618,
@@ -3443,19 +3474,19 @@
      "gate": 2000000.0,
      "stats": {
       "label": "defer_2e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0121,
-      "cagr": 0.1317,
-      "vol": 0.1529,
-      "sharpe": 0.918,
+      "cagr": 0.1302,
+      "vol": 0.1525,
+      "sharpe": 0.911,
       "maxdd": -0.2505,
       "worst_year": -0.1428,
       "neg_years": 1,
       "worst_month": -0.0703,
       "pos_months_pct": 0.578
      },
-     "cagr_retention": 1.0209302325581395,
-     "n_executed": 82,
+     "cagr_retention": 1.0203761755485894,
+     "n_executed": 83,
      "n_deferred": 2,
      "deferred_dates": [
       {
@@ -3468,11 +3499,11 @@
       }
      ],
      "capacity": {
-      "n_measured": 82,
-      "median": 5732544.5625,
-      "p25": 5052524.168125,
-      "p10": 4160355.3302499996,
-      "p05": 3507229.7591975,
+      "n_measured": 83,
+      "median": 5766846.4,
+      "p25": 5054692.25625,
+      "p10": 4161053.358,
+      "p05": 3518309.4963450003,
       "best": 8592150.385000002,
       "worst": 2336802.2293000002,
       "worst_share_of_gate": 1.1684011146500002,
@@ -3497,20 +3528,20 @@
      "gate": 5000000.0,
      "stats": {
       "label": "defer_5e+06",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0121,
-      "cagr": 0.0455,
-      "vol": 0.1829,
-      "sharpe": 0.344,
+      "cagr": 0.0439,
+      "vol": 0.1826,
+      "sharpe": 0.336,
       "maxdd": -0.3515,
       "worst_year": -0.1672,
       "neg_years": 3,
       "worst_month": -0.09,
       "pos_months_pct": 0.506
      },
-     "cagr_retention": 0.3527131782945736,
+     "cagr_retention": 0.34404388714733547,
      "n_executed": 2,
-     "n_deferred": 82,
+     "n_deferred": 83,
      "deferred_dates": [
       {
        "date": "2020-03-06",
@@ -3839,6 +3870,10 @@
       {
        "date": "2026-11-11",
        "capacity": 628046.2125
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 550987.045
       }
      ],
      "capacity": {
@@ -3865,26 +3900,26 @@
       "miss_dates": [],
       "miss_off_peak": 0
      },
-     "max_bars_between_trades": 1640
+     "max_bars_between_trades": 1660
     },
     {
      "gate": 10000000.0,
      "stats": {
       "label": "defer_1e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
-      "cagr": -0.0213,
-      "vol": 0.1608,
-      "sharpe": -0.06,
+      "cagr": -0.0218,
+      "vol": 0.1606,
+      "sharpe": -0.064,
       "maxdd": -0.3776,
-      "worst_year": -0.1526,
+      "worst_year": -0.1563,
       "neg_years": 3,
       "worst_month": -0.0884,
       "pos_months_pct": 0.277
      },
-     "cagr_retention": -0.16511627906976745,
+     "cagr_retention": -0.17084639498432602,
      "n_executed": 1,
-     "n_deferred": 83,
+     "n_deferred": 84,
      "deferred_dates": [
       {
        "date": "2020-01-02",
@@ -4217,6 +4252,10 @@
       {
        "date": "2026-11-11",
        "capacity": 844729.6200000001
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 808513.3525000002
       }
      ],
      "capacity": {
@@ -4243,13 +4282,13 @@
       "miss_dates": [],
       "miss_off_peak": 0
      },
-     "max_bars_between_trades": 1060
+     "max_bars_between_trades": 1080
     },
     {
      "gate": 20000000.0,
      "stats": {
       "label": "defer_2e+07",
-      "years": 6.92,
+      "years": 6.96,
       "start_level": 1.0,
       "cagr": 0.0,
       "vol": 0.0,
@@ -4262,7 +4301,7 @@
      },
      "cagr_retention": 0.0,
      "n_executed": 0,
-     "n_deferred": 84,
+     "n_deferred": 85,
      "deferred_dates": [
       {
        "date": "2020-01-02",
@@ -4599,6 +4638,10 @@
       {
        "date": "2026-11-11",
        "capacity": 7306606.3875
+      },
+      {
+       "date": "2026-12-09",
+       "capacity": 7972728.539999999
       }
      ],
      "capacity": {
@@ -4608,11 +4651,11 @@
     }
    ],
    "base_capacity": {
-    "n_measured": 84,
-    "median": 5732544.5625,
-    "p25": 5042905.7175,
-    "p10": 4161751.38575,
-    "p05": 3529389.2334925,
+    "n_measured": 85,
+    "median": 5766846.4,
+    "p25": 5050356.08,
+    "p10": 4162449.4135000003,
+    "p05": 3540468.97064,
     "best": 8592150.385000002,
     "worst": 1587276.18,
     "worst_share_of_gate": 0.079363809,
@@ -4627,7 +4670,7 @@
     },
     "gate": 20000000.0,
     "gate_hit_rate": 0.0,
-    "miss_count": 84,
+    "miss_count": 85,
     "miss_dates": [
      "2020-01-02",
      "2020-02-07",
@@ -4712,9 +4755,10 @@
      "2026-08-11",
      "2026-09-08",
      "2026-10-14",
-     "2026-11-11"
+     "2026-11-11",
+     "2026-12-09"
     ],
-    "miss_off_peak": 84
+    "miss_off_peak": 85
    },
    "base_worst_row": {
     "k": 8,
@@ -4731,24 +4775,24 @@
   "headline_book": "N5",
   "floor_needed_for_worst_day": 2000000000.0,
   "worst_day_capacity_at_that_floor": 44538167.986,
-  "floor_cagr": -0.0055,
-  "floor_cagr_retention": -0.03474415666456096,
-  "floor_cash_weight": 0.41190476190476194,
-  "floor_names_held": 2.9404761904761907,
+  "floor_cagr": -0.0084,
+  "floor_cagr_retention": -0.05350318471337579,
+  "floor_cash_weight": 0.4070588235294118,
+  "floor_names_held": 2.9647058823529413,
   "worst_capacity_peak_floor": 8000000000.0,
   "worst_capacity_peak_value": 186479506.87912497,
   "plain_gate_hit_rate": 0.0,
-  "plain_miss_count": 83,
-  "plain_n_measured": 83,
-  "plain_capacity_median": 1262545.39,
-  "median_to_gate": 0.0631272695,
-  "worst_to_median": 0.4921359037238258,
+  "plain_miss_count": 84,
+  "plain_n_measured": 84,
+  "plain_capacity_median": 1259848.803925,
+  "median_to_gate": 0.06299244019625,
+  "worst_to_median": 0.49318927363683024,
   "defer_at_gate": {
    "gate": 20000000.0,
    "cagr": 0.0,
    "cagr_retention": 0.0,
    "n_executed": 0,
-   "n_deferred": 84
+   "n_deferred": 85
   },
   "worst_day_misses": true,
   "verdict": "NO_REBALANCE_CLEARS_THE_GATE",
@@ -4756,24 +4800,24 @@
    "N5": {
     "floor_needed_for_worst_day": 2000000000.0,
     "worst_day_capacity_at_that_floor": 44538167.986,
-    "floor_cagr": -0.0055,
-    "floor_cagr_retention": -0.03474415666456096,
-    "floor_cash_weight": 0.41190476190476194,
-    "floor_names_held": 2.9404761904761907,
+    "floor_cagr": -0.0084,
+    "floor_cagr_retention": -0.05350318471337579,
+    "floor_cash_weight": 0.4070588235294118,
+    "floor_names_held": 2.9647058823529413,
     "worst_capacity_peak_floor": 8000000000.0,
     "worst_capacity_peak_value": 186479506.87912497,
     "plain_gate_hit_rate": 0.0,
-    "plain_miss_count": 83,
-    "plain_n_measured": 83,
-    "plain_capacity_median": 1262545.39,
-    "median_to_gate": 0.0631272695,
-    "worst_to_median": 0.4921359037238258,
+    "plain_miss_count": 84,
+    "plain_n_measured": 84,
+    "plain_capacity_median": 1259848.803925,
+    "median_to_gate": 0.06299244019625,
+    "worst_to_median": 0.49318927363683024,
     "defer_at_gate": {
      "gate": 20000000.0,
      "cagr": 0.0,
      "cagr_retention": 0.0,
      "n_executed": 0,
-     "n_deferred": 84
+     "n_deferred": 85
     },
     "worst_day_misses": true,
     "verdict": "NO_REBALANCE_CLEARS_THE_GATE"
@@ -4781,24 +4825,24 @@
    "N35": {
     "floor_needed_for_worst_day": 200000000.0,
     "worst_day_capacity_at_that_floor": 25526695.4446,
-    "floor_cagr": 0.0471,
-    "floor_cagr_retention": 0.36511627906976746,
-    "floor_cash_weight": 0.09387755102040815,
-    "floor_names_held": 31.714285714285715,
+    "floor_cagr": 0.045,
+    "floor_cagr_retention": 0.35266457680250785,
+    "floor_cash_weight": 0.09277310924369746,
+    "floor_names_held": 31.75294117647059,
     "worst_capacity_peak_floor": 8000000000.0,
     "worst_capacity_peak_value": 1016478933.140475,
     "plain_gate_hit_rate": 0.0,
-    "plain_miss_count": 84,
-    "plain_n_measured": 84,
-    "plain_capacity_median": 5732544.5625,
-    "median_to_gate": 0.286627228125,
-    "worst_to_median": 0.2768885898215815,
+    "plain_miss_count": 85,
+    "plain_n_measured": 85,
+    "plain_capacity_median": 5766846.4,
+    "median_to_gate": 0.28834232000000004,
+    "worst_to_median": 0.2752416259951019,
     "defer_at_gate": {
      "gate": 20000000.0,
      "cagr": 0.0,
      "cagr_retention": 0.0,
      "n_executed": 0,
-     "n_deferred": 84
+     "n_deferred": 85
     },
     "worst_day_misses": true,
     "verdict": "NO_REBALANCE_CLEARS_THE_GATE"
@@ -4836,18 +4880,18 @@
    "worst_binder_delta": 0.02857142857142857,
    "worst_turnover": 0.7428571428571429,
    "worst_rebalance_index": 8,
-   "median_date": "2023-01-19",
-   "median_capacity": 5698242.725000001,
+   "median_date": "2021-11-26",
+   "median_capacity": 5766846.4,
    "median_binder": "510800",
-   "median_binder_amt": 16280693.499999998,
+   "median_binder_amt": 16476704.000000002,
    "median_binder_delta": 0.02857142857142857,
-   "median_turnover": 1.2,
+   "median_turnover": 0.7428571428571429,
    "worst_is_first_rebalance": false,
-   "amt_ratio": 0.27855538217705533,
+   "amt_ratio": 0.2752416259951019,
    "delta_ratio": 1.0,
-   "cap_ratio": 0.2785553821770553,
-   "cap_ratio_identity_resid": -5.551115123125783e-17,
-   "log_amt_pp": -1.2781383805800821,
+   "cap_ratio": 0.2752416259951019,
+   "cap_ratio_identity_resid": 0.0,
+   "log_amt_pp": -1.2901059271115294,
    "log_delta_pp": -0.0
   }
  }
