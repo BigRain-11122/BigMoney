@@ -55,6 +55,7 @@ import etf_book_gate_raise_noise as N         # noqa: E402  (arm_stats)
 import etf_equity_alpha as A                  # noqa: E402  (classify)
 import etf_book_book_mde as M                 # noqa: E402  (the frozen ruler)
 import etf_book_money_mde as MM               # noqa: E402  (replay + four-leg attribution)
+import face_input_gate as FIG                 # noqa: E402  (r2856 bar + pin rulers)
 
 OUT_JSON = os.path.join(ROOT, "results", "etf_book_seat_mde.json")
 OUT_MD = os.path.join(ROOT, "research", "ETF_BOOK_SEAT_MDE.md")
@@ -81,6 +82,11 @@ ENGINE_MODULES = ("scripts/etf_robust_pf.py", "scripts/etf_composite_pf.py",
                   "scripts/etf_book_production.py", "tasks/backtest_task.py",
                   "engine/factors.py")
 REBASELINE_JSON = os.path.join(ROOT, "results", "etf_book_seat_mde_rebaseline.json")
+# r2856: r2854 showed this face DRIFTs on a moved panel; its check re-derived the verdict
+# but never asked whether anything it read had moved. Same two rulers as r2855.
+INPUTS = ["results/etf_book_gate_raise_price.json",
+          "results/etf_book_money_mde.json",
+          "results/etf_book_seat_mde_rebaseline.json"] + list(ENGINE_MODULES)
 REPLAY_TOL = 1e-9
 SPLIT_TOL = 1e-12                # select == common + idio must hold bar by bar
 ALPHA_P_SIG = 0.05
@@ -729,6 +735,7 @@ def run():
            "panel_last_bar": last_bar,
            "upstream_published_cutoff": pub_cut,
            "script": "scripts/etf_book_seat_mde.py",
+           "inputs_digest": FIG.pins(INPUTS, script=__file__),
            "rule": {"benchmark": BENCH, "gate_cny": GATE, "base_seats": BASE_SEATS,
                     "sweep": list(SWEEP), "target_mde80_pp": TARGET_MDE_PP,
                     "z80": Z_80, "per_year": PER_YEAR, "block": M.BLOCK,
@@ -893,6 +900,10 @@ def write_md(out):
 def _check():
     """Re-derive the published verdict, the ruler identity and the two controls from the JSON."""
     out = _load(OUT_JSON)
+    stale = FIG.stale_reasons(out, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     c = out["control"]
     rows = out["rows"]
     replay_ok = all((r.get("replay_max_rel") is not None
@@ -1139,6 +1150,24 @@ def selftest():
     _gate = inspect.signature(BT._load_prices).parameters["min_listing_days"].default
     chk("L17d the gate constant is the loader's own default", _gate == LISTING_DAYS, _gate)
 
+    # L18 the face gate (r2856): the two rulers r2855 put on the width face -- bar + pin.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    chk("L18 a face priced on the panel's own bar is current",
+        FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == [])
+    chk("L18b an older cutoff is STALE",
+        any("STALE" in x for x in FIG.stale_reasons(
+            dict(cur, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)))
+    chk("L18c a null cutoff is UNREADABLE",
+        any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+            dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)))
+    chk("L18d no pin map says NO_INPUT_FINGERPRINT",
+        any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+            {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    _moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16}))
+    chk("L18e a moved input is caught by the pin, not the bar",
+        any("moved" in x for x in FIG.stale_reasons(
+            _moved, INPUTS, script=__file__, panel=pb)))
     ok = not fails
     print(json.dumps({"legs": len(legs), "fails": fails, "ok": ok}, ensure_ascii=False))
     return 0 if ok else 1

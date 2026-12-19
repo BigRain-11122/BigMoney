@@ -1,49 +1,57 @@
 {
- "ts": "2026-12-09 06:46:30",
- "evidence_cutoff": "2026-12-08",
+ "ts": "2026-12-19 19:40:04",
+ "evidence_cutoff": "2026-12-11",
+ "inputs_digest": {
+  "results/etf_book_capacity_rule.json": "9931f9fc56c96ba8",
+  "scripts/candidate_year_gate.py": "0ace7a51e6cd723e",
+  "scripts/etf_book_capacity.py": "1b9d4c23993cef6b",
+  "scripts/etf_book_capacity_rule.py": "6317d7d9df599208",
+  "scripts/etf_book_capacity_ruler_matrix.py": "6cc4b9ca621022c2",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899"
+ },
  "script": "scripts/etf_book_capacity_ruler_matrix.py",
  "book": {
   "engine": "etf_book_capacity_rule.build_face",
   "n_hold": 5,
-  "fills": 84,
+  "fills": 85,
   "fills_missing_adv_any": 0,
   "window_bars": 20
  },
  "rulers": {
   "adv_1d": {
-   "p50": 6.653377084608558e-09,
-   "p90": 1.0596287921809317e-08,
-   "p99": 1.430501913936377e-08
+   "p50": 6.615630889368997e-09,
+   "p90": 1.0565563911757355e-08,
+   "p99": 1.4283463388399886e-08
   },
   "adv_20d_median": {
-   "p50": 6.608079351099243e-09,
-   "p90": 1.199882742602818e-08,
-   "p99": 3.205850392772349e-08
+   "p50": 6.595512062052187e-09,
+   "p90": 1.1984061779139348e-08,
+   "p99": 3.178872120581077e-08
   }
  },
  "capacity_cny": {
   "adv_1d": {
    "cap_1_pct": {
-    "p50": 1502996.1,
-    "p90": 943726.7,
-    "p99": 699055.3
+    "p50": 1511571.6,
+    "p90": 946471.0,
+    "p99": 700110.3
    },
    "cap_5_pct": {
-    "p50": 7514980.6,
-    "p90": 4718633.6,
-    "p99": 3495276.7
+    "p50": 7557858.2,
+    "p90": 4732355.1,
+    "p99": 3500551.6
    }
   },
   "adv_20d_median": {
    "cap_1_pct": {
-    "p50": 1513299.0,
-    "p90": 833414.8,
-    "p99": 311929.7
+    "p50": 1516182.5,
+    "p90": 834441.6,
+    "p99": 314577.0
    },
    "cap_5_pct": {
-    "p50": 7566495.1,
-    "p90": 4167073.9,
-    "p99": 1559648.6
+    "p50": 7580912.5,
+    "p90": 4172208.1,
+    "p99": 1572884.9
    }
   }
  },
@@ -51,40 +59,40 @@
  "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
  "floor_participation": {
   "adv_1d": {
-   "p50": 0.133068,
-   "p90": 0.211926,
-   "p99": 0.2861
+   "p50": 0.132313,
+   "p90": 0.211311,
+   "p99": 0.285669
   },
   "adv_20d_median": {
-   "p50": 0.132162,
-   "p90": 0.239977,
-   "p99": 0.64117
+   "p50": 0.13191,
+   "p90": 0.239681,
+   "p99": 0.635774
   }
  },
  "spread": {
-  "tail_factor_p90_over_p50": 1.5926,
-  "smooth_factor_1d_over_20d_at_p50": 1.0069,
-  "total_strictness_1d_p90_over_20d_p50": 1.6035,
-  "identity_tail_times_smooth": 1.6036,
+  "tail_factor_p90_over_p50": 1.5971,
+  "smooth_factor_1d_over_20d_at_p50": 1.0031,
+  "total_strictness_1d_p90_over_20d_p50": 1.6019,
+  "identity_tail_times_smooth": 1.6021,
   "units": "strictness ratios: >1 means the numerator ruler allows a smaller book"
  },
  "reproduction": {
   "status": "REPRODUCED",
-  "parent_flat_1pct_ceiling": 943724.7,
-  "mine_adv_1d_p90": 943726.7,
-  "rel_drift": 2e-06,
+  "parent_flat_1pct_ceiling": 946469.6,
+  "mine_adv_1d_p90": 946471.0,
+  "rel_drift": 1e-06,
   "tol": 0.01,
   "parent_path": "results/etf_book_capacity_rule.json"
  },
  "engine_check_on_tightest_ruler": {
-  "nav_cny": 833414.8,
+  "nav_cny": 834441.6,
   "claimed_p90_participation": 0.01,
-  "measured_p90_participation": 0.008831,
-  "measured_worst_participation": 0.013413,
-  "cagr": 0.0661,
-  "sharpe": 0.706,
+  "measured_p90_participation": 0.008817,
+  "measured_worst_participation": 0.01343,
+  "cagr": 0.0659,
+  "sharpe": 0.704,
   "maxdd": -0.1319,
-  "annual_profit_cny": 55089.0,
+  "annual_profit_cny": 54990.0,
   "note": "the 20d-median ruler is not the engine's own 1d ADV cost face, so this is a cross-check of the quotient, not of the cost leg",
   "missing_adv_legs": 0
  },

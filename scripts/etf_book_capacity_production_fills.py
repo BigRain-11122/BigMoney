@@ -41,6 +41,19 @@ import etf_robust_pf as R
 import etf_equity_alpha as A
 from scripts import etf_book_capacity_ruler_matrix as M
 
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers
+
+# r2856: r2854 re-ran this face on a moved panel and got DRIFT -- its check only re-added
+# its own arithmetic and had no pin. Same two rulers r2855 put on the width face.
+INPUTS = [
+    "results/etf_book_capacity_ruler_matrix.json",
+    "results/etf_nobond_vt.json",
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_robust_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_book_capacity_ruler_matrix.py",
+]
+
 VOL_TARGET = 0.08
 N_HOLD = 5
 REBAL = 20
@@ -166,6 +179,7 @@ def run(vol_target=VOL_TARGET):
     out = {
         "ts": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S"),
         "evidence_cutoff": str(pd.Timestamp(face["ser"].index[-1]).date()),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "script": "scripts/etf_book_capacity_production_fills.py",
         "book": {
             "label": "nobond_vt08",
@@ -282,6 +296,24 @@ def selftest():
     # L12 an empty fill list is no rows, not a crash
     assert M.per_fill_ratios([], amt) == []
     legs += 1
+    # L8 the face gate (r2856): the two rulers r2855 put on the width face -- bar + pin.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    assert FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == []
+    legs += 1
+    assert any("STALE" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb))
+    legs += 1
+    _moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16}))
+    assert any("moved" in x for x in FIG.stale_reasons(
+        _moved, INPUTS, script=__file__, panel=pb))
+    legs += 1
     print("selftest %d/%d PASS" % (legs, legs))
     return 0
 
@@ -296,6 +328,10 @@ def check():
         return 2
     with open(p, encoding="utf-8") as f:
         d = json.load(f)
+    stale = FIG.stale_reasons(d, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     probs = []
     if d.get("verdict") in (None, "NO_READING"):
         probs.append("no verdict")

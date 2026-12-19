@@ -55,6 +55,17 @@ import etf_equity_alpha as A
 import etf_walkforward_capacity as W
 from config import PATHS
 
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers
+
+# r2856: r2854 re-ran this face on a moved panel and got DRIFT -- its check only re-added
+# its own arithmetic and had no pin. Same two rulers r2855 put on the width face.
+INPUTS = [
+    "results/etf_capacity_frontier.json",
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_walkforward_capacity.py",
+]
+
 WIDTHS = [5, 8, 12, 20, 35]
 REBAL = 20
 CONTROL_CELLS = {"N5_R20": 0.1556, "N20_R20": 0.1264}
@@ -228,6 +239,7 @@ def run(bp=8, out_path=OUT_JSON):
     out = {
         "kind": "etf_book_class_weight_by_width",
         "evidence_cutoff": str(ser_w.index[-1].date()),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "script": "scripts/etf_book_class_weight_by_width.py",
         "engine": "etf_equity_alpha.run_with_attribution (same leg chain as "
                   "etf_walkforward_capacity.run_book)",
@@ -278,6 +290,10 @@ def check(out_path=OUT_JSON):
     """Re-derive the verdict from the published rows; refuse if the arithmetic or inputs moved."""
     with open(out_path, encoding="utf-8") as f:
         doc = json.load(f)
+    stale = FIG.stale_reasons(doc, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     problems = []
     rows = doc.get("rows") or []
     if len(rows) != len(WIDTHS):
@@ -380,6 +396,24 @@ def selftest():
     # L11 monotone down is its own check, not the inverse of monotone up
     chk(is_monotone_down([0.3, 0.2, 0.2, 0.1]) and not is_monotone([0.3, 0.2, 0.2, 0.1]),
         "monotone down")
+    # L8 the face gate (r2856): the two rulers r2855 put on the width face -- bar + pin.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    chk(FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == [],
+        "a face priced on the panel's own bar is current")
+    chk(any("STALE" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb)),
+        "an older cutoff is STALE")
+    chk(any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)),
+        "a null cutoff is UNREADABLE, not current")
+    chk(any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)),
+        "a face without a pin map says NO_INPUT_FINGERPRINT")
+    _moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16}))
+    chk(any("moved" in x for x in FIG.stale_reasons(
+        _moved, INPUTS, script=__file__, panel=pb)),
+        "a moved input is caught by the pin, not the bar")
     print("selftest %d/%d PASS" % (legs, legs))
     return 0
 

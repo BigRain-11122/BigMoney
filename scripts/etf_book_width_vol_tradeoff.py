@@ -38,6 +38,17 @@ import etf_equity_alpha as A
 import etf_robust_pf as R
 import etf_walkforward_capacity as W
 
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers
+
+# r2856: r2854 re-ran this face on a moved panel and got DRIFT -- its check only re-added
+# its own arithmetic and had no pin. Same two rulers r2855 put on the width face.
+INPUTS = [
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_robust_pf.py",
+    "scripts/etf_walkforward_capacity.py",
+]
+
 # (label, names, rebalance, vol target)
 ARMS = (
     ("N20_R20_raw", 20, 20, None),
@@ -45,7 +56,9 @@ ARMS = (
     ("N35_R20_vt08", 35, 20, 0.08),
     ("N20_R20_vt08", 20, 20, 0.08),
 )
-# what the wide face published, used as a reproduction gate, never as an arm
+# The wide face's 12-04 publication reading, kept for the record only. r2856: the reproduction
+# gate no longer compares against it -- a frozen reading belongs to its own panel, so the gate
+# now runs the other entry point on the same panel and diffs the curves.
 WIDE_FACE = {"N20_R20": {"cagr": 0.1268, "maxdd": -0.2237},
              "N35_R20": {"cagr": 0.1290, "maxdd": -0.2608}}
 REPRO_TOL = 0.25          # 25% relative on a ratio of two small numbers is still "same book"
@@ -112,6 +125,24 @@ def selftest():
                          "turnover": 0.70}])
     assert v["width_dd_cost_pp"] == round((-0.2608 + 0.2237) * 100, 4), v
     legs += 1
+    # L8 the face gate (r2856): the two rulers r2855 put on the width face -- bar + pin.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    assert FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == []
+    legs += 1
+    assert any("STALE" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb))
+    legs += 1
+    _moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16}))
+    assert any("moved" in x for x in FIG.stale_reasons(
+        _moved, INPUTS, script=__file__, panel=pb))
+    legs += 1
     print("selftest %d/%d PASS" % (legs, legs))
     return 0
 
@@ -125,10 +156,13 @@ def main():
     print("universe %d flips %d" % (len(cols), n_flip), flush=True)
 
     runs = []
+    curves = {}
     for label, n, r, vt in ARMS:
         diag = [] if vt else None
         ser, turn = R.open_to_open_equity(close[cols], openp[cols], amt[cols], score, r, n,
                                           W.COST, vol_target=vt, diag=diag)
+        if vt is None:
+            curves[label] = ser
         m = A.stats2(ser, label)
         row = {"label": label, "names": n, "rebalance": r, "vol_target": vt,
                "cagr": m.get("cagr"), "sharpe": m.get("sharpe"),
@@ -147,30 +181,42 @@ def main():
         runs.append(row)
         print(json.dumps(row), flush=True)
 
-    # reproduction gate: the same book through the other entry point. If vol_target=None is
-    # bit-identical (it is documented to be), the two faces may be read together -- and that
-    # is a fact about this run, not an assumption, so it is derived from the drift.
+    # reproduction gate: the same book through the other entry point ON THE SAME PANEL.
+    # r2856: the gate used to compare against the frozen 12-04 constants (WIDE_FACE); after the
+    # panel grew, both engines moved together and the frozen numbers read as a disagreement --
+    # that compares two panels, not two engines. Run the other entry point here and diff the
+    # curves bar by bar.
     gate = {}
     for lab, key in (("N20_R20_raw", "N20_R20"), ("N35_R20_raw", "N35_R20")):
         mine = next(r for r in runs if r["label"] == lab)
-        ref = WIDE_FACE[key]
+        ser_w, _ = W.run_book(close[cols], openp[cols], amt[cols], score, 20, mine["names"],
+                              cost=W.COST)
+        mw = A.stats2(ser_w, key)
+        c1 = curves[lab]
+        rel = float(np.max(np.abs(c1.values / ser_w.reindex(c1.index).values - 1.0)))
         gate[key] = {
-            "this_engine_cagr": mine["cagr"], "wide_face_cagr": ref["cagr"],
-            "cagr_rel_drift": round(abs(mine["cagr"] - ref["cagr"]) / max(abs(ref["cagr"]), 1e-9), 6),
-            "this_engine_maxdd": mine["maxdd"], "wide_face_maxdd": ref["maxdd"],
-            "dd_abs_drift_pp": round(abs(mine["maxdd"] - ref["maxdd"]) * 100.0, 4),
+            "this_engine_cagr": mine["cagr"], "wide_face_cagr": mw.get("cagr"),
+            "cagr_rel_drift": round(abs(mine["cagr"] - mw["cagr"])
+                                    / max(abs(mw["cagr"]), 1e-9), 6),
+            "this_engine_maxdd": mine["maxdd"], "wide_face_maxdd": mw.get("maxdd"),
+            "dd_abs_drift_pp": round(abs(mine["maxdd"] - mw["maxdd"]) * 100.0, 4),
+            "curve_max_abs_rel": rel,
         }
     bitwise = all(gate[k]["cagr_rel_drift"] <= 1e-6 and gate[k]["dd_abs_drift_pp"] <= 1e-4
-                  for k in ("N20_R20", "N35_R20"))
+                  and gate[k]["curve_max_abs_rel"] <= 1e-9 for k in ("N20_R20", "N35_R20"))
     gate["rulers_agree_bitwise"] = bool(bitwise)
+    gate["compared_on"] = str(close.index[-1].date())
     gate["note"] = ("width face entry = etf_walkforward_capacity.run_book; this face = "
-                    "etf_robust_pf.open_to_open_equity. With vol_target=None the two must be "
-                    "bit-identical; the residual drift above is the measurement of that claim, "
-                    "and the two books may only be read side by side when it is zero.")
+                    "etf_robust_pf.open_to_open_equity, both run on this panel "
+                    "(r2856: compared live, not against the frozen 12-04 constants). "
+                    "With vol_target=None the two must be bit-identical; the residual is the "
+                    "measurement of that claim, and the two books may only be read side by "
+                    "side when it is zero.")
 
     body = verdict(runs)
     out = {
         "evidence_cutoff": str(close.index[-1].date()),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "runs": runs,
         "arms": [a[0] for a in ARMS],
         "reading_rule": ("a cure must reach the narrow RAW book's drawdown (-22.37%) AND keep "
@@ -200,6 +246,10 @@ def check():
         return 1
     with open(p, encoding="utf-8") as f:
         face = json.load(f)
+    stale = FIG.stale_reasons(face, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     probs = []
     runs = face.get("runs") or []
     by = {r.get("label"): r for r in runs}

@@ -46,6 +46,18 @@ from scripts import etf_book_capacity as C
 from scripts import etf_book_capacity_rule as R
 from scripts import etf_composite_pf as F
 
+import face_input_gate as FIG                            # noqa: E402  bar + pin rulers
+
+# r2856: r2854 re-ran this face on a moved panel and got DRIFT -- its check only re-added
+# its own arithmetic and had no pin. Same two rulers r2855 put on the width face.
+INPUTS = [
+    "results/etf_book_capacity_rule.json",
+    "scripts/candidate_year_gate.py",
+    "scripts/etf_book_capacity.py",
+    "scripts/etf_book_capacity_rule.py",
+    "scripts/etf_composite_pf.py",
+]
+
 WINDOW = 20
 CAPS = (0.01, 0.05)
 STATS = ("p50", "p90", "p99")
@@ -249,6 +261,24 @@ def selftest():
     # L13 no readings at all is a named state, not an exception
     assert verdict_for({}) == "NO_READING"
     legs += 1
+    # L8 the face gate (r2856): the two rulers r2855 put on the width face -- bar + pin.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    assert FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == []
+    legs += 1
+    assert any("STALE" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff="2026-12-04"), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("UNREADABLE face cutoff" in x for x in FIG.stale_reasons(
+        dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb))
+    legs += 1
+    assert any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+        {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb))
+    legs += 1
+    _moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16}))
+    assert any("moved" in x for x in FIG.stale_reasons(
+        _moved, INPUTS, script=__file__, panel=pb))
+    legs += 1
     print("selftest %d/%d PASS" % (legs, legs))
     return 0
 
@@ -309,6 +339,7 @@ def run(n_hold=None):
     out = {
         "ts": pd.Timestamp.now().strftime("%Y-%m-%d %H:%M:%S"),
         "evidence_cutoff": str(pd.Timestamp(face["idx"][-1]).date()),
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "script": "scripts/etf_book_capacity_ruler_matrix.py",
         "book": {"engine": "etf_book_capacity_rule.build_face",
                  "n_hold": n_hold if n_hold is not None else F.N_HOLD,
@@ -366,6 +397,10 @@ def main():
             return 2
         with open(p, encoding="utf-8") as f:
             d = json.load(f)
+        stale = FIG.stale_reasons(d, INPUTS, script=__file__)
+        if stale:
+            print("CHECK STALE: " + "; ".join(stale))
+            return 3
         if d.get("verdict") in (None, "NO_READING"):
             print("CHECK FAILED: no verdict")
             return 2

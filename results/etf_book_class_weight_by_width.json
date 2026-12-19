@@ -1,11 +1,18 @@
 {
  "kind": "etf_book_class_weight_by_width",
- "evidence_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-11",
+ "inputs_digest": {
+  "results/etf_capacity_frontier.json": "86d659fa5a44f3e1",
+  "scripts/etf_book_class_weight_by_width.py": "adbad157fbec6b01",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+  "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+  "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
+ },
  "script": "scripts/etf_book_class_weight_by_width.py",
  "engine": "etf_equity_alpha.run_with_attribution (same leg chain as etf_walkforward_capacity.run_book)",
  "caliber": {
   "universe": "equity + commodity + convertible (etf_walkforward_capacity.BOND_FREE)",
-  "universe_symbols": 1545,
+  "universe_symbols": 1550,
   "rebal": 20,
   "cost_bp_per_side": 8,
   "no_vol_target": true,
@@ -25,20 +32,20 @@
   {
    "width": 5,
    "cell": "N5_R20",
-   "cagr": 0.1625,
-   "sharpe": 1.04,
+   "cagr": 0.1616,
+   "sharpe": 1.036,
    "maxdd": -0.1571,
-   "turnover": 1.5119,
+   "turnover": 1.5129,
    "mean_class_weight": {
     "bond": 0.0,
-    "commodity": 0.252381,
-    "convertible": 0.080952,
-    "equity": 0.666667,
+    "commodity": 0.249412,
+    "convertible": 0.08,
+    "equity": 0.670588,
     "money": 0.0,
     "unclassified": 0.0
    },
    "class_gross": {
-    "equity": 0.69228,
+    "equity": 0.691084,
     "bond": 0.0,
     "money": 0.0,
     "commodity": 0.529564,
@@ -46,32 +53,32 @@
     "unclassified": 0.0
    },
    "class_gross_share_pct": {
-    "equity": 55.625,
+    "equity": 55.583,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 42.551,
-    "convertible": 1.824,
+    "commodity": 42.592,
+    "convertible": 1.825,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 8,
    "cell": "N8_R20",
-   "cagr": 0.1544,
-   "sharpe": 1.022,
+   "cagr": 0.1535,
+   "sharpe": 1.017,
    "maxdd": -0.1594,
-   "turnover": 1.378,
+   "turnover": 1.3794,
    "mean_class_weight": {
     "bond": 0.0,
-    "commodity": 0.238095,
-    "convertible": 0.074405,
-    "equity": 0.6875,
+    "commodity": 0.235294,
+    "convertible": 0.073529,
+    "equity": 0.691176,
     "money": 0.0,
     "unclassified": 0.0
    },
    "class_gross": {
-    "equity": 0.66968,
+    "equity": 0.668078,
     "bond": 0.0,
     "money": 0.0,
     "commodity": 0.452909,
@@ -79,135 +86,135 @@
     "unclassified": 0.0
    },
    "class_gross_share_pct": {
-    "equity": 56.803,
+    "equity": 56.744,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 38.416,
-    "convertible": 4.781,
+    "commodity": 38.468,
+    "convertible": 4.787,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 12,
    "cell": "N12_R20",
-   "cagr": 0.1477,
-   "sharpe": 1.018,
+   "cagr": 0.1465,
+   "sharpe": 1.011,
    "maxdd": -0.151,
-   "turnover": 1.2619,
+   "turnover": 1.2627,
    "mean_class_weight": {
     "bond": 0.0,
-    "commodity": 0.202381,
-    "convertible": 0.066468,
-    "equity": 0.731151,
+    "commodity": 0.2,
+    "convertible": 0.065686,
+    "equity": 0.734314,
     "money": 0.0,
     "unclassified": 0.0
    },
    "class_gross": {
-    "equity": 0.718651,
+    "equity": 0.715408,
     "bond": 0.0,
     "money": 0.0,
     "commodity": 0.369683,
-    "convertible": 0.037649,
+    "convertible": 0.037161,
     "unclassified": 0.0
    },
    "class_gross_share_pct": {
-    "equity": 63.824,
+    "equity": 63.747,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 32.832,
-    "convertible": 3.344,
+    "commodity": 32.941,
+    "convertible": 3.311,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 20,
    "cell": "N20_R20",
-   "cagr": 0.1298,
-   "sharpe": 0.926,
+   "cagr": 0.1288,
+   "sharpe": 0.92,
    "maxdd": -0.2219,
-   "turnover": 1.1345,
+   "turnover": 1.1341,
    "mean_class_weight": {
     "bond": 0.0,
-    "commodity": 0.155357,
-    "convertible": 0.048214,
-    "equity": 0.796429,
+    "commodity": 0.153529,
+    "convertible": 0.047647,
+    "equity": 0.798824,
     "money": 0.0,
     "unclassified": 0.0
    },
    "class_gross": {
-    "equity": 0.715272,
+    "equity": 0.712571,
     "bond": 0.0,
     "money": 0.0,
     "commodity": 0.259883,
-    "convertible": 0.030323,
+    "convertible": 0.03003,
     "unclassified": 0.0
    },
    "class_gross_share_pct": {
-    "equity": 71.138,
+    "equity": 71.081,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 25.847,
-    "convertible": 3.016,
+    "commodity": 25.924,
+    "convertible": 2.996,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 35,
    "cell": "N35_R20",
-   "cagr": 0.1316,
-   "sharpe": 0.918,
+   "cagr": 0.131,
+   "sharpe": 0.916,
    "maxdd": -0.2593,
-   "turnover": 0.9337,
+   "turnover": 0.9334,
    "mean_class_weight": {
     "bond": 0.0,
-    "commodity": 0.111905,
-    "convertible": 0.032653,
-    "equity": 0.855442,
+    "commodity": 0.110924,
+    "convertible": 0.032269,
+    "equity": 0.856807,
     "money": 0.0,
     "unclassified": 0.0
    },
    "class_gross": {
-    "equity": 0.834858,
+    "equity": 0.833876,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.159172,
-    "convertible": 0.014294,
+    "commodity": 0.160004,
+    "convertible": 0.014127,
     "unclassified": 0.0
    },
    "class_gross_share_pct": {
-    "equity": 82.797,
+    "equity": 82.725,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 15.786,
-    "convertible": 1.418,
+    "commodity": 15.873,
+    "convertible": 1.401,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   }
  ],
  "engine_identity": {
   "cell": "N20_R20",
-  "W_run_book_cagr": 0.1298,
-  "A_run_with_attribution_cagr": 0.1298,
+  "W_run_book_cagr": 0.1288,
+  "A_run_with_attribution_cagr": 0.1288,
   "identical": true
  },
  "published_drift": {
   "N5_R20": {
    "published": 0.1556,
-   "now": 0.1625,
-   "abs_drift_pp": 0.69
+   "now": 0.1616,
+   "abs_drift_pp": 0.6
   },
   "N20_R20": {
    "published": 0.1264,
-   "now": 0.1298,
-   "abs_drift_pp": 0.34
+   "now": 0.1288,
+   "abs_drift_pp": 0.24
   },
   "face": "results/etf_capacity_frontier.json",
   "published_universe": 1499,
-  "live_universe": 1545,
+  "live_universe": 1550,
   "cause": "panel grew since results/etf_capacity_frontier.json was written; the same cell reprices higher on a larger universe"
  },
  "deepest_window": {
@@ -241,39 +248,39 @@
   },
   "commodity": {
    "series": [
-    0.252381,
-    0.238095,
-    0.202381,
-    0.155357,
-    0.111905
+    0.249412,
+    0.235294,
+    0.2,
+    0.153529,
+    0.110924
    ],
-   "span": 0.140476,
+   "span": 0.138488,
    "monotone": false,
    "squeezed": true,
    "material": true
   },
   "convertible": {
    "series": [
-    0.080952,
-    0.074405,
-    0.066468,
-    0.048214,
-    0.032653
+    0.08,
+    0.073529,
+    0.065686,
+    0.047647,
+    0.032269
    ],
-   "span": 0.048299,
+   "span": 0.047731,
    "monotone": false,
    "squeezed": true,
    "material": true
   },
   "equity": {
    "series": [
-    0.666667,
-    0.6875,
-    0.731151,
-    0.796429,
-    0.855442
+    0.670588,
+    0.691176,
+    0.734314,
+    0.798824,
+    0.856807
    ],
-   "span": 0.188775,
+   "span": 0.186219,
    "monotone": true,
    "squeezed": false,
    "material": true

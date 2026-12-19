@@ -1,11 +1,17 @@
 {
  "kind": "etf_book_commodity_floor_attribution",
- "evidence_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-11",
+ "inputs_digest": {
+  "scripts/etf_book_commodity_floor_attribution.py": "c74f0d2bad4ef53a",
+  "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+  "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+  "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
+ },
  "script": "scripts/etf_book_commodity_floor_attribution.py",
  "engine": "etf_equity_alpha.run_with_attribution leg chain (selection replaced by a class floor; floor=0 is proven identical bar-by-bar)",
  "caliber": {
   "universe": "equity + commodity + convertible (etf_walkforward_capacity.BOND_FREE)",
-  "universe_symbols": 1545,
+  "universe_symbols": 1550,
   "rebal": 20,
   "cost_bp_per_side": 8,
   "no_vol_target": true,
@@ -33,235 +39,235 @@
    "floor": 0.0,
    "names_pinned": 0,
    "cell": "N5_F0.00",
-   "cagr": 0.1625,
-   "sharpe": 1.04,
+   "cagr": 0.1616,
+   "sharpe": 1.036,
    "maxdd": -0.1571,
-   "turnover": 1.5119,
+   "turnover": 1.5129,
    "mean_class_weight": {
-    "equity": 0.666667,
+    "equity": 0.670588,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.252381,
-    "convertible": 0.080952,
+    "commodity": 0.249412,
+    "convertible": 0.08,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 5,
    "floor": 0.15,
    "names_pinned": 1,
    "cell": "N5_F0.15",
-   "cagr": 0.1623,
-   "sharpe": 1.101,
+   "cagr": 0.1612,
+   "sharpe": 1.096,
    "maxdd": -0.1372,
-   "turnover": 1.4452,
+   "turnover": 1.4471,
    "mean_class_weight": {
-    "equity": 0.569048,
+    "equity": 0.571765,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.359524,
-    "convertible": 0.071429,
+    "commodity": 0.357647,
+    "convertible": 0.070588,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 5,
    "floor": 0.3,
    "names_pinned": 2,
    "cell": "N5_F0.30",
-   "cagr": 0.1712,
-   "sharpe": 1.193,
+   "cagr": 0.1699,
+   "sharpe": 1.185,
    "maxdd": -0.1594,
-   "turnover": 1.331,
+   "turnover": 1.3294,
    "mean_class_weight": {
-    "equity": 0.447619,
+    "equity": 0.449412,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.490476,
-    "convertible": 0.061905,
+    "commodity": 0.489412,
+    "convertible": 0.061176,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 12,
    "floor": 0.0,
    "names_pinned": 0,
    "cell": "N12_F0.00",
-   "cagr": 0.1477,
-   "sharpe": 1.018,
+   "cagr": 0.1465,
+   "sharpe": 1.011,
    "maxdd": -0.151,
-   "turnover": 1.2619,
+   "turnover": 1.2627,
    "mean_class_weight": {
-    "equity": 0.731151,
+    "equity": 0.734314,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.202381,
-    "convertible": 0.066468,
+    "commodity": 0.2,
+    "convertible": 0.065686,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 12,
    "floor": 0.15,
    "names_pinned": 2,
    "cell": "N12_F0.15",
-   "cagr": 0.1512,
-   "sharpe": 1.084,
+   "cagr": 0.1508,
+   "sharpe": 1.082,
    "maxdd": -0.1396,
-   "turnover": 1.2103,
+   "turnover": 1.2118,
    "mean_class_weight": {
-    "equity": 0.664683,
+    "equity": 0.666667,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.275794,
-    "convertible": 0.059524,
+    "commodity": 0.27451,
+    "convertible": 0.058824,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 12,
    "floor": 0.3,
    "names_pinned": 4,
    "cell": "N12_F0.30",
-   "cagr": 0.1412,
-   "sharpe": 1.059,
+   "cagr": 0.1399,
+   "sharpe": 1.051,
    "maxdd": -0.1569,
-   "turnover": 1.0933,
+   "turnover": 1.0941,
    "mean_class_weight": {
-    "equity": 0.580357,
+    "equity": 0.581373,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.364087,
-    "convertible": 0.055556,
+    "commodity": 0.363725,
+    "convertible": 0.054902,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 20,
    "floor": 0.0,
    "names_pinned": 0,
    "cell": "N20_F0.00",
-   "cagr": 0.1298,
-   "sharpe": 0.926,
+   "cagr": 0.1288,
+   "sharpe": 0.92,
    "maxdd": -0.2219,
-   "turnover": 1.1345,
+   "turnover": 1.1341,
    "mean_class_weight": {
-    "equity": 0.796429,
+    "equity": 0.798824,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.155357,
-    "convertible": 0.048214,
+    "commodity": 0.153529,
+    "convertible": 0.047647,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 20,
    "floor": 0.15,
    "names_pinned": 3,
    "cell": "N20_F0.15",
-   "cagr": 0.1332,
-   "sharpe": 0.98,
+   "cagr": 0.1318,
+   "sharpe": 0.972,
    "maxdd": -0.2141,
-   "turnover": 1.0833,
+   "turnover": 1.0847,
    "mean_class_weight": {
-    "equity": 0.744048,
+    "equity": 0.745294,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.208333,
-    "convertible": 0.047619,
+    "commodity": 0.207647,
+    "convertible": 0.047059,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 20,
    "floor": 0.3,
    "names_pinned": 6,
    "cell": "N20_F0.30",
-   "cagr": 0.127,
-   "sharpe": 0.952,
+   "cagr": 0.1253,
+   "sharpe": 0.941,
    "maxdd": -0.2049,
-   "turnover": 0.9524,
+   "turnover": 0.9541,
    "mean_class_weight": {
-    "equity": 0.660714,
+    "equity": 0.661176,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.294048,
-    "convertible": 0.045238,
+    "commodity": 0.294118,
+    "convertible": 0.044706,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 35,
    "floor": 0.0,
    "names_pinned": 0,
    "cell": "N35_F0.00",
-   "cagr": 0.1316,
-   "sharpe": 0.918,
+   "cagr": 0.131,
+   "sharpe": 0.916,
    "maxdd": -0.2593,
-   "turnover": 0.9337,
+   "turnover": 0.9334,
    "mean_class_weight": {
-    "equity": 0.855442,
+    "equity": 0.856807,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.111905,
-    "convertible": 0.032653,
+    "commodity": 0.110924,
+    "convertible": 0.032269,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 35,
    "floor": 0.15,
    "names_pinned": 6,
    "cell": "N35_F0.15",
-   "cagr": 0.128,
-   "sharpe": 0.909,
+   "cagr": 0.1267,
+   "sharpe": 0.902,
    "maxdd": -0.2562,
-   "turnover": 0.8888,
+   "turnover": 0.8891,
    "mean_class_weight": {
-    "equity": 0.796939,
+    "equity": 0.797311,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.170408,
-    "convertible": 0.032653,
+    "commodity": 0.17042,
+    "convertible": 0.032269,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   },
   {
    "width": 35,
    "floor": 0.3,
    "names_pinned": 11,
    "cell": "N35_F0.30",
-   "cagr": 0.1245,
-   "sharpe": 0.876,
+   "cagr": 0.1225,
+   "sharpe": 0.864,
    "maxdd": -0.2494,
-   "turnover": 0.8167,
+   "turnover": 0.8145,
    "mean_class_weight": {
-    "equity": 0.72551,
+    "equity": 0.725042,
     "bond": 0.0,
     "money": 0.0,
-    "commodity": 0.242857,
-    "convertible": 0.031633,
+    "commodity": 0.243697,
+    "convertible": 0.031261,
     "unclassified": 0.0
    },
-   "decisions": 84
+   "decisions": 85
   }
  ],
  "engine_identity": {
   "cell": "N20_F0.00",
-  "bars_compared": 1677,
-  "bars_engine": 1677,
-  "bars_mine": 1677,
+  "bars_compared": 1682,
+  "bars_engine": 1682,
+  "bars_mine": 1682,
   "max_abs_diff": 0.0,
   "identical": true
  },
@@ -281,15 +287,15 @@
  "verdict_detail": {
   "width": 35,
   "dd_gain_pp": 0.31,
-  "cagr_loss_pp": 0.36,
+  "cagr_loss_pp": 0.43,
   "base": {
    "maxdd": -0.2593,
-   "cagr": 0.1316
+   "cagr": 0.131
   },
   "pinned": {
    "floor": 0.15,
    "maxdd": -0.2562,
-   "cagr": 0.128
+   "cagr": 0.1267
   }
  },
  "verdict_alt_floor": {
@@ -298,15 +304,15 @@
   "detail": {
    "width": 35,
    "dd_gain_pp": 0.99,
-   "cagr_loss_pp": 0.71,
+   "cagr_loss_pp": 0.85,
    "base": {
     "maxdd": -0.2593,
-    "cagr": 0.1316
+    "cagr": 0.131
    },
    "pinned": {
     "floor": 0.3,
     "maxdd": -0.2494,
-    "cagr": 0.1245
+    "cagr": 0.1225
    }
   },
   "attribution": {

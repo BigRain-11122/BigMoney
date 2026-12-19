@@ -19122,3 +19122,20 @@ pin 当场点名 `scripts/etf_book_ladder_year_axis.py moved (bd14f9580a2c680f -
 **更快判据**：一个面若 cutoff 来自上游结构的一个可选键，先问那个键真的有人写吗；
 缺键是「不会发生」而不是「未知」，是最便宜的一种诚实的谎言。
 正身=`scripts/etf_book_width_neighbors.py`（自检 22/22）+ `qa/width-neighbors-gate-r2855.md`。
+
+
+**⑦ 冻结常数不是「另一台引擎」——跨引擎复现门要在同一天的同一张面板上现场跑。**
+`etf_book_width_vol_tradeoff` 的 `reproduction_gate` 原本把本次引擎读数与硬编码的 12-04 常数比（N20 12.68%/N35 12.90%），
+面板走到 12-11 后两个引擎一起动，门反而报 `rulers_agree_bitwise=false`（check rc1）——比的是两张面板，不是两台引擎。
+正法：门里现场跑另一个入口 `etf_walkforward_capacity.run_book` 在同一天同一面板上逐 bar 比曲线（实测 `curve_max_abs_rel=0.0`），
+冻结读数只进历史档、注记不再是门。**更快判据**：任何「A 引擎应复现 B 引擎」的常数门，先问那两个数是不是同一天量的。
+正身=`scripts/etf_book_width_vol_tradeoff.py` + `qa/face-input-gate-seven-r2856.md`。
+
+**⑧ rebaseline 是祝福不是一个文件——引擎换代后旧锚会把面按成 CANNOT_JUDGE。**
+r2854 的七张 DRIFT 面装上 `face_input_gate` 后按 12-11 面板重跑，`etf_book_seat_mde` 自己拒绝：`ENGINE_MOVED_SINCE_REBASELINE`
+（`ENGINE_MODULES` 里三模块自 12-03 动过：r2462 cost_fn 钩子、r2813/r2844、r2587）→ 判词掉成 `CANNOT_JUDGE_NO_CONTROL`。
+面自己的设计写明「新一代须由人删除 rebaseline 来祝福」：本轮 `treasure_guard prescan` 零命中 → `quarantine` 旧锚 → 重跑 →
+面在 `6c9b57f83dcd` 上重建锚（9.40% vs 9.12%，+0.28pp 超 0.25pp 容差）→ 判词回 `SEAT_TARGET_NOT_REACHED`（17/17 checks）。
+祝福的前提是标量路径已被自检钉死逐位不变（r2462 的 selftest 腿）；没有那条腿就应退回不重锚。
+**更快判据**：重跑旧面时先读它的拒绝词——`CANNOT_JUDGE` 未必是数据坏了，可能是锚在等一次明确的祝福。
+正身=`scripts/etf_book_seat_mde.py` + `results/_quarantine/20261219-194244/manifest.json`。

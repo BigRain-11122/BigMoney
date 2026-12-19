@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2855,
+  "round_no": 2856,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,7 +3444,7 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "给 r2854 列出的 7 张 DRIFT 面装同款门并重算发布（≤48h）",
+  "下个里程碑": "把仍印着 12-04 旧数的下游面逐张重导，其余 S6 面补齐 pin（≤48h）",
   "下个里程碑_due": "2026-12-15",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
@@ -3462,7 +3462,7 @@
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
   "当前任务": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
   "当前任务_en": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
-  "当前活": "给 CEO 页唯一在读的宽度面（etf_book_width_neighbors）装 cutoff + pin 尺 + stale 门，并重算到 12-11",
+  "当前活": "给 r2854 量出的七张 DRIFT 面装同款门（cutoff + pin 尺 + STALE）并按 12-11 面板全部重发",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3473,7 +3473,7 @@
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
   "最新实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md",
-  "最近实物": "qa/width-neighbors-gate-r2855.md + scripts/etf_book_width_neighbors.py（selftest 22/22）+ results/etf_book_width_neighbors.json（当前面板 12-11·min_delta +0.23pp）",
+  "最近实物": "qa/face-input-gate-seven-r2856.md + 七个 scripts/etf_book_*.py（selftest 各 +5 腿）+ 七个 results/*.json（cutoff 2026-12-11）",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -5060,5 +5060,27 @@
       "下个里程碑": "给 r2854 列出的 7 张 DRIFT 面装同款门并重算发布（≤48h）"
     },
     "delivery": "commit cfdf24d1c3 (10 files, +979/-165) pushed origin/main 20f04cd70a..cfdf24d1c3; rev-list origin/main...HEAD = 0/0; ls-tree origin/main confirms 6 new/moved blobs; at least 0 local commits not on origin"
+  },
+  "r2856": {
+    "ts": "2026-12-19T19:55:52+0800",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 19:53 scheduler probe wrote watermark_red.json, not re-probed this round)",
+    "s0": "machine_id=bm-c; HEAD 61d1695cae (round 2855 delivery); fetch 0/0; orphan_face_probe orphans=0 py_faces=4; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 14856) -> shared-face writes allowed this round",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0; group repo origin has no docs/decisions.md (zero new decision rows)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "r2854's seven DRIFT faces got the r2852 gate (scripts/face_input_gate.py): inputs_digest pins written on publish + check() first line stale_reasons -> CHECK STALE rc3; all seven rebuilt on the 2026-12-11 panel in dependency order (five independent first, then commodity_floor_attribution and capacity_production_fills)",
+    "product_read": "all seven verdicts unchanged, every number moved: resid_repair base CAGR 13.16->13.10%; class_weight N5 16.25->16.16% / N35 13.16->13.10%; commodity_floor cagr_loss 0.36->0.43pp; seat_mde 5-seat MDE 8.87->8.84pp, 30-seat 6.9909->6.9941pp; width_vol N20 raw 12.68->12.57%, N35 raw 12.90->12.84%, cagr_given_up 6.99->6.97pp; ruler_matrix floor participation adv_1d p50 13.31->13.23%; production_fills floor participation adv_1d p50 10.658->10.666% / p90 17.394->17.677%, vs walkforward p50 ratio 1.2485->1.2405",
+    "seat_rebless": "etf_book_seat_mde refused on rerun (ENGINE_MOVED_SINCE_REBASELINE -> CANNOT_JUDGE_NO_CONTROL): three ENGINE_MODULES moved since the 12-03 rebaseline (etf_robust_pf r2462 cost_fn hook, etf_equity_alpha r2813/r2844, etf_book_production r2587); scalar path pinned bit-identical by r2462's selftest -> blessed the new generation 6c9b57f83dcd via the face's own procedure: treasure_guard prescan zero hit -> quarantine old rebaseline to results/_quarantine/20261219-194244 -> rerun rebuilt rebaseline (9.40% vs published 9.12%, +0.28pp over 0.25 tol) -> verdict returned to SEAT_TARGET_NOT_REACHED, _check 17/17 true",
+    "width_vol_fix": "etf_book_width_vol_tradeoff reproduction gate compared this engine's numbers against frozen 12-04 constants (WIDE_FACE), so on a moved panel it read as rulers_agree_bitwise=false rc1; fixed to run W.run_book on the same panel and diff curves bar by bar: curve_max_abs_rel 0.0 on both arms, compared_on 2026-12-11, gate True; frozen constants kept in file but noted as history only",
+    "verify": "selftests 19/19 20/20 29/29 53/53 10/10 19/19 17/17 (each +5 gate legs); old faces check rc3 CHECK STALE (UNREADABLE/NO_INPUT_FINGERPRINT); new faces check rc0 (CHECK_OK / ok=true / published==recomputed); s6_chain_bmc --round 2856 --only=<7 legs> all rc0 1.4-1.5s; attrition_ledger_guard scan CLEAN; idle_trigger --worked idle_rounds 0; gpu_face audit findings=[]",
+    "self_caught": "(a) width_vol reproduction gate was a frozen-constant comparison = two panels not two engines; (b) seat_mde CANNOT_JUDGE was an anchor waiting for a blessing, not bad data; (c) all seven faces had real numeric drift after re-derive (not just timestamps)",
+    "not_done": "(a) full S6 chain not run (only the seven touched legs); (b) downstream readers of the old numbers not swept (r2850/r2851 text-consumption face unchanged); (c) seat_mde rebless is a judgment call resting on r2462's pinned scalar path",
+    "next": "sweep downstream faces/pages that printed the 12-04 numbers (width_vol, class_weight, commodity_floor, seat_mde) and re-derive any that pin them; keep full chain for a quiet window (<=48h)",
+    "CEO 三行": {
+      "当前活": "给 r2854 量出的七张旧数面装上日期与输入指纹（会喊 STALE），并按 12-11 面板全部重发",
+      "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\face-input-gate-seven-r2856.md + 七个 scripts/etf_book_*.py（自检各 +5 腿）+ 七个 results/*.json（cutoff 全部 2026-12-11）",
+      "下个里程碑": "把仍印着 12-04 旧数的下游面逐张重导，其余 S6 面补齐 pin（≤48h）"
+    },
+    "delivery": null
   }
 }
