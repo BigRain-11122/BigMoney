@@ -5097,6 +5097,7 @@
     "not_done": "(a) the six faces that carry their own staleness detector were NOT converted to face_input_gate / inputs_digest pins (they compare cutoff or input sha256 themselves); (b) full 580+ leg S6 chain not run (only the ten touched legs), smoke not re-run (adopted 12-13 965/965); (c) top5_pricing has no smoke leg; (d) deploy_price/target_price sentence template still hard-codes '13.6 years' while wait_years is 14.2; (e) two untracked QA cards from earlier rounds left as-is (qa/face-input-pin-r2852.md, qa/idempotent-checkonly-family-r2844.md)",
     "next": "first: give the remaining six downstream faces the same input pin (so a re-write at the same cutoff reads STALE instead of CHECK FAILED), and add a smoke leg for top5_pricing; then answer whether the freshly rebuilt downstream face numbers reach the CEO page (host bm-a) -- <=48h",
     "CEO 三行": "当前活=把读着新上游的十张下游面按 12-11 面板全部重发，并给四张「上游动了还报绿」的检查装上输入指纹门 | 最近实物=qa/face-input-gate-downstream-r2857.md ＋ scripts/etf_book_top5_pricing.py 等四张（自检 17/27/35/28）＋ 十张 results/*.json（cutoff 全 2026-12-11·全 rc0）＋ scripts/face_input_gate.py 补交上链 | 下个里程碑=其余六张下游面补 pin 与 top5 冒烟腿（≤48h）",
-    "delivery": "pending commit of this round"
+    "delivery": "commit e59fc85988 (23 files, +958/-410) pushed origin/main 624c499840..e59fc85988; rev-list origin/main...HEAD = 0/0; 20 faces hit by ls-tree; local-commits-not-on-origin = 0",
+    "commit": "e59fc85988"
   }
 }
