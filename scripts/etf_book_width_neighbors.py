@@ -36,6 +36,18 @@ OUT_DIR = os.path.join(ROOT, "results")
 OUT = os.path.join(OUT_DIR, "etf_book_width_neighbors.json")
 WR_FACE = os.path.join(OUT_DIR, "etf_book_width_return.json")
 
+import face_input_gate as FIG                              # noqa: E402  bar + pin rulers
+
+# r2855: r2853 named this the one live-read face of its nine with a null cutoff and no gate;
+# its check only re-derived its own verdict, so the CEO page kept reading a 11-18 number.
+INPUTS = [
+    "results/etf_book_width_return.json",
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_robust_pf.py",
+    "scripts/etf_book_width_return.py",
+]
+
 COST = 0.0010
 CLOCKS = (10, 20, 40)
 PAIR = (5, 6)
@@ -229,11 +241,18 @@ def build():
                  note="the 20-day pair does not reproduce the published face "
                       "(max |diff| %.3e > %.0e), so the clocks are not three readings of one cell"
                       % (repro.get("max_abs_diff") or 0.0, repro.get("tol") or 0.0))
+    # r2855: R.stats carries no bar, so the cells never had one and the published cutoff was
+    # null. The ruler is the panel's own last bar (one definition, imported).
+    bar = None
+    if close is not None:
+        import etf_equity_alpha as _A
+        bar = _A.panel_bar()
     payload = {
         "kind": "etf_book_width_neighbors",
         "script": "scripts/etf_book_width_neighbors.py",
         "generated": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "evidence_cutoff": (next((c.get("bar") for c in cells if c.get("bar")), None)),
+        "evidence_cutoff": bar,
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "upstream": "results/etf_book_width_return.json",
         "params": {"cost": COST, "clocks": list(CLOCKS), "pair": list(PAIR)},
         "cells": cells,
@@ -353,6 +372,10 @@ def run():
 def main_check():
     with io.open(OUT, encoding="utf-8") as fh:
         payload = json.load(fh)
+    stale = FIG.stale_reasons(payload, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     problems = check(payload)
     if problems:
         print("CHECK_FAIL")
@@ -451,6 +474,26 @@ def selftest():
             reproduction=dict(r, max_abs_diff=0.5,
                               rows=dict(r["rows"], **{"5": dict(r["rows"]["5"],
                                                                 abs_diff=0.5)}))))))
+
+    # r2855: the face used to publish a null cutoff and its check never said STALE. The gate
+    # is tested with a fixed panel reading so the leg does not move with the data files.
+    pb = "2026-12-11"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    leg("a face priced on the panel's own bar is current",
+        FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == [])
+    old = dict(cur, evidence_cutoff="2026-11-18")
+    leg("a face priced before the panel's bar is STALE",
+        any("STALE" in x for x in FIG.stale_reasons(old, INPUTS, script=__file__, panel=pb)))
+    leg("a null cutoff is UNREADABLE, not current",
+        any("UNREADABLE face cutoff" in x for x in
+            FIG.stale_reasons(dict(cur, evidence_cutoff=None), INPUTS, script=__file__, panel=pb)))
+    leg("a face without a pin map says NO_INPUT_FINGERPRINT",
+        any("NO_INPUT_FINGERPRINT" in x for x in
+            FIG.stale_reasons({"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    moved = dict(cur, inputs_digest=dict(cur[FIG.PIN_KEY],
+                                        **{"results/etf_book_width_return.json": "0" * 16}))
+    leg("a moved upstream face is caught by the pin, not the bar",
+        any("moved" in x for x in FIG.stale_reasons(moved, INPUTS, script=__file__, panel=pb)))
 
     ok = sum(1 for _n, o in legs if o)
     for name, o in legs:

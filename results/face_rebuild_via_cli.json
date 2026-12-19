@@ -1,0 +1,186 @@
+{
+ "kind": "face_rebuild_via_cli",
+ "script": "scripts/face_rebuild_via_cli.py",
+ "question": "r2853 parked seven faces as NO_BUILD_ENTRY; can their own entry points be run into a temp file and diffed against what readers see today?",
+ "generated": "2026-12-13T22:56:34+0800",
+ "lane": "only:etf_book_seat_mde",
+ "n_faces": 7,
+ "n_drift": 7,
+ "n_no_drift": 0,
+ "n_failed": 0,
+ "elapsed_sec": 116.0,
+ "rows": [
+  {
+   "face": "etf_book_resid_repair",
+   "mode": "cli",
+   "producer": "scripts/etf_book_resid_repair.py",
+   "published": true,
+   "rc": 0,
+   "secs": 75.6,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "evidence_cutoff",
+    "rows",
+    "universe",
+    "verdict_block"
+   ],
+   "cutoff_published": "2026-12-04",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "e99fd1b96dcc18ed",
+   "published_sha16": "241fafc32ee9b103",
+   "error": null
+  },
+  {
+   "face": "etf_book_class_weight_by_width",
+   "mode": "cli",
+   "producer": "scripts/etf_book_class_weight_by_width.py",
+   "published": true,
+   "rc": 0,
+   "secs": 67.2,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "caliber",
+    "class_carry",
+    "engine_identity",
+    "evidence_cutoff",
+    "published_drift",
+    "rows"
+   ],
+   "cutoff_published": "2026-12-04",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "11de451ef3a4f166",
+   "published_sha16": "b5e87b5678e47353",
+   "error": null
+  },
+  {
+   "face": "etf_book_commodity_floor_attribution",
+   "mode": "cli",
+   "producer": "scripts/etf_book_commodity_floor_attribution.py",
+   "published": true,
+   "rc": 0,
+   "secs": 88.4,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "caliber",
+    "engine_identity",
+    "evidence_cutoff",
+    "rows",
+    "verdict_alt_floor",
+    "verdict_detail"
+   ],
+   "cutoff_published": "2026-12-04",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "d0c5959fdf24fc69",
+   "published_sha16": "2625262f5ddaabe1",
+   "error": null
+  },
+  {
+   "face": "etf_book_seat_mde",
+   "mode": "shim",
+   "producer": "scripts/etf_book_seat_mde.py",
+   "published": true,
+   "rc": 0,
+   "secs": 116.0,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "config",
+    "control",
+    "evidence_cutoff",
+    "frontier",
+    "panel_last_bar",
+    "rows",
+    "split",
+    "verdict"
+   ],
+   "moved_scalars": {
+    "evidence_cutoff": [
+     "2026-12-02",
+     "2026-12-11"
+    ],
+    "panel_last_bar": [
+     "2026-12-02",
+     "2026-12-11"
+    ]
+   },
+   "cutoff_published": "2026-12-02",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "e9cfbb1c5cf30222",
+   "published_sha16": "deea8ebe4c6b82d5",
+   "published_untouched": true,
+   "error": null
+  },
+  {
+   "face": "etf_book_width_vol_tradeoff",
+   "mode": "shim",
+   "producer": "scripts/etf_book_width_vol_tradeoff.py",
+   "published": true,
+   "rc": 0,
+   "secs": 63.6,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "cagr_given_up_pp",
+    "evidence_cutoff",
+    "reproduction_gate",
+    "runs",
+    "universe"
+   ],
+   "cutoff_published": "2026-12-04",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "60e28b447d65836d",
+   "published_sha16": "942e3c1097d14f9a",
+   "published_untouched": true,
+   "error": null
+  },
+  {
+   "face": "etf_book_capacity_ruler_matrix",
+   "mode": "shim",
+   "producer": "scripts/etf_book_capacity_ruler_matrix.py",
+   "published": true,
+   "rc": 0,
+   "secs": 51.4,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "book",
+    "capacity_cny",
+    "engine_check_on_tightest_ruler",
+    "evidence_cutoff",
+    "floor_participation",
+    "reproduction",
+    "rulers",
+    "spread"
+   ],
+   "cutoff_published": "2026-12-08",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "d34f2921c7148c5d",
+   "published_sha16": "4306b2ecb2bce4fd",
+   "published_untouched": true,
+   "error": null
+  },
+  {
+   "face": "etf_book_capacity_production_fills",
+   "mode": "shim",
+   "producer": "scripts/etf_book_capacity_production_fills.py",
+   "published": true,
+   "rc": 0,
+   "secs": 53.1,
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "book",
+    "capacity_cny",
+    "evidence_cutoff",
+    "floor_participation",
+    "reproduction",
+    "rulers",
+    "size",
+    "spread",
+    "vs_walkforward_5name"
+   ],
+   "cutoff_published": "2026-12-08",
+   "cutoff_fresh": "2026-12-11",
+   "producer_sha16": "e89e9562d2f35149",
+   "published_sha16": "32d87103717add25",
+   "published_untouched": true,
+   "error": null
+  }
+ ]
+}

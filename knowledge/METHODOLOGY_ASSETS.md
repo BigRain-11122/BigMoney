@@ -19101,3 +19101,24 @@ r2845 梯子改造前写下的 214 条旧读数没有这个字段，于是本轮
 还要存「用什么尺子量的」（预算/超时/分类器指纹）；缺尺字段的旧条目不是可复用证据，而是待重量的样本。
 **更快判据**：升级任何扫描的判据/预算后，先数一遍缓存里有多少条目缺新尺字段——那个数就是这次要重付的钱。
 正身=`Tools/run_word_audit_detached.py` + `qa/word-audit-deep-r2846.md` + `results/chain_contract_word_audit.json`。
+
+**⑤ 只重算自己的 check 没有「我过期了」这个状态——面要两把尺子：bar 尺 + 字节指纹尺。**
+`etf_book_width_gate_headroom` / `etf_book_ladder_year_axis` / `etf_book_voltarget_dial` 三面在
+12-09 定稿，面板走到 12-11 后读者还在拿旧数（r2851 内存复算 DRIFT 9/9/8 键），而它们的 `check()`
+只把自家算术再加一遍——自洽所以恒绿（r1935）。正法=写面那一刻记 `inputs_digest`
+（生产者脚本 + 每个被读文件的 sha16，复用 `etf_equity_alpha.panel_bar/staleness_note` 做 bar 尺），
+`check()` 第一行两把尺都过：bar 落后=STALE、字节动了=STALE、读不到=STALE、没有 pin=NO_INPUT_FINGERPRINT，
+全部 rc3（r2576 的「词 + 非零退出」链契约）。活面实证：改完自己的脚本不重跑直接 check，
+pin 当场点名 `scripts/etf_book_ladder_year_axis.py moved (bd14f9580a2c680f -> c492ed47853214a4)`。
+姊妹坑：拿面板 bar 去比上游的**决策日**只在调仓日巧合成立（r1934 族），比上游的 `evidence_cutoff`。
+**更快判据**：一个 check 若只读它自己写的面，就永远说不出 STALE——先问它有没有第二个观察面。
+正身=`scripts/face_input_gate.py`（自检 8/8）+ `qa/face-input-pin-r2852.md` + 四面 `inputs_digest`。
+
+**⑥ 没有 cutoff 的面连 bar 尺都问不了——把「字段不在」修成「日期来自面板」而不是补字段。**
+`etf_book_width_neighbors`（CEO 页唯一读者）的 `evidence_cutoff` 原先取自 `cells[*].bar`，
+而 `etf_robust_pf.stats` 从不返回 `bar` → 永远 null，读者没有可比的日期（r2853）。
+修法不是补字段，而是把 bar 尺换到面板自己的最后一根 bar（`etf_equity_alpha.panel_bar()`，
+全仓同一把尺）+ 输入指纹 + `check()` 第一行 STALE rc3；重算后「最差一格安全边际」由 +0.75pp 修正为 +0.23pp。
+**更快判据**：一个面若 cutoff 来自上游结构的一个可选键，先问那个键真的有人写吗；
+缺键是「不会发生」而不是「未知」，是最便宜的一种诚实的谎言。
+正身=`scripts/etf_book_width_neighbors.py`（自检 22/22）+ `qa/width-neighbors-gate-r2855.md`。

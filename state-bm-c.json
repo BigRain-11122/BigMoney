@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2853,
+  "round_no": 2855,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,7 +3444,7 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "深扫收工后采信修复后第一次全量重扫（29 候选的 live 列），并给其余常重算候选腿按 CEO 面消费优先级排修复（≤48h）",
+  "下个里程碑": "给 r2854 列出的 7 张 DRIFT 面装同款门并重算发布（≤48h）",
   "下个里程碑_due": "2026-12-15",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
@@ -3462,7 +3462,7 @@
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
   "当前任务": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
   "当前任务_en": "r2847: k_gap 腿装真 check（check==run 结构缺陷）+ 词审计加 check_shaped 维度；分离深扫 pid 113884 在飞",
-  "当前活": "把「永不说 STALE」的根源从措辞下沉到结构：一条 check 命令就是写者的腿，以及一个会把「词在够不着的分支上」读成「已修好」的审计",
+  "当前活": "给 CEO 页唯一在读的宽度面（etf_book_width_neighbors）装 cutoff + pin 尺 + stale 门，并重算到 12-11",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3473,7 +3473,7 @@
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
   "最新实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md",
-  "最近实物": "qa/k-gap-check-leg-r2847.md + scripts/etf_book_k_gap.py（selftest 20/20）+ scripts/chain_contract_word_audit.py（selftest 15/15，n_check_unshaped 维度）",
+  "最近实物": "qa/width-neighbors-gate-r2855.md + scripts/etf_book_width_neighbors.py（selftest 22/22）+ results/etf_book_width_neighbors.json（当前面板 12-11·min_delta +0.23pp）",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -5030,5 +5030,35 @@
       "下个里程碑": "先给 CEO 页唯一在读的那张宽度面补上 cutoff 与 stale 分支，让它第一次能说「我旧了」（≤48h）"
     },
     "delivery": "targeted commit of the new files + state + heartbeat; no shared face touched"
+  },
+  "r2854": {
+    "lane": "face_rebuild_via_cli",
+    "verdict": "7/7 DRIFT",
+    "artifact": "results/face_rebuild_via_cli.json",
+    "script": "scripts/face_rebuild_via_cli.py",
+    "qa": "qa/face-rebuild-via-cli-r2854.md",
+    "note": "r2853 parked 7 faces as NO_BUILD_ENTRY; re-ran each producer's own entry (cli --out / write-discarding shim) into a temp file: all 7 drift, class_weight_by_width -0.9..-1.2pp cagr at every width, cutoff 12-04 -> 12-11",
+    "next": "only when contention clears: repair etf_book_width_neighbors (CEO page reader), then measure the 6 remaining magnitudes by keeping the captured payload"
+  },
+  "r2855": {
+    "ts": "2026-12-19T19:19:47+0800",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 19:11 face re-probed this round)",
+    "s0": "machine_id=bm-c; HEAD 20f04cd70a (round 2853 delivery); fetch 0/0; orphan_face_probe orphans=0 py_faces=2 resident=0; repo_write_contention --lookback-min 45 rc0 PEER_IDLE_ALIVE (2 hosts alive, peer pid 22212 interactive idle, 0 writes inside overlap); tree dirty (other lanes' faces, none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "adopted_r2854": "r2854's dead-session work verified by its own criteria and committed: scripts/face_rebuild_via_cli.py selftest 17/17, check rc0 CHECK_OK faces=7 drift=7 no_drift=0; results/face_rebuild_via_cli.json + qa/face-rebuild-via-cli-r2854.md + state r2854 key",
+    "product": "etf_book_width_neighbors (the CEO page's only width face) got the r2852 gate: evidence_cutoff now = panel's last bar (the old cutoff read cells[*].bar, a field etf_robust_pf.stats never carries -> published cutoff was null), inputs_digest pins (width_return face + 5 producers), and check() refuses with CHECK STALE rc3; face rebuilt on the 12-11 panel",
+    "product_read": "verdict unchanged SIX_NAMES_SURVIVES_EVERY_CLOCK; the 5->6 name gap is now +0.23/+1.44/+1.85pp at 10/20/40d (was +0.75/+1.50/+1.95pp on 11-18); 'worst cell still +0.75pp' is now +0.23pp (-0.52pp, ~69% of the safety margin); 20d cell reproduces width_return bit-identically (0.0e+00)",
+    "verify": "selftest 22/22 (5 new gate legs); old face check rc3 STALE (UNREADABLE face cutoff; NO_INPUT_FINGERPRINT); run rc0 73s; check rc0 CHECK_OK across clocks 10/20/40; chain leg --only=etf_book_width_neighbors rc0 1.5s CHECK_OK; ceo_page.width_neighbors_face() ok cutoff 2026-12-11 min_delta_pp 0.23; idle_trigger green_idle=true (ram 64.0%, vram 8.43GB) then --worked cleared idle_rounds 2->0",
+    "self_caught": "R.stats has no bar field, so the old cutoff expression next((c.get('bar') ...), None) could never hit -- a missing field printed as 'no date' instead of an error; fixed by reading etf_equity_alpha.panel_bar() (the panel's own last bar, one ruler in the repo)",
+    "not_done": "(a) the other 7 DRIFT faces from r2854 untouched (no cutoff/pin gate, not rebuilt); (b) only a targeted chain leg run, no full S6 chain; (c) ceo page rewrite is bm-a host-guarded so page text still shows old numbers until the host page leg runs",
+    "next": "wire the same gate into the remaining 7 DRIFT faces (r2854 list: seat_mde / class_weight_by_width / commodity_floor_attribution / resid_repair / width_vol_tradeoff / capacity_ruler_matrix / capacity_production_fills), then rebuild + republish them; keep the 6 unmeasured magnitudes (<=48h)",
+    "CEO 三行": {
+      "当前活": "给 CEO 页唯一在读的宽度面装上日期与 stale 门，并把它重算到 12-11：安全边际 +0.75pp 实为 +0.23pp",
+      "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\width-neighbors-gate-r2855.md + scripts/etf_book_width_neighbors.py（自检 22/22）+ results/etf_book_width_neighbors.json（cutoff 2026-12-11·min_delta 0.23pp）",
+      "下个里程碑": "给 r2854 列出的 7 张 DRIFT 面装同款门并重算发布（≤48h）"
+    },
+    "delivery": null
   }
 }
