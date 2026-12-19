@@ -1,6 +1,6 @@
 {
- "evidence_cutoff": "2026-12-11",
- "panel_last_bar": "2026-12-11",
+ "evidence_cutoff": "2026-12-18",
+ "panel_last_bar": "2026-12-18",
  "input_faces": {
   "seat_mde": "results/etf_book_seat_mde.json",
   "wait_price": "results/etf_book_target_price.json"
@@ -9,75 +9,75 @@
  "rule": {
   "lens_cny": 1000000.0,
   "seats": 5,
-  "bars": 1682,
+  "bars": 1687,
   "z_one_sided_95": 1.6449,
   "half_edge_factor": 0.5,
   "ratio_cheap_wait": 1.0,
-  "wait_years": 14.206,
-  "wait_total_cny": 2031985.9,
+  "wait_years": 13.766,
+  "wait_total_cny": 1857193.6,
   "wait_face_verdict": "WAITING_COSTS_MORE_THAN_IT_INSURES",
   "wait_target_pp": 5.0,
-  "wait_p_star": 11.2632,
-  "select_p_direction": 0.007,
+  "wait_p_star": 10.6207,
+  "select_p_direction": 0.0095,
   "select_status": "SIGNIFICANT_UNDERPOWERED",
   "mde80_now_pp": 5.0
  },
  "scenarios": [
   {
    "name": "as_measured",
-   "net_pp": 7.764,
-   "annual_pp": 7.764,
-   "lower95_pp": 2.5724,
-   "annual_cny": 77640.0,
-   "lower95_cny": 25723.7,
+   "net_pp": 7.5877,
+   "annual_pp": 7.5877,
+   "lower95_pp": 2.4563,
+   "annual_cny": 75877.0,
+   "lower95_cny": 24562.7,
    "yearly_loss_if_floor": 0.0
   },
   {
    "name": "half_edge",
-   "net_pp": 3.882,
-   "annual_pp": 3.882,
-   "lower95_pp": -1.3096,
-   "annual_cny": 38820.0,
-   "lower95_cny": -13096.3,
-   "yearly_loss_if_floor": 13096.3
+   "net_pp": 3.7938,
+   "annual_pp": 3.7938,
+   "lower95_pp": -1.3376,
+   "annual_cny": 37938.5,
+   "lower95_cny": -13375.8,
+   "yearly_loss_if_floor": 13375.8
   },
   {
    "name": "no_edge",
-   "net_pp": -1.3907,
-   "annual_pp": -1.3907,
-   "lower95_pp": -6.5823,
-   "annual_cny": -13907.0,
-   "lower95_cny": -65823.3,
-   "yearly_loss_if_floor": 65823.3
+   "net_pp": -1.3866,
+   "annual_pp": -1.3866,
+   "lower95_pp": -6.518,
+   "annual_cny": -13866.0,
+   "lower95_cny": -65180.3,
+   "yearly_loss_if_floor": 65180.3
   }
  ],
  "verdict": {
   "verdict": "WAITING_IS_THE_EXPENSIVE_INSURANCE",
-  "select_ann_pp": 7.764,
-  "select_se_pp": 3.1562,
-  "select_t": 2.4599,
-  "cost_ann_pp": -1.3907,
-  "edge_measured_pp": 9.1547,
+  "select_ann_pp": 7.5877,
+  "select_se_pp": 3.1196,
+  "select_t": 2.4323,
+  "cost_ann_pp": -1.3866,
+  "edge_measured_pp": 8.9743,
   "z_one_sided_95": 1.6449,
-  "lower95_pp": 2.5724,
+  "lower95_pp": 2.4563,
   "lower95_positive": true,
   "worst_case": "no_edge",
-  "zero_edge_yearly_loss_cny": 13907.0,
-  "tail_yearly_loss_cny": 65823.3,
-  "wait_total_cny": 2031985.9,
-  "wait_years": 14.206,
-  "wait_yearly_cny": 143037.2,
-  "ratio_wait_over_worst": 10.2853,
-  "ratio_wait_over_tail": 2.173,
+  "zero_edge_yearly_loss_cny": 13866.0,
+  "tail_yearly_loss_cny": 65180.3,
+  "wait_total_cny": 1857193.6,
+  "wait_years": 13.766,
+  "wait_yearly_cny": 134911.6,
+  "ratio_wait_over_worst": 9.7297,
+  "ratio_wait_over_tail": 2.0698,
   "wait_cheaper_if_ratio_below": 1.0
  },
- "sentence": "现在就用这把尺子下单，按它自己的标准误 3.16pp，95% 单边下界 仍是正的 +2.57pp（每百万每年 25,724 元）；就算这本书的 edge 恰好为零，它每年只付 13,907 元成本——而「它可能没有 edge」这件事，这把尺子本身分不清的量级是每年 65,823 元。等 13.6 年换更准的尺子，每年要付 143,037 元等待费：是最硬的那笔年损失的 10.3 倍，也仍是这把尺子分不清量级的 2.2 倍。",
+ "sentence": "现在就用这把尺子下单，按它自己的标准误 3.12pp，95% 单边下界 仍是正的 +2.46pp（每百万每年 24,563 元）；就算这本书的 edge 恰好为零，它每年只付 13,866 元成本——而「它可能没有 edge」这件事，这把尺子本身分不清的量级是每年 65,180 元。等 13.8 年换更准的尺子，每年要付 134,912 元等待费：是最硬的那笔年损失的 9.7 倍，也仍是这把尺子分不清量级的 2.1 倍。",
  "script": "scripts/etf_book_deploy_price.py",
  "inputs_digest": {
-  "results/etf_book_seat_mde.json": "449bf06da45710bc",
-  "results/etf_book_target_price.json": "09914bea755e3a9e",
-  "scripts/etf_book_deploy_price.py": "c0957eac2980d8ea"
+  "results/etf_book_seat_mde.json": "407e3106d5b0e16c",
+  "results/etf_book_target_price.json": "e78bb34c72250444",
+  "scripts/etf_book_deploy_price.py": "29d4792a29cc6d70"
  },
  "elapsed_sec": 0.0,
- "generated": "2026-12-19T20:40:17+0800"
+ "generated": "2026-12-19T21:33:29+0800"
 }

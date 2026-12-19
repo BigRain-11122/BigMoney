@@ -1,7 +1,10 @@
 """What the other side of the wait costs -- deploying now, priced at its own worst case.
 
-r1891/r1892 answered one half of the question: waiting 13.6 years for a 5pp ruler would
-forgo CNY 1,860,100 per million and could save at most CNY 781.  The reader is still left
+r1891/r1892 answered one half of the question: waiting for a 5pp ruler would forgo the
+time's returns (CNY 1,860,100 per million on the r1892 reading) and could save at most
+CNY 781.  Every number in the sentence and table, the wait years included, is read from
+the upstream faces -- r2859: the prose used to hard-code "13.6 年" while the face had
+moved to 14.2.  The reader is still left
 with the second half -- "if not waiting, then what am I actually buying, and what does it
 cost when I am wrong?"  This face prices that alternative, using only numbers the book has
 already published (results/etf_book_seat_mde.json's 5-seat row, carried in
@@ -168,12 +171,13 @@ def price(seat, wait_face, lens=LENS_CNY):
             "现在就用这把尺子下单，按它自己的标准误 %.2fpp，95%% 单边下界 %s"
             "（每百万每年 %s 元）；就算这本书的 edge 恰好为零，它每年只付 %s 元成本——"
             "而「它可能没有 edge」这件事，这把尺子本身分不清的量级是每年 %s 元。"
-            "等 13.6 年换更准的尺子，每年要付 %s 元等待费：是最硬的那笔年损失的 %s 倍，"
+            "等 %.1f 年换更准的尺子，每年要付 %s 元等待费：是最硬的那笔年损失的 %s 倍，"
             "也仍是这把尺子分不清量级的 %s 倍。"
             % (se_pp, floor_word,
                format(int(round(measured["lower95_cny"])), ","),
                format(int(round(zero_edge_loss)), ","),
                format(int(round(tail_loss or 0.0)), ","),
+               float(wait_years),
                format(int(round(wait_annual)), ","),
                ("%.1f" % ratio) if ratio is not None else "?",
                ("%.1f" % ratio_tail) if ratio_tail is not None else "?"))
@@ -230,7 +234,8 @@ def md_lines(d):
             "标准误仍是那 %.2fpp——这正是「粗尺子」的全部含义。" % v["select_se_pp"], ""]
     out += ["## 2. 两个价格并排", "",
             "| 买什么 | 每年每百万付多少 | 一共付多少 |", "|---|---|---|",
-            "| 等 13.6 年换 5pp 尺子 | %s | %s（%s 年） |" % (
+            "| 等 %.1f 年换 5pp 尺子 | %s | %s（%s 年） |" % (
+                float(r.get("wait_years") or 0.0),
                 "{:,.0f}".format(v["wait_yearly_cny"] or 0.0),
                 "{:,.0f}".format(v["wait_total_cny"] or 0.0), r.get("wait_years")),
             "| 现在就下单，且 edge 恰好为零（实际付出的成本腿） | %s | 每年重付一次，不封顶 |" % (
@@ -299,6 +304,8 @@ def check():
             if (x is None) != (y is None) or (x is not None
                                               and abs(float(x) - float(y)) > max(TOL, abs(float(y)) * 1e-9)):
                 fails.append("%s.%s: receipt=%r rederive=%r" % (n, k, x, y))
+    if rec.get("sentence") != redo.get("sentence"):
+        fails.append("sentence: receipt=%r rederive=%r" % (rec.get("sentence"), redo.get("sentence")))
     print("[check] %d scenario(s) re-derived, %d mismatch" % (len(sb), len(fails)))
     for f in fails:
         print("  MISMATCH " + f)
@@ -320,8 +327,10 @@ def _fixture():
 
 def selftest():
     fails = []
+    counted = [0]
 
     def leg(cond, msg):
+        counted[0] += 1
         if not cond:
             fails.append(msg)
 
@@ -437,7 +446,23 @@ def selftest():
         movedface, INPUTS, script=__file__, panel=pb)),
         "L14 a moved input is caught by the pin, not the bar")
 
-    print("[selftest] %d/%d PASS" % (18 - len(fails), 18))
+    # L15 (r2859): the prose and the table print the wait years the data carries, not a
+    #     typed constant.  The fixture says 13.606 -> "13.6 年"; move the face to 14.206
+    #     and both the sentence and the markdown row must say 14.2, with no 13.6 left.
+    leg("等 13.6 年换更准的尺子" in (d.get("sentence") or ""),
+        "L15 fixture wait years must be echoed in the sentence, got %r" % (d.get("sentence"),))
+    _w2 = json.loads(json.dumps(wait))
+    _w2["verdict"]["wait_years"] = 14.206
+    _w2["verdict"]["forgo_cny"] = 2031985.9
+    _d2 = price(seat, _w2)
+    leg("等 14.2 年换更准的尺子" in (_d2.get("sentence") or ""),
+        "L15 moved wait years must move the sentence, got %r" % (_d2.get("sentence"),))
+    leg("13.6" not in (_d2.get("sentence") or ""),
+        "L15 a moved wait face must not leave 13.6 in the sentence")
+    leg("| 等 14.2 年换 5pp 尺子 |" in "\n".join(md_lines(_d2)),
+        "L15 moved wait years must move the markdown row")
+
+    print("[selftest] %d/%d PASS" % (counted[0] - len(fails), counted[0]))
     for f in fails:
         print("  FAIL " + f)
     return 0 if not fails else 1

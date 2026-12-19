@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2858,
+  "round_no": 2859,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5118,5 +5118,20 @@
     "delivery": "commit 013fd3b848 (18 files, +350/-36) pushed origin/main 0e4ddd55d6..013fd3b848; rev-list origin/main...HEAD = 0/0; 8 faces hit by ls-tree; local-commits-not-on-origin = 0"
   },
   "commit_r2858": "013fd3b848",
-  "delivery_r2858": "origin/main 013fd3b848 (0/0), ls-tree 8 faces confirmed"
+  "delivery_r2858": "origin/main 013fd3b848 (0/0), ls-tree 8 faces confirmed",
+  "r2859": {
+    "ts": "2026-12-19T21:37:49+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 21:27 scheduler probe wrote watermark_red.json, not re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 48b41f9712 (round 2858 delivery); fetch 0/0; orphan_face_probe orphans=0 py_faces=7 resident_servers=2; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 5060); tree dirty with thousands of other-lane faces (none staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox 0; group origin/main has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Visible defect on the deploy-price face: verdict.wait_years was 14.206 (12-11 face) while its own sentence and markdown row still said '13.6 年' (same as CEO page LIVE-BOOK-20261211 L61; L649 already said 14.2). Root cause: sentence/markdown hard-coded the year, and check() compared verdict/scenarios only, never the sentence. Fixed scripts/etf_book_deploy_price.py: wait years in sentence and md row now formatted from wait_years/rule.wait_years; check() re-derives the whole sentence (mismatch -> rc1); selftest adds 4 L15 legs (fixture 13.606 echoes 13.6; moved face 14.206 gives 14.2 and leaves no 13.6; md row follows). Separately, data/daily advanced to 2026-12-18 at 20:57 (after r2858), so seat_mde/target_price/deploy_price all said CHECK STALE rc3; rebuilt the chain seat_mde (118.1s) -> target_price -> deploy_price to cutoff 2026-12-18, all checks rc0.",
+    "product_read": "On the 12-18 panel: seat_mde still SEAT_TARGET_NOT_REACHED (5-seat MDE80 8.84->8.74pp; best 2-30 seats 6.99->6.94pp); target_price still WAITING_COSTS_MORE_THAN_IT_INSURES (wait_years 14.206->13.766, forgo 2,031,985.9->1,857,193.6, p_star 11.2632->10.6207); deploy_price still WAITING_IS_THE_EXPENSIVE_INSURANCE (wait_yearly 143,037.2->134,911.6, lower95 +2.5724->+2.4563pp, tail 65,823.3->65,180.3, ratio 10.2853->9.7297 / 2.173->2.0698). New sentence: '...等 13.8 年换更准的尺子，每年要付 134,912 元等待费：是最硬的那笔年损失的 9.7 倍...'; md row '| 等 13.8 年换 5pp 尺子 | 134,912 | 1,857,194（13.766 年） |'.",
+    "verify": "deploy selftest 39/39 PASS; target selftest 21/21; target check rc0 (5 target rows 0 mismatch); deploy check rc0 (3 scenarios 0 mismatch); seat_mde --check rc0 (17/17 checks); pre-rebuild deploy check rc3 CHECK STALE (cutoff 12-11 < panel 12-18, script pin moved); sentence negative control (same pinned face, sentence 13.8->13.6) check rc1 MISMATCH sentence; S6 chain --round 2859 --only=etf_book_seat_mde,target_price_write,deploy_price_write all rc0 (0.8s each); zero '13.6 年' left in the three JSON and three research MD files; attrition_ledger_guard scan CLEAN; idle_trigger --worked cleared idle_rounds",
+    "self_caught": "deploy_price selftest printed a hard-coded 18/18 while 35 leg calls actually ran (r2858 card/report repeated 18/18); counter is now measured, printing 39/39 after the 4 new legs",
+    "not_done": "(a) full 580+ leg S6 chain not run (only three targeted legs); (b) full smoke not re-run (adopted 12-13 965/965); (c) CEO page / live_usage still read the 12-11 numbers until bm-a (HOST for etf_book_ceo_page) re-runs its page legs -- inbox MSG left; (d) other faces pinned to seat_mde will now be STALE on the 12-18 panel and await the chain",
+    "next": "bm-a refreshes CEO page (MSG-20261219T2136) so the page carries 13.8 years / 134,912; then walk the seat_mde-pinned downstream faces' STALE verdicts on the 12-18 panel -- <=48h",
+    "CEO 三行": "当前活=deploy_price 的等待年数从数据取（句子+表格不再硬写 13.6）+ check 复算整句；并沿链把 seat_mde→target_price→deploy_price 重发到 12-18 面板 | 最近实物=qa/deploy-price-wait-years-r2859.md ＋ scripts/etf_book_deploy_price.py（自检 39/39）＋ results/etf_book_{seat_mde,target_price,deploy_price}.json（cutoff 全 2026-12-18）＋ research/ETF_BOOK_DEPLOY_PRICE.md（新句 13.8 年 / 134,912 元） | 下个里程碑=bm-a 重跑页面腿把 13.8 年 / 134,912 带上 CEO 页（已留 inbox MSG），其余 pinned 在 seat_mde 的下游面在 12-18 面板上按链重发（≤48h）"
+  }
 }
