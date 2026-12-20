@@ -69,7 +69,11 @@ def compare(k_beta, k_vol, names_a, names_b, tol=SIZE_TOL):
                 "k_beta": k_beta, "k_vol": k_vol, "gap_pp": None,
                 "same_names": None, "names_only_in_ticket": None,
                 "names_only_in_adjudicated": None}
-    gap = float(k_beta) - float(k_vol)
+    # r2869: derive gap from the same 6dp k values the face publishes, so the
+    # printed receipt re-derives from the printed inputs (was 0.01pp off).
+    kb = round(float(k_beta), 6)
+    kv = round(float(k_vol), 6)
+    gap = kb - kv
     a, b = list(names_a), list(names_b)
     only_a = [n for n in a if n not in set(b)]
     only_b = [n for n in b if n not in set(a)]
@@ -84,8 +88,8 @@ def compare(k_beta, k_vol, names_a, names_b, tol=SIZE_TOL):
     else:
         verdict = "DIFFERENT_BOOK_AND_SIZE"
     return {"verdict": verdict,
-            "sentence": None, "k_beta": round(float(k_beta), 6),
-            "k_vol": round(float(k_vol), 6), "gap_pp": round(100.0 * gap, 2),
+            "sentence": None, "k_beta": kb,
+            "k_vol": kv, "gap_pp": round(100.0 * gap, 2),
             "size_same": size_same, "same_names": same_names,
             "names_only_in_ticket": only_a, "names_only_in_adjudicated": only_b,
             "tol_pp": round(100.0 * tol, 2)}
@@ -478,6 +482,10 @@ def selftest():
     r = compare(0.46, 0.4545, a, a)
     leg("L9 outside 0.5pp tolerance counts as different", r["size_same"] is False)
     leg("L10 tolerance readout in pp", compare(0.46, 0.46, a, a)["tol_pp"] == 0.5)
+    r = compare(0.4573214, 0.6714712, a, list(a))
+    leg("L10b gap re-derives from the published 6dp k values",
+        r["k_beta"] == 0.457321 and r["k_vol"] == 0.671471
+        and r["gap_pp"] == round(100.0 * (r["k_beta"] - r["k_vol"]), 2))
 
     print("selftest: money_reading()")
     m = money_reading(0.46, 0.30, nav=1_000_000.0)

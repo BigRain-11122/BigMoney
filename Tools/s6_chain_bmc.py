@@ -2890,18 +2890,6 @@ LEGS = [
      ["python", "scripts/etf_premium_session_delta.py", "run"]),
     ("premium_session_delta",
      ["python", "scripts/etf_premium_session_delta.py", "check"]),
-    # r1835: the CEO page now answers "buy a cheaper twin instead?" with this face
-    # (etf_book_premium_choice, r1775), and the face still had NO producer -- hand-run only, so
-    # the page quotes whatever ticket and snapshot a human last ran it on (the r1282 class this
-    # chain has already paid for twice). A build costs ~50s and its inputs move about once a
-    # trading day, so the writer is content-gated on inputs only (ticket bytes + snapshot bytes
-    # + a daily-panel census + this and the swap module's own bytes, no clock): unchanged =>
-    # SAME_INPUTS in 1.4s and neither file touched; anything moving => INPUTS_CHANGED and the
-    # build runs. `--check` re-derives the published arithmetic from those same inputs.
-    ("premium_choice_write",
-     ["python", "scripts/etf_book_premium_choice.py", "--if-stale"]),
-    ("premium_choice",
-     ["python", "scripts/etf_book_premium_choice.py", "--check"]),
     # r2213, moved here by r2668: the premium book's NAV board is one batch stamp for 1,676
     # rows with no per-row date, so "which day is this number from" used to be answered by
     # trusting a label. This face asks each instrument's own price path instead. The probe is
@@ -2923,6 +2911,18 @@ LEGS = [
     ("etf_nav_source_dating",
      ["python", "scripts/etf_nav_source_dating.py", "check"],
      ["python", "scripts/etf_nav_source_dating.py", "run", "--sample=0"]),
+    # r1835: the CEO page now answers "buy a cheaper twin instead?" with this face
+    # (etf_book_premium_choice, r1775), and the face still had NO producer -- hand-run only, so
+    # the page quotes whatever ticket and snapshot a human last ran it on (the r1282 class this
+    # chain has already paid for twice). A build costs ~50s and its inputs move about once a
+    # trading day, so the writer is content-gated on inputs only (ticket bytes + snapshot bytes
+    # + a daily-panel census + this and the swap module's own bytes, no clock): unchanged =>
+    # SAME_INPUTS in 1.4s and neither file touched; anything moving => INPUTS_CHANGED and the
+    # build runs. `--check` re-derives the published arithmetic from those same inputs.
+    ("premium_choice_write",
+     ["python", "scripts/etf_book_premium_choice.py", "--if-stale"]),
+    ("premium_choice",
+     ["python", "scripts/etf_book_premium_choice.py", "--check"]),
     # r1530: the ten faces below carry `check` legs only, and a check can prove a face is
     # self-consistent with the world it was built in -- never that the world moved on. The
     # entry, the gap history and the trigger therefore sat on the 2026-11-06 close while the
