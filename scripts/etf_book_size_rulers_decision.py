@@ -44,15 +44,19 @@ def k_from_beta(beta, target):
 
 
 def step_in_force(sched, bar):
-    """(bar, k, beta) in force on `bar`: the last scheduled point at or before it.
+    """(bar, k, beta) in force on `bar`: the last scheduled point strictly before it.
 
-    as-of, not equality (r1886). k only moves on a scheduled decision, so a ticket dated
-    between two steps carries the earlier step's k -- and so does its beta, because k and
-    beta are struck together.  Exact-match-only read every ticket as broken whenever the
-    ticket's grid and this arm's grid disagree -- and they do, because the ticket walks from
-    inception 2024-01-01 while this arm walks from the panel's first usable bar.  Returns
-    (None, None, None) when nothing is scheduled on or before `bar`; callers then fall back
-    to the arm's own last point and let the leg turn red.
+    as-of, not equality (r1886).  The engine applies a decision struck on a close from the
+    NEXT bar (`etf_book_order.in_force` shifts its marks by one bar), so the step dated ON
+    `bar` is not yet in force there -- a ticket priced on a decision day carries the prior
+    step's k (r2866: 2026-12-18 is itself a step, and reading that step declared the
+    identity broken against a ticket whose k_rule was 0.456630, the prior step).  k only
+    moves on a scheduled decision, so a ticket dated between two steps carries the earlier
+    step's k -- and so does its beta, because k and beta are struck together.  Exact-match-
+    only read every ticket as broken whenever the ticket's grid and this arm's grid disagree
+    -- and they do, because the ticket walks from inception 2024-01-01 while this arm walks
+    from the panel's first usable bar.  Returns (None, None, None) when nothing is scheduled
+    before `bar`; callers then fall back to the arm's own last point and let the leg turn red.
     """
     if not bar:
         return None, None, None
@@ -60,7 +64,7 @@ def step_in_force(sched, bar):
     hit = None
     for d, kk, b2 in sched:
         ds = str(d.date() if hasattr(d, "date") else d)[:10]
-        if ds <= want:
+        if ds < want:
             hit = (ds, float(kk), (None if b2 is None else float(b2)))
     return hit if hit else (None, None, None)
 
@@ -84,8 +88,9 @@ def baseline_cell(pub_arm, ticket):
     beta travels with k (they are struck together), so the cell still satisfies
     k = min(1, target/beta) -- swapping only k left the floor face reading k*beta != target.
 
-    Returns (cell, bar, k); bar/k are None when nothing is scheduled on or before the ticket's
+    Returns (cell, bar, k); bar/k are None when nothing is scheduled before the ticket's
     bar, in which case the cell falls back to today's walk and the identity leg turns red.
+    (Strictly before: a decision struck on the bar applies from the next bar, r2866.)
     """
     arm = pub_arm or {}
     sched = arm.get("sched")
@@ -613,6 +618,13 @@ def check():
         print("[check] no ticket on disk")
         return 2
     redo = decide(d.get("cells") or {}, tk)
+    # run() overrides decide()'s verdict with IDENTITY_BROKEN whenever a leg fails (r2866: the
+    # 12-18 receipt said IDENTITY_BROKEN and check printed a false verdict MISMATCH because it
+    # compared the override against the un-overridden re-derivation).  check cannot re-run the
+    # legs offline, so it reads the gate from the receipt itself and holds the receipt to its
+    # own word: a non-empty identity_broken list must carry IDENTITY_BROKEN.
+    if d.get("identity_broken"):
+        redo["verdict"] = "IDENTITY_BROKEN"
     fails = []
     for k in ("verdict", "k_floor", "k_ceiling", "deployed_floor_cny", "widest_mover",
               "widest_mover_pp", "range_pp"):
@@ -630,8 +642,10 @@ def check():
 def selftest():
     """Legs that can fail: a fixture that only ever turns green is not evidence."""
     fails = []
+    n_legs = [0]
 
     def leg(cond, msg):
+        n_legs[0] += 1
         if not cond:
             fails.append(msg)
 
@@ -769,8 +783,14 @@ def selftest():
     # grid diverged, and that red poisoned three consumers on 2026-11-20.
     sched_t = [("2026-10-23", 0.40, 0.50), ("2026-11-11", 0.46, 0.435),
                ("2026-12-01", 0.50, 0.40)]
-    leg(k_in_force(sched_t, "2026-11-11") == ("2026-11-11", 0.46),
-        "L14 an exact bar must read its own step, got %r" % (k_in_force(sched_t, "2026-11-11"),))
+    # r2866: a decision struck on a close is in force from the NEXT bar (etf_book_order.in_force
+    # shifts by one bar), so the bar that carries a step reads the PRIOR step.
+    leg(k_in_force(sched_t, "2026-11-11") == ("2026-10-23", 0.40),
+        "L14 a decision bar must read the prior step (applies next bar), got %r"
+        % (k_in_force(sched_t, "2026-11-11"),))
+    leg(k_in_force(sched_t, "2026-11-12") == ("2026-11-11", 0.46),
+        "L14 the bar after a decision must read that step, got %r"
+        % (k_in_force(sched_t, "2026-11-12"),))
     leg(k_in_force(sched_t, "2026-11-20") == ("2026-11-11", 0.46),
         "L14 a bar between steps must carry the earlier step's k, got %r"
         % (k_in_force(sched_t, "2026-11-20"),))
@@ -796,6 +816,21 @@ def selftest():
     leg(_k_fb is None and _cell_fb["k"] == 0.458463 and _cell_fb["as_of_bar"] is None,
         "L15 a ticket before the first step must fall back to today's k and say so, got %r"
         % (_cell_fb,))
+    # L15b (r2866) a ticket priced ON a decision bar carries the prior step (2026-12-18:
+    # step 12-18 k=0.457321, ticket k_rule=0.456630 = the 11-20 step).  Reading the evening's
+    # own step declared the identity broken on the first decision day that is also a base bar.
+    _arm_d = {"beta": 0.437329, "k": 0.457321, "idx": [1, 2, 3],
+              "sched": [("2026-11-20", 0.456630, 0.437991),
+                        ("2026-12-18", 0.457321, 0.437329)]}
+    _cell_d, _bar_d, _k_d = baseline_cell(_arm_d, {"book_decided_at": "2026-12-18"})
+    leg(_bar_d == "2026-11-20" and abs(_k_d - 0.456630) <= 1e-12 and _cell_d["k"] == _k_d,
+        "L15b baseline cell on a decision bar must read the prior step (0.456630 @ 2026-11-20), got %r"
+        % ((_bar_d, _k_d),))
+    # L15c the same ticket one bar later is priced off the 12-18 step -- the decision is not lost
+    _cell_e, _bar_e, _k_e = baseline_cell(_arm_d, {"book_decided_at": "2026-12-21"})
+    leg(_bar_e == "2026-12-18" and abs(_k_e - 0.457321) <= 1e-12 and _cell_e["k"] == _k_e,
+        "L15c the bar after the decision must read the new step (0.457321 @ 2026-12-18), got %r"
+        % ((_bar_e, _k_e),))
     # L16 (r1886) beta must travel with k: swapping only k left the floor face reading
     # k*beta != beta_target on 2026-11-20 (baseline_published off by 7.8e-4).
     _arm_b = {"beta": 0.20, "k": 0.99, "idx": [1],
@@ -813,7 +848,7 @@ def selftest():
 
     for f in fails:
         print("  FAIL " + f)
-    print("[selftest] %d/%d PASS" % (26 - len(fails), 26))
+    print("[selftest] %d/%d PASS" % (n_legs[0] - len(fails), n_legs[0]))
     return 0 if not fails else 1
 
 

@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2865,
+  "round_no": 2866,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -822,7 +822,7 @@
   "last_push": "8b4337edeb",
   "last_push_at": "2026-11-30T03:55:01+08:00",
   "last_pushed": true,
-  "last_round": "2026-12-20T17:16:51+08:00",
+  "last_round": "2026-12-20T17:37:43+08:00",
   "last_round_at": "2026-12-06T20:51:59+08:00",
   "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
   "last_round_closed": 1941,
@@ -5250,5 +5250,21 @@
     "counts": "offline faces: zero GPU, zero cloud; no scheduled task touched; bookkeeping 3 (report 1 + state 1 + heartbeat 1)"
   },
   "commit_r2865": "b92b400be1",
-  "delivery_r2865": "origin/main b92b400be1 (0/0), ls-tree 11 faces confirmed"
+  "delivery_r2865": "origin/main b92b400be1 (0/0), ls-tree 11 faces confirmed",
+  "r2866": {
+    "ts": "2026-12-20T17:37:43+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 16:47 scheduler probe; py_watermark 17:34 probe py_low_with_work_cands -- the only local batch is the in-flight checkonly sweep pid 28120)",
+    "s0": "machine_id=bm-c; HEAD 581a986c2b (r2865 delivery); fetch 0/0; orphan_face_probe orphans=0 (py_faces 8, resident 2); repo_write_contention rc0 CLEAN (single host pid 11336; 12 self/scheduler exclusions); worktree dirty on entry (2500+ faces from the in-flight sweep/chain, non-round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (121 orders, unacked=0); inbox 1 msg (bm-c->bm-a page-refresh request, untouched); group tree K:\\Fluxgroup\\FluxGroup origin/main has no docs/decisions.md -> zero new decision rows (last_decisions_sha unchanged)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "scripts/etf_book_size_rulers_decision.py::step_in_force now reads the last scheduled step STRICTLY BEFORE the bar, matching etf_book_order.in_force (a decision struck on a close applies next bar). Root cause: 2026-12-18 is the first bar that is both base_bar and a schedule step (step k=0.457321, in force from 12-21); the <= lookup read the evening's own step while the ticket k_rule=0.456630 (the 11-20 step in force on 12-18) -> ticket_k_reproduced false -> IDENTITY_BROKEN. check() now seeds its expected verdict from the receipt's identity override, so an honest red receipt no longer prints a false verdict MISMATCH. selftest: L14 exact-bar=prior step + next-bar leg, L15b/L15c decision-bar regression, leg count counted (47) instead of the stale 26.",
+    "product_read": "verdict IDENTITY_BROKEN -> SIZE_IS_A_RULER_CHOICE; identity_broken [] ; baseline_published.k 0.45732127 -> 0.45663029 (as_of_bar 2026-11-20); k_ceiling 0.457321 -> 0.456630; k_floor 0.291915 / range 16.47pp / deployed floor CNY 291,914.98 vs CNY 402,137 unchanged",
+    "verify": "size_rulers selftest 47/47 PASS; check 7 fields 0 mismatch rc0; run rc0; k_identity_bar --selftest 14/14; permission_persistence selftest 19/19; checkonly sweep r2865b re-probed etf_book_size_rulers_write -> CURRENT at 115/262 (was UNEXPLAINED_RED rc1); pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit FLAG:pool_starvation,supply_floor (calendar, known); py_watermark py_low_with_work_cands; attrition CLEAN (4 ledgers)",
+    "sweep": "checkonly sweep r2865b (pythonw Tools/run_checkonly_sweep_detached.py results/_checkonly_sweep_r2865b.out.txt 1500; pid 28120 from 17:19:09) in flight; 94 -> 122+/262 at 17:36; etf_book_size_rulers_write now CURRENT",
+    "self_caught": "(a) the sweep's re-probe launched the same `etf_book_size_rulers_decision.py run` at 17:33 concurrently with my 17:3x run -- both deterministic, final receipt identical (mtime 17:34:08); (b) the old selftest label said 26/26 while 40 leg statements ran -- now counted dynamically (47 executed)",
+    "not_done": "S6 chain resume (leg 147+ of 581); sweep rest (rows 123+); downstream permission faces not re-derived yet (they refresh on the chain)",
+    "next": "let the sweep finish to 262; S6 chain resume slice (round 2859) fires after the sweep; then re-run the permission/cut-gap faces on the 12-18 ticket",
+    "counts": "local commits not on origin = 0; zero GPU / zero cloud; no scheduled task touched; bookkeeping 3 (report 1 + state 1 + heartbeat 1)"
+  }
 }
