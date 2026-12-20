@@ -1,0 +1,80 @@
+{
+ "artifact": "bench_blocked_cells_answer_witness",
+ "generated": "2026-12-20T21:04:57+08:00",
+ "queue": "research/BENCH-QUEUE.json",
+ "queue_sha256": "661d470db84b7c6acb77b75e42d79f66df9c9136a4822e887e97a84398dd307a",
+ "cells_total": 43,
+ "cells_blocked": [
+  "permit_value_clock_identifiability",
+  "premium_universe_restore_check"
+ ],
+ "rows": [
+  {
+   "cell_id": "permit_value_clock_identifiability",
+   "queue_status": "blocked",
+   "rule": "permit_value_clock",
+   "declared_result": "results/bench_permit_value_clock_identifiability.json",
+   "witness_face": "results/etf_book_permit_value_clock.json",
+   "producer": "scripts/etf_book_permit_value_clock.py",
+   "witness_verdict_on_face": "CLOCK_IDENTIFIABLE",
+   "witness_evidence_cutoff": "2026-12-11",
+   "criteria_coverage": {
+    "C1_schedules": true,
+    "C2_value_series": true,
+    "C3_identifiability": true,
+    "C4_minimal_fields": true
+   },
+   "covered": true,
+   "verdict": "CLOCK_IDENTIFIABLE",
+   "evidence_cutoff": "2026-12-11",
+   "declared_exists_before": false,
+   "declared_written": true
+  },
+  {
+   "cell_id": "premium_universe_restore_check",
+   "queue_status": "blocked",
+   "rule": "universe_restore",
+   "declared_result": "results/bench_premium_universe_restore_check.json",
+   "witness_face": "results/etf_premium_universe_audit.json",
+   "producer": "scripts/etf_premium_universe_audit.py",
+   "witness_verdict_on_face": "UNIVERSE_SHRANK_WITHOUT_TRADING",
+   "witness_evidence_cutoff": "2026-12-18",
+   "derived": {
+    "status": "ok",
+    "verdict": "UNIVERSE_RESTORED_AT_NEXT_BOARD",
+    "evidence_cutoff": "2026-12-18",
+    "question_named_board": "2026-12-14",
+    "question_named_board_present": false,
+    "first_board_after_2026_12_11": "2026-12-18",
+    "board_n": 1669,
+    "prev_board": "2026-12-11",
+    "prev_n": 1509,
+    "gained": 160,
+    "lost": 0,
+    "recoverable": 160,
+    "restore_share_pct": 100.0,
+    "not_printing": [
+     "159528"
+    ],
+    "unrestored_attribution": {
+     "159528": "source_still_prints=false (probe asof 2026-12-12T02:36:02+0800, last_seen 2026-11-27) -> not_printed_now"
+    },
+    "two_strikes": false
+   },
+   "criteria_coverage": {
+    "universe": true,
+    "sessions": true,
+    "recoveries": true
+   },
+   "covered": true,
+   "verdict": "UNIVERSE_RESTORED_AT_NEXT_BOARD",
+   "evidence_cutoff": "2026-12-18",
+   "declared_exists_before": false,
+   "declared_written": true
+  }
+ ],
+ "witnessed": 2,
+ "unwitnessed": [],
+ "verdict": "ALL_BLOCKED_CELLS_HAVE_PUBLISHED_ANSWERS",
+ "evidence_cutoff": "2026-12-18"
+}
