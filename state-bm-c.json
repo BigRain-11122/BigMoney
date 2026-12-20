@@ -5213,5 +5213,7 @@
     "self_caught": "(1) the two phase legs are NOT in Tools/s6_chain_bmc.py LEGS, and s6_chain_resume checks numbering/leg count against the live table, so wiring them mid-flight would break the running chain -> deferred to a chain-idle window; (2) the checkonly sweep is time-boxed (900s) and left 178/262 unprobed + 3 timeouts (event_exec_gate, etf_book_spanning, etf_sign_enum) -> next resume reuses prior rows.",
     "s6_note": "full S6 chain NOT re-fired this round: the r2862 detached chain (pid 25580) was still in flight at round start and stopped by its own 600s budget after leg 143 (pending 438). Targeted faces refreshed directly.",
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
-  }
+  },
+  "commit_r2863": "82d81c3d87",
+  "delivery_r2863": "origin/main 82d81c3d87 (0/0), ls-tree 8 faces confirmed"
 }
