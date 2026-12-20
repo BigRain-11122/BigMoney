@@ -2,8 +2,8 @@
  "artifact": "chain_contract_checkonly_audit",
  "face": "results/chain_contract_checkonly_audit.json",
  "script": "scripts/chain_contract_checkonly_audit.py",
- "generated": "2026-12-20T14:34:37+0800",
- "evidence_cutoff": "2026-12-19T20:17:36+0800",
+ "generated": "2026-12-20T17:14:46+0800",
+ "evidence_cutoff": "2026-12-20T16:55:29+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable",
@@ -15,15 +15,15 @@
  "n_legs": 581,
  "n_writer_legs": 319,
  "n_checkonly": 262,
- "n_probed": 94,
- "n_red": 2,
- "resumed": 78,
- "budget_sec": 900.0,
+ "n_probed": 124,
+ "n_red": 3,
+ "resumed": 93,
+ "budget_sec": 1500.0,
  "incomplete": true,
- "n_unprobed_timeout": 2,
+ "n_unprobed_timeout": 6,
  "n_source_blocked": 1,
  "verdict": "INCOMPLETE_SWEEP",
- "elapsed_sec": 900.2,
+ "elapsed_sec": 1500.1,
  "rows": [
   {
    "leg": "dualrun",
@@ -788,8 +788,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 191.2,
-   "first_line": "stale: face read panel_last_bar=2026-12-11, panel now ends 2026-12-18 -- rebuilding"
+   "first_line": "stale: face read panel_last_bar=2026-12-11, panel now ends 2026-12-18 -- rebuilding",
+   "secs": 191.2
   },
   {
    "leg": "event_exec_gate_audit",
@@ -1441,8 +1441,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 65.6,
-   "first_line": "{"
+   "first_line": "{",
+   "secs": 65.6
   },
   {
    "leg": "etf_book_pre2020_write",
@@ -1536,8 +1536,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 61.3,
-   "first_line": "panel 5305 bars x 1674 symbols loaded in 29.6s"
+   "first_line": "panel 5305 bars x 1674 symbols loaded in 29.6s",
+   "secs": 61.3
   },
   {
    "leg": "etf_sign_stability",
@@ -1555,8 +1555,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 62.9,
-   "first_line": "panel 5305 bars x 1674 symbols, cutoff 2026-12-18 (29.0s)"
+   "first_line": "panel 5305 bars x 1674 symbols, cutoff 2026-12-18 (29.0s)",
+   "secs": 62.9
   },
   {
    "leg": "etf_sign_cells",
@@ -1573,10 +1573,10 @@
     "moved",
     "changed"
    ],
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "secs": 120.1,
-   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5305 bars x 1674 symbols in 38.6s",
+   "secs": 157.8
   },
   {
    "leg": "etf_lowvol_book",
@@ -1595,8 +1595,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 37.4,
-   "first_line": "panel 5305 bars x 1674 symbols in 29.3s"
+   "first_line": "panel 5305 bars x 1674 symbols in 29.3s",
+   "secs": 37.4
   },
   {
    "leg": "etf_sign_pit_combo",
@@ -1614,8 +1614,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 118.7,
-   "first_line": "panel 5305 bars x 1674 symbols in 28.7s"
+   "first_line": "panel 5305 bars x 1674 symbols in 28.7s",
+   "secs": 118.7
   },
   {
    "leg": "etf_book_block_write",
@@ -1636,8 +1636,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 47.6 to 51.6, CAGR p50 9.32 to 9.78%/yr) while the TAIL is not (CAGR p5 2.81 to 3.63%, maxDD p5 -24.61 to -18.24%, share breaking -20% 2.1% to 14.9%); the worst 1% reads maxDD p1 -30.47 to -21.37% and CAGR p1 0.26 "
+   "first_line": "block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 47.6 to 51.6, CAGR p50 9.32 to 9.78%/yr) while the TAIL is not (CAGR p5 2.81 to 3.63%, maxDD p5 -24.61 to -18.24%, share breaking -20% 2.1% to 14.9%); the worst 1% reads maxDD p1 -30.47 to -21.37% and CAGR p1 0.26 ",
+   "secs": 0.9
   },
   {
    "leg": "etf_book_production",
@@ -1656,8 +1656,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 50.9,
-   "first_line": "n5_base {'cagr': 0.157, 'sharpe': 1.011, 'maxdd': -0.1577, 'vol': 0.1632, 'years': 6.96}"
+   "first_line": "n5_base {'cagr': 0.157, 'sharpe': 1.011, 'maxdd': -0.1577, 'vol': 0.1632, 'years': 6.96}",
+   "secs": 50.9
   },
   {
    "leg": "etf_book_causal_headline",
@@ -1675,8 +1675,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 48.9,
-   "first_line": "causal headline: TABLE_PRINTS_BOTH_ARMS | printed 9.5% vs declared 8.18% vs as-coded 9.49% | cutoff 2026-12-18 | 48.0s"
+   "first_line": "causal headline: TABLE_PRINTS_BOTH_ARMS | printed 9.5% vs declared 8.18% vs as-coded 9.49% | cutoff 2026-12-18 | 48.0s",
+   "secs": 48.9
   },
   {
    "leg": "etf_book_causal_rebuild",
@@ -1695,8 +1695,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r4bf135a2f55edbc4)"
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r4bf135a2f55edbc4)",
+   "secs": 0.9
   },
   {
    "leg": "etf_book_overnight_gap",
@@ -1716,8 +1716,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r5f1affefbf42194b)"
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r5f1affefbf42194b)",
+   "secs": 0.9
   },
   {
    "leg": "etf_book_open_slicing",
@@ -1737,8 +1737,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r6307ce38620cffac)"
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r6307ce38620cffac)",
+   "secs": 0.9
   },
   {
    "leg": "etf_book_exit_liquidity",
@@ -1756,8 +1756,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 47.6,
-   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  39.3s"
+   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  39.3s",
+   "secs": 47.6
   },
   {
    "leg": "etf_book_forced_hold",
@@ -1777,8 +1777,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 64.8,
-   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  53.6s"
+   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  53.6s",
+   "secs": 64.8
   },
   {
    "leg": "etf_book_min_capital",
@@ -1798,8 +1798,8 @@
    ],
    "state": "UNPROBED_TIMEOUT",
    "rc": 124,
-   "secs": 27.0,
-   "first_line": "TIMEOUT after 26s (attempt 1 of 4)"
+   "secs": 240.1,
+   "first_line": "TIMEOUT after 240s (attempt 2 of 4)"
   },
   {
    "leg": "etf_book_entry_gate",
@@ -1815,7 +1815,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 83.9,
+   "first_line": "{"
   },
   {
    "leg": "etf_book_underwater",
@@ -1829,7 +1833,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 58.1,
+   "first_line": "{"
   },
   {
    "leg": "etf_book_lookahead_write",
@@ -1845,7 +1853,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 120.2,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
   },
   {
    "leg": "etf_book_lookahead",
@@ -1861,7 +1873,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 2.3,
+   "first_line": "CHECK OK: LOOKAHEAD_PRESENT · one-bar price 1.31 pp/yr · mark basis -0.32 pp/yr · 192 faces inherit it"
   },
   {
    "leg": "etf_book_return_regime",
@@ -1878,7 +1894,11 @@
     "moved",
     "advanced",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 65.7,
+   "first_line": "cutoff 2026-12-18 | cash rate observed 1.965% -> today 1.425% (2026-12-18) | quote lag 0 bar(s)"
   },
   {
    "leg": "etf_book_bets_face",
@@ -1890,7 +1910,11 @@
    ],
    "script_sha256": "d69bb56561948263b7b197c47aef2b9ebc3cb83ddab7fb84099dfd24aaf2de23",
    "contract_in_source": false,
-   "drift_words": []
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.2,
+   "first_line": "{"
   },
   {
    "leg": "etf_book_concentration",
@@ -1907,7 +1931,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 98.6,
+   "first_line": "baseline {'cagr': 0.0949, 'sharpe': 0.981, 'maxdd': -0.1132, 'vol': 0.1014, 'years': 6.96}"
   },
   {
    "leg": "phase_depth_write",
@@ -1921,7 +1949,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 120.1,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
   },
   {
    "leg": "phase_depth",
@@ -1935,7 +1967,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.6,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; trends SAMPLING_IS_NOT_THE_LIMIT"
   },
   {
    "leg": "y4_denominator_refresh",
@@ -1949,7 +1985,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.6,
+   "first_line": "CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical"
   },
   {
    "leg": "y4_denominator",
@@ -1963,7 +2003,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.6,
+   "first_line": "CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical"
   },
   {
    "leg": "phase_stub_write",
@@ -1978,7 +2022,11 @@
    "drift_words": [
     "moved",
     "changed"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 120.1,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
   },
   {
    "leg": "phase_stub",
@@ -1993,7 +2041,11 @@
    "drift_words": [
     "moved",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.9,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; words STUB_IS_THE_SPREAD"
   },
   {
    "leg": "positions_ledger_write",
@@ -2010,7 +2062,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.8,
+   "first_line": "verdict=PRINTED_ROWS_REBUILD_THE_BOOK unexplained_cny=0 rows=0 ledger=kept base_gap_cny=0.0"
   },
   {
    "leg": "premium_percentile_write",
@@ -2028,7 +2084,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.7,
+   "first_line": "history: union -- 4653 published row(s) this build could not see are kept"
   },
   {
    "leg": "etf_book_order",
@@ -2046,7 +2106,11 @@
     "advanced",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 78.8,
+   "first_line": "price basis: repaired 165 flip prints on 156 symbols before any measurement"
   },
   {
    "leg": "etf_book_base_basis_audit",
@@ -2060,7 +2124,11 @@
    "contract_in_source": false,
    "drift_words": [
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.1,
+   "first_line": "lane guard: docs/live_book is bm-a's face; this machine (bm-c) stdout-only, zero writes"
   },
   {
    "leg": "etf_book_exec_delta",
@@ -2077,7 +2145,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.2,
+   "first_line": "账上 4 只（**2026-11-10 那本**，不是今天的账） → 票面 5 只：从 2026-11-10 到 2026-12-18 要 卖 **392,404.90 元**、买 **401,749.00 元**，合计动 **794,153.90 元**（相当于那本账风险腿的 202.4%）——这张单是 相隔 38 个自然日的累计差，不是今天一天的换仓。 账上现金 607,595.10 → 动作后 **598,251.00**，与票面自己写的现金 **598,251.00** 对得上。"
   },
   {
    "leg": "etf_book_exec_delta_check",
@@ -2094,7 +2166,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.2,
+   "first_line": "CHECK_OK rows=9 turnover=794153.90 verdict=SHEET_IMPLIES_A_SWAP"
   },
   {
    "leg": "etf_book_order_card",
@@ -2112,7 +2188,11 @@
     "advanced",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 2.3,
+   "first_line": "card-config ticket: 2026-12-18 | NAV 1,000,000 | 12 names | k=0.843 | cash 15.9%"
   },
   {
    "leg": "etf_book_size_rulers_write",
@@ -2128,7 +2208,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "secs": 55.9,
+   "first_line": "panel: loading"
   },
   {
    "leg": "etf_book_restatement_shadow",
@@ -2143,7 +2227,11 @@
    "drift_words": [
     "moved",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.5,
+   "first_line": "shadow on real products: bar 2026-12-17 published nav=1.45536571 ret=-0.0020072 -> settled nav=1.45869521 ret=+0.00027595 | factor 1.002287741134 | later rows rescaled=1 | chain_intact=True"
   },
   {
    "leg": "etf_premium",
@@ -2160,7 +2248,11 @@
     "moved",
     "drift",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.0,
+   "first_line": "fetch: no-op -- not a trading session (2026-12-20)"
   },
   {
    "leg": "etf_premium_universe_audit_write",
@@ -2176,7 +2268,11 @@
    "drift_words": [
     "moved",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.9,
+   "first_line": "universe 24 sessions: 1670 -> 1509 (max 1670 @ 2026-11-20), decay 161 (9.64%)"
   },
   {
    "leg": "etf_book_flip_contamination",
@@ -2191,7 +2287,11 @@
    "drift_words": [
     "moved",
     "changed"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 83.6,
+   "first_line": "wrote results\\etf_book_flip_contamination.json (verdict MATERIAL)"
   },
   {
    "leg": "etf_book_shock_day",
@@ -2205,7 +2305,11 @@
    "contract_in_source": false,
    "drift_words": [
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 71.9,
+   "first_line": "wrote results\\etf_book_shock_day.json (verdict BETA_MATCHED)"
   },
   {
    "leg": "etf_book_card_track",
@@ -2220,7 +2324,11 @@
    "drift_words": [
     "moved",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 56.0,
+   "first_line": "CARD-TRACK 2026-12-18 card=12 ledger=12 agreement=AGREE | weights maxdiff=3.2e-05 scale=0.8428/0.8428 cash=0.1572/0.1572"
   },
   {
    "leg": "etf_book_volgate",
@@ -2234,7 +2342,11 @@
    "drift_words": [
     "moved",
     "drift"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 120.1,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
   },
   {
    "leg": "etf_book_width_audit",
@@ -2248,7 +2360,11 @@
    "contract_in_source": false,
    "drift_words": [
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 54.2,
+   "first_line": "n=5   CAGR 10.46%  Sharpe 1.301  DD  -5.89%  cash 55.1%  excess +7.73pp  turn 1.51"
   },
   {
    "leg": "etf_book_capacity_rule",
@@ -2260,7 +2376,11 @@
    ],
    "script_sha256": "6317d7d9df599208eb7005c0b67cceb1d8193e52fc22cedd69574269b903004d",
    "contract_in_source": false,
-   "drift_words": []
+   "drift_words": [],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 52.2,
+   "first_line": "TIMEOUT after 52s (attempt 1 of 4)"
   },
   {
    "leg": "etf_book_capacity_floor_gap",

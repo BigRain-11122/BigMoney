@@ -1436,14 +1436,27 @@ def restate_provisional(led, rec, fresh, delta, panel_last_date, fresh_map=None)
         if b is rec or (b.get("bar") == rec.get("bar") and b.get("nav") == nav_pub):
             i = k
             break
-    factor, n_shift = 1.0, 0
+    factor, n_shift, n_kept = 1.0, 0, 0
     if i is not None and nav_pub not in (None, 0):
         factor = float(fresh["nav"]) / float(nav_pub)
         # a withdrawn row is inert and its published value is what the record keeps, so it
         # is never scaled; only the live chain behind the restated bar moves.
-        for b in bars[i + 1:]:
+        for j in range(i + 1, len(bars)):
+            b = bars[j]
             if b.get("withdrawn") or b.get("nav") is None:
                 continue
+            # r2865: a later row that already re-derives from the panel as it stands is
+            # NOT riding the restated bar -- the run that appended it was derived from the
+            # settled chain. Scaling it would move a correct mark off the panel, and the
+            # chain gate would then freeze on the drift this loop just created (every
+            # later row measured CHAIN BROKEN, 2026-12-20). Decide per row, on the fresh
+            # map, which of the two cases this row is.
+            fr = (fresh_map or {}).get(b.get("bar"))
+            if fr is not None and fr.get("nav") is not None:
+                gate = DRIFT_TOL + 1e-10 * (j - i) + 1e-12
+                if abs(float(fr["nav"]) - float(b["nav"])) <= gate:
+                    n_kept += 1
+                    continue
             b["nav"] = round(float(b["nav"]) * factor, 10)
             n_shift += 1
     ent = {
@@ -1458,6 +1471,7 @@ def restate_provisional(led, rec, fresh, delta, panel_last_date, fresh_map=None)
         "delta": round(float(delta), 12),
         "nav_factor_applied": round(factor, 12),
         "later_rows_rescaled": n_shift,
+        "later_rows_kept": n_kept,
     }
     for k in ("nav", "cash", "carry", "n_held", "filled", "turn"):
         if k in fresh:
@@ -1469,6 +1483,7 @@ def restate_provisional(led, rec, fresh, delta, panel_last_date, fresh_map=None)
     rec["cash_published"] = ent["cash_published"]
     rec["nav_factor_applied"] = ent["nav_factor_applied"]
     rec["later_rows_rescaled"] = n_shift
+    rec["later_rows_kept"] = n_kept
     rec["provisional"] = False
     rec["restated_at"] = ent["ts"]
     if fresh_map is not None and i is not None:
@@ -2530,6 +2545,41 @@ def selftest():
                               abs(_cnew - _c0), "2026-11-06")
     chk("a withdrawn row keeps its published value (inert, never scaled)",
         _wnled["bars"][2]["nav"] == 1.02 and _wn["later_rows_rescaled"] == 0, str(_wn))
+    # r2865: a later row that was APPENDED after the panel settled already re-derives from
+    # the settled chain -- scaling it moves a correct mark off the panel, and the chain
+    # gate freezes on the drift the rescale itself made (2026-12-20: 4 settled rows at
+    # 1.5e-6). The rescale decision is per row, taken from the fresh map.
+    _kled = {"restatements": [], "bars": [
+        {"bar": "2026-11-03", "nav": 1.0},
+        {"bar": "2026-11-04", "nav": _c0},
+        {"bar": "2026-11-05", "nav": 1.020320},
+        {"bar": "2026-11-06", "nav": 1.040640}]}
+    _kmap = {"2026-11-04": {"nav": _cnew},
+             "2026-11-05": {"nav": 1.020320},
+             "2026-11-06": {"nav": 1.040640}}
+    _kent = restate_provisional(_kled, _kled["bars"][1], _kmap["2026-11-04"],
+                                abs(_cnew - _c0), "2026-11-06", _kmap)
+    chk("r2865: a later row already on the settled derivation is kept, not rescaled",
+        _kled["bars"][2]["nav"] == 1.020320 and _kled["bars"][3]["nav"] == 1.040640
+        and _kent["later_rows_rescaled"] == 0 and _kent["later_rows_kept"] == 2
+        and _kent.get("chain_intact") is True,
+        "tail=%s ent=%s" % ([b["nav"] for b in _kled["bars"][2:]], _kent))
+    _mled = {"restatements": [], "bars": [
+        {"bar": "2026-11-03", "nav": 1.0},
+        {"bar": "2026-11-04", "nav": _c0},
+        {"bar": "2026-11-05", "nav": _tail[0]},
+        {"bar": "2026-11-06", "nav": 1.030}]}
+    _mmap = {"2026-11-04": {"nav": _cnew},
+             "2026-11-05": {"nav": round(_tail[0] * _fac, 10)},
+             "2026-11-06": {"nav": 1.030}}
+    _ment = restate_provisional(_mled, _mled["bars"][1], _mmap["2026-11-04"],
+                                abs(_cnew - _c0), "2026-11-06", _mmap)
+    chk("r2865: the two cases are decided per row (one rescaled, one kept)",
+        _mled["bars"][2]["nav"] == round(_tail[0] * _fac, 10)
+        and _mled["bars"][3]["nav"] == 1.030
+        and _ment["later_rows_rescaled"] == 1 and _ment["later_rows_kept"] == 1
+        and _ment.get("chain_intact") is True,
+        str(_ment))
     _hist = ledger_history(_chled)
     chk("the history face lists a restated bar with its factor and rescale count",
         _hist["n_restated"] == 1 and _hist["restated_bars"][0]["on_row"] is True
@@ -2761,7 +2811,7 @@ def selftest():
     starts_at_fill = (first_move is not None and first_reb is not None
                       and first_move > first_reb and bars_pub[first_move - 1] in rebals
                       and all(pos[bar] >= first_move for bar, _ in moved))
-    drag = max([abs(d) for _, d in moved] or [0.0])
+    free_nav_by_bar = {b["bar"]: float(b["nav"] or 0.0) for b in b_free["bars"]}
     n_fill_win = sum(1 for b in bench["bars"] if b.get("filled"))
     chk("basket turnover: a cost sweep moves only on the fill that follows a rebalance",
         (not moved and (first_reb is None or first_reb >= len(bars_pub) - 1))
@@ -2774,11 +2824,16 @@ def selftest():
     # went red on a correct series (realized 5.97 vs published 1.78 bp/yr, 2026-12-10).
     # The honest identity is per fill: the level shift it books cannot exceed
     # cost x turnover of the fills inside the window.
-    drag_frac = drag / float(bench["bars"][-1]["nav"] or 1.0)
+    # The two arms ride the same returns after the fill, so the level gap on any later bar
+    # is cost x turnover x THAT bar's own free nav. Dividing that gap by a later, lower
+    # final nav read +1.5% on a correct series (2026-12-11: 0.1455bp vs 0.1433bp cap) --
+    # a ruler mismatch, not a second charge. Measure each bar against itself.
+    drag_frac = max([abs(d) / (free_nav_by_bar.get(bar) or 1.0) for bar, d in moved]
+                    or [0.0])
     win_turn = sum(float(b.get("turn") or 0.0) for b in bench["bars"])
     cap_frac = float(CONFIG["cost_per_side"]) * win_turn
-    # the charge compounds on the smaller arm, so the gap relative to its own nav is
-    # c/(1-c), not c: ~1.4e-5 relative here. 1e-4 admits the algebra, not a second charge.
+    # the gap is measured against the free arm, so it is c itself; the tolerance only
+    # admits floating-point noise, not a second charge.
     chk("basket turnover: the drag it books is its own published friction, never larger",
         all(d >= -1e-12 for _, d in moved)
         and drag_frac <= cap_frac * (1.0 + 1e-4) + 1e-12,

@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2864,
+  "round_no": 2865,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -822,7 +822,7 @@
   "last_push": "8b4337edeb",
   "last_push_at": "2026-11-30T03:55:01+08:00",
   "last_pushed": true,
-  "last_round": "2026-12-13T21:35:00+08:00",
+  "last_round": "2026-12-20T17:16:51+08:00",
   "last_round_at": "2026-12-06T20:51:59+08:00",
   "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
   "last_round_closed": 1941,
@@ -5231,5 +5231,22 @@
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
   },
   "commit_r2864": "85b38d68e3",
-  "delivery_r2864": "origin/main 85b38d68e3 (0/0), ls-tree 7 faces confirmed"
+  "delivery_r2864": "origin/main 85b38d68e3 (0/0), ls-tree 7 faces confirmed",
+  "r2865": {
+    "ts": "2026-12-20T17:16:51+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 16:47 scheduler probe; py_watermark 17:06 insufficient_history)",
+    "s0": "machine_id=bm-c; HEAD e705917a66; fetch 0/0; orphan_face_probe orphans=0 (py_faces 5, resident 0); repo_write_contention 16:43 rc3 CONTENTION (3 interactive codely hosts + arbiter board write 16:41:41) -> 16:48 re-probe rc0 CLEAN (single host) -> shared faces allowed",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); inbox 1 msg (bm-c->bm-a, untouched); group origin/main 2a328e974d has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965/965 (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "scripts/etf_book_forward.py::restate_provisional now decides the rescale per later row: a row that already re-derives from the panel as it stands (abs(fresh-stored) <= gate) is KEPT (later_rows_kept), only a row that really rode the provisional bar is scaled. Root cause: the 14:00 restatement of 2026-12-11 scaled 5 later rows that were already on the settled chain by factor 0.9999984863 -> CHAIN BROKEN x5 -> next run froze the ledger on 4 settled bars at 1.5e-6; the checkonly leg etf_book_forward was SILENT_FREEZE rc3 and the settle audit read drift_on_settled_bar.",
+    "heal": "no --rebase: LEDGER.json restored to HEAD (36 bars, 2026-12-11, live; 13:49/14:00 runs uncommitted) and re-run with the fixed code -> run1 17:02:56 APPENDED 5 bars to 2026-12-18; run2 17:04:14 RESTATED 2026-12-11 0.9954523750->0.9954508682 with 0 later rows rescaled / 5 kept / chain intact over 5 bars -> status live, drift faces [], max_abs 1.0e-10",
+    "product_read": "ledger live to 2026-12-18: nav 0.9946382436 (dd -2.11%, cash 15.7%, provisional); 12-14..12-17 0.9990888976 / 0.9998736598 / 0.9933493095 / 0.9901948523; book 0.99464 vs 4-ETF basket 0.96529 -> excess +3.04pp on 2026-12-18",
+    "verify": "etf_book_forward selftest 116 PASS (was 114, +2 legs: all-kept / mixed per-row); python scripts/etf_book_forward.py rc0 (was rc3); settle audit run VERDICT no_drift | ledger live | ledger re-derives clean; settle audit check CHECK MATCH rc0; attrition CLEAN (4 ledgers); pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit rc0 FLAG pool_starvation,supply_floor (calendar, known); py_watermark rc0 insufficient_history",
+    "sweep": "checkonly sweep detached slice (pythonw Tools/run_checkonly_sweep_detached.py results/_checkonly_sweep_r2865.out.txt 1500, pid 13644, 16:49:45->17:14:46, EXIT 3): 94 -> 124/262 (+30 probed); new red: etf_book_size_rulers_write UNEXPLAINED_RED rc1 55.9s (first_line 'panel: loading'); new timeouts 3 (etf_book_lookahead_write / phase_depth_write / phase_stub_write, 120.1s each) + etf_book_min_capital 240s attempt 2",
+    "self_caught": "(a) the sweep slice ran before the script edit, so etf_book_forward (row 71) still carries the old cached SILENT_FREEZE row under the old digest -> audit --check now reports that digest move as STALE until the next slice re-probes it; (b) 19 historical restatements (11-12..12-10) keep their old CHAIN BROKEN record verbatim (history), current bars re-derive clean; (c) Tools/s6_chain_bmc.py untouched (changing the leg table would invalidate 124 cached rows), S6 chain resume not started this round",
+    "not_done": "S6 chain resume (legs 147+); sweep remaining 138 of 262; new red etf_book_size_rulers_write to diagnose",
+    "next": "next sweep slice re-probes etf_book_forward -> CURRENT and continues rows 125+; then diagnose etf_book_size_rulers_write rc1; chain resume after the sweep closes (<=48h)",
+    "counts": "offline faces: zero GPU, zero cloud; no scheduled task touched; bookkeeping 3 (report 1 + state 1 + heartbeat 1)"
+  }
 }
