@@ -1,51 +1,142 @@
 {
  "face": "bench_cell_settle_apply",
  "state": "APPLIED",
- "generated": "2026-12-03T18:50:58+08:00",
- "applied_at": "2026-12-03T18:50:58+08:00",
- "queue_before_sha256": "3bb563946b34c08dbb85359b6be18dadbdf6d056dcf2352ecf97d470c6cc663b",
- "queue_after_sha256": "f95d8119b8da5601a9e5470ac3d5b46e3897daf3ea1983b76dbff83ac50492f3",
- "bank_sha256": "eb947ae6d16138b8656e25e0792a63575e290695c95395e37dbd15ad14a9eddd",
- "bank_changes": [
-  {
-   "card": "minute_intraday_momentum_payoff",
-   "from": "queued",
-   "to": "answered",
-   "answered_by": "results/minute_intraday_momentum_payoff.json"
-  }
- ],
- "cells": 33,
+ "generated": "2026-12-20T20:45:18+08:00",
+ "applied_at": "2026-12-20T20:45:18+08:00",
+ "queue_before_sha256": "2663428c7462fce0fcf05a6beb553d42b1c27c2858bee57add48df528bc42f4c",
+ "queue_after_sha256": "661d470db84b7c6acb77b75e42d79f66df9c9136a4822e887e97a84398dd307a",
+ "bank_sha256": "dfb5f88462a274084932101d758055fe839f0c9cd3aec8e2a985e0cb924f98f1",
+ "bank_changes": [],
+ "cells": 43,
  "counts_before": {
-  "RECORDED": 32,
-  "ANSWER_OFF_PATH": 1
+  "RECORDED": 35,
+  "ANSWER_OFF_PATH": 6,
+  "UNRUN": 2
  },
  "counts_after_status": {
-  "done": 33
+  "done": 41,
+  "blocked": 2
  },
  "blind_to_queue_before": [
-  "minute_intraday_momentum_payoff"
+  "dca_calendar_day_sensitivity",
+  "execution_line_1pct_vs_5pct",
+  "factor_family_saturation",
+  "universe_liquidity_gate_width",
+  "k_rule_vs_ticket_gap_money",
+  "floor_refresh_cadence"
  ],
  "re_run_risk_before": [
-  "minute_intraday_momentum_payoff"
+  "dca_calendar_day_sensitivity",
+  "execution_line_1pct_vs_5pct",
+  "factor_family_saturation",
+  "universe_liquidity_gate_width",
+  "k_rule_vs_ticket_gap_money",
+  "floor_refresh_cadence"
  ],
  "applied": [
   {
-   "cell_id": "minute_intraday_momentum_payoff",
+   "cell_id": "dca_calendar_day_sensitivity",
    "action": "settle",
    "from": {
-    "status": "failed",
+    "status": "blocked",
     "verdict": null,
-    "result": "results/bench_minute_intraday_momentum_payoff.json"
+    "result": "results/bench_dca_calendar_day_sensitivity.json"
    },
    "to": {
     "status": "done",
-    "verdict": "NO_EDGE_AFTER_COST",
-    "result": "results/minute_intraday_momentum_payoff.json"
+    "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+    "result": "results/etf_book_dca_day_offset.json"
    },
-   "evidence_cutoff": "2026-12-02"
+   "evidence_cutoff": "2026-12-10"
+  },
+  {
+   "cell_id": "execution_line_1pct_vs_5pct",
+   "action": "settle",
+   "from": {
+    "status": "blocked",
+    "verdict": null,
+    "result": "results/bench_execution_line_1pct_vs_5pct.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+    "result": "results/etf_book_split_fill.json"
+   },
+   "evidence_cutoff": "2026-12-11"
+  },
+  {
+   "cell_id": "factor_family_saturation",
+   "action": "settle",
+   "from": {
+    "status": "blocked",
+    "verdict": null,
+    "result": "results/bench_factor_family_saturation.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "SIX_FACES_IS_FINAL",
+    "result": "results/etf_factor_family_scan.json"
+   },
+   "evidence_cutoff": "2026-12-11"
+  },
+  {
+   "cell_id": "universe_liquidity_gate_width",
+   "action": "settle",
+   "from": {
+    "status": "blocked",
+    "verdict": null,
+    "result": "results/bench_universe_liquidity_gate_width.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+    "result": "results/etf_book_liquidity_gate_width.json"
+   },
+   "evidence_cutoff": "2026-12-11"
+  },
+  {
+   "cell_id": "k_rule_vs_ticket_gap_money",
+   "action": "settle",
+   "from": {
+    "status": "blocked",
+    "verdict": null,
+    "result": "results/bench_k_rule_vs_ticket_gap_money.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "GAP_IS_CALIBER",
+    "result": "results/etf_book_k_rule_gap_series.json"
+   },
+   "evidence_cutoff": "2026-12-11"
+  },
+  {
+   "cell_id": "floor_refresh_cadence",
+   "action": "settle",
+   "from": {
+    "status": "blocked",
+    "verdict": null,
+    "result": "results/bench_floor_refresh_cadence.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "GAP_IS_A_FORWARD_LABEL",
+    "result": "results/etf_book_floor_refresh_cadence.json"
+   },
+   "evidence_cutoff": "2026-12-11"
   }
  ],
- "skipped": [],
+ "skipped": [
+  {
+   "cell_id": "permit_value_clock_identifiability",
+   "action": "leave_alone",
+   "why": "no artifact and no verdict: honestly not answered"
+  },
+  {
+   "cell_id": "premium_universe_restore_check",
+   "action": "leave_alone",
+   "why": "no artifact and no verdict: honestly not answered"
+  }
+ ],
  "not_applied_problems": [],
  "states": {
   "fut_trend": "RECORDED",
@@ -80,7 +171,17 @@
   "reversal_commodity_5d": "RECORDED",
   "paper_basis_timing": "RECORDED",
   "basis_timing_funding_impact": "RECORDED",
-  "minute_intraday_momentum_payoff": "ANSWER_OFF_PATH"
+  "minute_intraday_momentum_payoff": "RECORDED",
+  "minute_intraday_reversal": "RECORDED",
+  "fut_trend_volfilter": "RECORDED",
+  "dca_calendar_day_sensitivity": "ANSWER_OFF_PATH",
+  "execution_line_1pct_vs_5pct": "ANSWER_OFF_PATH",
+  "factor_family_saturation": "ANSWER_OFF_PATH",
+  "universe_liquidity_gate_width": "ANSWER_OFF_PATH",
+  "k_rule_vs_ticket_gap_money": "ANSWER_OFF_PATH",
+  "floor_refresh_cadence": "ANSWER_OFF_PATH",
+  "permit_value_clock_identifiability": "UNRUN",
+  "premium_universe_restore_check": "UNRUN"
  },
  "pre_verdicts": {
   "fut_trend": "donchian=NO_EDGE · ma_cross=NO_EDGE_REPACKAGES_BETA · reversal=NO_EDGE · tsmom=NO_EDGE · xs_mom=NO_EDGE",
@@ -88,7 +189,7 @@
   "astock_lowvol": "NO_EDGE",
   "bond_defensive": "NO_EDGE",
   "revalidate": "ALL_HOLD",
-  "idx_fut_basis_reuse": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.522, 'drift_pct': 1.797, 'net_carry_pct': 0.725, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.031, 'drift_pct': 0.881, 'net_carry_pct': 4.15, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.737, 'drift_pct': 0.0, 'net_carry_pct': 1.737, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.907, 'drift_pct': 2.925, 'net_carry_pct': 5.982, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.797, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.881, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.925, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
+  "idx_fut_basis_reuse": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.605, 'drift_pct': 1.889, 'net_carry_pct': 0.716, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.042, 'drift_pct': 0.886, 'net_carry_pct': 4.156, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.8, 'drift_pct': 0.0, 'net_carry_pct': 1.8, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.968, 'drift_pct': 2.883, 'net_carry_pct': 6.085, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.889, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.886, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.883, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
   "cb_dual_low_reuse": "{\"verdict\": \"NO_EDGE\", \"ann_pct\": 7.64, \"vs_equal_weight_pp\": 0.83}",
   "astock_resid_industry_reuse": "{\"verdict\": \"ONE_YEAR_STORY\", \"ann_pct\": 3.76, \"ex_best_year_pct\": 0.14}",
   "basis_capacity": "CAPACITY_OK_AND_SIZED",
@@ -115,18 +216,20 @@
   "reversal_commodity_5d": "NO_EDGE",
   "paper_basis_timing": "TRACKING",
   "basis_timing_funding_impact": "GO_SURVIVES_THE_TWO_COSTS",
-  "minute_intraday_momentum_payoff": "NO_EDGE_AFTER_COST"
+  "minute_intraday_momentum_payoff": "NO_EDGE_AFTER_COST",
+  "minute_intraday_reversal": "NO_EDGE_AFTER_COST",
+  "fut_trend_volfilter": "FILTER_NO_EFFECT"
  },
  "guards": {
   "contention": {
    "verdict": "CLEAN",
-   "age_min": 18.4,
-   "probe_verdict": "PEER_IDLE_ALIVE",
+   "age_min": 9.9,
+   "probe_verdict": "CLEAN",
    "clean": true,
    "why": "probe clean and fresh"
   },
-  "queue_age_sec": 690.5,
-  "tick_age_sec": 992.0,
+  "queue_age_sec": 629635.4,
+  "tick_age_sec": 673.5,
   "fresh_queue_sec": 120.0,
   "tick_live_sec": 180.0,
   "clean": true,
@@ -134,5 +237,5 @@
  },
  "applyable_now": true,
  "apply_command": "python scripts/bench_cell_settle_apply.py apply",
- "bank_sha256_after": "b99abf3815f0ebda2c278f407788d15226463247203b9d0ab11080cac6a9e9a3"
+ "bank_sha256_after": "dfb5f88462a274084932101d758055fe839f0c9cd3aec8e2a985e0cb924f98f1"
 }

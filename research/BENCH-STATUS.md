@@ -1,6 +1,6 @@
 # 策略试验场状态（bench hub）
 
-updated 2026-12-10T12:22:39+08:00 | 细胞数 35
+updated 2026-12-20T20:45:18+08:00 | 细胞数 43
 
 | id | 状态 | 判决 | 最近跑 | 秒 | 问题 |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ updated 2026-12-10T12:22:39+08:00 | 细胞数 35
 | bond_curve | done | T-TF:zrev=NO_EDGE, T-TF:trend=NO_EDGE, T-TS:zrev=NO_EDGE, T-TS:trend=NO_EDGE, TF-TS:zrev=NO_EDGE, TF-TS:trend=NO_EDGE | 2026-11-22T23:10:26+08:00 | 2.8 | T/TF/TS 三对价差上，反转或趋势有没有净后仍为正的收成？ |
 | astock_lowvol | done | verdict=NO_EDGE, H5_excess_ge_2pp=False, ann_pct=6.12, excess_pp=0.93, excess_t=0.45 | 2026-11-22T22:20:29+08:00 | 172 | A股IC表里最干净的因子（低波动）用宽篮子、20日换手、10bp/边成本做，扣费后能不能跑赢同池等权2pp以上？ |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28+08:00 | 2.3 | 把 T/TF/TS 当作防守腿（6%波动目标、周频再打、1.5bp/边），是不是比现金（GC001 1.38%）更好的防 |
-| revalidate | done | ALL_HOLD | 2026-12-10T12:22:39+08:00 | 88.0 | 新 bar 落地后，已发布的判决会不会翻转？翻转就是警报。 |
+| revalidate | done | ALL_HOLD | 2026-12-13T13:51:22+08:00 | 82.6 | 新 bar 落地后，已发布的判决会不会翻转？翻转就是警报。 |
 | idx_fut_basis_reuse | done | kind=reuse, IC_net_carry_pp=4.15, IM_net_carry_pp=5.89, IF_net_carry_pp=0.74, IH_net_carry_pp=1.74, booked=IC/IF/IM admi | — | — | IC/IF/IH/IM 的贴水是不是一项可下注的收成？ |
 | cb_dual_low_reuse | done | verdict=NO_EDGE, ann_pct=7.64, vs_equal_weight_pp=0.83 | — | — | 转债双低轮动是否值得投产？ |
 | astock_resid_industry_reuse | done | verdict=ONE_YEAR_STORY, ann_pct=3.76, ex_best_year_pct=0.14 | — | — | 行业内残差反转是不是一条能单独下注的腿？ |
@@ -39,6 +39,14 @@ updated 2026-12-10T12:22:39+08:00 | 细胞数 35
 | minute_intraday_momentum_payoff | done | NO_EDGE_AFTER_COST | 2026-12-03T18:34:26+08:00 | 0.0 | 分钟块收益在 A 股宽基 ETF 上是显著正自相关（30 分钟 corr=+0.101 t=4.18；60 分钟 +0. |
 | minute_intraday_reversal | done | NO_EDGE_AFTER_COST | — | — | 分钟级日内反转（A股/ETF）：块间方向取反后，扣往返成本是否还有收成？ |
 | fut_trend_volfilter | done | FILTER_NO_EFFECT | 2026-12-09T04:35:20+08:00 | — | 十个期货品种上的 50/200 均线趋势，在波动爬升时关掉仓位（组合风险代理进入近 250 日 80 分位以上即平仓）， |
+| dca_calendar_day_sensitivity | done | DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER | 2026-12-11T15:14:11+08:00 | 0.7 | 护栏一规定注资在「每月首个交易日」。读者实际发薪日不一定是那天：把同一笔月度注资改到月内第 5/10/15/20 个交易 |
+| execution_line_1pct_vs_5pct | done | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | 2026-12-11T20:34:10+08:00 | 0.6 | 两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% AD |
+| factor_family_saturation | done | SIX_FACES_IS_FINAL | 2026-12-11T22:34:10+08:00 | 0.6 | r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个 |
+| universe_liquidity_gate_width | done | GATE_WIDTH_IS_NOT_THE_SOURCE | 2026-12-11T23:14:10+08:00 | 0.6 | 打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到  |
+| k_rule_vs_ticket_gap_money | done | GAP_IS_CALIBER | 2026-12-11T23:54:10+08:00 | 0.6 | 开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面 |
+| floor_refresh_cadence | done | GAP_IS_A_FORWARD_LABEL | 2026-12-12T00:34:10+08:00 | 0.6 | r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date`  |
+| permit_value_clock_identifiability | blocked | — | 2026-12-12T01:54:12+08:00 | 2.9 | r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4  |
+| premium_universe_restore_check | blocked | — | 2026-12-12T03:14:10+08:00 | 0.6 | 并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是 |
 
 ## 队列规则
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T13:51:23+08:00",
+ "updated": "2026-12-20T20:45:18+08:00",
  "note": "策略试验场队列。一格=一个能改变下不下注/下多大的问题；判据写在脚本顶部、跑前冻结。status: pending=待跑 / done=有判决 / failed=失败待重试 / blocked=两次失败已停。",
  "cells": [
   {
@@ -853,12 +853,12 @@
     "--config",
     "research/cells/dca_calendar_day_sensitivity.json"
    ],
-   "result": "results/bench_dca_calendar_day_sensitivity.json",
+   "result": "results/etf_book_dca_day_offset.json",
    "page": "research/BENCH-DCA_CALENDAR_DAY_SENSITIVITY.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -867,7 +867,10 @@
    "runs": 2,
    "last_run": "2026-12-11T15:14:11+08:00",
    "last_seconds": 0.7,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+   "answered_by": "results/etf_book_dca_day_offset.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "execution_line_1pct_vs_5pct",
@@ -878,12 +881,12 @@
     "--config",
     "research/cells/execution_line_1pct_vs_5pct.json"
    ],
-   "result": "results/bench_execution_line_1pct_vs_5pct.json",
+   "result": "results/etf_book_split_fill.json",
    "page": "research/BENCH-EXECUTION_LINE_1PCT_VS_5PCT.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -892,7 +895,10 @@
    "runs": 2,
    "last_run": "2026-12-11T20:34:10+08:00",
    "last_seconds": 0.6,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+   "answered_by": "results/etf_book_split_fill.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "factor_family_saturation",
@@ -903,12 +909,12 @@
     "--config",
     "research/cells/factor_family_saturation.json"
    ],
-   "result": "results/bench_factor_family_saturation.json",
+   "result": "results/etf_factor_family_scan.json",
    "page": "research/BENCH-FACTOR_FAMILY_SATURATION.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -917,7 +923,10 @@
    "runs": 2,
    "last_run": "2026-12-11T22:34:10+08:00",
    "last_seconds": 0.6,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "SIX_FACES_IS_FINAL",
+   "answered_by": "results/etf_factor_family_scan.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "universe_liquidity_gate_width",
@@ -928,12 +937,12 @@
     "--config",
     "research/cells/universe_liquidity_gate_width.json"
    ],
-   "result": "results/bench_universe_liquidity_gate_width.json",
+   "result": "results/etf_book_liquidity_gate_width.json",
    "page": "research/BENCH-UNIVERSE_LIQUIDITY_GATE_WIDTH.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -942,7 +951,10 @@
    "runs": 2,
    "last_run": "2026-12-11T23:14:10+08:00",
    "last_seconds": 0.6,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+   "answered_by": "results/etf_book_liquidity_gate_width.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "k_rule_vs_ticket_gap_money",
@@ -953,12 +965,12 @@
     "--config",
     "research/cells/k_rule_vs_ticket_gap_money.json"
    ],
-   "result": "results/bench_k_rule_vs_ticket_gap_money.json",
+   "result": "results/etf_book_k_rule_gap_series.json",
    "page": "research/BENCH-K_RULE_VS_TICKET_GAP_MONEY.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -967,7 +979,10 @@
    "runs": 2,
    "last_run": "2026-12-11T23:54:10+08:00",
    "last_seconds": 0.6,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "GAP_IS_CALIBER",
+   "answered_by": "results/etf_book_k_rule_gap_series.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "floor_refresh_cadence",
@@ -978,12 +993,12 @@
     "--config",
     "research/cells/floor_refresh_cadence.json"
    ],
-   "result": "results/bench_floor_refresh_cadence.json",
+   "result": "results/etf_book_floor_refresh_cadence.json",
    "page": "research/BENCH-FLOOR_REFRESH_CADENCE.md",
    "lane": "futures",
    "max_bar_age_days": 8,
    "threads": 3,
-   "status": "blocked",
+   "status": "done",
    "attempts": 2,
    "recurring": false,
    "recur_hours": 24,
@@ -992,7 +1007,10 @@
    "runs": 2,
    "last_run": "2026-12-12T00:34:10+08:00",
    "last_seconds": 0.6,
-   "last_error": ""
+   "last_error": "",
+   "verdict": "GAP_IS_A_FORWARD_LABEL",
+   "answered_by": "results/etf_book_floor_refresh_cadence.json",
+   "finished": "2026-12-20T20:45:18+08:00"
   },
   {
    "id": "permit_value_clock_identifiability",

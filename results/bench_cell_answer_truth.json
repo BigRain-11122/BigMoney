@@ -7,7 +7,7 @@
     "verdict": "donchian=NO_EDGE · ma_cross=NO_EDGE_REPACKAGES_BETA · reversal=NO_EDGE · tsmom=NO_EDGE · xs_mom=NO_EDGE",
     "artifact": "results/bench_fut_trend.json",
     "verdict_shape": "multi-arm/5",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -19,7 +19,7 @@
     "verdict": "T-TF:trend=NO_EDGE · T-TF:zrev=NO_EDGE · T-TS:trend=NO_EDGE · T-TS:zrev=NO_EDGE · TF-TS:trend=NO_EDGE · TF-TS:zrev=NO_EDGE",
     "artifact": "results/bench_bond_curve.json",
     "verdict_shape": "multi-arm/6",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -43,7 +43,7 @@
     "verdict": "NO_EDGE",
     "artifact": "results/bench_bond_defensive.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -55,7 +55,7 @@
     "verdict": "ALL_HOLD",
     "artifact": "results/bench_revalidate.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -64,7 +64,7 @@
    "id": "idx_fut_basis_reuse",
    "state": "RECORDED",
    "detail": {
-    "verdict": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.522, 'drift_pct': 1.797, 'net_carry_pct': 0.725, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.031, 'drift_pct': 0.881, 'net_carry_pct': 4.15, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.737, 'drift_pct': 0.0, 'net_carry_pct': 1.737, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.907, 'drift_pct': 2.925, 'net_carry_pct': 5.982, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.797, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.881, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.925, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
+    "verdict": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.605, 'drift_pct': 1.889, 'net_carry_pct': 0.716, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.042, 'drift_pct': 0.886, 'net_carry_pct': 4.156, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.8, 'drift_pct': 0.0, 'net_carry_pct': 1.8, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.968, 'drift_pct': 2.883, 'net_carry_pct': 6.085, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.889, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.886, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.883, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
     "artifact": "results/idx_fut_basis.json",
     "verdict_shape": "multi-arm/8",
     "evidence_cutoff": null
@@ -79,7 +79,7 @@
     "verdict": "{\"verdict\": \"NO_EDGE\", \"ann_pct\": 7.64, \"vs_equal_weight_pp\": 0.83}",
     "artifact": "results/cb_dual_low.json",
     "verdict_shape": "cell-record (absent)",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-18"
    },
    "bank_status": null,
    "decides": ""
@@ -103,7 +103,7 @@
     "verdict": "CAPACITY_OK_AND_SIZED",
     "artifact": "results/bench_basis_capacity.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -115,7 +115,7 @@
     "verdict": "GO",
     "artifact": "results/bench_basis_timing_size.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -187,7 +187,7 @@
     "verdict": "NO_EDGE",
     "artifact": "results/bench_trend_single_IC_long.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-11-26"
+    "evidence_cutoff": "2026-12-07"
    },
    "bank_status": "answered",
    "decides": "(b) 单品种择时是否比常驻买 IC 更值得放钱"
@@ -295,7 +295,7 @@
     "verdict": "SIGNIFICANT",
     "artifact": "results/bench_basis_timing_perm.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": null,
    "decides": ""
@@ -367,7 +367,7 @@
     "verdict": "TRACKING",
     "artifact": "results/paper_basis_timing/STATE.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-11"
    },
    "bank_status": "answered",
    "decides": "(c)(d) 这条线继续持有还是回退常驻；累计 carry 转负即失效"
@@ -403,17 +403,145 @@
     "verdict": "NO_EDGE_AFTER_COST",
     "artifact": "results/minute_intraday_reversal_judgment.json",
     "verdict_shape": "string",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-10"
    },
    "bank_status": "answered",
    "decides": ""
+  },
+  {
+   "id": "fut_trend_volfilter",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "FILTER_NO_EFFECT",
+    "artifact": "results/bench_fut_trend_volfilter.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-07"
+   },
+   "bank_status": "answered",
+   "decides": ""
+  },
+  {
+   "id": "dca_calendar_day_sensitivity",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+    "artifact": "results/etf_book_dca_day_offset.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-10"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 护栏一要不要为「发薪日不定」的读者写出可替代的注资日；(b) 若日期差 >1pp，读者面上必须印「哪一天注资」的实际量级，否则等于把一个月内的小小择时塞回给读者"
+  },
+  {
+   "id": "execution_line_1pct_vs_5pct",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+    "artifact": "results/etf_book_split_fill.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 实盘执行闸写 1% 还是 5%；(b) 若 1% 下必须分批，订单票要不要直接印「分 N 天、每天多少手」而不是一个当日金额；(c) 分批的额外成本要不要单独印在 LIVE 页容量行"
+  },
+  {
+   "id": "factor_family_saturation",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "SIX_FACES_IS_FINAL",
+    "artifact": "results/etf_factor_family_scan.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "bank_status": "answered",
+   "decides": "书的打分面是否就此定稿为六面；若全族都不过，则后续改进只能来自宇宙、成本、执行或资产类别，而不是更多因子"
+  },
+  {
+   "id": "universe_liquidity_gate_width",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+    "artifact": "results/etf_book_liquidity_gate_width.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "bank_status": "answered",
+   "decides": "这本书的收益下一个来源是不是宇宙；若闸宽也不给钱，则只剩成本、执行与资产类别三条路，而这三条都要先算容量账（不是打分账）"
+  },
+  {
+   "id": "k_rule_vs_ticket_gap_money",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GAP_IS_CALIBER",
+    "artifact": "results/etf_book_k_rule_gap_series.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "bank_status": "answered",
+   "decides": "打开前七问门里唯一还写着 UNMEASURED 的那一格，是能变成可测的钱，还是必须继续印 UNMEASURED（以及为什么）"
+  },
+  {
+   "id": "floor_refresh_cadence",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GAP_IS_A_FORWARD_LABEL",
+    "artifact": "results/etf_book_floor_refresh_cadence.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "bank_status": "answered",
+   "decides": "权限地板到底多久重测一次；如果它断过，账面在一个月里少投的钱是能算的还是不能算的。这条决定了「开盘前七问门」里那一格该写一个数还是继续写 UNMEASURED"
+  },
+  {
+   "id": "permit_value_clock_identifiability",
+   "state": "UNRUN",
+   "detail": {
+    "declared": "results/bench_permit_value_clock_identifiability.json",
+    "declared_exists": false,
+    "alternates": [],
+    "status": "blocked",
+    "attempts": 2,
+    "last_skip": null,
+    "last_seconds": 2.9,
+    "last_reason": ""
+   },
+   "bank_status": "queued",
+   "decides": "「许可在两档之间冻结」是事实还是观测假象；以及地板生产者是否需要一个自报重算 bar 的字段"
+  },
+  {
+   "id": "premium_universe_restore_check",
+   "state": "UNRUN",
+   "detail": {
+    "declared": "results/bench_premium_universe_restore_check.json",
+    "declared_exists": false,
+    "alternates": [],
+    "status": "blocked",
+    "attempts": 2,
+    "last_skip": null,
+    "last_seconds": 0.6,
+    "last_reason": ""
+   },
+   "bank_status": "queued",
+   "decides": "宇宙修复是否收口；要不要把「批次 answered/requested」做成持久账本"
   }
  ],
- "plan": [],
+ "plan": [
+  {
+   "cell_id": "permit_value_clock_identifiability",
+   "action": "leave_alone",
+   "why": "no artifact and no verdict: honestly not answered"
+  },
+  {
+   "cell_id": "premium_universe_restore_check",
+   "action": "leave_alone",
+   "why": "no artifact and no verdict: honestly not answered"
+  }
+ ],
  "counts": {
-  "RECORDED": 34
+  "RECORDED": 41,
+  "UNRUN": 2
  },
- "cells": 34,
+ "cells": 43,
  "answered_any_path": [
   "fut_trend",
   "bond_curve",
@@ -448,12 +576,19 @@
   "paper_basis_timing",
   "basis_timing_funding_impact",
   "minute_intraday_momentum_payoff",
-  "minute_intraday_reversal"
+  "minute_intraday_reversal",
+  "fut_trend_volfilter",
+  "dca_calendar_day_sensitivity",
+  "execution_line_1pct_vs_5pct",
+  "factor_family_saturation",
+  "universe_liquidity_gate_width",
+  "k_rule_vs_ticket_gap_money",
+  "floor_refresh_cadence"
  ],
  "blind_to_queue": [],
  "re_run_risk": [],
  "verdict_debt": [],
  "clean": true,
- "generated": "2026-12-03T22:25:35+08:00",
- "queue_updated": "2026-12-03T22:25:28+08:00"
+ "generated": "2026-12-20T20:45:23+08:00",
+ "queue_updated": "2026-12-20T20:45:18+08:00"
 }

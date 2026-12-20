@@ -128,13 +128,19 @@ def _cutoff_of_json(path):
     return None
 
 
-def _alternates(cell_id, root):
+def _alternates(cell_id, root, bank_item=None):
     """Artifacts for this cell id that are NOT the declared path.
 
     Deliberately narrow: `results/<id>.json` and `results/bench_<id>.json` (the
     generic runner's naming, and the bare name a bespoke runner would use), plus
     a glob on the id so a hand-made variant is still found.  Every hit must
     carry a top-level verdict, otherwise it is a by-product, not an answer.
+
+    r2873: also accept the answer pointer the bank already carries.  Six cells
+    were answered by bespoke runners named `etf_book_*` (no cell id in the
+    filename) and the bank recorded `answer.result` + status `answered`, while
+    the queue still read them UNRUN.  The pointer is still checked against the
+    disk: a missing or verdict-less file does not count.
     """
     found, seen = [], set()
     for pat in ("results/%s.json" % cell_id,
@@ -150,10 +156,21 @@ def _alternates(cell_id, root):
                 found.append({"path": os.path.relpath(p, root).replace(os.sep, "/"),
                               "verdict": tok, "verdict_shape": shape,
                               "evidence_cutoff": _cutoff_of_json(p)})
+    a = bank_item.get("answer") if isinstance(bank_item, dict) else None
+    rel = a.get("result") if isinstance(a, dict) else None
+    if isinstance(rel, str) and rel.strip():
+        p = os.path.normpath(os.path.abspath(os.path.join(root, rel)))
+        if p not in seen and os.path.exists(p):
+            present, tok, shape = _verdict_readable(p)
+            if present:
+                found.append({"path": os.path.relpath(p, root).replace(os.sep, "/"),
+                              "verdict": tok, "verdict_shape": shape,
+                              "evidence_cutoff": _cutoff_of_json(p),
+                              "via": "work_bank_answer"})
     return found
 
 
-def classify(cell, root=None):
+def classify(cell, root=None, bank_item=None):
     """One cell -> (state, detail).  The disk wins over the status word."""
     root = root or ROOT
     cid = cell.get("id")
@@ -197,7 +214,7 @@ def classify(cell, root=None):
                                    "why": "the answer is on the declared path and "
                                           "the queue still calls this %r" % status}
 
-    alts = _alternates(cid, root)
+    alts = _alternates(cid, root, bank_item=bank_item)
     last_skip = (cell.get("last_skip") or "").upper()
     last_sec = cell.get("last_seconds")
     lawful = (status == "failed" and last_skip.startswith(SKIP_PREFIXES)
@@ -277,7 +294,8 @@ def build(queue, bank, root=None):
     items = {i.get("id"): i for i in (bank.get("items") or [])}
     rows, plan, counts = [], [], {}
     for cell in queue.get("cells") or []:
-        state, detail = classify(cell, root=root)
+        bi = items.get(cell.get("id"))
+        state, detail = classify(cell, root=root, bank_item=bi)
         counts[state] = counts.get(state, 0) + 1
         row = {"id": cell.get("id"), "state": state, "detail": detail,
                "bank_status": (items.get(cell.get("id")) or {}).get("status"),
@@ -393,6 +411,9 @@ def selftest():
         art("bench_multiarm_cell.json", {"tsmom": "NO_EDGE", "ma_cross": "NO_EDGE"})
         raw("bench_novv_cell.json", {"cell": "novv_cell", "arms": {}})
         raw("bench_cellverdict_cell.json", {"cell": "cellverdict_cell", "arms": {}})
+        # r2873: an answer reached only through the bank's answer.result pointer
+        # (filename carries no cell id -> the three globs cannot see it).
+        art("etf_book_bank_answer_only.json", "ANSWERED_BY_BANK")
         # `skip_cell` and `unrun_cell` get no artifact at all
 
         queue = {"cells": [
@@ -414,8 +435,20 @@ def selftest():
              "last_skip": "DENY_CPU_LOAD", "last_seconds": 0.0, "attempts": 1},
             {"id": "unrun_cell", "status": "pending",
              "result": "results/bench_unrun_cell.json"},
+            {"id": "bank_cell", "status": "blocked", "attempts": 2,
+             "result": "results/bench_bank_cell.json"},
+            {"id": "bank_ghost_cell", "status": "blocked", "attempts": 2,
+             "result": "results/bench_bank_ghost_cell.json"},
         ]}
-        bank = {"items": [{"id": "offpath_cell", "status": "queued"}]}
+        bank = {"items": [
+            {"id": "offpath_cell", "status": "queued"},
+            {"id": "bank_cell", "status": "answered",
+             "answer": {"result": "results/etf_book_bank_answer_only.json",
+                        "verdict": "ANSWERED_BY_BANK"}},
+            {"id": "bank_ghost_cell", "status": "answered",
+             "answer": {"result": "results/etf_book_does_not_exist.json",
+                        "verdict": "GHOST"}},
+        ]}
         rep = build(queue, bank, root=tmp)
         rows = {r["id"]: r for r in rep["rows"]}
 
@@ -449,7 +482,15 @@ def selftest():
                        rows["unrun_cell"]["state"] == UNRUN))
         checks.append(("all four retryable buckets land in re_run_risk",
                        sorted(rep["re_run_risk"]) == sorted(
-                           ["declared_cell", "offpath_cell", "skip_cell", "unrun_cell"])))
+                           ["declared_cell", "offpath_cell", "skip_cell", "unrun_cell",
+                            "bank_cell"])))
+        checks.append(("a bank answer pointer is an alternate even with no name match",
+                       rows["bank_cell"]["state"] == ANSWER_OFF_PATH
+                       and rows["bank_cell"]["detail"]["alternates"][0].get("via")
+                       == "work_bank_answer"))
+        checks.append(("negative control: a bank pointer to a missing file does not count",
+                       rows["bank_ghost_cell"]["state"] == UNRUN
+                       and not rows["bank_ghost_cell"]["detail"]["alternates"]))
         checks.append(("the bank row is carried alongside, not inferred",
                        rows["offpath_cell"]["bank_status"] == "queued"))
         checks.append(("a settle plan is emitted for the off-path answer",
