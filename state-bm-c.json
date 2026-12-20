@@ -5229,5 +5229,7 @@
     "self_caught": "(1) the 900s slice spent ~318s on retrying the 3 old timeouts before new rows, so only +13 new rows; the next slice will retry the 2 new timeouts first (etf_sign_cells / etf_book_min_capital). (2) phase_k_curve/phase_pairing legs still NOT wired into LEGS: adding would change chain_sha and wipe the 94-row sweep cache; deferred until the sweep completes. (3) update_astock_daily.py refresh pid 9568 (started 13:59:34) still running (CPU ~360s; lock refresh_lock_lanes astock_daily); orphan_face_probe says 0 orphans, not killed.",
     "s6_note": "Full S6 chain leg 143 is resident red in the r2859 journal; its refresh is the detached checkonly sweep (advanced 81->94, still INCOMPLETE_SWEEP). New detached resume slice (pid 28136, round 2859, 60 legs/600s) running from leg 144 with 442 pending (6 resident red unchanged).",
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
-  }
+  },
+  "commit_r2864": "85b38d68e3",
+  "delivery_r2864": "origin/main 85b38d68e3 (0/0), ls-tree 7 faces confirmed"
 }
