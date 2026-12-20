@@ -1,0 +1,360 @@
+{
+ "counts": {
+  "changed_cards": 12,
+  "changed_rows": 6,
+  "fresh_cards": 54,
+  "fresh_missing": 0,
+  "fresh_rows": 124,
+  "published_cards": 54,
+  "published_missing": 8,
+  "published_rows": 118,
+  "reclaimed": 8,
+  "reclaimed_paths_on_disk": 8
+ },
+ "dispositions": {
+  "fresh": {
+   "CANDIDATE": 7,
+   "DATA_GAP": 1,
+   "EXHAUSTED": 77,
+   "OTHER": 35,
+   "REVALIDATED": 1,
+   "UNKNOWN": 3
+  },
+  "published": {
+   "CANDIDATE": 7,
+   "DATA_GAP": 1,
+   "EXHAUSTED": 77,
+   "OTHER": 29,
+   "REVALIDATED": 1,
+   "UNKNOWN": 3
+  }
+ },
+ "does_not_claim": [
+  "does not rewrite the published verdict book or its page",
+  "does not settle any queue cell: the two witness cards still read disposition UNKNOWN until bench_cell_settle_apply runs in a clean window",
+  "does not re-judge any verdict: every verdict, digest and arm comes from bench_verdict_book.build"
+ ],
+ "drift": "STALE",
+ "drift_rc": 3,
+ "evidence_cutoff": "2026-12-20",
+ "fresh_source_digest": "386414115926",
+ "generated": "2026-12-20T21:22:23+08:00",
+ "missing_fresh": [],
+ "missing_published": [
+  "dca_calendar_day_sensitivity",
+  "execution_line_1pct_vs_5pct",
+  "factor_family_saturation",
+  "universe_liquidity_gate_width",
+  "k_rule_vs_ticket_gap_money",
+  "floor_refresh_cadence",
+  "permit_value_clock_identifiability",
+  "premium_universe_restore_check"
+ ],
+ "next_action": "clean window: run `python scripts/bench_verdict_book.py` (or the chain leg `bench_verdict_book`, which does --verify then refresh) once and the published book's 8 stale MISSING rows clear; this reconcile face becomes BOOK_CURRENT",
+ "published_evidence_cutoff": "2026-12-13",
+ "published_generated": "2026-12-13T16:09:00+08:00",
+ "published_source_digest": "1b586e223256",
+ "rows": [
+  {
+   "change": "refreshed",
+   "evidence_digest": "e8904202305e",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "EXHAUSTED"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/bench_astock_lowvol.json"
+   ],
+   "fresh_verdicts": [
+    "NO_EDGE"
+   ],
+   "id": "astock_lowvol",
+   "published_arms": [],
+   "published_present": true,
+   "published_results": [
+    "results/bench_astock_lowvol.json"
+   ],
+   "still_missing": false,
+   "was_missing": false
+  },
+  {
+   "change": "refreshed",
+   "evidence_digest": "9f182b1fc819",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "EXHAUSTED"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/cb_dual_low.json"
+   ],
+   "fresh_verdicts": [
+    "NO_EDGE"
+   ],
+   "id": "cb_dual_low_reuse",
+   "published_arms": [],
+   "published_present": true,
+   "published_results": [
+    "results/cb_dual_low.json"
+   ],
+   "still_missing": false,
+   "was_missing": false
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "49ec1eeb44a9",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_book_dca_day_offset.json"
+   ],
+   "fresh_verdicts": [
+    "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"
+   ],
+   "id": "dca_calendar_day_sensitivity",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_dca_calendar_day_sensitivity.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "4b564ec4db1c",
+   "fresh_arms": [
+    "same_day_uncapped",
+    "split_1d_at_cap",
+    "split_2d_at_cap",
+    "split_3d_at_cap"
+   ],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_book_split_fill.json"
+   ],
+   "fresh_verdicts": [
+    "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS"
+   ],
+   "id": "execution_line_1pct_vs_5pct",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_execution_line_1pct_vs_5pct.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "5bd955e6adbe",
+   "fresh_arms": [
+    "arm1",
+    "arm2",
+    "arm3",
+    "arm4"
+   ],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_factor_family_scan.json"
+   ],
+   "fresh_verdicts": [
+    "NO_GAIN"
+   ],
+   "id": "factor_family_saturation",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_factor_family_saturation.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "65bb635a963d",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_book_floor_refresh_cadence.json"
+   ],
+   "fresh_verdicts": [
+    "GAP_IS_A_FORWARD_LABEL"
+   ],
+   "id": "floor_refresh_cadence",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_floor_refresh_cadence.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "refreshed",
+   "evidence_digest": "e49f306317b4",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/idx_fut_basis.json"
+   ],
+   "fresh_verdicts": [
+    "{\"IC_net_carry_pp\": 4.15, \"IF_net_carry_pp\": 0.74, \"IH_net_carry_pp\": 1.74, \"IM_net_carry_pp\": 5.89, \"booked\": \"IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)\", \"kind\": \"reuse\"}"
+   ],
+   "id": "idx_fut_basis_reuse",
+   "published_arms": [],
+   "published_present": true,
+   "published_results": [
+    "results/idx_fut_basis.json"
+   ],
+   "still_missing": false,
+   "was_missing": false
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "7457602b882e",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_book_k_rule_gap_series.json"
+   ],
+   "fresh_verdicts": [
+    "GAP_IS_CALIBER"
+   ],
+   "id": "k_rule_vs_ticket_gap_money",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_k_rule_vs_ticket_gap_money.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "refreshed",
+   "evidence_digest": "81faecf02493",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "UNKNOWN"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/bench_permit_value_clock_identifiability.json"
+   ],
+   "fresh_verdicts": [
+    ""
+   ],
+   "id": "permit_value_clock_identifiability",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_permit_value_clock_identifiability.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "refreshed",
+   "evidence_digest": "aff3aff09a2c",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "UNKNOWN"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/bench_premium_universe_restore_check.json"
+   ],
+   "fresh_verdicts": [
+    ""
+   ],
+   "id": "premium_universe_restore_check",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_premium_universe_restore_check.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  },
+  {
+   "change": "refreshed",
+   "evidence_digest": "0a1121a995de",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "REVALIDATED"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/bench_revalidate.json"
+   ],
+   "fresh_verdicts": [
+    "ALL_HOLD"
+   ],
+   "id": "revalidate",
+   "published_arms": [],
+   "published_present": true,
+   "published_results": [
+    "results/bench_revalidate.json"
+   ],
+   "still_missing": false,
+   "was_missing": false
+  },
+  {
+   "change": "path_repaired",
+   "evidence_digest": "f6810562c72a",
+   "fresh_arms": [],
+   "fresh_disposition": [
+    "OTHER"
+   ],
+   "fresh_path_exists": true,
+   "fresh_present": true,
+   "fresh_results": [
+    "results/etf_book_liquidity_gate_width.json"
+   ],
+   "fresh_verdicts": [
+    "GATE_WIDTH_IS_NOT_THE_SOURCE"
+   ],
+   "id": "universe_liquidity_gate_width",
+   "published_arms": [],
+   "published_present": false,
+   "published_results": [
+    "results/bench_universe_liquidity_gate_width.json"
+   ],
+   "still_missing": false,
+   "was_missing": true
+  }
+ ],
+ "rule": "EVIDENCE_STILL_MISSING if fresh missing>0; PUBLISHED_BOOK_IS_STALE_EVIDENCE_IS_COMPLETE if published missing>0 and fresh missing==0 and every reclaimed result path exists; BOOK_STALE_ONLY if both missing lists are empty and at least one card row moved; BOOK_CURRENT if both lists are empty and no card row moved; else UNCLASSIFIED.",
+ "schema": "bench-verdict-book-reconcile/v1",
+ "verdict": "PUBLISHED_BOOK_IS_STALE_EVIDENCE_IS_COMPLETE"
+}

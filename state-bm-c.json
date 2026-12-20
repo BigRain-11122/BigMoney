@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2874,
+  "round_no": 2875,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5389,5 +5389,23 @@
     "self_caught": "first run evaluated two_strikes over the whole history and printed RESTORE_FAILED_TWO_STRIKES (12-08/12-09 pre-fix batches); the cell's C3 applies AFTER the union-universe fix (FIX_LIVE 2026-12-12, research/ETF_PREMIUM_UNIVERSE_DECAY.md) -> restricted and re-ran -> two_strikes false, UNIVERSE_RESTORED_AT_NEXT_BOARD",
     "guard": "attrition / pool_dualrun not re-run (add-only contention round, r2783/r2785 precedent); no shared faces written",
     "next": "(1) next clean window: bench_cell_settle_apply settles the two cells (both ANSWER_UNRECORDED now); (2) collect S6 chain r2859 leg 148+ and run next slice (412 legs remaining); (3) bank permit_value_clock_identifiability flip; (4) register witness leg in chain/smoke when clean"
+  },
+  "r2875": {
+    "ts": "2026-12-20T21:25:08+08:00",
+    "dept": "研究/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy; 21:16 scheduler probe, not re-probed)",
+    "s0": "machine_id=bm-c; HEAD 3df139357e (r2874 delivery), 0/0 vs origin; orphan_face_probe orphans=0 (py_faces 8, resident 1); repo_write_contention rc3 CONTENTION (3 hosts alive; peers pid 20216 + 5904 interactive active; peer-only writes research/ARBITER-BOARD.md, research/BENCH-BLOCKED-CELLS-ANSWER-WITNESS.md, results/bench/HUB-STATE.json, results/bench/LEDGER.jsonl, results/bench_blocked_cells_answer_witness.json, results/bench_permit_value_clock_identifiability.json, results/bench_premium_universe_restore_check.json, scripts/bench_blocked_cells_answer_witness.py; evidence results/_repo_write_contention.bm-c.json) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no leg registration; worktree dirty on entry (2572 modified, mostly data/daily + Money02 lhb, non-round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == watermark -> zero new decisions; fleet/inbox carries 1 message addressed to bm-a (MSG-20261219T2136, sent by bm-c r2859), none for bm-c",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted per r2412, not re-run",
+    "product": "scripts/bench_verdict_book_evidence_reconcile.py + results/bench_verdict_book_reconcile.json + research/BENCH-VERDICT-BOOK-EVIDENCE-RECONCILE.md + qa/verdict-book-evidence-reconcile-r2875.md",
+    "product_read": "VERDICT PUBLISHED_BOOK_IS_STALE_EVIDENCE_IS_COMPLETE. research/BENCH-VERDICT-BOOK.md (built 2026-12-13 16:09) prints 8 'missing evidence' rows (`results/bench_<id>.json MISSING`). Re-derived in memory with the book's own modules (bench_verdict_book.build + work_bank_supply_truth.build, never re-implemented) against the current supply truth: missing 8 -> 0, all 8 reclaimed paths exist on disk. Six were answered by bespoke etf_book_*/etf_* faces whose bank answer pointers supply truth now reads (r2873); two are the witness faces written r2874 (evidence bytes readable, but the queue cells stay blocked so their verdict column stays empty / disposition UNKNOWN until settle). Cards 54 -> 54; rows 118 -> 124 (execution_line +3 arms, factor_family +3 arms); OTHER 29 -> 35; source_digest 1b586e223256 -> 386414115926, drift STALE rc3. Four more cards moved only by evidence digest (astock_lowvol, cb_dual_low_reuse, idx_fut_basis_reuse, revalidate; verdicts unchanged). Reason the book has not self-healed: chain leg bench_verdict_book sits at i~496 of 581 while the chain is parked at 167/581; its --verify currently rc3 STALE.",
+    "product_read_short": "8 rows in the published bench verdict book say evidence is missing; the answers are all on disk (6 bespoke faces + 2 witness faces). The book is stale, not the evidence: one clean-window `python scripts/bench_verdict_book.py` clears it.",
+    "verify": "selftest 12/12 PASS; run rc0; check rc0 CHECK OK (missing 8->0, reclaimed 8); py_compile rc0",
+    "s6": "NOT run: CONTENTION add-only (r1907); chain stays 167/581 from r2873; bench_verdict_book chain leg at i~496 not reached (its --verify currently rc3 STALE: source_digest 1b586e223256 -> 386414115926)",
+    "s7": "state 2874->2875 + r2875 entry; heartbeat heartbeat_write apply (epoch int / ISO T); idle_trigger --worked clears idle_rounds; round report line; targeted add; commit+push; no scheduled-task changes; zero GPU/cloud",
+    "guard": "attrition / pool_dualrun not re-run (add-only contention round, r2783/r2785 precedent); no shared faces written",
+    "not_done": "(1) refresh the published verdict book (shared faces research/BENCH-VERDICT-BOOK.md + results/bench_verdict_book.json); (2) settle permit/premium cells (shared research/BENCH-QUEUE.json); (3) register chain/smoke legs for the reconcile face; (4) S6 chain slice stays parked at leg 168/581",
+    "next": "(1) clean window: run bench_verdict_book refresh (clears the 8 stale MISSING rows; this reconcile face then reads BOOK_CURRENT), settle the two witness cells, then resume S6 chain slice from leg 168; (2) register reconcile face as chain/smoke leg when clean (<=48h)",
+    "CEO 三行": "当前活=核对判决簿的「缺证据的行」是不是真的缺（8 行全是旧簿过期） | 最近实物=results/bench_verdict_book_reconcile.json（21:22·缺证据 8→0、8/8 答案面在盘上）+ research/BENCH-VERDICT-BOOK-EVIDENCE-RECONCILE.md | 下个里程碑=干净窗刷一次判决簿并 settle 两格，再续 S6 链 168/581（≤48h）"
   }
 }
