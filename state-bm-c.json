@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2863,
+  "round_no": 2864,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3306,7 +3306,7 @@
   },
   "timestamp": "2026-12-06T05:29:52+0800",
   "total_ram_gb": 55.9,
-  "ts": "2026-12-20T14:11:36+08:00",
+  "ts": "2026-12-20T14:38:45+08:00",
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -5215,5 +5215,19 @@
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
   },
   "commit_r2863": "82d81c3d87",
-  "delivery_r2863": "origin/main 82d81c3d87 (0/0), ls-tree 8 faces confirmed"
+  "delivery_r2863": "origin/main 82d81c3d87 (0/0), ls-tree 8 faces confirmed",
+  "r2864": {
+    "ts": "2026-12-20T14:38:45+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 14:17 scheduler face; py_watermark probe 14:21 insufficient_history n=1)",
+    "s0": "machine_id=bm-c; HEAD 7927c8da6f; fetch 0/0; orphan_face_probe orphans=0 (py_faces 5, resident_servers 2); repo_write_contention --lookback-min 45 CLEAN rc0 (single host pid 21788; 11 self/scheduler writes excluded); round-start worktree 2536 dirty entries (2500 M / 35 ?? / 1 D) -> targeted-add only, no bulk add",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[], 124 stale notes); inbox 1 msg (bm-c->bm-a page refresh after 12-18, addressed to bm-a) untouched; group repo origin/main 2a328e974d has no docs/decisions.md -> zero new decision rows (last_decisions_sha 1915b1bb5e78460c unchanged)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Checkonly contract sweep continued via detached launcher (pythonw Tools/run_checkonly_sweep_detached.py results/_checkonly_sweep_r2864.out.txt 900; pid 24460, 14:19:36->14:34:37, elapsed 900.2s, EXIT 3). 81->94/262 probed (+13). The three previous UNPROBED_TIMEOUT legs all became CURRENT on ladder retry (budget 240s, attempts=1): event_exec_gate 191.2s, etf_book_spanning 65.6s, etf_sign_enum 61.3s. 11 new rows CURRENT (etf_sign_stability/etf_lowvol_book/etf_sign_pit_combo/etf_book_block_write/etf_book_production/etf_book_causal_headline/etf_book_causal_rebuild/etf_book_overnight_gap/etf_book_open_slicing/etf_book_exit_liquidity/etf_book_forced_hold) + 2 new timeouts (etf_sign_cells 120.1s, etf_book_min_capital 27.0s). Republished results/chain_contract_checkonly_audit.json + research/CHAIN_CONTRACT_CHECKONLY_AUDIT.md.",
+    "product_read": "Face verdict INCOMPLETE_SWEEP n_probed=94/262, n_red=2 (unchanged: lane_source_truth SOURCE_BLOCKED rc3; etf_book_forward SILENT_FREEZE rc3), n_unprobed_timeout=2 (etf_sign_cells, etf_book_min_capital), n_source_blocked=1; --check rc1 STALE (94 of 262 legs probed). Sweep cache not reset (chain_sha256 0bac753a4dac3eb7 unchanged).",
+    "verify": "before: 81/262 probed + 3 timeouts; after: 94/262 + 2 timeouts; 3 prior timeout legs CURRENT; guards: pool_dualrun ZERO-DRIFT (751 entries, streak 51), compute_audit rc0 FLAG pool_starvation,supply_floor (calendar, 4 candidates refused/undecidable, known), py_watermark rc0 insufficient_history (local_batch_running astock_daily), attrition_ledger_guard scan CLEAN (4 ledgers), s6_chain_bmc --selftest 20/20 PASS, chain_contract_checkonly_audit --check rc1 as expected (incomplete); s6_chain_resume status rc0 INTERRUPTED done=139/581 resident_red=6 before slice. S6 chain resume slice started detached: Tools/run_chain_detached.py results/_s6chain_r2864.out.txt 2859 60 600 at 14:35:51 (pid 28136; leg 144 face_orphan_census.py run in flight 14:36:29; resumes r2859 journal, no LEGS edits).",
+    "self_caught": "(1) the 900s slice spent ~318s on retrying the 3 old timeouts before new rows, so only +13 new rows; the next slice will retry the 2 new timeouts first (etf_sign_cells / etf_book_min_capital). (2) phase_k_curve/phase_pairing legs still NOT wired into LEGS: adding would change chain_sha and wipe the 94-row sweep cache; deferred until the sweep completes. (3) update_astock_daily.py refresh pid 9568 (started 13:59:34) still running (CPU ~360s; lock refresh_lock_lanes astock_daily); orphan_face_probe says 0 orphans, not killed.",
+    "s6_note": "Full S6 chain leg 143 is resident red in the r2859 journal; its refresh is the detached checkonly sweep (advanced 81->94, still INCOMPLETE_SWEEP). New detached resume slice (pid 28136, round 2859, 60 legs/600s) running from leg 144 with 442 pending (6 resident red unchanged).",
+    "counts": "local commits not on origin = 0 (rechecked before closeout)"
+  }
 }
