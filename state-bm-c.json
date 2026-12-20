@@ -5318,6 +5318,7 @@
     "s6": "--only=etf_nav_source_dating,premium_choice_write,premium_choice rc0 (3 legs, new order); detached checkonly sweep restarted under the new chain sha (results/_checkonly_sweep_r2869b.out.txt, worker pid 9868, budget 900s); full chain leg 147+ not run",
     "s7": "state round_no 2868->2869; r2869 entry added; heartbeat via heartbeat_write apply (+gpu_face apply +mem_cpu_face apply); round report line appended; targeted add only",
     "self_caught": "changing Tools/s6_chain_bmc.py changes chain_sha256, so checkonly progress cache (230/262 readings) resets and the sweep must restart from row 1; accepted cost of fixing the ruler, relaunched detached under the new sha.",
-    "next": "(1) sweep r2869b finish -> refresh audit face under new chain sha; (2) punctuality_write + etf_book_phase_atlas_write timeouts (full budget), lane_source_truth SOURCE_BLOCKED (moneyflow upstream), t35_open_fill_verify NO_EVIDENCE (marks 12-18 gap); (3) full s6 chain resume leg 147+"
+    "next": "(1) sweep r2869b finish -> refresh audit face under new chain sha; (2) punctuality_write + etf_book_phase_atlas_write timeouts (full budget), lane_source_truth SOURCE_BLOCKED (moneyflow upstream), t35_open_fill_verify NO_EVIDENCE (marks 12-18 gap); (3) full s6 chain resume leg 147+",
+    "sweep_r2869b": "finished 19:26:30 INCOMPLETE_SWEEP n_probed=82/262 n_red=2; restarted under the new chain sha (d9616ff7) -> 230 old readings reset per r1934; progress saved for resume"
   }
 }
