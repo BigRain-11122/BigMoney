@@ -1,6 +1,6 @@
 {
   "schema": "etf-book-capacity-ladder/v1",
-  "generated": "2026-12-19T21:52:29+08:00",
+  "generated": "2026-12-20T12:39:32+08:00",
   "evidence_cutoff": "2026-12-18",
   "source": {
     "engine": "etf_book_binding_leg_swap.book_in_force / etf_robust_pf.open_to_open_equity",
@@ -1468,7 +1468,18 @@
   "target_rung": null,
   "verdict": "HELD_LEGS_ARE_NOT_WHERE_CAPACITY_STOPS",
   "stop_reason": "max_rungs",
-  "elapsed_sec": 50.8,
+  "elapsed_sec": 65.2,
+  "inputs_digest": {
+    "scripts/etf_book_binding_leg_swap.py": "607bc3f29d262aa2",
+    "scripts/etf_book_capacity_ladder.py": "fad359bc861784f5",
+    "scripts/etf_book_order_capacity_gate.py": "c61e0081e7eb2256",
+    "scripts/etf_book_production.py": "ec6883213d965db1",
+    "scripts/etf_book_thin_day_census.py": "3e64d51aeeb49aa6",
+    "scripts/etf_composite_pf.py": "ab0f8cae36075899",
+    "scripts/etf_equity_alpha.py": "b1ab57459709b996",
+    "scripts/etf_robust_pf.py": "b7c4ccf7fa052cb8",
+    "scripts/exchange_calendar_audit.py": "b705a451c2709dd0"
+  },
   "sentences": "容量每抬一级，先丢的是历史从没持过的腿；第一只历史真持过的腿在第 1 级被丢（159549，上一级书里持有 1/85 次）。到那一级容量是 6,470,890（3.61x），年化相对基线 +0.00pp。",
   "sentence": "容量每抬一级，先丢的是历史从没持过的腿；第一只历史真持过的腿在第 1 级被丢（159549，上一级书里持有 1/85 次）。到那一级容量是 6,470,890（3.61x），年化相对基线 +0.00pp。"
 }

@@ -1,13 +1,13 @@
 {
  "schema": "etf-book-card12-capacity-toll/v1",
- "generated": "2026-12-11T11:26:22+08:00",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-20T13:04:23+08:00",
+ "evidence_cutoff": "2026-12-18",
  "script": "scripts/etf_book_card12_capacity_toll.py",
  "source": {
   "bank": "research/WORK-BANK.json",
-  "bank_sha16": "94da6553ff0da7b1",
+  "bank_sha16": "dfb5f88462a27408",
   "production": "results/etf_book_production/latest.json",
-  "production_sha16": "b2e12b3652c0883c",
+  "production_sha16": "336a1e933b2ffeae",
   "frontier": "results/etf_capacity_frontier.json",
   "frontier_sha16": "86d659fa5a44f3e1",
   "engine": "R.open_to_open_equity + T.cost_fn_for/C.ImpactCost",
@@ -62,16 +62,16 @@
  "join_card": {
   "ok": true,
   "source": "results/etf_book_production/latest.json::backtest.n12_vt08",
-  "source_sha16": "b2e12b3652c0883c",
+  "source_sha16": "336a1e933b2ffeae",
   "published": {
-   "cagr": 0.0957,
-   "sharpe": 0.987,
+   "cagr": 0.0949,
+   "sharpe": 0.981,
    "turnover": 0.932,
-   "evidence_cutoff": "2026-12-10"
+   "evidence_cutoff": "2026-12-18"
   },
   "rerun": {
-   "cagr": 0.0957,
-   "sharpe": 0.987,
+   "cagr": 0.0949,
+   "sharpe": 0.981,
    "turnover": 0.932
   },
   "pub_drift": {
@@ -93,7 +93,7 @@
   "why_partial": "this face carries no evidence_cutoff of its own and was cut on an older panel; the join is a tolerance, not a bit-identity",
   "untargeted_check": {
    "cagr_published": 0.1403,
-   "cagr_rerun": 0.1433,
+   "cagr_rerun": 0.1423,
    "turnover_published": 1.28,
    "turnover_rerun": 1.263
   }
@@ -101,11 +101,11 @@
  "book": {
   "flat": {
    "full": {
-    "cagr": 0.0957,
-    "sharpe": 0.987,
+    "cagr": 0.0949,
+    "sharpe": 0.981,
     "maxdd": -0.1132,
-    "vol": 0.1015,
-    "years": 6.93
+    "vol": 0.1014,
+    "years": 6.96
    },
    "is": {
     "cagr": 0.0417,
@@ -115,11 +115,11 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1741,
-    "sharpe": 1.644,
+    "cagr": 0.1716,
+    "sharpe": 1.625,
     "maxdd": -0.1031,
-    "vol": 0.1051,
-    "years": 2.94
+    "vol": 0.1047,
+    "years": 2.96
    },
    "turnover_per_decision": 0.932,
    "n_hold": 12,
@@ -190,14 +190,14 @@
   {
    "capital_cny": 9123940.0,
    "k_bp": 5.0,
-   "cagr_full": 0.0905,
-   "cagr_oos": 0.1681,
+   "cagr_full": 0.0897,
+   "cagr_oos": 0.1655,
    "cagr_is": 0.0371,
-   "sharpe_full": 0.939,
+   "sharpe_full": 0.932,
    "maxdd_full": -0.1182,
    "delta_pp_vs_flat": -0.52,
    "annual_toll_cny": -47444.49,
-   "retention_full": 0.945664,
+   "retention_full": 0.945205,
    "participation_max": 0.057445,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -206,14 +206,14 @@
   {
    "capital_cny": 9123940.0,
    "k_bp": 10.0,
-   "cagr_full": 0.0853,
-   "cagr_oos": 0.162,
+   "cagr_full": 0.0846,
+   "cagr_oos": 0.1595,
    "cagr_is": 0.0325,
-   "sharpe_full": 0.89,
+   "sharpe_full": 0.883,
    "maxdd_full": -0.1231,
-   "delta_pp_vs_flat": -1.04,
-   "annual_toll_cny": -94888.98,
-   "retention_full": 0.891327,
+   "delta_pp_vs_flat": -1.03,
+   "annual_toll_cny": -93976.58,
+   "retention_full": 0.891465,
    "participation_max": 0.057445,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -222,14 +222,14 @@
   {
    "capital_cny": 9123940.0,
    "k_bp": 20.0,
-   "cagr_full": 0.0751,
-   "cagr_oos": 0.15,
+   "cagr_full": 0.0744,
+   "cagr_oos": 0.1476,
    "cagr_is": 0.0234,
-   "sharpe_full": 0.792,
+   "sharpe_full": 0.785,
    "maxdd_full": -0.1329,
-   "delta_pp_vs_flat": -2.06,
-   "annual_toll_cny": -187953.16,
-   "retention_full": 0.784744,
+   "delta_pp_vs_flat": -2.05,
+   "annual_toll_cny": -187040.77,
+   "retention_full": 0.783983,
    "participation_max": 0.057445,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -238,14 +238,14 @@
   {
    "capital_cny": 20000000.0,
    "k_bp": 5.0,
-   "cagr_full": 0.088,
-   "cagr_oos": 0.1651,
+   "cagr_full": 0.0872,
+   "cagr_oos": 0.1626,
    "cagr_is": 0.0349,
-   "sharpe_full": 0.915,
+   "sharpe_full": 0.909,
    "maxdd_full": -0.1205,
    "delta_pp_vs_flat": -0.77,
    "annual_toll_cny": -154000.0,
-   "retention_full": 0.91954,
+   "retention_full": 0.918862,
    "participation_max": 0.125921,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -254,14 +254,14 @@
   {
    "capital_cny": 20000000.0,
    "k_bp": 10.0,
-   "cagr_full": 0.0804,
-   "cagr_oos": 0.1562,
+   "cagr_full": 0.0797,
+   "cagr_oos": 0.1538,
    "cagr_is": 0.0282,
-   "sharpe_full": 0.843,
+   "sharpe_full": 0.836,
    "maxdd_full": -0.1278,
-   "delta_pp_vs_flat": -1.53,
-   "annual_toll_cny": -306000.0,
-   "retention_full": 0.840125,
+   "delta_pp_vs_flat": -1.52,
+   "annual_toll_cny": -304000.0,
+   "retention_full": 0.839831,
    "participation_max": 0.125921,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -270,14 +270,14 @@
   {
    "capital_cny": 20000000.0,
    "k_bp": 20.0,
-   "cagr_full": 0.0653,
-   "cagr_oos": 0.1385,
+   "cagr_full": 0.0646,
+   "cagr_oos": 0.1363,
    "cagr_is": 0.0148,
-   "sharpe_full": 0.697,
+   "sharpe_full": 0.691,
    "maxdd_full": -0.1423,
-   "delta_pp_vs_flat": -3.04,
-   "annual_toll_cny": -608000.0,
-   "retention_full": 0.682341,
+   "delta_pp_vs_flat": -3.03,
+   "annual_toll_cny": -606000.0,
+   "retention_full": 0.680717,
    "participation_max": 0.125921,
    "n_decisions": 85,
    "missing_adv_decisions": 0,
@@ -287,8 +287,8 @@
  "toll": {
   "primary_k": 5.0,
   "primary_pp": -0.77,
-  "k_10_pp": -1.53,
-  "k_20_pp": -3.04,
+  "k_10_pp": -1.52,
+  "k_20_pp": -3.03,
   "k_words": [
    "eats",
    "eats",
@@ -330,11 +330,11 @@
  "sensitivity": {
   "k_dependent": false
  },
- "elapsed_sec": 50.6,
+ "elapsed_sec": 57.2,
  "sentences": [
   "在卡自己的尺子上（12 名·R20·8% 波动目标）重放 85 个决策日，最紧的那天是 2024-05-22（159831），按 5% 参与率闸换算，全决策日最低容量 6,944,444 元 = 2,000 万地板的 34.7%；p90 口径是 12,019,231 元。",
   "已发布的 9,123,940 元是在无波动目标的 12 名书上按 p90 切的；同一本书改成「全决策日最低」读出来是 6,024,096 元（差 -34.0%）——两个数都对，问的是不同的问题，卡问的是后一个。",
-  "按 2,000 万下单，最紧单名参与率 14.40%（闸线 5%）→ 越线；年度冲击成本 k=5 -0.77pp/年（-154,000 元），卡闸 1.5pp → 过线。k=10 -1.53pp、k=20 -3.04pp——k=10 已越 1.5pp 线，卡闸在系数上不稳健。",
+  "按 2,000 万下单，最紧单名参与率 14.40%（闸线 5%）→ 越线；年度冲击成本 k=5 -0.77pp/年（-154,000 元），卡闸 1.5pp → 过线。k=10 -1.52pp、k=20 -3.03pp——k=10 已越 1.5pp 线，卡闸在系数上不稳健。",
   "结论：2,000 万地板在这本书上不成立——LIVE 页与交付卡应按实测最低容量 6,944,444 元报价，20M 地板只能由宽度路线承担。"
  ],
  "sentence": "在卡自己的尺子上（12 名·R20·8% 波动目标）重放 85 个决策日，最紧的那天是 2024-05-22（159831），按 5% 参与率闸换算，全决策日最低容量 6,944,444 元 = 2,000 万地板的 34.7%；p90 口径是 12,019,231 元。"

@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2860,
+  "round_no": 2861,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3291,7 +3291,7 @@
   "status": "healthy",
   "sync": "origin/main == HEAD (bb9baabd2d)",
   "takeover_note": "the 2026-11-16 14:05 round was silence-killed at 14:38 with 25 min of no output; it had already written the whole face (14:19) plus card E679 and the CODELY lines, so this 14:40 round took over the closeout instead of redoing science: no script, number or verdict changed here",
-  "task": "r2705 梯子第 3 级票面冲击定价：一次性 17.6bp/13,849 元（5.4 天回本）；按本级 9.42M 重放历史，冲击把净年化压到 8.57%（-1.03pp），与基线票面差 -0.60pp（k=5 -0.30 / k=20 -1.18）-> K_DEPENDENT",
+  "task": "r2861: capacity_ladder 接 face_input_gate 双尺（bar+pin）；梯子下游级联重发到 12-18（含 production 12-11→12-18）",
   "task_board": "fleet/tasks total 188 open 0",
   "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
   "tick_floor_r2460": {
@@ -3306,7 +3306,7 @@
   },
   "timestamp": "2026-12-06T05:29:52+0800",
   "total_ram_gb": 55.9,
-  "ts": "2026-12-13T20:17:22+08:00",
+  "ts": "2026-12-20T13:10:55+08:00",
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -5167,5 +5167,19 @@
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
   },
   "commit_r2860": "dce592dc36",
-  "delivery_r2860": "origin/main dce592dc36 (0/0), ls-tree 8 faces confirmed"
+  "delivery_r2860": "origin/main dce592dc36 (0/0), ls-tree 8 faces confirmed",
+  "r2861": {
+    "ts": "2026-12-20T13:10:55+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 13:09 scheduler probe wrote watermark_red.json)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD b2d22853bd; fetch 0/0; orphan_face_probe orphans=0 py_faces=5 resident_servers=0; repo_write_contention --lookback-min 45 rc0 PEER_IDLE_ALIVE (2 hosts, peer pid 24676 idle; 0 writes inside overlap) -> shared faces allowed; tree dirty with ~2560 other-lane faces (not staged)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[], 124 stale notes); fleet inbox 0; group origin/main has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "承上一宿主在 12:38-12:41 写完未提交的 r2861 pin 闸（capacity_ladder 接 face_input_gate 双尺，selftest 15/15；ladder_year_axis 重发并 check rc0）：复核后沿依赖链级联重发 7 张 + production。 (1) capacity_ladder 重导 pin 变化使下游三张 rc1 STALE -> ladder_ticket_impact (62.6s, rung1 ceiling 6,470,890 K_DEPENDENT) / ladder_r6_entry_ticket (38.1s, rung6 ceiling 22,944,115->16,044,667, R6_ENTRY_IS_A_MONTH) / ladder_r6_holding_toll (43.4s, k10_delta -1.35pp, ratio 7.635) 全 rc0; (2) 再触发两张 rc3/rc1: card12_capacity_toll (先报 CARD_BOOK_NOT_REPRODUCED：生产面 12-11 n12_vt08 0.0954/0.984 vs 12-18 rerun 0.0949/0.981) -> 刷新 production 到 12-18 (60s; PRODUCTION-2026-12-18.json 新增, latest/CARD 更新) -> 重跑 card12 恢复 FLOOR_BEYOND_THE_CARDS_OWN_RULER join ok; width_impact_toll (51.2s, ceil 20,808,745->20,812,233, N35 12.89->12.76%, K_DEPENDENT); (3) capital_two_legs rc2 (etf_rate_pct 10.35->10.32, r2860 债务) -> 重跑 rc0 cutoff 12-18; (4) ladder_benchmark_ruler 数据仍 12-09 (target_rung 6/22.9M) -> 重跑 59.9s + render -> verdict FLIPS to LADDER_NEVER_REACHES_THE_FLOOR.",
+    "product_read": "r2861 (capacity_ladder pin) 值不变只多 inputs_digest；梯子下游数字随 12-18: ticket_impact cutoff 12-10->12-18 deltas k5/k10/k20 -0.2/-0.4/-0.8pp；r6_entry rung6 22,944,115->16,044,667, payback 5.5->5.35d, k10_bp 19.9828；r6_holding toll 8.5->7.635x, share 0.2063->0.1679, flat cagr 0.0953->0.0939；card12 join 恢复 (cap_min 6,944,444, toll_k5 -0.77)；width_impact_toll k10_delta -1.17pp, entry 18.5732bp, per_yuan WIDTH_IS_THE_CHEAPER_PER_YUAN (ratio_vs_r6 0.7205->0.8667)；capital_two_legs rate 10.35->10.32%；production n12_vt08 0.0954/0.984->0.0949/0.981，n5_vt08 0.1139, n8_vt08 0.1052, n12_base 0.1423；benchmark_ruler verdict -> LADDER_NEVER_REACHES_THE_FLOOR (target_rung None)。",
+    "verify": "复核: capacity_ladder selftest 15/15 rc0, ladder_year_axis selftest 15/15 rc0, 8 张重发面 check 全 rc0 (cutoff 2026-12-18); s6_chain_bmc --round 2861 --only=5 legs 全 rc0; 23 张 face_input_gate 面 check 全 rc0 (7 张用 --check 旗标, 其中 run --check 6 张); capacity_worst_day --check rc0 / closed_axes --check rc0 / size_rulers_decision --check rc0 / held_leg_forward_watch rc0; 23-face sweep 检出无其它 STALE。",
+    "self_caught": "(1) 扫面用裸词 check 调 closed_axes / capacity_worst_day 时掉进默认 run()（r2782 族，只重写 generated 戳）；git checkout 回滚并以 --check 复验 rc0; (2) card12 首跑 CARD_BOOK_NOT_REPRODUCED 的根因是 production latest 停在 12-11（非卡书错），刷新 production 后 join 恢复; (3) 面板已到 12-18 而多张 12-11 陈旧面（vol_window_phase/edge, overnight_gap, open_slicing, causal_rebuild, next_decision, hysteresis）全部 pre-existing，未在本轮动。",
+    "s6_note": "只跑了定向 5 条链腿 + 逐张 run; 全量 S6 链未跑; 全量冒烟未重跑 (沿用 12-13 965/965)",
+    "counts": "local commits not on origin = 0 (rechecked before closeout)"
+  }
 }

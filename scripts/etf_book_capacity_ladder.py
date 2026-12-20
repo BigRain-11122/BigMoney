@@ -57,6 +57,22 @@ import etf_book_binding_leg_swap as S                  # noqa: E402  one copy of
 import etf_book_production as P                        # noqa: E402  the card's own engine
 import etf_equity_alpha as E                           # noqa: E402  stats2 (same windows)
 import etf_robust_pf as R                              # noqa: E402  open_to_open_equity
+import face_input_gate as FIG                          # noqa: E402  bar + pin rulers (r2861)
+
+# What this face measured on: the panel (bar ruler) and the code stack it imported
+# (pin ruler).  A check that only re-adds its own numbers stays green while the panel
+# moves under it (r1311/r1850) -- r2860 found this check reading CHECK OK on a face
+# priced before the tape.
+INPUTS = [
+    "scripts/etf_book_binding_leg_swap.py",
+    "scripts/etf_book_thin_day_census.py",
+    "scripts/etf_book_order_capacity_gate.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_composite_pf.py",
+    "scripts/etf_robust_pf.py",
+    "scripts/etf_equity_alpha.py",
+    "scripts/exchange_calendar_audit.py",
+]
 
 SCHEMA = "etf-book-capacity-ladder/v1"
 RESULT = os.path.join(ROOT, "results", "etf_book_capacity_ladder.json")
@@ -503,6 +519,13 @@ def check_payload(p, tol=DRIFT_ABS, fetcher=None):
 
 def check():
     p = _read_json(RESULT)
+    if not p:
+        print("CHECK FAILED: 面不存在（先跑 run）")
+        return 1
+    gate = FIG.stale_reasons(p, INPUTS, script=__file__)
+    if gate:
+        print("CHECK STALE: " + "; ".join(gate))
+        return 3
     problems, stale = check_payload(p)
     for s in stale:
         print("STALE: %s" % s)
@@ -627,6 +650,21 @@ def selftest():
     ck("L10 dropped set must be prev dropped + prev binding",
        any("dropped 不是上一级" in x for x in problems3))
 
+    # L11 -- the gate (r2861): bar ruler + pin ruler, same two rulers as r2857-r2860
+    pb = "2026-12-18"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    ck("L11 a face on the panel's own bar with a matching pin is current",
+       FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == [])
+    ck("L11b an older cutoff is STALE",
+       any("STALE" in x for x in FIG.stale_reasons(
+           dict(cur, evidence_cutoff="2026-12-11"), INPUTS, script=__file__, panel=pb)))
+    ck("L11c a face without a pin map says NO_INPUT_FINGERPRINT",
+       any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+           {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    moved = dict(cur, **{FIG.PIN_KEY: dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    ck("L11d a moved input is caught by the pin, not the bar",
+       any("moved" in x for x in FIG.stale_reasons(moved, INPUTS, script=__file__, panel=pb)))
+
     print("=== %d/%d legs PASS ===" % (legs - len(fails), legs))
     return 0 if not fails else 1
 
@@ -636,6 +674,7 @@ def run(target=CAPITAL_TARGET, max_rungs=MAX_RUNGS):
     import time
     t0 = time.time()
     p = build(target=target, max_rungs=max_rungs)
+    p["inputs_digest"] = FIG.pins(INPUTS, script=__file__)
     p["sentences"] = sentence(p)
     p["sentence"] = p["sentences"]
     p["elapsed_sec"] = round(time.time() - t0, 1)

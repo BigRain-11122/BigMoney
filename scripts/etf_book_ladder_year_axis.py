@@ -35,12 +35,26 @@ import etf_book_binding_leg_swap as S                  # noqa: E402  one copy of
 import etf_book_capacity_ladder as L                   # noqa: E402  the ladder's own loop pieces
 import etf_book_production as P                        # noqa: E402  the card's own engine
 import etf_book_width_year_gate as W                   # noqa: E402  one copy of year_rows
+import face_input_gate as FIG                          # noqa: E402  bar + pin rulers
 
 SCHEMA = "etf-book-ladder-year-axis/v1"
 RESULT = os.path.join(ROOT, "results", "etf_book_ladder_year_axis.json")
 MD = os.path.join(ROOT, "research", "ETF_BOOK_LADDER_YEAR_AXIS.md")
 LADDER = os.path.join(ROOT, "results", "etf_book_capacity_ladder.json")
 WIDE_GATE = os.path.join(ROOT, "results", "etf_book_width_year_gate.json")
+
+# r2852: this face stayed green while the panel walked from 12-09 to 12-11 (r2851 measured
+# DRIFT on 9 keys) because its check only compared two bars it wrote itself. The bytes it
+# measured on are pinned at write time; a moved byte is STALE + rc3, never "fine".
+INPUTS = [
+    "results/etf_book_capacity_ladder.json",
+    "results/etf_book_width_year_gate.json",
+    "scripts/candidate_year_gate.py",
+    "scripts/etf_book_capacity_ladder.py",
+    "scripts/etf_book_width_year_gate.py",
+    "scripts/etf_book_binding_leg_swap.py",
+    "scripts/etf_book_production.py",
+]
 
 CAPITAL_TARGET = L.CAPITAL_TARGET
 MAX_RUNGS = L.MAX_RUNGS
@@ -248,6 +262,7 @@ def build(panel=None):
         "schema": SCHEMA,
         "generated": datetime.now().astimezone().isoformat(timespec="seconds"),
         "evidence_cutoff": r["bar"],
+        "inputs_digest": FIG.pins(INPUTS, script=__file__),
         "source": {"engine": "etf_book_capacity_ladder._run_arm (the ladder's own runs)",
                    "ruler": "etf_book_binding_leg_swap.ceilings_for",
                    "year_gate": "candidate_year_gate.year_checks / verdict",
@@ -423,8 +438,14 @@ def check_payload(p, ladder=None):
     if (j.get("ok"), j.get("compared")) != ((p.get("join") or {}).get("ok"),
                                             (p.get("join") or {}).get("compared")):
         errs.append("join drifted")
-    if pub and p.get("evidence_cutoff") != str((pub.get("rungs") or [{}])[0].get("decided_bar")):
-        errs.append("cutoff vs ladder")
+    # r2852: this used to compare our panel bar against the ladder's *decision* date
+    # (rung0.decided_bar), which only coincides on a rebalance day -- refreshing the ladder
+    # upstream turned the coincidence off and read as a failed check for a face that had
+    # just been priced on the same panel (r1934: two rulers, one comparison).
+    if pub:
+        ladder_bar = pub.get("evidence_cutoff") or (pub.get("rungs") or [{}])[0].get("decided_bar")
+        if str(p.get("evidence_cutoff")) != str(ladder_bar):
+            errs.append("cutoff vs ladder")
     return errs
 
 
@@ -461,6 +482,10 @@ def check():
     if not p:
         print("CHECK FAILED: no result face")
         return 1
+    stale = FIG.stale_reasons(p, INPUTS, script=__file__)
+    if stale:
+        print("CHECK STALE: " + "; ".join(stale))
+        return 3
     errs = check_payload(p)
     if errs:
         print("CHECK FAILED: " + "; ".join(errs))

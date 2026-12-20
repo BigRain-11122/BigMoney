@@ -1,20 +1,22 @@
 # 容量梯子的年门 Y4：同一个市场年份表吗（r2713）
 
-> 判词：**THE_LADDER_Y4_SURVIVES_IN_EXCESS** ｜ 证据截止：2026-12-09 ｜ 复现门：PASS（7 档逐档比对）
+> 判词：**LADDER_NEVER_REACHES_THE_FLOOR** ｜ 证据截止：2026-12-18 ｜ 复现门：PASS（9 档逐档比对）
 
-目标档 rung 6 载 22,944,115 元（12 名），它自己的年门读 CONDITIONAL（未过 Y4_top2_share），书绝对前两年份额 0.7611（2025+2024）；同一个门套在同池等权上 1.6837、510300 上 5.9721；扣除基准后的超额份额：对等权 0.9521（2022+2023）、对 300 0.719（2025+2022）—— 判词 THE_LADDER_Y4_SURVIVES_IN_EXCESS。
+没有一档够到资金地板，读不出目标档的年份面。
 
 ## 逐档读数（每档读它自己 ceiling 下的年门 + 三条年度面）
 
 | 档 | 承载(元) | 名数 | 自身年门 | 未过项 | 书 Y4 | 书 top-2 年 | 等权超额 | 等权超额年 | 300 超额 | 判词 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 1,792,252 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7576 | 2025+2024 | 0.9429 | 2022+2023 | 0.7152 | Y4_SURVIVES_IN_EXCESS |
-| 1 | 6,470,890 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7576 | 2025+2024 | 0.9429 | 2022+2023 | 0.7152 | Y4_SURVIVES_IN_EXCESS |
-| 2 | 8,614,448 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7576 | 2025+2024 | 0.9429 | 2022+2023 | 0.7152 | Y4_SURVIVES_IN_EXCESS |
-| 3 | 9,422,421 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7586 | 2025+2024 | 0.9455 | 2022+2023 | 0.7163 | Y4_SURVIVES_IN_EXCESS |
-| 4 | 13,961,002 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7611 | 2025+2024 | 0.9521 | 2022+2023 | 0.719 | Y4_SURVIVES_IN_EXCESS |
-| 5 | 16,616,879 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7611 | 2025+2024 | 0.9521 | 2022+2023 | 0.719 | Y4_SURVIVES_IN_EXCESS |
-| 6 | 22,944,115 | 12 | CONDITIONAL | Y4_top2_share | 0.7611 | 2025+2024 | 0.9521 | 2022+2023 | 0.719 | Y4_SURVIVES_IN_EXCESS |
+| 0 | 1,792,252 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7642 | 2025+2024 | 0.9847 | 2022+2023 | 0.724 | Y4_SURVIVES_IN_EXCESS |
+| 1 | 6,470,890 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7637 | 2025+2024 | 0.9834 | 2022+2023 | 0.7235 | Y4_SURVIVES_IN_EXCESS |
+| 2 | 8,614,448 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7637 | 2025+2024 | 0.9833 | 2022+2023 | 0.7235 | Y4_SURVIVES_IN_EXCESS |
+| 3 | 9,422,421 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7659 | 2025+2024 | 0.9893 | 2022+2023 | 0.7257 | Y4_SURVIVES_IN_EXCESS |
+| 4 | 11,866,568 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7685 | 2025+2024 | 0.9964 | 2022+2023 | 0.7285 | Y4_SURVIVES_IN_EXCESS |
+| 5 | 16,616,879 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7691 | 2025+2024 | 0.9982 | 2022+2023 | 0.7292 | Y4_SURVIVES_IN_EXCESS |
+| 6 | 16,044,667 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7709 | 2025+2024 | 1.0031 | 2022+2023 | 0.731 | Y4_SURVIVES_IN_EXCESS |
+| 7 | 11,738,528 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7715 | 2025+2024 | 1.0113 | 2022+2023 | 0.7315 | Y4_SURVIVES_IN_EXCESS |
+| 8 | 8,374,704 | 12 | CAPACITY_LIMITED | Y4_top2_share | 0.7678 | 2025+2024 | 0.9989 | 2022+2023 | 0.7276 | Y4_SURVIVES_IN_EXCESS |
 
 注意两条「年份」不是同一批年：书的**绝对** top-2 是它赚钱最多的两年，而**超额** top-2 往往落在别人亏得最多的两年 —— 前者是收益形状，后者是防守贡献。本页把两列并排印，正是为了让这个区别不被一个「Y4」盖住。
 
@@ -24,12 +26,12 @@
 
 | 面 | 绝对 Y4 | top-2 年 | 自身年门 |
 |---|---|---|---|
-| 同池等权 | 1.6837 | 2020+2025 | REFUSE |
-| 510300 | 5.9721 | 2020+2025 | REFUSE |
+| 同池等权 | 1.6454 | 2020+2025 | REFUSE |
+| 510300 | 5.8548 | 2020+2025 | REFUSE |
 
 ## 判词分布（逐档一致性）
 
-- Y4_SURVIVES_IN_EXCESS：7 档
+- Y4_SURVIVES_IN_EXCESS：9 档
 
 ## 读法三条（先看再引用）
 
