@@ -1,21 +1,21 @@
 {
  "artifact": "etf_book_premium_percentile",
  "machine": "bm-c",
- "evidence_cutoff": "2026-12-10",
- "session": "2026-12-10",
+ "evidence_cutoff": "2026-12-18",
+ "session": "2026-12-18",
  "panel": {
-  "ticket_session": "2026-12-10",
+  "ticket_session": "2026-12-18",
   "read_from_field": "base_bar",
-  "price_panel_last": "2026-12-10",
+  "price_panel_last": "2026-12-18",
   "state": "SAME_SESSION",
   "bars_beyond_session": 0,
   "bars_beyond": [],
-  "note": "the price panel ends on the ticket's own session (2026-12-10); every bar the panel holds is in this reading"
+  "note": "the price panel ends on the ticket's own session (2026-12-18); every bar the panel holds is in this reading"
  },
  "ticket": {
-  "path": "results\\etf_book_order\\TICKET-2026-12-10.json",
-  "as_of": "2026-12-10",
-  "book_amount_cny": 401693.6
+  "path": "results\\etf_book_order\\TICKET-2026-12-18.json",
+  "as_of": "2026-12-18",
+  "book_amount_cny": 401749.0
  },
  "ruler": {
   "measure": "panel close / the newest unit NAV stamped strictly before that close - 1",
@@ -28,30 +28,30 @@
   "source": "scripts/etf_book_premium_subscription.py (closure_kind / hk_closure_kind; single producer for both calendars)",
   "us": "rule-derived (New York)",
   "hk": "measured (HSI series)",
-  "hk_status": "cache",
+  "hk_status": "cache-stale",
   "error": null
  },
  "legs": [
   {
-   "n": 1925,
+   "n": 1931,
    "first_date": "2019-01-03",
-   "last_date": "2026-12-10",
-   "latest_premium_pct": 2.2013894701598646,
+   "last_date": "2026-12-18",
+   "latest_premium_pct": 3.122122708629771,
    "latest_nav_date": "2026-12-01",
-   "latest_nav_lag_days": 9,
-   "median_pct": 0.016157699143648507,
-   "p05_pct": -1.6671804396398504,
-   "p25_pct": -0.5837608349548828,
-   "p75_pct": 0.5910498170559997,
-   "p95_pct": 1.719251388732803,
+   "latest_nav_lag_days": 17,
+   "median_pct": 0.020859407592821455,
+   "p05_pct": -1.6630395077440074,
+   "p25_pct": -0.5822326726263316,
+   "p75_pct": 0.599226605815184,
+   "p95_pct": 1.7548699630547282,
    "min_pct": -11.646160373355963,
    "min_date": "2023-12-13",
    "max_pct": 7.947163274144664,
    "max_date": "2024-09-30",
-   "rank_of_latest": 0.9776623376623377,
+   "rank_of_latest": 0.9922320041429311,
    "verdict": "UPPER_TAIL",
-   "n_clean": 1916,
-   "rank_of_latest_clean": 0.9775574112734864,
+   "n_clean": 1922,
+   "rank_of_latest_clean": 0.9921956295525495,
    "verdict_clean": "UPPER_TAIL",
    "n_gap_excluded": 9,
    "gap_excluded_by_calendar": {
@@ -61,8 +61,8 @@
    "rulers_disagree": false,
    "symbol": "512040",
    "class": "equity",
-   "amount_cny": 80341.8,
-   "panel_price": 1.221,
+   "amount_cny": 80326.4,
+   "panel_price": 1.232,
    "nav_source": "cache-stale",
    "n_nav_rows": 1923,
    "nav_tail": [
@@ -191,28 +191,28 @@
     {
      "lag": 1,
      "nav_date": "2026-12-01",
-     "nav_lag_days": 9,
-     "latest_premium_pct": 2.2013894701598646
+     "nav_lag_days": 17,
+     "latest_premium_pct": 3.122122708629771
     },
     {
      "lag": 2,
      "nav_date": "2026-11-30",
-     "nav_lag_days": 10,
-     "latest_premium_pct": 2.4844720496894457
+     "nav_lag_days": 18,
+     "latest_premium_pct": 3.4077555816686145
     },
     {
      "lag": 3,
      "nav_date": "2026-11-27",
-     "nav_lag_days": 13,
-     "latest_premium_pct": 3.168567807351086
+     "nav_lag_days": 21,
+     "latest_premium_pct": 4.098014364174052
     }
    ],
-   "lag_spread_pp": 0.9671783371912213,
-   "panel_last_date": "2026-12-10",
-   "price_session": "2026-12-10",
+   "lag_spread_pp": 0.9758916555442809,
+   "panel_last_date": "2026-12-18",
+   "price_session": "2026-12-18",
    "session_state": "SAME_SESSION",
    "bars_beyond_session": 0,
-   "revert_to_median_cny": 1717.8382291161597
+   "revert_to_median_cny": 2415.711681268247
   },
   {
    "n": 0,
@@ -226,7 +226,7 @@
    "nav_tail": [],
    "lag_ladder": [],
    "lag_spread_pp": null,
-   "panel_last_date": "2026-12-10",
+   "panel_last_date": "2026-12-18",
    "price_session": null,
    "session_state": "SAME_SESSION",
    "bars_beyond_session": 0,
@@ -237,14 +237,14 @@
    "verdict": "UNPRICED",
    "symbol": "510100",
    "class": "equity",
-   "amount_cny": 80205.6,
-   "panel_price": 2.906,
+   "amount_cny": 80332.0,
+   "panel_price": 2.869,
    "nav_source": "cache-stale",
    "n_nav_rows": 0,
    "nav_tail": [],
    "lag_ladder": [],
    "lag_spread_pp": null,
-   "panel_last_date": "2026-12-10",
+   "panel_last_date": "2026-12-18",
    "price_session": null,
    "session_state": "SAME_SESSION",
    "bars_beyond_session": 0,
@@ -255,14 +255,14 @@
    "verdict": "UNPRICED",
    "symbol": "159207",
    "class": "equity",
-   "amount_cny": 80360.0,
-   "panel_price": 1.225,
+   "amount_cny": 80362.4,
+   "panel_price": 1.244,
    "nav_source": "cache-stale",
    "n_nav_rows": 0,
    "nav_tail": [],
    "lag_ladder": [],
    "lag_spread_pp": null,
-   "panel_last_date": "2026-12-10",
+   "panel_last_date": "2026-12-18",
    "price_session": null,
    "session_state": "SAME_SESSION",
    "bars_beyond_session": 0,
@@ -273,14 +273,14 @@
    "verdict": "UNPRICED",
    "symbol": "159758",
    "class": "equity",
-   "amount_cny": 80418.0,
-   "panel_price": 1.031,
+   "amount_cny": 80360.0,
+   "panel_price": 1.025,
    "nav_source": "cache-stale",
    "n_nav_rows": 0,
    "nav_tail": [],
    "lag_ladder": [],
    "lag_spread_pp": null,
-   "panel_last_date": "2026-12-10",
+   "panel_last_date": "2026-12-18",
    "price_session": null,
    "session_state": "SAME_SESSION",
    "bars_beyond_session": 0,
@@ -293,23 +293,35 @@
   "at_or_above_p90": [
    "512040"
   ],
-  "revert_to_own_median_cny": 1717.8382291161597,
-  "book_amount_cny": 401693.6,
+  "revert_to_own_median_cny": 2415.711681268247,
+  "book_amount_cny": 401749.0,
   "n_gap_excluded_total": 9,
-  "n_sessions_total": 1925,
+  "n_sessions_total": 1931,
   "rulers_disagree": [],
-  "sentence": "512040(UPPER_TAIL, 第98%)；若这些腿各自回到自己的中位溢价，这张单值 ￥1718；把 9 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变"
+  "sentence": "512040(UPPER_TAIL, 第99%)；若这些腿各自回到自己的中位溢价，这张单值 ￥2416；把 9 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变"
  },
  "gate": {
   "ok": true,
   "fails": [],
   "notes": [],
-  "cny_identity_forms": {},
-  "cny_tolerance_cny": {},
-  "session": "2026-12-10",
-  "checked_price": 4,
-  "checked_premium": 3,
-  "checked_cny_identity": 0,
+  "cny_identity_forms": {
+   "512040": "linear",
+   "159209": "linear",
+   "510100": "linear",
+   "159207": "linear",
+   "159758": "linear"
+  },
+  "cny_tolerance_cny": {
+   "512040": 0.0602,
+   "159209": 0.0602,
+   "510100": 0.0602,
+   "159207": 0.0602,
+   "159758": 0.0602
+  },
+  "session": "2026-12-18",
+  "checked_price": 5,
+  "checked_premium": 5,
+  "checked_cny_identity": 5,
   "tolerances": {
    "price_rel": 0.005,
    "premium_pp": 0.01,
@@ -326,5 +338,5 @@
   "The panel close is not the price the sheet pays; the sheet pays the next open plus slippage (tracked on the punctuality faces).",
   "This rank is read at the ticket's own session: bars the panel holds past that session are counted on `panel.bars_beyond_session` and excluded, so a panel that moves on overnight cannot reprice a sheet that has not moved."
  ],
- "premium_face": "results\\etf_premium\\PREMIUM-2026-12-10.json"
+ "premium_face": "results\\etf_premium\\PREMIUM-2026-12-18.json"
 }

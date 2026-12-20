@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2867,
+  "round_no": 2868,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -822,7 +822,7 @@
   "last_push": "8b4337edeb",
   "last_push_at": "2026-11-30T03:55:01+08:00",
   "last_pushed": true,
-  "last_round": "2026-12-20T18:06:30+08:00",
+  "last_round": "2026-12-20T18:23:19+08:00",
   "last_round_at": "2026-12-06T20:51:59+08:00",
   "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
   "last_round_closed": 1941,
@@ -5286,5 +5286,21 @@
     "next": "(1) commit refreshed results/chain_contract_checkonly_audit.json once sweep r2867 ends; (2) etf_book_premium_leak_write NO_IOPV_SNAPSHOT: restore IOPV snapshot lane or name it a source block; (3) S6 chain resume leg 147+ after sweep; two known reds lane_source_truth SOURCE_BLOCKED + etf_book_premium_leak_write UNEXPLAINED_RED"
   },
   "commit_r2867": "a21345fc9a",
-  "delivery_r2867": "origin/main a21345fc9a (0/0), ls-tree 7 faces confirmed"
+  "delivery_r2867": "origin/main a21345fc9a (0/0), ls-tree 7 faces confirmed",
+  "r2868": {
+    "ts": "2026-12-20T18:23:19+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 18:11 scheduler probe; py_watermark 18:18 probe rc0 loaded_ok cpu 28% py 5.4% local_batch_running=true)",
+    "s0": "machine_id=bm-c; HEAD 954bd1fdea (r2867 delivery); fetch 0/0; orphan_face_probe orphans=0 (py_faces 9, resident 2) at open; repo_write_contention rc0 CLEAN (single host pid 14256); worktree dirty on entry (2500+ non-round faces) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); inbox 1 msg (MSG-20261219T2136 bmc->bma page-refresh request, untouched); group tree origin/main has no docs/decisions.md -> zero new decision rows",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "etf_book_premium_leak_write NO_IOPV_SNAPSHOT healed + entry ruler honesty: (1) explicit session re-capture `etf_premium_face.py fetch --session 2026-12-18` wrote data/etf_premium/snap/2026-12-18.csv (1669 rows, source sina_nav_not_iopv) + navok + PREMIUM-2026-12-18.{json,md} (EM board refused -> sina fallback); (2) scripts/etf_book_premium_leak.py now carries entry_reader {snapshot_sources, denominator, label}: the sina fallback files the session's published unit NAV, NOT intraday IOPV, so rulers.entry + verdict_reason say so, check() verifies entry_reader against the snapshot's own source column, gather prints [ruler] denominator; selftest +6 legs 55/55; (3) chain premium family rc0 (premium_percentile_write, etf_premium no-op Sunday, etf_premium_universe_audit_write, etf_book_premium_leak_write, premium_leak, premium_session_delta_write, premium_session_delta); downstream: etf_nav_source_dating refreshed (CHECK_OK rows=1682), premium_choice rebuilt as_of 2026-12-18 --check ok=true.",
+    "product_read": "TICKET-2026-12-18.json: verdict ENTRY_PREMIUM_SMALL premium CNY 638.12 = 0.16% of the order / 0.06% of NAV; 5/5 verified: 512040 +0.11% (CNY 84.76), 159209 +0.25% (CNY 199.26), 510100 +0.13% (CNY 103.60), 159207 +0.19% (CNY 148.58), 159758 +0.13% (CNY 101.92) -- all against the session's published unit NAV; [ruler] entry denominator=published_unit_nav sources=sina_nav_not_iopv; own ruler NO_NAME_ABOVE_OWN_TOP_DECILE 1/5 readable (512040), own-median stress -CNY 127; premium_session_delta 12-11->12-18 PREMIUM_FLAT total_delta=363.40; premium_choice NO_STRETCHED_LEG as_of 2026-12-18.",
+    "verify": "py_compile rc0; premium_leak selftest 55/55 PASS rc0; run rc0; check CHECK_OK rc0; chain premium family 7/7 rc0; etf_premium_universe_audit check rc0 CHECK OK sessions=25 latest=2026-12-18; premium_choice --check ok=true rc0; pool_dualrun ZERO-DRIFT (751, streak 51); attrition CLEAN (4 ledgers, 5 shrinks healed); py_watermark probe rc0 loaded_ok; saturation_engine status rc0 idle; orphan_face_probe orphans=0.",
+    "self_caught": "premium_choice check was STALE_UNPAYABLE because etf_nav_source_dating sits AFTER premium_choice in Tools/s6_chain_bmc.py (line 2923 vs 2901) despite the r2668 comment saying the producer moved first -> refreshed dating then choice; ordering left as next pointer. Sweep row 201 etf_premium_universe_audit STALE was a mid-write race with our chain refresh; re-check rc0.",
+    "guard": "pool_dualrun ZERO-DRIFT 751/streak 51; attrition CLEAN 4 ledgers; py_watermark loaded_ok; saturation_engine idle; contention CLEAN; orphans 0; smoke FINISHED 965/965 adopted; zero GPU/cloud; no planned task touched.",
+    "s6": "premium family chain pass (round 2868 --only) rc0 + etf_nav_source_dating + premium_choice recheck; r2867 sweep finished 18:19:31 INCOMPLETE_SWEEP n_probed=216/262 n_red=8 (refreshed results/chain_contract_checkonly_audit.json + research/CHAIN_CONTRACT_CHECKONLY_AUDIT.md committed); full chain leg 147+ not run.",
+    "s7": "state round_no 2867->2868; r2868 entry added; heartbeat via heartbeat_write apply (+gpu_face apply); round report line appended; targeted add only",
+    "next": "(1) run full s6 chain resume leg 147+ (sweep now closed); (2) fix chain leg order: etf_nav_source_dating must precede premium_choice_write in Tools/s6_chain_bmc.py; (3) named reds to triage: half_year_provenance_write UNEXPLAINED_RED, concentration_levers STALE, etf_book_phase_atlas_write/aggr_paper/year_line_reach_write UNPROBED_TIMEOUT; sweep remaining 46 rows unprobed"
+  }
 }

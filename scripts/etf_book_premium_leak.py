@@ -119,6 +119,46 @@ def read_iopv(session):
     return rows, path
 
 
+def entry_ruler_of(iopv):
+    """Which quantity the snapshot's `iopv` column actually is (r2868).
+
+    The entry ruler is price / denominator - 1. It is an intraday IOPV only when the
+    snapshot says so (`source == em_iopv`); the sina fallback files the session's
+    published unit NAV under the same column. Calling that an IOPV would blend the two
+    rulers this face's own contract keeps apart, and on a fallback day the entry ruler
+    and the history ruler are the same quantity. The reader label travels with the face.
+    """
+    sources = sorted({str(r.get("source")) for r in (iopv or {}).values()
+                      if r.get("source")})
+    if sources == ["em_iopv"]:
+        denom = "intraday_iopv"
+        label = "price / IOPV - 1, same session (this is what the order pays)"
+    elif sources == ["sina_nav_not_iopv"]:
+        denom = "published_unit_nav"
+        label = ("price / published unit NAV - 1, same session (sina fallback snapshot: "
+                 "the board carried the session's unit NAV, NOT an intraday IOPV -- same "
+                 "quantity as the history ruler, not a blend)")
+    elif not sources:
+        denom = "unknown_reader"
+        label = ("price / snapshot denominator - 1, same session (snapshot carries no "
+                 "reader label: IOPV vs published NAV is unknown)")
+    else:
+        denom = "mixed_or_other_reader"
+        label = ("price / snapshot denominator - 1, same session (snapshot readers: %s)"
+                 % ",".join(sources))
+    return {"snapshot_sources": sources, "denominator": denom, "label": label}
+
+
+def _reason_ruler(why, denom):
+    """The verdict sentence names the denominator it was priced against."""
+    if denom == "intraday_iopv":
+        return why
+    if denom == "published_unit_nav":
+        return why.replace("above IOPV",
+                           "above the session's published unit NAV (sina fallback, not intraday IOPV)")
+    return why.replace("above IOPV", "above the snapshot denominator (%s)" % denom)
+
+
 def market_rank(rows, code, value):
     """Percentile + 1-based rank of `value` inside the session's own premium distribution."""
     vals = [r["premium_pct"] for r in rows.values() if r.get("premium_pct") == r.get("premium_pct")]
@@ -557,11 +597,13 @@ def build(ticket_path=None):
                 "iopv_path": os.path.relpath(iopv_path, ROOT), "criteria": CRITERIA,
                 "note": "cannot price the entry without that session's IOPV row; not zero"}
 
+    er = entry_ruler_of(iopv)
     rows = premium_table(order, iopv, session)
     tot = totals_of(rows, book_amount, nav, cagr)
     top_names = [r["symbol"] for r in rows
                  if r["status"] == "OK" and (r["market_pctile"] or 0.0) >= TOP_PCTILE]
     word, why = verdict_of(tot, len(top_names), top_names)
+    why = _reason_ruler(why, er["denominator"])
     hist = nav_ruler_history([r["symbol"] for r in rows])
     own = own_history(rows)
     own_s = own_summary(own, rows)
@@ -574,6 +616,7 @@ def build(ticket_path=None):
         "iopv_session": session,
         "session_match": (ticket_session == session),
         "iopv_path": os.path.relpath(iopv_path, ROOT),
+        "entry_reader": er,
         "criteria": CRITERIA,
         "names": rows,
         "totals": tot,
@@ -592,7 +635,7 @@ def build(ticket_path=None):
                     "median is the realistic one -- these funds normally live above NAV.",
         },
         "rulers": {
-            "entry": "price / IOPV - 1, same session (this is what the order pays)",
+            "entry": er["label"],
             "history": "close / published unit NAV - 1, disclosure-lagged (NOT the same "
                        "quantity, printed separately, never blended)",
         },
@@ -640,6 +683,29 @@ def check(path=OUT_JSON):
         if r.get("status") == "OK" and _sess and ns and ns != _sess:
             fails.append("%s verified against a %s NAV on a %s face"
                          % (r.get("symbol"), ns, _sess))
+    # (r2868) the entry ruler has to name the quantity the snapshot actually carries:
+    # the sina fallback files published unit NAV in the `iopv` column. A face that
+    # still calls that an IOPV is blending the two rulers its own contract keeps apart.
+    er = face.get("entry_reader")
+    if not isinstance(er, dict) or not er.get("denominator"):
+        fails.append("entry_reader missing (producer predates r2868)")
+    elif _sess:
+        snap = os.path.join(IOPV_DIR, "%s.csv" % _sess)
+        if os.path.exists(snap):
+            try:
+                import pandas as _pd
+                _d = _pd.read_csv(snap, dtype={"code": str},
+                                  usecols=lambda c: c in ("code", "source"))
+                _src = (sorted({str(x) for x in _d["source"].dropna().unique()})
+                        if "source" in _d.columns else [])
+                _exp = (entry_ruler_of({s: {"source": s} for s in _src})["denominator"]
+                        if _src else "unknown_reader")
+                if sorted(er.get("snapshot_sources") or []) != _src \
+                        or er.get("denominator") != _exp:
+                    fails.append("entry_reader %r does not match the snapshot's reader %r"
+                                 % (er, _src))
+            except Exception as e:  # noqa: BLE001 -- an unreadable input is a fail, not a crash
+                fails.append("entry_reader could not be verified against the snapshot: %s" % e)
     top = [r["symbol"] for r in rows
            if r["status"] == "OK" and (r["market_pctile"] or 0.0) >= TOP_PCTILE]
     word, why = verdict_of(tot, len(top), top)
@@ -951,6 +1017,24 @@ def selftest():
     finally:
         shutil.rmtree(base, ignore_errors=True)
 
+    # L19 (r2868) the entry ruler names its denominator: a sina fallback snapshot holds
+    # the session's published unit NAV, not an intraday IOPV; a face must not call it IOPV.
+    er_nav = entry_ruler_of({"1": {"source": "sina_nav_not_iopv"}})
+    er_iopv = entry_ruler_of({"1": {"source": "em_iopv"}})
+    ck("L19a", er_nav["denominator"] == "published_unit_nav", str(er_nav))
+    ck("L19b", "NOT an intraday IOPV" in er_nav["label"]
+       and "published unit NAV" in er_nav["label"], er_nav["label"])
+    ck("L19c", er_iopv["denominator"] == "intraday_iopv"
+       and er_iopv["label"].startswith("price / IOPV"), str(er_iopv))
+    ck("L19d", entry_ruler_of({"1": {"code": "1"}})["denominator"] == "unknown_reader")
+    ck("L19e", entry_ruler_of({"1": {"source": "em_iopv"},
+                               "2": {"source": "sina_nav_not_iopv"}})["denominator"]
+       == "mixed_or_other_reader")
+    ck("L19f", "not intraday IOPV" in _reason_ruler("pays 0.2% above IOPV",
+                                                    "published_unit_nav")
+       and _reason_ruler("pays 0.2% above IOPV", "intraday_iopv")
+       == "pays 0.2% above IOPV")
+
     if fails:
         print("[selftest] %d FAIL" % len(fails))
         for f in fails:
@@ -978,6 +1062,9 @@ def gather():
           % (payload["verdict"], tot["premium_paid_cny"],
              tot.get("premium_share_of_order_pct") or 0.0,
              tot.get("premium_share_of_nav_pct") or 0.0))
+    er = payload.get("entry_reader") or {}
+    print("[ruler] entry denominator=%s  sources=%s"
+          % (er.get("denominator"), ",".join(er.get("snapshot_sources") or []) or "-"))
     for r in payload["names"]:
         if r["status"] == "OK":
             print("  %s %-10s prem %7.2f%%  paid CNY %9.2f  market rank %s/%s"
