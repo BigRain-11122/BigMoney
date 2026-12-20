@@ -1,6 +1,6 @@
 # Is the 60-day vol window load-bearing, or a champion on one calendar?
 
-Face: `results/etf_book_vol_window_phase.json` (evidence cutoff 2026-12-10, 1681 bars, 4 phases, 79.5 s).
+Face: `results/etf_book_vol_window_phase.json` (evidence cutoff 2026-12-18, 1687 bars, 4 phases, 66.5 s).
 
 ## Verdict
 
@@ -14,10 +14,10 @@ The older face on this axis (`results/etf_book_voltarget_phase.json`) calls the 
 
 | phase | paired mean | 5%-95% band | share > 0 |
 |---|---|---|---|
-| 0 | +0.94 pp/yr | [-0.11, +2.04] | 93.8% |
-| 1 | +1.84 pp/yr | [+0.78, +2.99] | 100.0% |
-| 2 | +1.22 pp/yr | [+0.12, +2.45] | 96.6% |
-| 3 | +0.47 pp/yr | [-0.29, +1.23] | 85.0% |
+| 0 | +0.93 pp/yr | [-0.06, +1.96] | 93.6% |
+| 1 | +1.80 pp/yr | [+0.78, +3.01] | 100.0% |
+| 2 | +1.22 pp/yr | [+0.13, +2.47] | 96.9% |
+| 3 | +0.48 pp/yr | [-0.27, +1.18] | 85.1% |
 
 Paired read: **MIXED_ACROSS_PHASES** (arm 30d vs control 60d).
 
@@ -29,37 +29,37 @@ Older face on the same axis (read, not re-derived): window 20d vs 60d control, m
 
 | phase | start | 30d | 45d | 60d | 90d | 120d |
 |---|---|---|---|---|---|---|
-| 0 | 2020-01-02 | 1.068 | 1.055 | 0.987 | 0.853 | 0.831 |
-| 1 | 2020-01-09 | 1.054 | 0.947 | 0.905 | 0.855 | 0.841 |
-| 2 | 2020-01-16 | 0.953 | 0.905 | 0.844 | 0.732 | 0.710 |
-| 3 | 2020-01-23 | 1.162 | 1.070 | 1.104 | 0.999 | 0.978 |
+| 0 | 2020-01-02 | 1.060 | 1.048 | 0.981 | 0.846 | 0.826 |
+| 1 | 2020-01-09 | 1.035 | 0.931 | 0.889 | 0.838 | 0.826 |
+| 2 | 2020-01-16 | 0.945 | 0.896 | 0.835 | 0.724 | 0.702 |
+| 3 | 2020-01-23 | 1.154 | 1.062 | 1.096 | 0.990 | 0.970 |
 
 ## Out of sample (bars after 2023-12-31)
 
 | phase | 30d | 45d | 60d | 90d | 120d |
 |---|---|---|---|---|---|
-| 0 | 1.749 | 1.705 | 1.644 | 1.424 | 1.397 |
-| 1 | 1.554 | 1.383 | 1.378 | 1.385 | 1.294 |
-| 2 | 1.526 | 1.450 | 1.361 | 1.269 | 1.231 |
-| 3 | 1.367 | 1.212 | 1.335 | 1.194 | 1.193 |
+| 0 | 1.728 | 1.687 | 1.625 | 1.404 | 1.380 |
+| 1 | 1.510 | 1.346 | 1.339 | 1.343 | 1.258 |
+| 2 | 1.504 | 1.427 | 1.339 | 1.248 | 1.212 |
+| 3 | 1.349 | 1.194 | 1.316 | 1.172 | 1.172 |
 
 ## Per-window read
 
 | window | phases earned | phases OOS not worse | Sharpe delta range |
 |---|---|---|---|
-| 30d | 4/4 | 4/4 | +0.058 .. +0.149 |
-| 45d | 3/4 | 3/4 | -0.034 .. +0.068 |
-| 90d | 0/4 | 0/4 | -0.134 .. -0.050 |
-| 120d | 0/4 | 0/4 | -0.156 .. -0.064 |
+| 30d | 4/4 | 4/4 | +0.058 .. +0.146 |
+| 45d | 3/4 | 3/4 | -0.034 .. +0.067 |
+| 90d | 0/4 | 0/4 | -0.135 .. -0.051 |
+| 120d | 0/4 | 0/4 | -0.155 .. -0.063 |
 
 ## What the winning window actually changes (shipped vs best)
 
 | phase | shipped 60d scale / vol / Sharpe | best 30d scale / vol / Sharpe |
 |---|---|---|
-| 0 | 0.714 / 10.2% / 0.987 | 0.728 / 10.3% / 1.068 |
-| 1 | 0.713 / 10.7% / 0.905 | 0.729 / 10.9% / 1.054 |
-| 2 | 0.725 / 10.6% / 0.844 | 0.740 / 10.7% / 0.953 |
-| 3 | 0.738 / 9.8% / 1.104 | 0.740 / 9.8% / 1.162 |
+| 0 | 0.714 / 10.1% / 0.981 | 0.728 / 10.3% / 1.060 |
+| 1 | 0.714 / 10.7% / 0.889 | 0.731 / 10.9% / 1.035 |
+| 2 | 0.725 / 10.6% / 0.835 | 0.740 / 10.6% / 0.945 |
+| 3 | 0.738 / 9.8% / 1.096 | 0.740 / 9.8% / 1.154 |
 
 A shorter estimate reacts faster, so it also holds MORE of the book: the mean scale rises in every phase, and the delivered vol drifts above the 8% label. The Sharpe column is the part that is not just extra exposure.
 

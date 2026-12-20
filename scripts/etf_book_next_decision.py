@@ -48,6 +48,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 import exchange_calendar_audit as CA   # noqa: E402  (the official calendar owner)
+import face_input_gate as FIG           # noqa: E402  bar + pin rulers (r2862)
 
 OUT_JSON = os.path.join(ROOT, "results", "etf_book_next_decision.json")
 OUT_MD = os.path.join(ROOT, "results", "etf_book_next_decision.md")
@@ -63,6 +64,20 @@ PRODUCTION = "results/etf_book_production/latest.json"
 PERMISSION = "results/etf_book_rebalance_permission.json"
 SWAP_UNITS = "results/etf_book_swap_units.json"
 ORDER_LEDGER = "results/etf_book_order/ledger.jsonl"
+
+# What this clock read: the faces that print a decision date, the order ledger, the
+# official calendar and the code that loads it.  A moved upstream face (the sheet's
+# as_of_bar walked 12-11 -> 12-18 while this face still carried the old projection)
+# keeps its own arithmetic green -- only the pin ruler says the input moved (r2862).
+INPUTS = [
+    PRODUCTION,
+    PERMISSION,
+    SWAP_UNITS,
+    ORDER_LEDGER,
+    "data/exchange_calendar.csv",
+    "scripts/exchange_calendar_audit.py",
+    "scripts/etf_book_order.py",
+]
 
 
 def _read_json(path):
@@ -537,6 +552,13 @@ def check():
     if not published:
         print("CHECK_FAIL no published face")
         return 2
+    # An input that moved under this face is STALE, not a disagreement: the chain pays a
+    # refresh only for that word (r2475/r2576).  This face kept printing
+    # "CHECK_FAIL projection needed_sessions 18 != 13" after the sheet walked 12-11 -> 12-18.
+    gate = FIG.stale_reasons(published, INPUTS, script=__file__)
+    if gate:
+        print("CHECK STALE: " + "; ".join(gate))
+        return 3
     fresh = assess()
     problems = []
     if published.get("verdict") != fresh.get("verdict"):
@@ -577,6 +599,7 @@ def check():
 
 def run(now=None, faces=None, days=None, out=None):
     face = assess(now=now, days=days, faces=faces)
+    face["inputs_digest"] = FIG.pins(INPUTS, script=__file__)
     write_out(face, out)
     print("NEXT-DECISION %s next=%s anchor=%s phase=%s wrong=%s off_grid=%s worst_gap=%s"
           % (face["verdict"], face["grid"].get("next_bar"), face["grid"].get("anchor_bar"),
@@ -731,6 +754,23 @@ def selftest():
     txt2 = "\n".join(md_lines(ft)) + " " + (ft.get("sentence") or "")
     leg("L29 the reader sees the refusal and the estimate as two different things",
         "读不出来" in txt2 and pj.get("date") and "推算" in txt2, txt2[:80])
+
+    # r2862: the gate -- a moved input must say STALE (rc3), not a projection disagreement
+    # (rc1) the chain never pays to refresh.  Same two rulers as r2857-r2861; this face is
+    # bar + pin: the sheet walked 12-11 -> 12-18 and the old projection stayed on 18 sessions.
+    pb = "2026-12-18"
+    cur = {"evidence_cutoff": pb, FIG.PIN_KEY: FIG.pins(INPUTS, script=__file__)}
+    leg("L30 a face on the panel's own bar with a matching pin is current",
+        FIG.stale_reasons(cur, INPUTS, script=__file__, panel=pb) == [])
+    leg("L30b an older cutoff is STALE (the word the chain pays a refresh for)",
+        any("STALE" in x for x in FIG.stale_reasons(
+            dict(cur, evidence_cutoff="2026-12-11"), INPUTS, script=__file__, panel=pb)))
+    leg("L30c a face with no pin map says NO_INPUT_FINGERPRINT",
+        any("NO_INPUT_FINGERPRINT" in x for x in FIG.stale_reasons(
+            {"evidence_cutoff": pb}, INPUTS, script=__file__, panel=pb)))
+    moved_pin = dict(cur, **{FIG.PIN_KEY: dict(cur[FIG.PIN_KEY], **{INPUTS[0]: "0" * 16})})
+    leg("L30d the moved upstream face is caught by the pin, not the bar",
+        any("moved" in x for x in FIG.stale_reasons(moved_pin, INPUTS, script=__file__, panel=pb)))
 
     passed = sum(1 for _, ok, _ in legs if ok)
     for name, ok, detail in legs:

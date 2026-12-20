@@ -560,13 +560,15 @@ def _cmp(a, b, nd):
         return a == b
 
 
-def check():
-    if not os.path.exists(OUT_JSON):
-        return ["面不存在"], [], []
-    face = _load(OUT_JSON)
-    fresh = build()
-    bad, stale, mism = [], [], []
+def input_staleness(face, fresh):
+    """Inputs that moved under this face: a reprice is what that buys (r2862/r2475).
 
+    The book's own annual return prices every CNY in `money`, and it is not a constant:
+    etf_nobond_vt moved 12-11 -> 12-18 (10.35 -> 10.32) while every ticket stayed put.
+    The old check had no slot for that input, so the money totals disagreed and it
+    printed CHECK FAILED -- a word the chain never pays a refresh for (r2576).
+    """
+    stale = []
     if face.get("evidence_cutoff") != fresh.get("evidence_cutoff"):
         stale.append("cutoff %s -> %s" % (face.get("evidence_cutoff"),
                                           fresh.get("evidence_cutoff")))
@@ -583,6 +585,19 @@ def check():
                         (fresh.get("grid") or {}).get("observed_gap_td")))
     if face.get("n_relabel") != fresh.get("n_relabel"):
         stale.append("n_relabel %s -> %s" % (face.get("n_relabel"), fresh.get("n_relabel")))
+    for key in ("book_evidence_cutoff", "cagr_pp", "cagr_source"):
+        if face.get(key) != fresh.get(key):
+            stale.append("%s %s -> %s" % (key, face.get(key), fresh.get(key)))
+    return stale
+
+
+def check():
+    if not os.path.exists(OUT_JSON):
+        return ["面不存在"], [], []
+    face = _load(OUT_JSON)
+    fresh = build()
+    bad, mism = [], []
+    stale = input_staleness(face, fresh)
 
     if not stale:
         if face.get("verdict") != fresh.get("verdict"):
@@ -786,6 +801,21 @@ def selftest():
 
     # L12 a label off the calendar cannot be turned into a lag (no invented sessions).
     leg(td_between("2026-11-12", "2027-01-07", days) is None, "L12 off-calendar is None")
+
+    # L13 (r2862) the book's own annual return is an input, not a constant.  It moved
+    # 10.35 -> 10.32 when etf_nobond_vt refreshed to 12-18 while every ticket stood
+    # still; the money totals disagreed and the old check called that CHECK FAILED,
+    # which the chain never pays a refresh for.  A moved input is STALE.
+    base_face = {"evidence_cutoff": "2026-12-11", "n_with_label": 30,
+                 "book_evidence_cutoff": "2026-12-11", "cagr_pp": 10.35,
+                 "cagr_source": "import:etf_book_k_rule_gap_series",
+                 "grid": {"verdict": "GRID_CONFIRMED", "observed_gap_td": 20},
+                 "n_relabel": 1}
+    moved_face = dict(base_face, book_evidence_cutoff="2026-12-18", cagr_pp=10.32)
+    leg(any("cagr_pp" in x for x in input_staleness(base_face, moved_face)),
+        "L13 moved book CAGR is STALE, not a money mismatch")
+    leg(input_staleness(base_face, dict(base_face)) == [],
+        "L13b same inputs are not stale")
 
     if fails:
         print("SELFTEST FAILED %d/%d" % (len(fails), len(ran)))
