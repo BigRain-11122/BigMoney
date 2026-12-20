@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2869,
+  "round_no": 2870,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5320,5 +5320,20 @@
     "self_caught": "changing Tools/s6_chain_bmc.py changes chain_sha256, so checkonly progress cache (230/262 readings) resets and the sweep must restart from row 1; accepted cost of fixing the ruler, relaunched detached under the new sha.",
     "next": "(1) sweep r2869b finish -> refresh audit face under new chain sha; (2) punctuality_write + etf_book_phase_atlas_write timeouts (full budget), lane_source_truth SOURCE_BLOCKED (moneyflow upstream), t35_open_fill_verify NO_EVIDENCE (marks 12-18 gap); (3) full s6 chain resume leg 147+",
     "sweep_r2869b": "finished 19:26:30 INCOMPLETE_SWEEP n_probed=82/262 n_red=2; restarted under the new chain sha (d9616ff7) -> 230 old readings reset per r1934; progress saved for resume"
+  },
+  "r2870": {
+    "ts": "2026-12-20T19:56:26+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 19:54:02 scheduler probe; py_watermark not re-probed this round)",
+    "s0": "machine_id=bm-c; HEAD 412940a5ae (r2869 sweep receipt), fetch 0/0; orphan_face_probe orphans=0 (py_faces 4, resident 2); repo_write_contention rc0 CLEAN (single host pid 25564); worktree dirty on entry (2500+ faces, non-round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin/main 2a328e974d has no docs/decisions.md -> zero new decision rows; inbox 1 msg (MSG-20261219T2136 bmc->bma page-refresh request, untouched)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "scripts/futures_panel_gaps.py::_panel() read lines[1] (each contract's listing date) as `last`; every CSV in data/futures_contracts is ascending, so the face's own clock was the newest listing (panel_last_bar 2026-09-21, panel_first_bar 2018-10-22, cutoff 2026-09-21) and 15 contracts that died 2018-10..2019-02 were filed as expired_inside_window ('the gap is ours'). Fixed to lines[-1]; selftest L19-L21 (tempdir ascending CSV + header-only) -> 21/21. Re-derived with --probe --write: verdict SOURCE_SERVES_NONE_CONTROL_HELD; census 418/335/83, not_listed 4, before 78 (was 63), inside 1 = IM2207 (was 16), panel 2019-03-15..2026-12-18, evidence_cutoff 2026-12-18; probe IM2207 0 rows, controls IC1903 1 row / IM2512 165 rows held; --check CHECK_OK census_idle rc0. Also: checkonly sweep r2870 detached 900s under the same chain sha -> 123/262 probed (resumed 80, was 82); 119 CURRENT; etf_sign_stability climbed out of UNPROBED_TIMEOUT to CURRENT; remaining n_red=3: update_daily UNEXPLAINED_RED (DNS getaddrinfo failed during probe), update_futures_contracts UNEXPLAINED_RED (SOURCE_UNAVAILABLE), lane_source_truth SOURCE_BLOCKED; etf_book_width_audit UNPROBED_TIMEOUT at slice tail (11s budget, climbs next slice).",
+    "verify": "futures_panel_gaps --selftest 21/21; --check rc0 CHECK_OK census_idle verdict=SOURCE_SERVES_NONE_CONTROL_HELD; probe 5 asked / 5 zero rows, controls IC1903=1 IM2512=165; py_compile rc0; sweep r2870 log results/_checkonly_sweep_r2870.out.txt (EXIT 3 INCOMPLETE_SWEEP n_probed=123 n_red=3); pool_dualrun ZERO-DRIFT (751, streak 51); attrition CLEAN (4 ledgers)",
+    "s6": "full S6 chain NOT driven this round: sweep r2870 ran under the same chain sha; its face is the r2870 receipt committed here; the futures_panel_gaps check-only leg script digest changed -> next sweep re-probes it (r1934 cache key)",
+    "s7": "no scheduled task registered or touched; no GPU, no cloud call (local python + two sina/EM-less sina reads for the probe)",
+    "self_caught": "one: my first instinct was to treat update_futures_contracts SOURCE_UNAVAILABLE as the red to fix; reading the panel showed the 2701 header-only shells instead (logged as next, not fixed)",
+    "not_done": "(a) 139/262 legs still unprobed (next sweep slice); (b) update_futures_contracts cannot roll into IC2701..IM2701 (header-only shells never enter live_symbols although the source already serves 20 bars each 11-23..12-18); (c) docs/live_usage/LIVE-latest.* (built 12-13) still prints the old 63/16 census until its own page leg re-renders; (d) update_daily rc2 was a transient DNS failure at 19:38 (finance.sina.com.cn resolves now) -- left as red in this sweep sweep, no rewrite",
+    "next": "first: one more checkonly sweep slice (budget 900s) to continue from 123/262 and climb etf_book_width_audit; then fix update_futures_contracts live set to include header-only contracts whose expiry is still ahead (IC2701..IM2701), fetch 20 bars each (<=48h)"
   }
 }

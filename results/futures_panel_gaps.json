@@ -1,18 +1,18 @@
 {
  "schema": "futures_panel_gaps/v1",
- "generated": "2026-12-12T15:27:37+0800",
- "evidence_cutoff": "2026-09-21",
+ "generated": "2026-12-20T19:45:24+0800",
+ "evidence_cutoff": "2026-12-18",
  "panel": "data/futures_contracts",
  "census": {
   "contracts_on_disk": 418,
   "contracts_with_bars": 335,
   "contracts_header_only": 83,
   "not_listed_yet": 4,
-  "expired_before_window": 63,
-  "expired_inside_window": 16,
+  "expired_before_window": 78,
+  "expired_inside_window": 1,
   "unreadable_names": 0,
-  "panel_first_bar": "2018-10-22",
-  "panel_last_bar": "2026-09-21"
+  "panel_first_bar": "2019-03-15",
+  "panel_last_bar": "2026-12-18"
  },
  "not_listed_yet": [
   {
@@ -118,6 +118,26 @@
    "expiry_month": "2018-09"
   },
   {
+   "symbol": "IC1810",
+   "expiry_month": "2018-10"
+  },
+  {
+   "symbol": "IC1811",
+   "expiry_month": "2018-11"
+  },
+  {
+   "symbol": "IC1812",
+   "expiry_month": "2018-12"
+  },
+  {
+   "symbol": "IC1901",
+   "expiry_month": "2019-01"
+  },
+  {
+   "symbol": "IC1902",
+   "expiry_month": "2019-02"
+  },
+  {
    "symbol": "IF1701",
    "expiry_month": "2017-01"
   },
@@ -202,6 +222,26 @@
    "expiry_month": "2018-09"
   },
   {
+   "symbol": "IF1810",
+   "expiry_month": "2018-10"
+  },
+  {
+   "symbol": "IF1811",
+   "expiry_month": "2018-11"
+  },
+  {
+   "symbol": "IF1812",
+   "expiry_month": "2018-12"
+  },
+  {
+   "symbol": "IF1901",
+   "expiry_month": "2019-01"
+  },
+  {
+   "symbol": "IF1902",
+   "expiry_month": "2019-02"
+  },
+  {
    "symbol": "IH1701",
    "expiry_month": "2017-01"
   },
@@ -284,48 +324,6 @@
   {
    "symbol": "IH1809",
    "expiry_month": "2018-09"
-  }
- ],
- "expired_inside_window": [
-  {
-   "symbol": "IC1810",
-   "expiry_month": "2018-10"
-  },
-  {
-   "symbol": "IC1811",
-   "expiry_month": "2018-11"
-  },
-  {
-   "symbol": "IC1812",
-   "expiry_month": "2018-12"
-  },
-  {
-   "symbol": "IC1901",
-   "expiry_month": "2019-01"
-  },
-  {
-   "symbol": "IC1902",
-   "expiry_month": "2019-02"
-  },
-  {
-   "symbol": "IF1810",
-   "expiry_month": "2018-10"
-  },
-  {
-   "symbol": "IF1811",
-   "expiry_month": "2018-11"
-  },
-  {
-   "symbol": "IF1812",
-   "expiry_month": "2018-12"
-  },
-  {
-   "symbol": "IF1901",
-   "expiry_month": "2019-01"
-  },
-  {
-   "symbol": "IF1902",
-   "expiry_month": "2019-02"
   },
   {
    "symbol": "IH1810",
@@ -346,7 +344,9 @@
   {
    "symbol": "IH1902",
    "expiry_month": "2019-02"
-  },
+  }
+ ],
+ "expired_inside_window": [
   {
    "symbol": "IM2207",
    "expiry_month": "2022-07"
@@ -354,38 +354,13 @@
  ],
  "probe": {
   "asked": [
-   "IC1810",
-   "IC1902",
-   "IF1901",
-   "IH1811",
    "IM2207",
    "IC1701",
-   "IC1805",
-   "IF1711",
-   "IH1705",
-   "IH1809"
+   "IF1701",
+   "IF1902",
+   "IH1902"
   ],
   "records": [
-   {
-    "symbol": "IC1810",
-    "ok": true,
-    "rows": 0
-   },
-   {
-    "symbol": "IC1902",
-    "ok": true,
-    "rows": 0
-   },
-   {
-    "symbol": "IF1901",
-    "ok": true,
-    "rows": 0
-   },
-   {
-    "symbol": "IH1811",
-    "ok": true,
-    "rows": 0
-   },
    {
     "symbol": "IM2207",
     "ok": true,
@@ -397,22 +372,17 @@
     "rows": 0
    },
    {
-    "symbol": "IC1805",
+    "symbol": "IF1701",
     "ok": true,
     "rows": 0
    },
    {
-    "symbol": "IF1711",
+    "symbol": "IF1902",
     "ok": true,
     "rows": 0
    },
    {
-    "symbol": "IH1705",
-    "ok": true,
-    "rows": 0
-   },
-   {
-    "symbol": "IH1809",
+    "symbol": "IH1902",
     "ok": true,
     "rows": 0
    }
@@ -437,7 +407,7 @@
     "last": "2025-12-19"
    }
   ],
-  "carried_from": "2026-12-12T11:31:35+0800",
+  "carried_from": null,
   "endpoint": "https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20_F={sym}/InnerFuturesNewService.getDailyKLine?symbol={sym}"
  },
  "verdict": "SOURCE_SERVES_NONE_CONTROL_HELD"

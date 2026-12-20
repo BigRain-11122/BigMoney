@@ -46,15 +46,22 @@ RAW_URL = ("https://stock2.finance.sina.com.cn/futures/api/jsonp.php/"
 SLEEP_S = 2.5
 
 
-def _panel():
-    """{symbol: (rows, header, last_date)} for every file on disk."""
+def _panel(panel_dir=None):
+    """{symbol: (rows, header, last_date)} for every file on disk.
+
+    r2870: `last` is the LAST row's date.  Reading lines[1] took each contract's
+    listing date instead: panel_last_bar printed 2026-09-21 (the newest listing)
+    while the newest bar on disk was 2026-12-18, and 15 contracts that died in
+    2018-10..2019-02 were filed as "expired inside our window" -- a gap that was
+    never ours.
+    """
     out = {}
-    for path in sorted(glob.glob(os.path.join(PANEL, "*.csv"))):
+    for path in sorted(glob.glob(os.path.join(panel_dir or PANEL, "*.csv"))):
         sym = os.path.splitext(os.path.basename(path))[0]
         with io.open(path, "r", encoding="utf-8", errors="replace") as fh:
             lines = [ln.rstrip("\n") for ln in fh if ln.strip()]
         rows = max(0, len(lines) - 1)
-        last = lines[1].split(",")[0] if rows else None
+        last = lines[-1].split(",")[0] if rows else None
         out[sym] = {"rows": rows, "header": lines[0] if lines else "", "last": last}
     return out
 
@@ -309,6 +316,33 @@ def selftest():
               "IH1903": {"rows": 1, "header": "", "last": "2019-03-15"}}
     leg("L18 controls are dead names we hold bars for, thickest and thinnest",
         controls_of(panel2, {"panel_max": "2026-11-20"}) == ["IH1903", "IC1906"])
+    # r2870: the disk reader must take the LAST row, not the first.  The first
+    # draft read lines[1] (the listing date), which put 15 pre-window contracts
+    # into "expired inside our window".
+    import shutil
+    import tempfile
+    td = tempfile.mkdtemp(prefix="fpg_")
+    try:
+        with io.open(os.path.join(td, "IC2612.csv"), "w", encoding="utf-8",
+                     newline="\n") as fh:
+            fh.write("date,open,high,low,close,volume,hold\n"
+                     "2026-04-20,1,1,1,1,1,1\n"
+                     "2026-12-18,2,2,2,2,2,2\n")
+        with io.open(os.path.join(td, "IF2701.csv"), "w", encoding="utf-8",
+                     newline="\n") as fh:
+            fh.write("date,open,high,low,close,volume,hold\n")
+        disk = _panel(td)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+    leg("L19 the disk reader takes the last bar, not the listing date",
+        disk["IC2612"]["last"] == "2026-12-18" and disk["IC2612"]["rows"] == 2)
+    leg("L20 a header-only file has no last date",
+        disk["IF2701"]["last"] is None and disk["IF2701"]["rows"] == 0)
+    cls_disk = classify(disk)
+    leg("L21 panel_max/panel_min are the last bars on disk, not the first",
+        cls_disk["panel_max"] == "2026-12-18"
+        and cls_disk["panel_min"] == "2026-12-18"
+        and [r["symbol"] for r in cls_disk["not_listed_yet"]] == ["IF2701"])
     bad = [n for n, c in ok if not c]
     for n, c in ok:
         print(("PASS " if c else "FAIL ") + n)

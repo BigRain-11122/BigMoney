@@ -1,6 +1,6 @@
 {
  "chain_sha256": "d9616ff749520c1179a141235a45ad060480ce893f4da89704469c577091c24a",
- "saved": "2026-12-20T19:26:30+0800",
+ "saved": "2026-12-20T19:53:15+0800",
  "probed": {
   "dualrun": {
    "state": "CURRENT",
@@ -99,17 +99,17 @@
    "secs": 6.7
   },
   "update_daily": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 120s (attempt 1 of 4)",
+   "state": "UNEXPLAINED_RED",
+   "rc": 2,
+   "first_line": "=== Bigmoney daily update 2026-12-20 19:38:15 ===",
    "check_cmd": [
     "python",
     "scripts/update_daily.py"
    ],
    "script_digest": "10f85936608d9b4c90d2d3ee29b6772495b49efc9bdfdaf5fb3f1255301cc467",
-   "budget": 120.0,
-   "attempts": 0,
-   "secs": 120.1
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 130.0
   },
   "cal_audit": {
    "state": "CURRENT",
@@ -1115,18 +1115,592 @@
    "secs": 58.8
   },
   "etf_sign_stability": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 3s (attempt 1 of 4)",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5305 bars x 1674 symbols, cutoff 2026-12-18 (27.2s)",
    "check_cmd": [
     "python",
     "scripts/etf_sign_stability.py",
     "run"
    ],
    "script_digest": "6c93103b225594fc5140e24ebe57310bee0d2b7dd7177bb988682fdce3e56293",
-   "budget": 3.774103900001137,
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 64.3
+  },
+  "etf_sign_cells": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (rc4efac62d72dbfb7)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_cells.py",
+    "run"
+   ],
+   "script_digest": "c4efac62d72dbfb70b60c80fd24329713c2f77aebf435c27225201daa4a7361a",
+   "budget": 120.0,
    "attempts": 0,
-   "secs": 3.9
+   "secs": 1.0
+  },
+  "etf_lowvol_book": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel 5305 bars x 1674 symbols in 28.1s",
+   "check_cmd": [
+    "python",
+    "scripts/etf_lowvol_book.py",
+    "run"
+   ],
+   "script_digest": "056562261d6d68c7c89d649b534bdc8b5d1786624a77f71ff50c11bca26303f4",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 37.2
+  },
+  "etf_sign_pit_combo": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (ra521df192dfd285c)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_sign_pit_combo.py",
+    "run"
+   ],
+   "script_digest": "a521df192dfd285c810ba3d7cd47adaec5ab2165bfe63056ed9d08877ab23181",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "etf_book_block_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 47.6 to 51.6, CAGR p50 9.32 to 9.78%/yr) while the TAIL is not (CAGR p5 2.81 to 3.63%, maxDD p5 -24.61 to -18.24%, share breaking -20% 2.1% to 14.9%); the worst 1% reads maxDD p1 -30.47 to -21.37% and CAGR p1 0.26 ",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_nav_envelope.py",
+    "blocks"
+   ],
+   "script_digest": "55059efcd50b5e38f952079063920a888a8c8b9532d59d2f66bca322ea86e5b1",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "etf_book_production": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "n5_base {'cagr': 0.157, 'sharpe': 1.011, 'maxdd': -0.1577, 'vol': 0.1632, 'years': 6.96}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_production.py"
+   ],
+   "script_digest": "ec6883213d965db15223dcfc7455dfb4d355b47a54be1fb1a79e91afd36010e9",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 47.7
+  },
+  "etf_book_causal_headline": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "causal headline: TABLE_PRINTS_BOTH_ARMS | printed 9.5% vs declared 8.18% vs as-coded 9.49% | cutoff 2026-12-18 | 45.6s",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_causal_headline.py",
+    "run"
+   ],
+   "script_digest": "665bcaa4ca1767250712bc757cdd91a21f9f88b445840a29e82071423f2aec70",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 46.8
+  },
+  "etf_book_causal_rebuild": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r4bf135a2f55edbc4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_causal_rebuild.py",
+    "run"
+   ],
+   "script_digest": "4bf135a2f55edbc4da8537ef7832d20c0f93b09eda3ecc3692ab72203b54f3d2",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "etf_book_overnight_gap": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r5f1affefbf42194b)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_overnight_gap.py",
+    "run"
+   ],
+   "script_digest": "5f1affefbf42194bd11a88d784608dd5ccb55fe59270b5fc0cf79f693c8b6dff",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_open_slicing": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r6307ce38620cffac)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_slicing.py",
+    "run"
+   ],
+   "script_digest": "6307ce38620cffac7a0e313286d26bb3be1d36a33b8637ba681ad96d9f94b98e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_exit_liquidity": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  36.8s",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exit_liquidity.py",
+    "run"
+   ],
+   "script_digest": "d52112320dab77269db128a9c0a8337f09a61b5977a6eb188050b9dfcf93702e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 43.9
+  },
+  "etf_book_forced_hold": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  36.5s",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_forced_hold.py",
+    "run"
+   ],
+   "script_digest": "08eb5cb0a52113eaefdce856b44d10ffcb0076325c438af4d8a6071a6469a452",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 44.7
+  },
+  "etf_book_min_capital": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (rab415e45baf53b19)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_min_capital.py",
+    "run"
+   ],
+   "script_digest": "ab415e45baf53b19544a7adb01e678f79cc9727aed73882a4ec1996bda1e7bda",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_entry_gate": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r75189b7fb9360e36)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_entry_gate.py",
+    "run"
+   ],
+   "script_digest": "75189b7fb9360e3604066f9f3b45ea696e8b943432bc1936bf3ac6427c1e0bf2",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_underwater": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_underwater.py",
+    "run"
+   ],
+   "script_digest": "3476363c1e01c135b49647cbf1e9ef5ce9b2c182c967ef0c0d288953174eb820",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 38.5
+  },
+  "etf_book_lookahead_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"mode\": \"refresh\", \"status\": \"UPSTREAM_BEHIND\", \"face_bar\": \"2026-12-18\", \"upstream_bar\": \"2026-12-14\", \"ran\": false, \"face_bar_after\": \"2026-12-18\"}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lookahead_audit.py",
+    "refresh"
+   ],
+   "script_digest": "c1f452d611189a16d935e99089bbd5fc43304e4c6c76bdbe5681603c5e139432",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "etf_book_lookahead": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: LOOKAHEAD_PRESENT · one-bar price 1.31 pp/yr · mark basis -0.34 pp/yr · 196 faces inherit it",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_lookahead_audit.py",
+    "--check"
+   ],
+   "script_digest": "c1f452d611189a16d935e99089bbd5fc43304e4c6c76bdbe5681603c5e139432",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_return_regime": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cutoff 2026-12-18 | cash rate observed 1.965% -> today 1.425% (2026-12-18) | quote lag 0 bar(s)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_return_regime.py",
+    "run"
+   ],
+   "script_digest": "39cd054c2a0c57489887a71992d23249346d40c4752dd638aa5bfde9319b5191",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 39.3
+  },
+  "etf_book_bets_face": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_bets_face.py",
+    "run"
+   ],
+   "script_digest": "d69bb56561948263b7b197c47aef2b9ebc3cb83ddab7fb84099dfd24aaf2de23",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_concentration": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: face already priced on panel bar 2026-12-18 by this script (r4d7b8e56b4fd6d52)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration.py",
+    "run"
+   ],
+   "script_digest": "4d7b8e56b4fd6d5209530464c215628fc8bc55b597981d62c5f945a86f76523b",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "phase_depth_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-18 (the panel has not moved)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_depth.py",
+    "refresh"
+   ],
+   "script_digest": "6474481f90d73647a756216872494381af9051008b6fc397f7f833fce02f4e40",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 8.1
+  },
+  "phase_depth": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; trends SAMPLING_IS_NOT_THE_LIMIT",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_depth.py",
+    "check"
+   ],
+   "script_digest": "6474481f90d73647a756216872494381af9051008b6fc397f7f833fce02f4e40",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "y4_denominator_refresh": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "STALE: the source face moved since this face was derived (sha 1a3d1adc1ffc.. vs a4a01bd54e01..)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_y4_denominator.py",
+    "refresh"
+   ],
+   "script_digest": "43f8a67d4682f3754466a85b77366525d46c6619c3751f7cd920a892102b0d0b",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 65.3
+  },
+  "y4_denominator": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_y4_denominator.py",
+    "check"
+   ],
+   "script_digest": "43f8a67d4682f3754466a85b77366525d46c6619c3751f7cd920a892102b0d0b",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "phase_stub_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-18 (the panel has not moved)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_stub.py",
+    "refresh"
+   ],
+   "script_digest": "67d45cb4141274bf2839f493e263a0499e4ef025e6c5ea7dadc568ddf38b967c",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 8.0
+  },
+  "phase_stub": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 3 arms re-derived from 120 rows; words STUB_IS_THE_SPREAD",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_stub.py",
+    "check"
+   ],
+   "script_digest": "67d45cb4141274bf2839f493e263a0499e4ef025e6c5ea7dadc568ddf38b967c",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "positions_ledger_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict=PRINTED_ROWS_REBUILD_THE_BOOK unexplained_cny=0 rows=0 ledger=kept base_gap_cny=0.0",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_positions.py",
+    "run"
+   ],
+   "script_digest": "7d02d532c2820c328022a55d2b619e4d475e32242e233735e98318e5083f0dfc",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.2
+  },
+  "premium_percentile_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "history: union -- 4653 published row(s) this build could not see are kept",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_percentile.py",
+    "--no-fetch",
+    "run"
+   ],
+   "script_digest": "1d5cf2aaab6cb639c7d0f11dfb963684174a8fe3b64820ea79feb27a63ef47ec",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.4
+  },
+  "etf_book_order": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "price basis: repaired 165 flip prints on 156 symbols before any measurement",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_order.py",
+    "run"
+   ],
+   "script_digest": "0ba1f6e7a4fc29468d34be117d292e7b0b55206295538876653469e41f41d9c0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 44.7
+  },
+  "etf_book_base_basis_audit": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane guard: docs/live_book is bm-a's face; this machine (bm-c) stdout-only, zero writes",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_base_basis_audit.py",
+    "run"
+   ],
+   "script_digest": "ca9d3a8829e2cd361f3bbfb3f217a23deb8a0cc04e6f5406c86108abb688ec78",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_exec_delta": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "账上 4 只（**2026-11-10 那本**，不是今天的账） → 票面 5 只：从 2026-11-10 到 2026-12-18 要 卖 **392,404.90 元**、买 **401,749.00 元**，合计动 **794,153.90 元**（相当于那本账风险腿的 202.4%）——这张单是 相隔 38 个自然日的累计差，不是今天一天的换仓。 账上现金 607,595.10 → 动作后 **598,251.00**，与票面自己写的现金 **598,251.00** 对得上。",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exec_delta.py",
+    "run"
+   ],
+   "script_digest": "de40c33fe10bb7a62a6c4837425de694c2993b1761ebadd25457e9bfa2cc7e2e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_exec_delta_check": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rows=9 turnover=794153.90 verdict=SHEET_IMPLIES_A_SWAP",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_exec_delta.py",
+    "check"
+   ],
+   "script_digest": "de40c33fe10bb7a62a6c4837425de694c2993b1761ebadd25457e9bfa2cc7e2e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_order_card": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "card-config ticket: 2026-12-18 | NAV 1,000,000 | 12 names | k=0.843 | cash 15.9%",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_order.py",
+    "card"
+   ],
+   "script_digest": "0ba1f6e7a4fc29468d34be117d292e7b0b55206295538876653469e41f41d9c0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.3
+  },
+  "etf_book_size_rulers_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel: loading",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_size_rulers_decision.py",
+    "run"
+   ],
+   "script_digest": "5d6ef8b2e726fccfec1f6fc823fc45004e1a1e28a0705879a529b40414df8512",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 42.6
+  },
+  "etf_book_restatement_shadow": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "shadow on real products: bar 2026-12-17 published nav=1.45536571 ret=-0.0020072 -> settled nav=1.45869521 ret=+0.00027595 | factor 1.002287741134 | later rows rescaled=1 | chain_intact=True",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_restatement_shadow.py",
+    "run"
+   ],
+   "script_digest": "1898ac435dc1d3d782adc2f13112c5d53dc5f6c81885080ddb3daa2678e5a324",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.2
+  },
+  "etf_premium": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "fetch: no-op -- not a trading session (2026-12-20)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_face.py",
+    "fetch"
+   ],
+   "script_digest": "492f90221f3d2549fdc92ec29273dd6158e270e6f6f229648c151767d8f9bbf3",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.8
+  },
+  "etf_premium_universe_audit_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "universe 25 sessions: 1670 -> 1669 (max 1670 @ 2026-11-20), decay 1 (0.06%)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_universe_audit.py",
+    "run",
+    "--probe"
+   ],
+   "script_digest": "47f58c32d53c200ded17da446af99e68e21892579af1ffe35151cff3745103c4",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "etf_book_flip_contamination": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote results\\etf_book_flip_contamination.json (verdict MATERIAL)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_flip_contamination.py",
+    "run"
+   ],
+   "script_digest": "4800cfc9797a630375a5d6b84b1d974a721602f25daf53270305b4b6234e8b76",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 55.2
+  },
+  "etf_book_shock_day": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "wrote results\\etf_book_shock_day.json (verdict BETA_MATCHED)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_shock_day.py",
+    "run"
+   ],
+   "script_digest": "e266d7c2e89e8483d7c8431d004123dddbd836bddfee20a4873bf272ae8f20be",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 37.6
+  },
+  "etf_book_card_track": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CARD-TRACK 2026-12-18 card=12 ledger=12 agreement=AGREE | weights maxdiff=3.2e-05 scale=0.8428/0.8428 cash=0.1572/0.1572",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_card_track.py",
+    "run"
+   ],
+   "script_digest": "86250e27b3c94a3ccae39ef398ff8bd810c7ebc09c9f2440f08a7a93c781f3ab",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 36.9
+  },
+  "etf_book_volgate": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"REFUSE_AS_OVERLAY\", \"excess_pp\": {\"gate_long\": -9.97, \"gate_mid\": -10.5, \"gate_half\": -4.99, \"gate_long_x\": -11.29, \"gate_long_base\": -6.72}, \"null\": {\"draws\": 200, \"mean_pp\": -11.42, \"p95_pp\": -9.018, \"p_value\": 0.215}, \"elapsed_sec\": 74.7}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_volgate.py"
+   ],
+   "script_digest": "9058d6d26a5ff23108f2649f540a28e93636238c911f70e3f3660b75e8156314",
+   "budget": 87.39531520000128,
+   "attempts": 0,
+   "secs": 75.9
+  },
+  "etf_book_width_audit": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 11s (attempt 1 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_audit.py",
+    "run"
+   ],
+   "script_digest": "d159c8778128d01b0fe29145a988adb03669437924c061772768819fb4389ad7",
+   "budget": 11.517370100000335,
+   "attempts": 0,
+   "secs": 11.7
   }
  },
  "classifier_sha256": "c640e9a7e96b120cc59de30297ad56f35451c263d71c0cad653288f5890009f9"
