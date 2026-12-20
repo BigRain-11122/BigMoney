@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2862,
+  "round_no": 2863,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3306,7 +3306,7 @@
   },
   "timestamp": "2026-12-06T05:29:52+0800",
   "total_ram_gb": 55.9,
-  "ts": "2026-12-20T13:54:05+08:00",
+  "ts": "2026-12-20T14:11:36+08:00",
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -5199,5 +5199,19 @@
     "counts": "local commits not on origin = 0 (rechecked before closeout)"
   },
   "commit_r2862": "900e5ed2ac",
-  "delivery_r2862": "origin/main 900e5ed2ac (0/0), ls-tree 14 faces confirmed"
+  "delivery_r2862": "origin/main 900e5ed2ac (0/0), ls-tree 14 faces confirmed",
+  "r2863": {
+    "ts": "2026-12-20T14:11:36+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=insufficient_history; 13:55 scheduler probe wrote watermark_red.json; not re-probed)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 98a2513081; orphan_face_probe orphans=0 py_faces=9 resident_servers=2; repo_write_contention --lookback-min 45 CLEAN (single host pid 19336; 11 self/scheduler writes excluded)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[], 124 stale notes); fleet inbox 0; group origin/main 2a328e974d has no docs/decisions.md -> zero new decision rows (last_decisions_sha unchanged)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Two chain-external faces stuck at 12-04 (named by r2862) re-derived on the 12-18 panel: etf_book_phase_k_curve and etf_book_phase_pairing. Launched detached pythonw run --workers=8 (pids 19224/17648), both 20/20 cells, 14:00:03->14:02:54/14:02:57 (~2m50s). Also the in-flight full S6 chain (pid 25580, resumed by r2862) ran leg 143 chain_contract_checkonly_audit to its 900s budget: 81/262 probed -> INCOMPLETE_SWEEP (2 red, 3 timeout, 178 unprobed), then stopped on its own 600s budget (pending 438).",
+    "product_read": "K-curve DIVERSIFICATION_PAYS (unchanged): K=1 median 8.87%% min 4.06%% max 12.27%% sd 2.34pp Sharpe 0.873 dd -13.13%%; K=4 median 9.90%% min 9.30%% Sharpe 1.100 dd -10.66%%; five-book worst gain +5.15pp (>=3.00) and median +0.96pp (vs -0.50); turnover parity ok (0.23%% < 2%%). Pairing PAIRING_NEUTRAL (unchanged): delta +0.715pp, sd ratio 0.38<=0.70, worst-cell +4.35pp>=0.50, blocked by the symmetric |delta|<=0.50 leg (defect on the card, prereg untouched); offset 0 = 11.52%% (5th of 20; first edition was 11.62%% 2nd), best offset 2 12.27%%, worst offset 12 4.06%%; all-phase average 9.61%%/1.101/-10.25%%; pair turnover == single (0.01284). Moves vs 12-04: worst 4.25->4.06, best 12.78->12.27, K=4 median 9.98->9.90, offset0 11.62->11.52, pair sd 0.85->0.89.",
+    "verify": "pre: both --check rc3 STALE (cutoff 2026-12-04 != panel last bar 2026-12-18); post: k_curve --check rc0 OK (cutoff 2026-12-18 == panel last bar, 6 K curves 1/2/4/5/10/20, verdict DIVERSIFICATION_PAYS, turnover parity ok), pairing --check rc0 OK (cutoff 2026-12-18, 20 singles / 20 pairs, verdict PAIRING_NEUTRAL); selftest 15/15 and 9/9. Both research cards updated from the new JSON (headline, table, verdict lines, turnover parity); prereg untouched.",
+    "self_caught": "(1) the two phase legs are NOT in Tools/s6_chain_bmc.py LEGS, and s6_chain_resume checks numbering/leg count against the live table, so wiring them mid-flight would break the running chain -> deferred to a chain-idle window; (2) the checkonly sweep is time-boxed (900s) and left 178/262 unprobed + 3 timeouts (event_exec_gate, etf_book_spanning, etf_sign_enum) -> next resume reuses prior rows.",
+    "s6_note": "full S6 chain NOT re-fired this round: the r2862 detached chain (pid 25580) was still in flight at round start and stopped by its own 600s budget after leg 143 (pending 438). Targeted faces refreshed directly.",
+    "counts": "local commits not on origin = 0 (rechecked before closeout)"
+  }
 }
