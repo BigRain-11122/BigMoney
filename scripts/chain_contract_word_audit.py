@@ -45,6 +45,7 @@ import ast
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
@@ -203,14 +204,62 @@ def scan(root=ROOT, chain=CHAIN):
             "n_check_unshaped": len([r for r in rows if r.get("check_shaped") is False])}
 
 
+def _kill_tree(proc):
+    """Kill the child AND everything it spawned (r2867).
+
+    subprocess.run(timeout=) kills only the direct child, then waits for the stdout
+    pipe to close.  A check that fans out into a ProcessPool (etf_book_phase_atlas
+    refresh: 24 workers, sweep row 127) leaves its workers alive still holding the
+    pipe, so the wait never ends -- the r2865b sweep sat 15 minutes past its budget.
+    """
+    if os.name == "nt":
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)],
+                           stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                           stderr=subprocess.DEVNULL, timeout=15)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    else:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except OSError:
+            pass
+    try:
+        proc.kill()
+    except OSError:
+        pass
+
+
 def probe(cmd, timeout=CHECK_TIMEOUT, cwd=None):
     """Run one candidate check exactly as the chain would, and keep its first line."""
+    kwargs = {}
+    if os.name != "nt":
+        kwargs["start_new_session"] = True
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=timeout, cwd=cwd or ROOT)
-        rc = r.returncode
-        text = ((r.stdout or "") + (r.stderr or "")).strip()
+        proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, encoding="utf-8", errors="replace",
+                                cwd=cwd or ROOT, **kwargs)
+    except OSError as exc:
+        return 127, str(exc), str(exc)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        rc = proc.returncode
+        text = ((out or "") + (err or "")).strip()
     except subprocess.TimeoutExpired:
+        _kill_tree(proc)
+        try:
+            proc.communicate(timeout=5)
+        except subprocess.TimeoutExpired:
+            for stream in (proc.stdout, proc.stderr):
+                try:
+                    if stream:
+                        stream.close()
+                except OSError:
+                    pass
+        try:
+            proc.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            pass
         rc, text = 124, "TIMEOUT after %ds" % timeout
     first = ""
     for line in text.splitlines():
@@ -827,6 +876,31 @@ def selftest():
         assert names == ["unshaped", "shaped_candidate"], names
         assert s["n_check_unshaped"] == 1, s["n_check_unshaped"]
 
+    def l14():
+        """r2867: a probe that hits its wall kills the whole tree, not only the child.
+
+        subprocess.run(timeout=) kills the direct child and then waits for the stdout pipe
+        to close.  A check that fans out into a ProcessPool (etf_book_phase_atlas refresh,
+        sweep row 127) leaves its workers alive holding the pipe, so the wait never ends:
+        the r2865b sweep sat 15 minutes past its budget with 24 idle workers.
+        """
+        import sys as _sys
+        import time as _time
+        grand = "import time; time.sleep(60)"
+        code = ("import subprocess, sys, time; "
+                "subprocess.Popen([sys.executable, '-c', %r]); "
+                "print('spawned', flush=True); time.sleep(60)" % grand)
+        t0 = _time.time()
+        rc, first, text = probe([_sys.executable, "-c", code], timeout=1.0)
+        dt = _time.time() - t0
+        assert rc == 124, (rc, first)
+        assert "TIMEOUT" in text, text
+        assert dt < 20.0, "probe waited %.1fs on a grandchild holding the pipe" % dt
+        # an ordinary command still reports its own rc and first line
+        rc2, first2, _ = probe(
+            [_sys.executable, "-c", "print('CHECK_OK'); raise SystemExit(3)"], timeout=10.0)
+        assert rc2 == 3 and first2 == "CHECK_OK", (rc2, first2)
+
     for name, fn in (("the LEGS table is read as data", l1),
                      ("the contract word is a literal, not a description", l2),
                      ("a red leg without the word is a permanent red", l3),
@@ -841,7 +915,8 @@ def selftest():
                      ("a sweep that runs out of budget keeps its readings", l10),
                      ("a resumed sweep pays only for what is missing", l11),
                      ("the audit does not grade its own leg mid-sweep", l12),
-                     ("a check that is the writer itself stays a candidate", l13)):
+                     ("a check that is the writer itself stays a candidate", l13),
+                     ("a timed-out probe kills the tree holding its pipe", l14)):
         leg(name, fn)
     npass = sum(1 for x in legs if x["pass"])
     for x in legs:
