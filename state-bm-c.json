@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2870,
+  "round_no": 2871,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5339,5 +5339,21 @@
     "local_commits_not_on_origin": 0
   },
   "commit_r2870": "46309d005d",
-  "delivery_r2870": "origin/main 46309d005d (0/0), ls-tree 10 files confirmed"
+  "delivery_r2870": "origin/main 46309d005d (0/0), ls-tree 10 files confirmed",
+  "r2871": {
+    "ts": "2026-12-20T20:07:48+08:00",
+    "dept": "工程/数据",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 20:06 scheduler probe; py_watermark 20:06 probe rc0 verdict=insufficient_history after 1 sample, cpu 14% py 0%)",
+    "s0": "machine_id=bm-c; HEAD b4d8387a41 (r2870 delivery); fetch 0/0; orphan_face_probe orphans=0 (py_faces 4, resident 2); repo_write_contention rc0 CLEAN (single host pid 8788); worktree dirty on entry (2573 faces, non-round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes); group origin/main has no docs/decisions.md -> zero new decision rows; inbox 1 msg (MSG-20261219T2136 bmc->bma page-refresh request, untouched)",
+    "s1": "SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "scripts/update_futures_contracts.py now fetches future header-only shells: expiry_month() + panel_state(with_header_only=True) + live_symbols(header_only=...) includes valid shells expiring after the panel month; run() records header_only_future and fetches IC2701/IF2701/IH2701/IM2701. scripts/futures_panel_provenance.py splits dated vs header-only and calls shared live_symbols (single rule, no copy), pick_rule updated. Live run: verdict ADVANCED, live 4->8, appended_rows 80, mismatch []; four 2701 CSVs now 20 rows each (2026-11-23..2026-12-18).",
+    "product_read": "futures_contracts_refresh: live [IC2612,IC2701,IF2612,IF2701,IH2612,IH2701,IM2612,IM2701], appended 80; provenance: 418 on disk / 339 with bars / 8 at cutoff / 331 dead tails; gaps: header_only 83->79, not_listed_yet 4->0, before 78, inside 1 (IM2207), verdict SOURCE_SERVES_NONE_CONTROL_HELD (carried probe).",
+    "verify": "py_compile rc0; update_futures_contracts selftest 10/10; provenance selftest 13/13; writer --check rc0 ok=true; provenance --check rc0; gaps --check CHECK_OK rc0; targeted S6 chain 3 legs rc0 (update_futures_contracts ALREADY_CURRENT 19.3s, provenance 0.3s, gaps 0.2s); pool_dualrun ZERO-DRIFT 751/streak 51; attrition CLEAN 4 ledgers.",
+    "s6": "targeted chain only update_futures_contracts,futures_panel_provenance,futures_panel_gaps rc0; checkonly sweep slice not relaunched this round (progress 123/262 with 3 known reds, changed script digests invalidate those three rows on next slice); full chain leg 147+ not run.",
+    "s7": "state round_no 2870->2871; r2871 entry added; heartbeat via mem_cpu_face/gpu_face + heartbeat_write; round report line appended; targeted add only; no planned task touched",
+    "self_caught": "the probe's SOURCE_UNAVAILABLE on 12-20 19:17 was DNS failure, not missing source; the real gap was live_symbols ignoring header-only files whose delivery month was still ahead. A shell must be dated by its contract code, not by a bar it has not yet received.",
+    "guard": "pool_dualrun ZERO-DRIFT 751/streak 51; attrition CLEAN 4 ledgers; saturation_engine idle; contention CLEAN; orphans 0; smoke FINISHED 965/965 adopted; zero GPU/cloud; no planned task touched",
+    "next": "(1) run/collect next checkonly sweep slice to clear update_futures_contracts + update_daily reds; (2) inspect downstream views/pages still embedding 83/4 census; (3) note 79 header-only remain (78 pre-window + IM2207, probe control held)."
+  }
 }

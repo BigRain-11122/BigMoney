@@ -2,88 +2,96 @@
  "census": {
   "contracts_inside_the_writers_window": 0,
   "contracts_on_disk": 418,
-  "contracts_whose_last_bar_equals_panel_max": 4,
-  "contracts_with_bars": 335,
-  "contracts_with_no_bars_ever": 83,
+  "contracts_whose_last_bar_equals_panel_max": 8,
+  "contracts_with_bars": 339,
+  "contracts_with_no_bars_ever": 79,
   "dead_tail_by_age": {
    "1_to_30_days": 4,
-   "31_to_90_days": 8,
-   "91_to_365_days": 36,
+   "31_to_90_days": 4,
+   "91_to_365_days": 40,
    "over_365_days": 283
   },
   "dead_tail_count": 331,
   "dead_tail_first_named": [
    {
-    "calendar_days_old": 21,
+    "calendar_days_old": 28,
     "last_bar": "2026-11-20",
     "symbol": "IC2611"
    },
    {
-    "calendar_days_old": 21,
+    "calendar_days_old": 28,
     "last_bar": "2026-11-20",
     "symbol": "IF2611"
    },
    {
-    "calendar_days_old": 21,
+    "calendar_days_old": 28,
     "last_bar": "2026-11-20",
     "symbol": "IH2611"
    },
    {
-    "calendar_days_old": 21,
+    "calendar_days_old": 28,
     "last_bar": "2026-11-20",
     "symbol": "IM2611"
    },
    {
-    "calendar_days_old": 56,
+    "calendar_days_old": 63,
     "last_bar": "2026-10-16",
     "symbol": "IC2610"
    }
   ],
   "newest_dead_tail": {
-   "calendar_days_old": 21,
+   "calendar_days_old": 28,
    "last_bar": "2026-11-20",
    "symbol": "IC2611"
   },
   "oldest_dead_tail": {
-   "calendar_days_old": 2828,
+   "calendar_days_old": 2835,
    "last_bar": "2019-03-15",
    "symbol": "IH1903"
   },
-  "tail_free_share_of_contracts_with_bars": 0.0119,
-  "window_cut_date": "2026-12-02"
+  "tail_free_share_of_contracts_with_bars": 0.0236,
+  "window_cut_date": "2026-12-09"
  },
- "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-12T15:27:37+08:00",
+ "evidence_cutoff": "2026-12-18",
+ "generated": "2026-12-20T20:05:25+08:00",
  "live_set": {
   "agree": true,
   "declared_by_face": [
    "IC2612",
+   "IC2701",
    "IF2612",
+   "IF2701",
    "IH2612",
-   "IM2612"
+   "IH2701",
+   "IM2612",
+   "IM2701"
   ],
   "recomputed_from_panel": [
    "IC2612",
+   "IC2701",
    "IF2612",
+   "IF2701",
    "IH2612",
-   "IM2612"
+   "IH2701",
+   "IM2612",
+   "IM2701"
   ]
  },
  "panel": "data/futures_contracts",
  "pick_rule": {
-  "panel_date_used_by_the_writer": "2026-12-11",
-  "reading": "a contract is live if its last bar is on/after 2026-12-02; the universe is the panel as of 2026-12-11, not today",
+  "panel_date_used_by_the_writer": "2026-12-18",
+  "reading": "a contract is live if its last bar is on/after 2026-12-09, or it has no bars yet and expires after 2026-12; the universe is the panel as of 2026-12-18, not today",
   "stated_by": "scripts/update_futures_contracts.py::live_symbols",
-  "window_cut_date": "2026-12-02",
+  "window_cut_date": "2026-12-09",
   "window_days_param": 5,
-  "window_is": "calendar days = window*7//5 + 2"
+  "window_is": "calendar days = window*7//5 + 2, plus header-only contracts expiring after the panel month"
  },
  "schema": "futures_panel_provenance/1",
  "verdict": "TAILS_ARE_EXPIRY_NOT_STALL | SOME_CONTRACTS_NEVER_PRINTED_YET",
  "writer": {
   "cadence": "every S6 chain pass (Tools/s6_chain_bmc.py leg update_futures_contracts)",
   "face": "results/futures_contracts_refresh.json",
-  "face_generated": "2026-12-12T15:27:28+0800",
+  "face_generated": "2026-12-20T20:05:06+0800",
   "face_verdict": "ALREADY_CURRENT",
   "runs_in_s6_chain": true,
   "script": "scripts/update_futures_contracts.py"

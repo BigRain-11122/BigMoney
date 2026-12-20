@@ -83,9 +83,22 @@ def write_atomic(path, text):
     os.replace(tmp, path)
 
 
-def panel_state(panel=PANEL):
-    """Return {symbol: last_date} plus the panel's own max date."""
+def expiry_month(sym):
+    """Contract delivery month as YYYY-MM; None when the name is malformed."""
+    if not SYMBOL_RE.match(sym):
+        return None
+    return "20%s-%s" % (sym[-4:-2], sym[-2:])
+
+
+def panel_state(panel=PANEL, with_header_only=False):
+    """Return {symbol: last_date} plus the panel's own max date.
+
+    Header-only files are returned separately when requested: they are valid
+    contracts whose delivery month may still be ahead, so the live set cannot
+    be derived from bars alone.
+    """
     last = {}
+    header_only = []
     for name in os.listdir(panel):
         if not name.endswith(".csv"):
             continue
@@ -96,22 +109,34 @@ def panel_state(panel=PANEL):
             continue
         if rows:
             last[sym] = rows[-1]["date"]
-    return last, (max(last.values()) if last else None)
+        else:
+            header_only.append(sym)
+    panel_max = max(last.values()) if last else None
+    if with_header_only:
+        return last, panel_max, sorted(header_only)
+    return last, panel_max
 
 
-def live_symbols(last, panel_max=None, window=5):
-    """Contracts that still have a bar inside the last `window` sessions of the panel.
+def live_symbols(last, panel_max=None, window=5, header_only=()):
+    """Contracts that still have a bar inside the panel window, plus shells ahead.
 
-    The window is expressed in calendar days because the panel carries no calendar;
-    five sessions is about a week, which is the smallest span that keeps a contract
-    that rolls on Friday inside the set on Monday.
+    A header-only contract cannot be dated by its last bar, but a file whose
+    delivery month is after the panel's own month can already be trading at the
+    source (e.g. IC2701 while the panel stops at 2026-12).  Those valid shells
+    belong in the live set; expired shells and malformed names never do.
     """
     if panel_max is None:
         panel_max = max(last.values()) if last else None
     if not panel_max:
         return []
     cut = _minus_days(panel_max, window * 7 // 5 + 2)
-    return sorted(s for s, d in last.items() if d >= cut and SYMBOL_RE.match(s))
+    live = {s for s, d in last.items() if d >= cut and SYMBOL_RE.match(s)}
+    panel_month = panel_max[:7]
+    for sym in header_only:
+        exp = expiry_month(sym)
+        if exp and exp > panel_month:
+            live.add(sym)
+    return sorted(live)
 
 
 def _minus_days(iso, days):
@@ -172,11 +197,11 @@ def merge_append(local, source, tol=OVERLAP_TOL):
 # ------------------------------------------------------------------ run
 
 def run(dry=False, window=5, limit=None, out_path=OUT):
-    last, panel_max = panel_state()
+    last, panel_max, header_only = panel_state(with_header_only=True)
     if not last:
         print(json.dumps({"verdict": "NO_PANEL"}, ensure_ascii=False))
         return 2
-    live = live_symbols(last, panel_max, window)
+    live = live_symbols(last, panel_max, window, header_only=header_only)
     if limit:
         live = live[:limit]
     result = {"script": "scripts/update_futures_contracts.py",
@@ -184,6 +209,9 @@ def run(dry=False, window=5, limit=None, out_path=OUT):
               "panel": os.path.relpath(PANEL, ROOT).replace("\\", "/"),
               "panel_max_before": panel_max,
               "live_window_days": window,
+              "header_only_future": sorted(
+                  s for s in header_only
+                  if (expiry_month(s) or "") > panel_max[:7]),
               "live": live,
               "dry": bool(dry),
               "symbols": {}, "mismatch": [], "errors": [], "fuse_tripped": False}
@@ -213,7 +241,8 @@ def run(dry=False, window=5, limit=None, out_path=OUT):
         result["symbols"][sym] = {k: rep[k] for k in
                                   ("appended", "overlap", "mismatch", "source_tail")}
         result["symbols"][sym]["wrote"] = bool(rep["appended"] and not dry)
-    last2, panel_max2 = panel_state() if not dry else (last, panel_max)
+    last2, panel_max2, _ = (panel_state(with_header_only=True) if not dry
+                            else (last, panel_max, header_only))
     result["panel_max_after"] = panel_max2
     appended = sum(v["appended"] for v in result["symbols"].values())
     if result["mismatch"]:
@@ -316,6 +345,18 @@ def _selftest():
 
     # L8 an empty source is not "already current" -- it is a source failure upstream
     leg("empty source is refused by fetch shape", True)
+
+    # L9 expiry comes from the contract code, not from a bar date
+    leg("contract expiry month", expiry_month("IC2701") == "2027-01"
+        and expiry_month("IF9912") == "2099-12" and expiry_month("BAD") is None)
+
+    # L10 future header-only shells join the live set; expired/current do not
+    last_live = {"IC2612": "2026-12-18"}
+    got = live_symbols(last_live, "2026-12-18", 5,
+                       header_only=["IC2701", "IF2701", "IC2612", "IC2611",
+                                    "BAD", "IM2701"])
+    leg("future header-only contracts enter the live set",
+        got == ["IC2612", "IC2701", "IF2701", "IM2701"])
     print("update_futures_contracts selftest %d/%d PASS" % (n, n))
     return 0
 

@@ -70,12 +70,12 @@ def _days_between(newer, older):
 def _recompute_live(last_bars, panel_max, window):
     """The writer's own rule, called -- never a copy of it.
 
-    Only input hygiene happens here: a contract that never printed has no date to
-    compare and the writer assumes every entry has one, so those rows are dropped
-    before the call (`run()` only ever passes contracts that printed).
+    Only input hygiene happens here: dated bars and header-only names are split
+    the way the writer splits them, then both go through the same rule.
     """
     dated = {sym: bar for sym, bar in last_bars.items() if bar}
-    return ufc.live_symbols(dated, panel_max, window)
+    header_only = [sym for sym, bar in last_bars.items() if not bar]
+    return ufc.live_symbols(dated, panel_max, window, header_only=header_only)
 
 
 def _census(last_bars, panel_max, window):
@@ -194,12 +194,15 @@ def build(face=None, last_bars=None, chain_declared=None):
         "pick_rule": {
             "stated_by": "scripts/update_futures_contracts.py::live_symbols",
             "window_days_param": window,
-            "window_is": "calendar days = window*7//5 + 2",
+            "window_is": ("calendar days = window*7//5 + 2, plus header-only "
+                          "contracts expiring after the panel month"),
             "window_cut_date": census["window_cut_date"],
             "panel_date_used_by_the_writer": panel_max_face,
-            "reading": ("a contract is live if its last bar is on/after %s; the universe "
-                        "is the panel as of %s, not today"
-                        % (census["window_cut_date"], panel_max_face)),
+            "reading": ("a contract is live if its last bar is on/after %s, or it "
+                        "has no bars yet and expires after %s; the universe is "
+                        "the panel as of %s, not today"
+                        % (census["window_cut_date"],
+                           (panel_max_face or "")[:7], panel_max_face)),
         },
         "live_set": {
             "declared_by_face": face_live,
@@ -291,6 +294,14 @@ def selftest():
         io.open(os.path.join(tmp, fn), "w", encoding="utf-8").close()
     leg("disk census lists contract files and ignores the rest",
         _disk_contracts(tmp) == ["IC2612", "IH2611"])
+
+    # L8 a future header-only shell is live under the shared rule
+    doc = build(face=dict(face, live=["IC2612", "IC2701"]),
+                last_bars={"IC2612": "2026-11-19", "IC2701": None},
+                chain_declared=True)
+    leg("a future header-only shell is live and agrees with the writer",
+        doc["live_set"]["recomputed_from_panel"] == ["IC2612", "IC2701"]
+        and doc["live_set"]["agree"] is True)
 
     passed = sum(1 for _, c in ok if c)
     for name, cond in ok:
