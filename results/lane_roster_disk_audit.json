@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-12T15:26:07",
- "evidence_cutoff": "2026-12-11",
+ "generated": "2026-12-26T20:55:43",
+ "evidence_cutoff": "2026-12-25",
  "lanes": [
   {
    "lane": "futures",
@@ -15,7 +15,7 @@
    "declared_frozen": [],
    "verdict": "ROSTER_MATCHES_DISK",
    "why": "every roster member has a file and every file is named",
-   "panel_newest_bar": "2026-12-11"
+   "panel_newest_bar": "2026-12-25"
   },
   {
    "lane": "repo",
@@ -30,7 +30,7 @@
    "declared_frozen": [],
    "verdict": "ROSTER_MATCHES_DISK",
    "why": "every roster member has a file and every file is named",
-   "panel_newest_bar": "2026-12-11"
+   "panel_newest_bar": "2026-12-25"
   },
   {
    "lane": "minute_feed",
@@ -81,12 +81,14 @@
     "001381",
     "301639",
     "301661",
+    "301698",
     "688815",
     "688827",
     "688845",
     "689009"
    ],
    "on_disk_not_declared": [
+    "002717",
     "688121",
     "688496"
    ],
@@ -94,13 +96,13 @@
    "verdict": "ROSTER_OMITS_DISK",
    "why": "a file sits on disk that the lane's own roster does not name -- nobody refreshes it (the TS class)",
    "skip_buckets": {
-    "0": 1495,
+    "0": 1494,
     "2": 36,
-    "3": 1413,
+    "3": 1414,
     "4": 513,
     "6": 2319,
-    "8": 5341,
-    "9": 401
+    "8": 5337,
+    "9": 402
    },
    "skip_note": "eligibility rows the lane itself skips (B shares 2/9, Beijing 4/8/920); not counted as missing",
    "missing_disposition": {
@@ -116,10 +118,12 @@
      "689009"
     ],
     "pending": [],
-    "unexplained": []
+    "unexplained": [
+     "301698"
+    ]
    },
    "missing_disposition_note": null,
-   "panel_newest_bar": "2026-12-11"
+   "panel_newest_bar": "2026-12-25"
   },
   {
    "lane": "options",
@@ -177,11 +181,13 @@
    "why": "this panel is gitignored (machine-local) and the lane is bm-a's -- what was read here is THIS machine's copy (observed: DECLARED_BUT_ABSENT); it is not the lane's statement about itself",
    "roster_rows": 211,
    "roster_declared_total": 211,
-   "roster_fetched_at": "2026-12-09 09:34:41",
+   "roster_fetched_at": "2026-12-20 18:07:28",
    "missing_disposition": {
     "source": "results/ah_panel_status.json:quarantined",
     "threshold": null,
-    "quarantined": [
+    "quarantined": [],
+    "pending": [],
+    "unexplained": [
      "00038",
      "00187",
      "00553",
@@ -200,17 +206,14 @@
      "03228",
      "03678",
      "03757",
+     "03993",
+     "06066",
      "06727",
      "09607"
-    ],
-    "pending": [],
-    "unexplained": [
-     "03993",
-     "06066"
     ]
    },
    "missing_disposition_note": null,
-   "panel_newest_bar": "2026-12-11",
+   "panel_newest_bar": "2026-12-18",
    "observed_verdict": "DECLARED_BUT_ABSENT",
    "local_copy": true,
    "owner": "bm-a",
@@ -229,7 +232,7 @@
    "scope": "closed",
    "roster_source": "no member roster -- the directory is keyed by day (one snapshot per trading day)",
    "declared_n": null,
-   "disk_n": 13,
+   "disk_n": 15,
    "declared_not_on_disk": [],
    "on_disk_not_declared": [],
    "declared_frozen": [],
@@ -243,7 +246,7 @@
    "laneside": {
     "value": null,
     "source": null,
-    "local_disk_n": 13,
+    "local_disk_n": 15,
     "note": null,
     "agree": false
    }
@@ -261,7 +264,7 @@
    "declared_frozen": [],
    "verdict": "UNPLANNED_CHECK_NOT_APPLICABLE",
    "why": "this directory holds a market-wide universe, so an unnamed file is not evidence of neglect; only declared->disk is asked",
-   "panel_newest_bar": "2026-12-11"
+   "panel_newest_bar": "2026-12-25"
   }
  ],
  "verdict_counts": {
