@@ -1,7 +1,7 @@
 {
  "schema": "capital-two-legs-risk/v1",
- "generated": "2026-12-11T13:41:42+08:00",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-26T23:36:29+08:00",
+ "evidence_cutoff": "2026-12-25",
  "script": "scripts/capital_two_legs_risk.py",
  "inputs": {
   "capital_face": "results/capital_two_legs.json",
@@ -11,9 +11,9 @@
   "basis_engine": "idx_fut_basis.basis_face roll mask, IC+IM equal weight"
  },
  "input_cutoffs": {
-  "etf_book": "2026-12-10",
-  "basis_capacity": "2026-12-10",
-  "capital_face": "2026-12-10"
+  "etf_book": "2026-12-18",
+  "basis_capacity": "2026-12-25",
+  "capital_face": "2026-12-25"
  },
  "weights": {
   "etf_share": 0.347222,
@@ -26,96 +26,100 @@
  },
  "window": {
   "from": "2022-07-25",
-  "to": "2026-12-10",
-  "days": 1037
+  "to": "2026-12-25",
+  "days": 1047
  },
  "legs": {
   "etf": {
    "label": "etf_book_nobond_vt08_lag1",
-   "n": 1037,
-   "years": 4.38,
-   "cagr_pct": 15.683,
-   "vol_pct": 9.958,
-   "sharpe": 1.607,
+   "n": 1047,
+   "years": 4.42,
+   "cagr_pct": 15.415,
+   "vol_pct": 9.918,
+   "sharpe": 1.587,
    "maxdd_pct": -9.793,
    "worst_day_pct": -2.805,
    "worst_month_pct": -2.693,
-   "hit_rate_pct": 54.8
+   "hit_rate_pct": 54.6
   },
   "basis": {
    "label": "idx_fut_basis_ic_im_ew",
-   "n": 1037,
-   "years": 4.38,
-   "cagr_pct": 5.267,
-   "vol_pct": 4.601,
-   "sharpe": 1.21,
+   "n": 1047,
+   "years": 4.42,
+   "cagr_pct": 5.397,
+   "vol_pct": 4.597,
+   "sharpe": 1.239,
    "maxdd_pct": -4.405,
    "worst_day_pct": -1.314,
    "worst_month_pct": -1.607,
-   "hit_rate_pct": 55.4
+   "hit_rate_pct": 55.3
   },
   "etf_meta": {
-   "universe": 1549,
+   "universe": 1565,
    "flips_repaired": 169,
    "turnover": 1.071
   },
   "basis_meta": {
    "products": {
-    "IC": 2379,
-    "IM": 1045
+    "IC": 2389,
+    "IM": 1055
    }
   }
  },
  "correlation": {
-  "daily_pearson": -0.042,
-  "n_days": 1037,
+  "daily_pearson": -0.0413,
+  "n_days": 1047,
   "reading": "two legs"
  },
  "blend": {
   "label": "blended_20m_split",
-  "n": 1037,
-  "years": 4.38,
-  "cagr_pct": 8.917,
-  "vol_pct": 4.484,
-  "sharpe": 2.049,
+  "n": 1047,
+  "years": 4.42,
+  "cagr_pct": 8.916,
+  "vol_pct": 4.473,
+  "sharpe": 2.053,
   "maxdd_pct": -3.376,
   "worst_day_pct": -0.91,
   "worst_month_pct": -1.083,
-  "hit_rate_pct": 58.3
+  "hit_rate_pct": 58.4
  },
- "blend_cagr_252_pct": 9.512,
+ "blend_cagr_252_pct": 9.509,
  "full_window_check": {
-  "cagr_pct": 10.35,
-  "published_cagr_pct": 10.35,
+  "cagr_pct": 10.32,
+  "published_cagr_pct": 10.32,
   "diff_pp": 0.0,
-  "reader": "etf_equity_alpha.stats2 (the publisher's own)"
+  "compared_through": "2026-12-18",
+  "published_cutoff": "2026-12-18",
+  "panel_through": "2026-12-25",
+  "panel_cagr_pct": 10.29,
+  "reader": "etf_equity_alpha.stats2 (the publisher's own), truncated to the published face's cutoff"
  },
  "arithmetic": {
-  "weighted_cagr_pct": 8.884,
-  "weighted_sharpe": 1.348,
-  "blend_minus_arithmetic_pp": 0.033,
-  "blend_minus_arithmetic_sharpe": 0.701,
+  "weighted_cagr_pct": 8.875,
+  "weighted_sharpe": 1.36,
+  "blend_minus_arithmetic_pp": 0.041,
+  "blend_minus_arithmetic_sharpe": 0.693,
   "meaning": "weighted average of the two legs' own window CAGRs -- what the split promises if the legs do not interact"
  },
  "gain_vs_arithmetic": {
-  "sharpe_gain": 0.701,
-  "sharpe_gain_of_a_random_alignment": 0.659,
+  "sharpe_gain": 0.693,
+  "sharpe_gain_of_a_random_alignment": 0.651,
   "alignment_specific_sharpe": 0.042,
   "reading": "the blend's Sharpe gain over the weighted average is what any near-zero-correlation mix earns; only the difference is alignment"
  },
  "placebo": {
-  "n_shifts": 1036,
+  "n_shifts": 1046,
   "sharpe": {
-   "median": 2.007,
-   "p95": 2.056,
-   "max": 2.112,
-   "p_value": 0.0743
+   "median": 2.011,
+   "p95": 2.063,
+   "max": 2.116,
+   "p_value": 0.088
   },
   "cagr_pct": {
-   "median": 9.508,
-   "p95": 9.513,
-   "max": 9.519,
-   "p_value": 0.0743
+   "median": 9.504,
+   "p95": 9.51,
+   "max": 9.515,
+   "p_value": 0.087
   }
  },
  "joint_tail": {
@@ -161,11 +165,11 @@
     "basis_contrib_pct": 0.121
    }
   ],
-  "both_down_days": 211,
+  "both_down_days": 213,
   "both_down_share_pct": 20.3,
-  "both_up_days": 316,
-  "both_up_share_pct": 30.5,
-  "n_days": 1037
+  "both_up_days": 317,
+  "both_up_share_pct": 30.3,
+  "n_days": 1047
  },
  "verdict": "BLEND_GAIN_IS_INCONCLUSIVE",
  "limits": [

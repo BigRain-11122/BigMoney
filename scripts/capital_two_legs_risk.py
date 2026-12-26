@@ -94,6 +94,24 @@ def load(path):
         return json.load(f)
 
 
+def same_window(ser, cutoff):
+    """Truncate a rebuilt series to a published face's own evidence_cutoff.
+
+    The published CAGR was measured on the window ending at its cutoff; the rebuild
+    runs to today's panel bar.  Two windows are not two readings of one number
+    (r2886; r2758).
+    """
+    if not cutoff or ser is None or len(ser) == 0:
+        return ser
+    try:
+        ts = pd.Timestamp(str(cutoff)[:10])
+    except (TypeError, ValueError):
+        return ser
+    if ser.index[-1] <= ts:
+        return ser
+    return ser[ser.index <= ts]
+
+
 # --------------------------------------------------------------------------- legs
 def etf_leg_series():
     """The exact call that publishes 10.35%: bond-free universe, R20, 12 names, lag1."""
@@ -292,17 +310,24 @@ def build():
     gain_sharpe = st_blend["sharpe"] - arithmetic_sharpe
     gain_sharpe_random_median = plc["sharpe"]["median"] - arithmetic_sharpe
 
-    # Same engine, same READER: the ETF leg over its full published window must land on
-    # the 10.35% the capital face quotes.  Read it through `etf_equity_alpha.stats2` --
-    # the function `etf_nobond_vt.py` publishes with -- not through this file's own
-    # window statistics, which annualise a one-bar-shorter span (r2740: a second number
-    # for one leg, even by a convention, is a second ruler).
-    full_etf = A.stats2(etf_ser, "etf_book_full_window")
+    # Same engine, same READER, same WINDOW: the ETF leg's full-window rebuild must
+    # land on the rate the capital face quotes.  Read it through
+    # `etf_equity_alpha.stats2` -- the function `etf_nobond_vt.py` publishes with --
+    # not through this file's own window statistics, which annualise a one-bar-shorter
+    # span (r2740: a second number for one leg, even by a convention, is a second
+    # ruler).  And truncate the rebuild to the published face's own evidence_cutoff
+    # (r2886): that number was measured on the window ending at its cutoff, while the
+    # rebuild runs to today's panel bar -- 5 extra bars moved the full-window CAGR by
+    # 0.03pp (r2758: the sample boundary moves the number more than most variables).
     try:
         etf_book_face = load(ETF_BOOK)
-        published_etf = ((etf_book_face.get("caliber") or {}).get("production_cagr_lag1_pct"))
     except (OSError, ValueError):
-        published_etf = None
+        etf_book_face = {}
+    published_etf = ((etf_book_face.get("caliber") or {}).get("production_cagr_lag1_pct"))
+    published_cut = etf_book_face.get("evidence_cutoff")
+    rebuild_same_window = same_window(etf_ser, published_cut)
+    full_etf = A.stats2(rebuild_same_window, "etf_book_full_window")
+    panel_etf = A.stats2(etf_ser, "etf_book_full_window_panel")
     full_window_check = {
         "cagr_pct": (round(full_etf["cagr"] * 100.0, 4)
                      if full_etf.get("cagr") is not None else None),
@@ -310,7 +335,13 @@ def build():
         "diff_pp": (round(full_etf["cagr"] * 100.0 - published_etf, 4)
                     if (published_etf is not None and full_etf.get("cagr") is not None)
                     else None),
-        "reader": "etf_equity_alpha.stats2 (the publisher's own)",
+        "compared_through": str(pd.Timestamp(rebuild_same_window.index[-1]).date()),
+        "published_cutoff": published_cut,
+        "panel_through": str(pd.Timestamp(etf_ser.index[-1]).date()),
+        "panel_cagr_pct": (round(panel_etf["cagr"] * 100.0, 4)
+                           if panel_etf.get("cagr") is not None else None),
+        "reader": ("etf_equity_alpha.stats2 (the publisher's own), truncated to the "
+                   "published face's cutoff"),
     }
 
     p_sharpe = plc["sharpe"]["p_value"]
@@ -441,12 +472,14 @@ def write(payload):
     L.append("")
     fw = payload.get("full_window_check") or {}
     if fw.get("diff_pp") is not None:
-        L.append("口径自证：同一套引擎在 ETF 腿的**全窗**（2020-01 起）重算得 **%+.2f%%/年**，"
-                 "与容量面引用的已发布 **%+.2f%%** 相差 **%+.4fpp** —— 本页窗口从 %s 起"
-                 "（IM 合约面板的起点），这段窗口本身比全窗强，所以下表两条腿的窗口读数都高于"
-                 "各自的全窗发布值；混合同样按窗口读，不混用两把尺子。"
-                 % (fw["cagr_pct"], fw["published_cagr_pct"], fw["diff_pp"],
-                    payload["window"]["from"]))
+        L.append("口径自证：同一套引擎把 ETF 腿的**全窗**（2020-01 起）截到已发布面自己的截止日 "
+                 "**%s** 重算得 **%+.2f%%/年**，与容量面引用的已发布 **%+.2f%%** 相差 **%+.4fpp**"
+                 "（同一窗口才能比；面板现已到 %s，全窗另读 **%+.2f%%/年**）。"
+                 "本页窗口从 %s 起（IM 合约面板的起点），这段窗口本身比全窗强，所以下表两条腿的"
+                 "窗口读数都高于各自的全窗发布值；混合同样按窗口读，不混用两把尺子。"
+                 % (fw.get("compared_through"), fw["cagr_pct"], fw["published_cagr_pct"],
+                    fw["diff_pp"], fw.get("panel_through"),
+                    fw.get("panel_cagr_pct", float("nan")), payload["window"]["from"]))
         L.append("")
     L.append("## 二、混合到底是分散还是算术")
     L.append("")
@@ -672,6 +705,19 @@ def selftest():
         ok += 1
     else:
         bad.append("L9 basis leg product list must be the published two")
+
+    # L10 same_window truncates a rebuild at the published face's cutoff; a cutoff that
+    # is absent or later than the series leaves it untouched (r2886: the red leg 183 was
+    # a rebuild through 12-25 compared against a number measured through 12-18)
+    idx2 = pd.date_range("2026-12-01", periods=20, freq="B")
+    s2 = pd.Series(np.linspace(1.0, 1.2, len(idx2)), index=idx2)
+    cut_day = idx2[10].date().isoformat()
+    w = same_window(s2, cut_day)
+    if (len(w) == 11 and w.index[-1] == idx2[10] and same_window(s2, None) is s2
+            and same_window(s2, "2099-01-01") is s2):
+        ok += 1
+    else:
+        bad.append("L10 same_window must cut at the cutoff and leave newer/None unchanged")
 
     if bad:
         print("SELFTEST FAILED %d passed, %d failed" % (ok, len(bad)))

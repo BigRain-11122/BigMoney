@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2885,
+  "round_no": 2886,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5544,5 +5544,17 @@
     "verify": "selftest 17/17 rc0; check on old refusal face -> CHECK FAILED rc1 (was KeyError traceback); run rc0; new face check rc0; attrition CLEAN (4 ledgers); pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit rc0 FLAG:supply_floor; py_watermark rc0; idle_trigger --worked cleared; saturation_engine status rc0; pre-commit/pre-push claws unchanged",
     "s6": "S6 chain slice k launched (pythonw Tools/run_chain_detached.py results/_s6chain_r2876k.out.txt 2876 16 540, child pid 25616): 181 card12_capacity_toll rc0 57.5s, 182 capital_two_legs rc0 0.3s, 183 capital_two_legs_risk rc1 41.5s (ETF full-window rebuild 10.2900 != published 10.3200, diff -0.03pp) -> done >=183/581, remaining <=398",
     "next": "attribute leg 183 capital_two_legs_risk red (10.29 vs 10.32, -0.03pp) and continue chain 184..581; other 9 check-only reds; check-only sweep running run-writer legs (r2884 fix 3); red_probe face not registered as chain/smoke leg"
+  },
+  "r2886": {
+    "ts": "2026-12-26T23:40:14+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy 23:38:02 scheduler probe; py_watermark 23:38:21 rc0 py_low_with_work_cands cpu 0% py 3.5% local_batch_running=true)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 377489e5b2 (r2885 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces 4, resident_servers 2); repo_write_contention --lookback-min 45 rc0 CLEAN (single host pid 15556) -> shared faces allowed; worktree dirty leftovers (12-08..12-26, ~458 files, not this round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale-ack historical notes); group decisions blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == last_decisions_sha; orders blob subsidiaries/cph4/docs/orders.md 132944B sha16 c6db87dd324b78d9 == last_orders_sha -> zero new rows, zero action; inbox holds only the 12-19 MSG addressed to bm-a, untouched",
+    "s1": "SMOKE_FINISHED 965/965 (2026-12-13T14:09:13) -> trusted, not re-run",
+    "product": "S6 leg 183 capital_two_legs_risk red attributed and healed: the published 10.32 came from the face's own window (etf_nobond_vt evidence_cutoff 2026-12-18) while the rebuild ran to the panel's last bar 2026-12-25 (5 extra bars -> 10.29). Truncating the rebuild at 12-18 reproduces 10.32 exactly (checked: 0.1032). scripts/capital_two_legs_risk.py gains same_window(ser, cutoff); build() now reads the published face first and compares on ITS cutoff, full_window_check records compared_through/published_cutoff/panel_through/panel_cagr_pct (10.29); page sentence updated; selftest +L10 -> 10/10. Rerun run rc0 (corr -0.0413, blend 8.92%/SR 2.053, placebo p=0.0880, BLEND_GAIN_IS_INCONCLUSIVE -- same verdict as before), check rc0 CHECK OK, diff_pp=0.0; qa/capital-two-legs-same-window-r2886.md",
+    "verify": "py_compile rc0; selftest 10/10 rc0; pre-fix check was rc1 (leg 183 log), post-fix check rc0 CHECK OK; run rc0; full_window_check {cagr_pct 10.32, published 10.32, diff 0.0, compared_through 2026-12-18, panel_through 2026-12-25, panel_cagr_pct 10.29}; attrition CLEAN (4 ledgers); pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit rc0 FLAG:pool_starvation,supply_floor; py_watermark rc0 py_low_with_work_cands (local_batch_running=true, chain slice l); idle_trigger --worked cleared; saturation_engine status rc0",
+    "s6": "S6 chain slice l launched detached (pythonw Tools/run_chain_detached.py results/_s6chain_r2876l.out.txt 2876 16 540, launcher pid 13680): legs 192 start_grid_write rc0 68.4s, 193 era_grid_write rc0 48.9s, 194 era_capacity_write rc0 40.1s, 195 era_roster_write rc0 1.0s -> done 195/581, remaining 386; resident red roster unchanged (lane_source_truth rc3, astock_veto_coverage_noise rc3, chain_contract_checkonly_audit rc1, capital_two_legs_risk rc1 -- healed on disk, journal untouched per r1345)",
+    "next": "chain 2876 legs 196..581 (386 left, <=48h); after etf_nobond_vt refreshes to 12-25 the input-move gate will read STALE and pay one rerun (expected diff 0); other 3 resident reds are source/sweep blocked; working-tree leftovers not committed"
   }
 }
