@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2884,
+  "round_no": 2885,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5532,6 +5532,17 @@
     "s6": "S6 chain NOT re-driven (CONTENTION): the r2883-launched slice j (wrapper 26048 -> child 3896, results/_s6chain_r2876j.out.txt) closed by itself at 22:59:24 EXIT 0 -- legs 166-180, 15 legs all rc0 (166 etf_book_chaos_tail_witness, 167-170 book write/return_regime, 171 etf_book_bets_face, 172 etf_book_concentration, 173 year_gate_write 40.8s, 174 year_concentration_money, 175 phase_gate_write, 176 phase_first_year, 177 rebalance_convention_bias, 178 rebalance_cost_price, 179 cash_carry 41.3s, 180 industry_neutral_reversal_panel 530.6s) -> done 180/581, remaining 401; no next slice launched this round",
     "s7": "state round_no 2883->2884 + r2884 record (value-matched patch, insertion order kept, LF kept, json.loads verified); heartbeat fields applied via Tools/heartbeat_write.py apply; idle_trigger --worked -> idle_rounds 0; targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
     "not_done": "the two shared-file repairs are NOT applied (CONTENTION: run() stale-check before comparing, check() guard for the refusal shape) nor year_line_reach re-run / its face re-published; the probe face is not registered as a chain or smoke leg; chain legs 181..581 (401) not launched (CONTENTION); the other 10 check-only reds untouched; sina_mf refresh-repull (pid 13564, since 19:17) still writing data/sina_mf/per; ah_panel_puller refresh in flight; working-tree leftovers not committed"
+  },
+  "r2885": {
+    "ts": "2026-12-26T23:22:40+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 23:16:02 scheduler probe; py_watermark 23:20:59 probe rc0 py_low_with_work_cands cpu 9% py 3.5% local_batch_running=true)",
+    "s0": "machine_id=bm-c; HEAD 5bea502439 (r2884 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces 6, resident_servers 1); repo_write_contention --lookback-min 45 rc0 CLEAN (single host pid 19836) -> shared faces allowed this round; round-open worktree dirty (leftovers 12-08..12-26, not this round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale-ack historical notes); group decisions blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == state last_decisions_sha; orders blob subsidiaries/cph4/docs/orders.md 132944B sha16 c6db87dd324b78d9 == last_orders_sha -> zero new rows, zero action; inbox holds only the 12-19 MSG addressed to bm-a, untouched",
+    "s1": "SMOKE_FINISHED 965/965 (2026-12-13T14:09:13) -> trusted, not re-run",
+    "product": "r2884 reds fixed on the shared face (clean window): scripts/etf_book_year_line_reach.py gains pure stale_source_reason() + refusal_guard(); run() compares src.data.last with its own panel end BEFORE the control arm and returns 3 without writing when the parent face is on another bar; check() stops on a REFUSED_CONTROL_MISMATCH shape before reading checks_frozen; selftest +5 legs 17/17. Rerun run 47.3s -> REACHED_IN_SHAPE_NOT_IN_CAPACITY (cutoff 2026-12-25, best N5_R10_10bp 0.656306 / 12.65%, capfail N3_R10_10bp 6,283,047 + N5_R10_10bp 10,471,745); check rc0 CHECK OK; qa/year-line-reach-clean-window-r2885.md",
+    "verify": "selftest 17/17 rc0; check on old refusal face -> CHECK FAILED rc1 (was KeyError traceback); run rc0; new face check rc0; attrition CLEAN (4 ledgers); pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit rc0 FLAG:supply_floor; py_watermark rc0; idle_trigger --worked cleared; saturation_engine status rc0; pre-commit/pre-push claws unchanged",
+    "s6": "S6 chain slice k launched (pythonw Tools/run_chain_detached.py results/_s6chain_r2876k.out.txt 2876 16 540, child pid 25616): 181 card12_capacity_toll rc0 57.5s, 182 capital_two_legs rc0 0.3s, 183 capital_two_legs_risk rc1 41.5s (ETF full-window rebuild 10.2900 != published 10.3200, diff -0.03pp) -> done >=183/581, remaining <=398",
+    "next": "attribute leg 183 capital_two_legs_risk red (10.29 vs 10.32, -0.03pp) and continue chain 184..581; other 9 check-only reds; check-only sweep running run-writer legs (r2884 fix 3); red_probe face not registered as chain/smoke leg"
   }
-
 }

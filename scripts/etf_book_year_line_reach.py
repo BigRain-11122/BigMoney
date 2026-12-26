@@ -95,6 +95,25 @@ def top2_share(yearly_pct: dict):
     return (desc[0] + desc[1]) / s, desc[0], s
 
 
+def stale_source_reason(src_last, panel_last):
+    """A source face priced on another bar is stale, not a control mismatch (r2884).
+
+    The control arm can only be expected to reproduce a published book computed on the
+    same cutoff; comparing it against an older book refuses the page for the wrong reason
+    and overwrites the accepted face with a refusal.
+    """
+    if src_last and panel_last and str(src_last) != str(panel_last):
+        return ("STALE: source face is priced on %s, my panel ends %s"
+                % (src_last, panel_last))
+    return None
+
+
+def refusal_guard(face):
+    """A refused face is a red page, never a valid one: check() stops here before it
+    reads the keys only an accepted face carries (r2884 KeyError: 'checks_frozen')."""
+    return face.get("verdict") == "REFUSED_CONTROL_MISMATCH"
+
+
 def year_block(ser, label, cost, n_hold, rebal):
     yrs = YG.yearly_returns(ser)
     flat = {y: v["net_pct"] for y, v in yrs.items()}
@@ -185,6 +204,15 @@ def run(panels=None) -> int:
         sc = E.build_score(close[cols], amt[cols], feats)
         panels = (close, openp, amt, feats, cols, sc, n_flip)
     close, openp, amt, feats, cols, sc, n_flip = panels
+
+    # the control can only reproduce a published book priced on the same cutoff
+    panel_last = (str(sc.index[-1].date()) if hasattr(sc.index[-1], "date")
+                  else str(sc.index[-1]))
+    src_last = str(((src.get("data") or {}).get("last")) or "")
+    why = stale_source_reason(src_last, panel_last)
+    if why:
+        print(why)
+        return 3
 
     cells = []
     control = None
@@ -507,6 +535,10 @@ def check() -> int:
         return 3
     with io.open(OUT, "r", encoding="utf-8") as f:
         d = json.load(f)
+    if refusal_guard(d):
+        print("CHECK FAILED: refused face (asof %s) - the control did not reproduce the "
+              "published book; rerun once the source face is on the same bar" % d.get("asof"))
+        return 1
     errs = []
 
     # freshness is asked of the input, never of ourselves (r1935): my own check() would
@@ -661,6 +693,19 @@ def selftest() -> int:
     # -- 5. a refused control must not publish a verdict
     chk(TOL_TOP2 < 1e-4 and TOL_CAGR_PP < 0.1,
         "control tolerances are tight enough to catch a moved face")
+
+    # -- 6. an older parent face is STALE, not a control mismatch (r2884)
+    chk(stale_source_reason("2026-12-25", "2026-12-25") is None,
+        "same cutoff is not stale")
+    chk(stale_source_reason("2026-12-18", "2026-12-25") is not None,
+        "a parent face priced on an older bar is STALE")
+    chk(stale_source_reason("", "2026-12-25") is None,
+        "no source cutoff leaves the control check to speak")
+    refused = {"verdict": "REFUSED_CONTROL_MISMATCH"}
+    chk(refusal_guard(refused) and "checks_frozen" not in refused,
+        "a refused face is stopped before the accepted-shape keys are read")
+    chk(not refusal_guard({"verdict": "NO_CELL_REACHES"}),
+        "an accepted face is not guarded")
 
     if errs:
         print("SELFTEST FAILED: %d" % len(errs))
