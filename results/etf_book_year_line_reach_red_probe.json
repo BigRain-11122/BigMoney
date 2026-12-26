@@ -1,0 +1,274 @@
+{
+ "face": "etf_book_year_line_reach_red_probe",
+ "asof": "2026-12-26T23:07:23+0800",
+ "evidence_cutoff": "2026-12-25",
+ "question": "the two UNEXPLAINED_RED rows the check-only sweep printed for year_line_reach_write (rc=2) and year_line_reach (rc=1 traceback) -- are they a defect in the book, in the control, or in the page?",
+ "verdict": "STALE_PARENT_READ_AS_CONTROL_MISMATCH",
+ "flags": {
+  "CHECK_CRASHES_ON_REFUSED_SHAPE": true,
+  "REFUSAL_OMITS_FROZEN_CHECKS": true,
+  "PARENT_MOVED_AFTER_REFUSAL": true,
+  "NEXT_VERDICT_FROM_CELLS": "REACHED_IN_SHAPE_NOT_IN_CAPACITY"
+ },
+ "control": {
+  "top2_share": 0.708256,
+  "cagr_pct": 11.35
+ },
+ "refused_face": {
+  "path": "results/etf_book_year_line_reach.json",
+  "asof": "2026-12-26T22:36:29+0800",
+  "verdict": "REFUSED_CONTROL_MISMATCH",
+  "keys": [
+   "asof",
+   "cells",
+   "control",
+   "elapsed_sec",
+   "face",
+   "line_top2_share_max",
+   "published",
+   "verdict"
+  ],
+  "missing_keys": [
+   "checks_frozen",
+   "evidence_cutoff",
+   "source_face"
+  ],
+  "published": {
+   "top2_share": 0.7081,
+   "cagr_pct": 11.39
+  },
+  "elapsed_sec": 67.2
+ },
+ "gate": {
+  "path": "results/etf_book_year_gate/YEAR-GATE.json",
+  "asof": "2026-12-26T22:47:25+0800",
+  "evidence_cutoff": "2026-12-25",
+  "published": {
+   "top2_share": 0.7083,
+   "cagr_pct": 11.35
+  }
+ },
+ "gate_rules": {
+  "top2_share_max": 0.7,
+  "positive_years_share_min": 0.7,
+  "worst_year_floor_pp": -15.0,
+  "capacity_floor_cny": 20000000.0,
+  "cagr_min_pct": 6.0
+ },
+ "tolerances": {
+  "top2": 5e-05,
+  "cagr_pp": 0.05
+ },
+ "refusal_check": {
+  "d_top2": 0.000156000000000045,
+  "d_cagr_pp": 0.040000000000000924,
+  "tol_top2": 5e-05,
+  "tol_cagr_pp": 0.05,
+  "reproduces": false,
+  "beyond": [
+   "SHARE"
+  ]
+ },
+ "gate_now_check": {
+  "d_top2": 4.4000000000044004e-05,
+  "d_cagr_pp": 0.0,
+  "tol_top2": 5e-05,
+  "tol_cagr_pp": 0.05,
+  "reproduces": true,
+  "beyond": []
+ },
+ "parent_age_after_refusal_sec": 656.0,
+ "cells": [
+  {
+   "cell": "N3_R10_10bp",
+   "top2_share": 0.675561,
+   "cagr_pct": 11.1,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -5.2981,
+   "capacity_cny_1day_5pct": 6283047.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N3_R20_10bp",
+   "top2_share": 0.735956,
+   "cagr_pct": 10.34,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -1.871,
+   "capacity_cny_1day_5pct": 6283047.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N3_R40_10bp",
+   "top2_share": 0.970657,
+   "cagr_pct": 5.77,
+   "positive_years_share": 0.5714,
+   "worst_year_pct": -6.0639,
+   "capacity_cny_1day_5pct": 6283047.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N5_R10_10bp",
+   "top2_share": 0.656306,
+   "cagr_pct": 12.65,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -1.6064,
+   "capacity_cny_1day_5pct": 10471745.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N5_R20_10bp",
+   "top2_share": 0.708256,
+   "cagr_pct": 11.35,
+   "positive_years_share": 1.0,
+   "worst_year_pct": 0.9914,
+   "capacity_cny_1day_5pct": 10471745.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N5_R40_10bp",
+   "top2_share": 0.760184,
+   "cagr_pct": 6.56,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -4.2969,
+   "capacity_cny_1day_5pct": 10471745.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N8_R10_10bp",
+   "top2_share": 0.726797,
+   "cagr_pct": 12.68,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -1.828,
+   "capacity_cny_1day_5pct": 9466340.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N8_R20_10bp",
+   "top2_share": 0.7615,
+   "cagr_pct": 10.51,
+   "positive_years_share": 1.0,
+   "worst_year_pct": 0.0503,
+   "capacity_cny_1day_5pct": 9466340.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N8_R40_10bp",
+   "top2_share": 0.786027,
+   "cagr_pct": 6.37,
+   "positive_years_share": 0.5714,
+   "worst_year_pct": -2.7674,
+   "capacity_cny_1day_5pct": 9466340.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N12_R10_10bp",
+   "top2_share": 0.736296,
+   "cagr_pct": 12.05,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -1.4303,
+   "capacity_cny_1day_5pct": 14199511.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N12_R20_10bp",
+   "top2_share": 0.75899,
+   "cagr_pct": 9.54,
+   "positive_years_share": 0.8571,
+   "worst_year_pct": -1.7532,
+   "capacity_cny_1day_5pct": 14199511.0,
+   "capacity_ok": false
+  },
+  {
+   "cell": "N12_R40_10bp",
+   "top2_share": 0.805069,
+   "cagr_pct": 6.43,
+   "positive_years_share": 0.7143,
+   "worst_year_pct": -7.1838,
+   "capacity_cny_1day_5pct": 14199511.0,
+   "capacity_ok": false
+  }
+ ],
+ "next_run": {
+  "verdict": "REACHED_IN_SHAPE_NOT_IN_CAPACITY",
+  "passing": [],
+  "shape_ok_capacity_fail": [
+   "N3_R10_10bp",
+   "N5_R10_10bp"
+  ],
+  "capfail_also_meets_pos_and_worst": true,
+  "best_cell": {
+   "cell": "N5_R10_10bp",
+   "top2_share": 0.656306,
+   "cagr_pct": 12.65
+  }
+ },
+ "capacity": {
+  "floor_cny": 20000000.0,
+  "max_cell_cny": 14199511.0,
+  "max_pct_of_floor": 71.0,
+  "shape_ok_capacity_fail_cells": [
+   {
+    "cell": "N3_R10_10bp",
+    "capacity_cny_1day_5pct": 6283047.0,
+    "pct_of_floor": 31.4
+   },
+   {
+    "cell": "N5_R10_10bp",
+    "capacity_cny_1day_5pct": 10471745.0,
+    "pct_of_floor": 52.4
+   }
+  ]
+ },
+ "shape": {
+  "line": 0.7,
+  "best_year": "2025",
+  "second_year": "2024",
+  "best_year_pct": 43.0627,
+  "second_year_pct": 14.9913,
+  "annual_sum_pct": 81.9676,
+  "best_year_give_back_pp": 2.2556,
+  "best_year_after_pct": 40.8071,
+  "best_year_relative_cut_pct": 5.24,
+  "last_year": "2026",
+  "last_year_pct": 0.9914,
+  "last_year_lift_pp": 0.9667,
+  "last_year_after_pct": 1.9581,
+  "last_year_bars_partial": true
+ },
+ "crash": {
+  "check_rc": null,
+  "raised": "KeyError: 'checks_frozen'",
+  "stdout_tail": null
+ },
+ "prior_face_on_head": {
+  "asof": "2026-12-11T07:53:39+0800",
+  "verdict": "REACHED_IN_SHAPE_NOT_IN_CAPACITY",
+  "evidence_cutoff": "2026-12-10",
+  "control": {
+   "top2_share": 0.708132,
+   "cagr_pct": 11.43
+  },
+  "capacity_cny_1day_5pct": {
+   "N3_R10_10bp": 14067921.0,
+   "N3_R20_10bp": 14067921.0,
+   "N3_R40_10bp": 14067921.0,
+   "N5_R10_10bp": 12357242.0,
+   "N5_R20_10bp": 12357242.0,
+   "N5_R40_10bp": 12357242.0,
+   "N8_R10_10bp": 9126638.0,
+   "N8_R20_10bp": 9126638.0,
+   "N8_R40_10bp": 9126638.0,
+   "N12_R10_10bp": 13689958.0,
+   "N12_R20_10bp": 13689958.0,
+   "N12_R40_10bp": 13689958.0
+  }
+ },
+ "honest": [
+  "this face reads two stored faces and the reach script's own constants (imported); it does not rebuild the panel or re-derive the 12 cells",
+  "the refusal's published pair is what run() read at 22:36:29; that older gate file is gone -- the parent's age is inferred from the pair not matching the gate that stands now, plus the gate's later asof",
+  "the share tolerance (5e-5) is the rounding half-step of the gate's own 4-decimal top2_share (0.7083); the control passes today 6e-6 inside it",
+  "capacity is today's weakest live pick; the word did not move but the numbers did",
+  "no repair is applied here: under repo contention this face only records the diagnosis; the guard belongs in a clean-window round"
+ ],
+ "elapsed_sec": 0.1
+}
