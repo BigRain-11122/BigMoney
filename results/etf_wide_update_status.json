@@ -1,71 +1,76 @@
 {
- "ts": "2026-12-11T06:28:26",
+ "ts": "2026-12-26T19:34:55",
  "machine": "bm-c",
  "lane_owner": "bm-c",
- "status": "ok",
- "expected": "2026-12-10",
- "panel_cutoff_before": "2026-12-07",
- "mode": "tail_retry",
- "panel_cutoff": "2026-12-07",
- "panel_cutoff_after": "2026-12-07",
+ "status": "ok_with_refusals",
+ "expected": "2026-12-25",
+ "panel_cutoff_before": "2026-12-14",
+ "mode": "full",
+ "panel_cutoff": "2026-12-25",
+ "panel_cutoff_after": "2026-12-25",
  "source_ended_stems": [
   "sh512390",
+  "sh512970",
   "sh530080",
   "sh563280",
-  "sz159528"
+  "sz159528",
+  "sz159895"
  ],
  "universe": 1724,
- "attempted": 0,
+ "attempted": 1724,
  "workers": 6,
- "elapsed_s": 0.6,
+ "elapsed_s": 299.6,
  "counts": {
-  "quote_only_tail_lag": 9,
-  "no_trade": 7,
+  "no_change": 1652,
+  "mismatch": 1,
   "tail_lag": 0,
+  "appended": 64,
+  "no_trade": 5,
   "quote_refused": 2
  },
  "ended_grace_td": 5,
- "source_quiet_stems": [],
- "source_quiet_ts": "2026-12-11T06:28:26",
+ "source_quiet_stems": [
+  "sz159528",
+  "sz159895"
+ ],
+ "source_quiet_ts": "2026-12-26T19:34:56",
  "source_no_trade_stems": [
-  "sh511910",
   "sh511950",
-  "sh511970",
   "sh512390",
   "sh512970",
   "sh530080",
   "sh563280"
  ],
- "source_no_trade_expected": "2026-12-10",
- "no_trade_n": 7,
+ "source_no_trade_expected": "2026-12-25",
+ "no_trade_n": 5,
  "corp_action_n": 0,
  "corp_action_sample": [],
- "source_lagging_stems": 9,
- "coverage_pct_pre": 99.94,
+ "source_lagging_stems": 1,
+ "coverage_pct_pre": 96.22,
  "coverage_floor": 0.95,
- "coverage_post": 99.94,
- "coverage_total": 1716,
- "laggard_n": 1,
- "laggard_sample": [
-  "sz159336"
- ],
+ "coverage_post": 100.0,
+ "coverage_total": 1717,
+ "laggard_n": 0,
+ "laggard_sample": [],
  "quote_topup_stems": 0,
  "quote_topup_rows": 0,
  "quote_refusal_n": 2,
  "quote_refusal_sample": [
-  "sz159336:prev_close_drift:1.182000_vs_1.225000",
-  "sz159528:quote_date_2026-11-27_not_2026-12-10"
+  "sz159528:quote_date_2026-11-27_not_2026-12-25",
+  "sz159895:quote_date_2026-12-21_not_2026-12-25"
  ],
  "quote_face": "https://hq.sinajs.cn/list={syms}",
  "quote_chunk": 60,
- "mismatch_n": 0,
- "mismatch_sample": [],
+ "mismatch_n": 1,
+ "mismatch_sample": [
+  "159915:2026-10-26:volume_drift"
+ ],
  "fetch_fail_n": 0,
  "fetch_fail_sample": [],
  "invalid_n": 0,
  "invalid_sample": [],
- "holes_symbols": 0,
- "holes_bars": 0,
+ "holes_symbols": 70,
+ "holes_bars": 36311,
  "skipped_stems": [
   "510880_t73"
  ]

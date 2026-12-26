@@ -1,51 +1,52 @@
 {
- "as_of": "2026-12-12T15:16:45",
+ "as_of": "2026-12-26T19:30:49",
  "calendar": {
   "path": "data/exchange_calendar.csv",
   "refresh": {
    "error": null,
-   "fetched": true,
-   "reason": "refreshed",
-   "rows_after": 8797,
-   "rows_before": 8797,
-   "sha256": "e393f45ff7137bddbfc670c178676df40eaf34bb494b29e44049d81a4b9305f3"
+   "fetched": false,
+   "fetched_rows": 8797,
+   "last_day": "2026-12-31",
+   "needed_day": "2027-01-25",
+   "reason": "fetched_but_short",
+   "short": true
   },
   "rows": 8797,
   "scope_end": "2026-12-31",
   "scope_start": "1990-12-19"
  },
  "coverage_by_day": {
-  "2026-11-30": 1.0,
-  "2026-12-01": 1.0,
-  "2026-12-02": 1.0,
-  "2026-12-03": 1.0,
-  "2026-12-04": 1.0,
-  "2026-12-07": 1.0,
-  "2026-12-08": 1.0,
-  "2026-12-09": 1.0,
-  "2026-12-10": 1.0,
-  "2026-12-11": 0.9994
+  "2026-12-14": 1.0,
+  "2026-12-15": 1.0,
+  "2026-12-16": 1.0,
+  "2026-12-17": 1.0,
+  "2026-12-18": 1.0,
+  "2026-12-21": 1.0,
+  "2026-12-22": 1.0,
+  "2026-12-23": 1.0,
+  "2026-12-24": 1.0,
+  "2026-12-25": 0.9994
  },
- "detail": "the maintained panel covers every official trading day it should by now; 6 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh512970 (source_ended; last bar 2026-12-02), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
- "expected_last_official_day": "2026-12-11",
+ "detail": "the maintained panel covers every official trading day it should by now; 71 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh512970 (source_ended; last bar 2026-12-02), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) ... -- 65 of them are declared by nobody (sz159895, sz159902, sz159906, sz159907, sz159910, sz159912), so that is a member that stopped, not a pin",
+ "expected_last_official_day": "2026-12-25",
  "forward_impact": {
   "blocked": true,
-  "ledger_last_bar": "2026-12-11",
+  "ledger_last_bar": "2026-12-18",
   "note": "one mark per new panel bar; a lagging feed pauses accrual without any error"
  },
  "machine": "bm-c",
  "missing_official_days": [],
  "note": "Descriptive face. The calendar is the independent reference; the panel is ours. source_lag is a publication delay (self-heals), panel_gap is a stopped feed (needs a human/lane owner).",
  "panel": {
-  "active_floor": "2026-12-07",
-  "cutoff_max": "2026-12-11",
+  "active_floor": "2026-12-21",
+  "cutoff_max": "2026-12-25",
   "cutoff_min": "2026-09-04",
-  "effective_cutoff": "2026-12-11",
+  "effective_cutoff": "2026-12-25",
   "lagging_active_sample": [
-   "sh511920"
+   "sh511950"
   ],
-  "n_active": 1719,
-  "n_stale_cohort": 6,
+  "n_active": 1654,
+  "n_stale_cohort": 71,
   "n_symbols": 1725,
   "stale_cohort_names": [
    {
@@ -77,10 +78,171 @@
     "reason": "source_ended",
     "stem": "sz159528",
     "tail_bar": "2026-11-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159895",
+    "tail_bar": "2026-12-14"
+   },
+   {
+    "reason": null,
+    "stem": "sz159902",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159906",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159907",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159910",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159912",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159915",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159916",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159918",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159919",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159920",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159922",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159923",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159925",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159928",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159929",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159930",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159931",
+    "tail_bar": "2026-12-18"
+   },
+   {
+    "reason": null,
+    "stem": "sz159933",
+    "tail_bar": "2026-12-18"
    }
   ],
-  "stale_cohort_truncated": false,
-  "stale_cohort_unexplained": []
+  "stale_cohort_truncated": true,
+  "stale_cohort_unexplained": [
+   "sz159895",
+   "sz159902",
+   "sz159906",
+   "sz159907",
+   "sz159910",
+   "sz159912",
+   "sz159915",
+   "sz159916",
+   "sz159918",
+   "sz159919",
+   "sz159920",
+   "sz159922",
+   "sz159923",
+   "sz159925",
+   "sz159928",
+   "sz159929",
+   "sz159930",
+   "sz159931",
+   "sz159933",
+   "sz159934",
+   "sz159935",
+   "sz159936",
+   "sz159937",
+   "sz159938",
+   "sz159939",
+   "sz159940",
+   "sz159941",
+   "sz159943",
+   "sz159944",
+   "sz159945",
+   "sz159948",
+   "sz159949",
+   "sz159952",
+   "sz159954",
+   "sz159956",
+   "sz159957",
+   "sz159958",
+   "sz159959",
+   "sz159960",
+   "sz159961",
+   "sz159964",
+   "sz159965",
+   "sz159966",
+   "sz159967",
+   "sz159968",
+   "sz159970",
+   "sz159971",
+   "sz159972",
+   "sz159973",
+   "sz159974",
+   "sz159975",
+   "sz159976",
+   "sz159977",
+   "sz159980",
+   "sz159981",
+   "sz159982",
+   "sz159985",
+   "sz159991",
+   "sz159992",
+   "sz159993",
+   "sz159994",
+   "sz159995",
+   "sz159996",
+   "sz159997",
+   "sz159998"
+  ]
  },
  "schema": "data-lag-audit/v1",
  "stale_scope": {
