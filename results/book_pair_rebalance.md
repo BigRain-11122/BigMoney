@@ -1,8 +1,8 @@
-# Keeping the wallet at its weight -- 2026-12-10
+# Keeping the wallet at its weight -- 2026-12-25
 
-*generated 2026-12-10T22:20:49+08:00 · window 2020-01-03 -> 2026-12-10 (1681 bars, the overlap of both books)*
+*generated 2026-12-26T20:34:49+08:00 · window 2020-01-03 -> 2026-12-25 (1692 bars, the overlap of both books)*
 
-**REBALANCE_PAYS** -- Rebalancing quarterly pays: Sharpe 1.118 against 1.096 for holding, after 0.01pp of cost drag, with 27 moves over the window (0.05 one-way turnover per year); what the paid cadence buys is the paper number: the blend face's 1.120 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.118 -- so the edge is the price of not drifting, not a second source of return
+**REBALANCE_PAYS** -- Rebalancing quarterly pays: Sharpe 1.087 against 1.069 for holding, after 0.01pp of cost drag, with 27 moves over the window (0.05 one-way turnover per year); what the paid cadence buys is the paper number: the blend face's 1.088 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.087 -- so the edge is the price of not drifting, not a second source of return
 
 Target: 30% convertible / 70% ETF, taken from `results/book_pair_blend.json` field `best.w_cb` -- this face does not re-pick it.
 
@@ -12,43 +12,43 @@ Cost: 10bp per side; a move of x is a sell of x plus a buy of x, so each rebalan
 
 | cadence | moves | turnover/yr | CAGR | Sharpe | max DD | worst year | max drift | cost drag (pp CAGR) |
 |---|---|---|---|---|---|---|---|---|
-| hold | 0 | 0.00 | 9.34% | 1.096 | -8.6% | -3.7% | 8.5pp | 0.00 |
-| every20 | 83 | 0.08 | 9.52% | 1.111 | -9.0% | -4.2% | 4.5pp | 0.02 |
-| monthly | 83 | 0.08 | 9.50% | 1.112 | -9.0% | -4.2% | 4.7pp | 0.02 |
-| quarterly | 27 | 0.05 | 9.58% | 1.118 | -9.0% | -4.1% | 5.2pp | 0.01 |
-| semiannual | 13 | 0.04 | 9.59% | 1.112 | -8.8% | -4.0% | 7.4pp | 0.01 |
-| annual | 6 | 0.03 | 9.63% | 1.114 | -8.6% | -3.7% | 7.2pp | 0.01 |
+| hold | 0 | 0.00 | 9.07% | 1.069 | -8.6% | -5.0% | 8.5pp | 0.00 |
+| every20 | 84 | 0.08 | 9.21% | 1.080 | -9.0% | -5.7% | 4.5pp | 0.02 |
+| monthly | 83 | 0.08 | 9.19% | 1.080 | -9.0% | -5.7% | 4.7pp | 0.02 |
+| quarterly | 27 | 0.05 | 9.28% | 1.087 | -9.0% | -5.6% | 5.2pp | 0.01 |
+| semiannual | 13 | 0.04 | 9.30% | 1.083 | -8.8% | -5.4% | 7.4pp | 0.01 |
+| annual | 6 | 0.02 | 9.36% | 1.087 | -8.6% | -5.0% | 7.2pp | 0.01 |
 
-Left alone: left alone from 2020-01-03 to 2026-12-10, a 30/70 wallet ends at 25.3/74.7 and at its worst carried 8.5pp away from target -- that drift is what a paid cadence buys back.
+Left alone: left alone from 2020-01-03 to 2026-12-25, a 30/70 wallet ends at 24.3/75.7 and at its worst carried 8.5pp away from target -- that drift is what a paid cadence buys back.
 
 ## Does this face read the same books as the blend page?
 
-- This face's daily, zero-cost arm: Sharpe 1.120 against the blend face's 30/70 1.120 (diff +0.0000, match).
-- what the paid cadence buys is the paper number: the blend face's 1.120 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.118 -- so the edge is the price of not drifting, not a second source of return.
+- This face's daily, zero-cost arm: Sharpe 1.088 against the blend face's 30/70 1.088 (diff +0.0000, match).
+- what the paid cadence buys is the paper number: the blend face's 1.088 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.087 -- so the edge is the price of not drifting, not a second source of return.
 
 ## Does a different per-side rate change the ranking?
 
 | cost per side | holding Sharpe | best cadence | cadence Sharpe | cadence ahead? |
 |---|---|---|---|---|
-| 5bp | 1.096 | quarterly | 1.119 | yes |
-| 10bp | 1.096 | quarterly | 1.118 | yes |
-| 20bp | 1.096 | quarterly | 1.117 | yes |
+| 5bp | 1.069 | quarterly | 1.088 | yes |
+| 10bp | 1.069 | quarterly | 1.087 | yes |
+| 20bp | 1.069 | quarterly | 1.086 | yes |
 
 ## Does paying to rebalance move the answer away from the target weight?
 
 | convertible share | hold | every 20 | quarterly | annual | best cadence |
 |---|---|---|---|---|---|
-| 10% | 1.067 | 1.067 | 1.069 | 1.067 | quarterly |
-| 20% | 1.098 | 1.103 | 1.108 | 1.104 | quarterly |
-| 30% ** | 1.096 | 1.111 | 1.118 | 1.114 | quarterly |
-| 40% | 1.057 | 1.084 | 1.092 | 1.089 | quarterly |
-| 50% | 0.987 | 1.022 | 1.030 | 1.030 | quarterly |
-| 60% | 0.898 | 0.934 | 0.942 | 0.944 | annual |
-| 70% | 0.805 | 0.835 | 0.841 | 0.845 | annual |
-| 80% | 0.716 | 0.737 | 0.741 | 0.745 | annual |
-| 90% | 0.634 | 0.645 | 0.647 | 0.649 | annual |
+| 10% | 1.056 | 1.054 | 1.058 | 1.057 | quarterly |
+| 20% | 1.080 | 1.081 | 1.087 | 1.086 | quarterly |
+| 30% ** | 1.069 | 1.079 | 1.087 | 1.087 | quarterly |
+| 40% | 1.021 | 1.042 | 1.052 | 1.053 | annual |
+| 50% | 0.943 | 0.972 | 0.981 | 0.986 | annual |
+| 60% | 0.849 | 0.878 | 0.886 | 0.893 | annual |
+| 70% | 0.750 | 0.775 | 0.782 | 0.790 | annual |
+| 80% | 0.657 | 0.674 | 0.679 | 0.685 | annual |
+| 90% | 0.573 | 0.581 | 0.583 | 0.587 | annual |
 
-Best cell under cost: 30% convertible on `quarterly` at Sharpe 1.118; the target weight is 30%. Cost does not move the weight choice.
+Best cell under cost: 30% convertible on `quarterly` at Sharpe 1.087; the target weight is 30%. Cost does not move the weight choice.
 
 ## How to read it
 

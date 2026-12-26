@@ -1,6 +1,6 @@
 # The sleeve's premium reading: how much of it is which bonds we hold?
 
-generated 2026-12-10T22:25:31+08:00 · evidence cutoff 2026-12-10 · bar 2026-12-10
+generated 2026-12-26T20:40:39+08:00 · evidence cutoff 2026-12-25 · bar 2026-12-25
 
 **THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET**
 
@@ -13,9 +13,9 @@ generated 2026-12-10T22:25:31+08:00 · evidence cutoff 2026-12-10 · bar 2026-12
 | membership step: p90 |churn| | 5.55 pp |
 | membership step: largest |churn| | 12.06 pp |
 | ordinary day (not a swap): median |change| | 0.84 pp |
-| ordinary day: p90 |change| | 2.80 pp |
+| ordinary day: p90 |change| | 2.79 pp |
 | churn median ÷ ordinary-day median | 2.61 |
-| biggest swap ÷ ordinary-day p90 | 4.31 |
+| biggest swap ÷ ordinary-day p90 | 4.32 |
 
 ## Does a swap alone move a label?
 
@@ -27,16 +27,16 @@ generated 2026-12-10T22:25:31+08:00 · evidence cutoff 2026-12-10 · bar 2026-12
 
 | what | value |
 |---|---|
-| reading (2026-12-03) | 9.010% |
-| cheap below / rich above | 10.274% / 18.045% |
-| distance to nearest edge | 1.26 pp |
+| reading (2026-12-25) | 27.182% |
+| cheap below / rich above | 10.289% / 18.061% |
+| distance to nearest edge | 9.12 pp |
 | swap step p90 | 5.55 pp |
-| reading sits inside the swap step | yes |
+| reading sits inside the swap step | no |
 | label in force (parent face, read 2026-11-30) | mid |
 
 ## Reconciliation with the parent face
 
-`book_pair_sleeve_premium.sleeve_premium` — 4414 days compared, max |diff| **0.0** (tolerance 1e-09).
+`book_pair_sleeve_premium.sleeve_premium` — 4424 days compared, max |diff| **0.0** (tolerance 1e-09).
 
 
 ## The swaps that moved it most

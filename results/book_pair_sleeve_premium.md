@@ -2,7 +2,7 @@
 
 **Does 'the cb sleeve is expensive' mean the same thing on the market's median premium as on the premium of the 20 bonds the sleeve actually holds?**
 
-generated 2026-12-10T22:24:44+08:00 · cutoff 2026-12-10 · book 30.0% cb share
+generated 2026-12-26T20:39:39+08:00 · cutoff 2026-12-25 · book 30.0% cb share
 
 | verdict | |
 |---|---|
@@ -12,21 +12,19 @@ generated 2026-12-10T22:24:44+08:00 · cutoff 2026-12-10 · book 30.0% cb share
 
 | ruler | label in force | read at | sleeve | today's reading | its own rich line | expensive now? |
 |---|---|---|---|---|---|---|
-| market median | rich | 2026-11-30 | 收进现金 | 66.63% | 32.71% | 贵 |
-| our 20 bonds | mid | 2026-11-30 | 留在书里 | 9.01% | 18.05% | 不贵 |
-| our bonds, 3y window | rich | 2026-11-30 | 收进现金 | 9.01% | 12.10% | 不贵 |
+| market median | rich | 2026-11-30 | 收进现金 | 56.18% | 32.74% | 贵 |
+| our 20 bonds | mid | 2026-11-30 | 留在书里 | 27.18% | 18.06% | 贵 |
+| our bonds, 3y window | rich | 2026-11-30 | 收进现金 | 27.18% | 12.29% | 贵 |
 
 > 两把尺的滞后标签不同向：the page's cash call comes from the market ruler; on the sleeve's own premium the sleeve would stay in the book
-
-> 两把尺的**当日读数**不同向：the label in force was read at the previous month end; the bonds the sleeve holds today read differently, so the call is a month-old reading of a sleeve that has since re-picked
 
 ## The rule, priced on each ruler
 
 | ruler | cash months | rule CAGR | rule Sharpe | rule MDD | always-on Sharpe | edge/mo | band | verdict |
 |---|---|---|---|---|---|---|---|---|
-| market median | 47/82 | 10.3% | +1.45 | -4.1% | +1.30 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
-| our 20 bonds | 2/82 | 9.5% | +1.28 | -8.0% | +1.30 | -0.01 pp | -0.03 .. +0.01 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
-| our bonds, 3y window | 28/82 | 9.7% | +1.33 | -5.7% | +1.30 | +0.06 pp | -0.05 .. +0.17 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| market median | 47/82 | 10.3% | +1.45 | -4.1% | +1.26 | +0.15 pp | +0.03 .. +0.28 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
+| our 20 bonds | 2/82 | 9.3% | +1.25 | -9.2% | +1.26 | -0.01 pp | -0.03 .. +0.01 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| our bonds, 3y window | 28/82 | 9.7% | +1.33 | -5.7% | +1.26 | +0.07 pp | -0.04 .. +0.18 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
 
 ## Where the two rulers disagree
 

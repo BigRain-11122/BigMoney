@@ -1,4 +1,4 @@
-generated 2026-12-26T20:14:00+08:00
+generated 2026-12-26T20:44:00+08:00
 evidence_cutoff 2026-12-20
 
 门票面 54 张 → 判词行 124 行
@@ -210,7 +210,7 @@ evidence_cutoff 2026-12-20
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @3b07240e23e3 |
+| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @0213129680f5 |
 
 ## k（k）· 1 行
 

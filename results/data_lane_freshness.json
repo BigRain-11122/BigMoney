@@ -1,6 +1,6 @@
 {
  "schema": "data-lane-freshness/v1",
- "as_of": "2026-12-26T19:30:59",
+ "as_of": "2026-12-26T20:33:38",
  "close_accept_time": "15:30",
  "calendar_path": "data/exchange_calendar.csv",
  "calendar_days": 8797,
@@ -25,7 +25,7 @@
    ],
    "lanes_unverifiable": [],
    "last_seen": "2026-11-18T19:53:03+08:00",
-   "age_h": 911.63,
+   "age_h": 912.68,
    "alive": false,
    "lanes_taken_over": {
     "futures": "bm-c",
@@ -56,7 +56,7 @@
    ],
    "lanes_unverifiable": [],
    "last_seen": "2026-10-30T12:43:06+08:00",
-   "age_h": 1374.8,
+   "age_h": 1375.84,
    "alive": false,
    "lanes_taken_over": {
     "marks": "bm-c",
@@ -87,41 +87,17 @@
     "zt_pool"
    ],
    "lanes_unverifiable": [],
-   "last_seen": "2026-12-20T21:25:08+08:00",
-   "age_h": 142.1,
-   "alive": false,
+   "last_seen": "2026-12-26T20:25:22+08:00",
+   "age_h": 0.14,
+   "alive": true,
    "lanes_taken_over": {},
-   "silent": true,
-   "silent_lanes": [
-    "ah_panel",
-    "cb_panel",
-    "etf_panel",
-    "lhb_inst",
-    "minute_feed",
-    "moneyflow",
-    "sina_mf",
-    "ths_panel",
-    "zt_pool"
-   ],
-   "silent_taken_over": {},
-   "silent_waiting": [
-    "ah_panel",
-    "cb_panel",
-    "etf_panel",
-    "lhb_inst",
-    "minute_feed",
-    "moneyflow",
-    "sina_mf",
-    "ths_panel",
-    "zt_pool"
-   ]
+   "silent": false
   }
  },
  "hosts_down": [],
  "hosts_silent": [
   "bm-a",
-  "bm-b",
-  "bm-c"
+  "bm-b"
  ],
  "host_silent_hours": 24.0,
  "silence_verdict": "hosts_silent",
@@ -250,9 +226,9 @@
    "auditable": false,
    "copy_verdict": "stalled",
    "retired_reason": "O-20261009-1105 -- the options face is closed; the panel is a historical wave-2 batch with no forward accumulation",
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "moneyflow",
@@ -307,9 +283,9 @@
    "takeover_capable": true,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false,
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true,
    "cert": {
     "state": "current",
     "machine": "bm-c",
@@ -369,9 +345,9 @@
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "minute_feed",
@@ -407,9 +383,9 @@
    "takeover_capable": false,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "marks",
@@ -450,7 +426,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-10-30T12:43:06+08:00",
-   "host_age_h": 1374.8,
+   "host_age_h": 1375.84,
    "host_alive": false
   },
   {
@@ -493,9 +469,9 @@
    "takeover_capable": false,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false,
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true,
    "cert": {
     "state": "current",
     "machine": "bm-c",
@@ -535,9 +511,9 @@
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "astock_daily",
@@ -560,17 +536,12 @@
     "sampled": true
    },
    "panel_tail": "2026-12-25",
-   "envelope_tail": "2026-12-18",
-   "envelope_stale": true,
-   "envelope_lag_until": "2026-12-25",
-   "envelope_lag_days": 5,
-   "envelope_lag_beyond_calendar": false,
    "lane_host": "bm-b",
    "takeover_capable": true,
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-10-30T12:43:06+08:00",
-   "host_age_h": 1374.8,
+   "host_age_h": 1375.84,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -611,9 +582,9 @@
    "takeover_capable": false,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "etf_panel",
@@ -833,9 +804,9 @@
    "takeover_capable": true,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "futures",
@@ -872,7 +843,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 911.63,
+   "host_age_h": 912.68,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -911,7 +882,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 911.63,
+   "host_age_h": 912.68,
    "host_alive": false
   },
   {
@@ -934,7 +905,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 911.63,
+   "host_age_h": 912.68,
    "host_alive": false
   },
   {
@@ -955,9 +926,9 @@
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   },
   {
    "lane": "repo",
@@ -993,7 +964,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 911.63,
+   "host_age_h": 912.68,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -1034,9 +1005,9 @@
    "takeover_capable": true,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true
   }
  ],
  "period_lanes": [
@@ -1060,12 +1031,12 @@
     "cashflow",
     "income"
    ],
-   "as_of": "2026-12-26T19:30:59",
+   "as_of": "2026-12-26T20:33:38",
    "verdict": "in_sync",
    "lane_host": "bm-c",
-   "host_last_seen": "2026-12-20T21:25:08+08:00",
-   "host_age_h": 142.1,
-   "host_alive": false,
+   "host_last_seen": "2026-12-26T20:25:22+08:00",
+   "host_age_h": 0.14,
+   "host_alive": true,
    "takeover_capable": true
   }
  ],

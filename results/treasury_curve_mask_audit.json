@@ -1,12 +1,12 @@
 {
   "batch": "TREASURY_CURVE_MASK_AUDIT",
-  "evidence_cutoff": "2026-12-11",
+  "evidence_cutoff": "2026-12-25",
   "status": "ok",
   "meta": {
     "pairs": "T(10y) vs TF(5y), sina main-continuous raw",
-    "bars": 2403,
+    "bars": 2413,
     "first": "2017-01-17",
-    "last": "2026-12-11",
+    "last": "2026-12-25",
     "point_value_cny": 10000.0,
     "margin_per_pair_cny": 35000.0,
     "cost_bp_per_side": 20.0,
@@ -15,10 +15,10 @@
     "published_rule": "|step| > 8x median and > 0.30 points"
   },
   "counts": {
-    "masked_published": 13,
-    "both_legs_same_way": 8,
+    "masked_published": 15,
+    "both_legs_same_way": 10,
     "delivery_month": 2,
-    "single_leg": 10
+    "single_leg": 12
   },
   "classification": [
     {
@@ -120,6 +120,18 @@
       "month": 5
     },
     {
+      "date": "2020-05-25",
+      "legs_masked": [
+        "TF"
+      ],
+      "t_step": -0.51,
+      "tf_step": -0.59,
+      "singled_leg": true,
+      "both_legs_same_way": true,
+      "delivery_month": false,
+      "month": 5
+    },
+    {
       "date": "2020-06-02",
       "legs_masked": [
         "TF"
@@ -143,6 +155,18 @@
       "both_legs_same_way": true,
       "delivery_month": false,
       "month": 7
+    },
+    {
+      "date": "2020-08-20",
+      "legs_masked": [
+        "TF"
+      ],
+      "t_step": -0.87,
+      "tf_step": -0.595,
+      "singled_leg": true,
+      "both_legs_same_way": true,
+      "delivery_month": false,
+      "month": 8
     },
     {
       "date": "2022-11-18",
@@ -184,49 +208,49 @@
   "masks": {
     "published": {
       "full": {
-        "n": 2403,
-        "ann_pct": -9.52736361786226,
-        "sharpe": -0.10708051228387722,
-        "mdd_pct": -80.6163001693194,
-        "total_pct": -37.171428571430006,
-        "nav": 0.373049
+        "n": 2413,
+        "ann_pct": -10.084020043733698,
+        "sharpe": -0.12660858363579922,
+        "mdd_pct": -82.02835777287895,
+        "total_pct": -43.94285714285909,
+        "nav": 0.349524
       },
       "oos": {
-        "n": 713,
-        "ann_pct": -40.3958003841559,
-        "sharpe": -1.922227851653616,
+        "n": 723,
+        "ann_pct": -39.75459695069997,
+        "sharpe": -1.8902234321407296,
         "mdd_pct": -78.32996171443196,
-        "total_pct": -141.68571428571374,
-        "nav": 0.22046
+        "total_pct": -140.59999999999982,
+        "nav": 0.222787
       },
       "perm": {
         "trials": 200,
-        "p_value": 0.4975124378109453,
-        "real_pct": -5.571428571429999,
-        "null_median_pct": -7.571428571427368,
-        "null_p95_pct": 130.7142857142862
+        "p_value": 0.5024875621890548,
+        "real_pct": -12.142857142859091,
+        "null_median_pct": -12.357142857142994,
+        "null_p95_pct": 174.42857142857275
       },
-      "turnovers": 158,
-      "in_market_share": 0.6575,
+      "turnovers": 159,
+      "in_market_share": 0.6585,
       "criteria": {
         "C1": {
           "bar": "ann_pct >= 3.0",
-          "value": -9.527,
+          "value": -10.084,
           "pass": false
         },
         "C2": {
           "bar": "oos_sharpe >= 0.70",
-          "value": -1.922,
+          "value": -1.89,
           "pass": false
         },
         "C3": {
           "bar": "perm_p < 0.05",
-          "value": 0.4975,
+          "value": 0.5025,
           "pass": false
         }
       },
       "verdict": "KILL",
-      "masked_days": 13,
+      "masked_days": 15,
       "masked_dates": [
         "2017-01-25",
         "2017-02-07",
@@ -236,8 +260,10 @@
         "2020-02-03",
         "2020-04-07",
         "2020-05-22",
+        "2020-05-25",
         "2020-06-02",
         "2020-07-06",
+        "2020-08-20",
         "2022-11-18",
         "2023-02-21",
         "2024-09-27"
@@ -245,44 +271,44 @@
     },
     "none": {
       "full": {
-        "n": 2403,
-        "ann_pct": -12.98056234471947,
-        "sharpe": -0.17207065292369322,
+        "n": 2413,
+        "ann_pct": -12.837917736534932,
+        "sharpe": -0.1687787210639092,
         "mdd_pct": -85.05839728166555,
-        "total_pct": -64.45714285714382,
-        "nav": 0.254284
+        "total_pct": -63.3714285714299,
+        "nav": 0.256968
       },
       "oos": {
-        "n": 713,
-        "ann_pct": -37.66232355674588,
-        "sharpe": -1.6453944015894293,
+        "n": 723,
+        "ann_pct": -37.030779423524685,
+        "sharpe": -1.6170126136116432,
         "mdd_pct": -75.29615635445246,
-        "total_pct": -127.68571428571389,
-        "nav": 0.251324
+        "total_pct": -126.59999999999995,
+        "nav": 0.253977
       },
       "perm": {
         "trials": 200,
-        "p_value": 0.6169154228855721,
-        "real_pct": -32.85714285714382,
-        "null_median_pct": -8.35714285714318,
-        "null_p95_pct": 131.42857142857125
+        "p_value": 0.6019900497512438,
+        "real_pct": -31.571428571429898,
+        "null_median_pct": -10.35714285714359,
+        "null_p95_pct": 177.28571428571504
       },
-      "turnovers": 158,
-      "in_market_share": 0.6575,
+      "turnovers": 159,
+      "in_market_share": 0.6585,
       "criteria": {
         "C1": {
           "bar": "ann_pct >= 3.0",
-          "value": -12.981,
+          "value": -12.838,
           "pass": false
         },
         "C2": {
           "bar": "oos_sharpe >= 0.70",
-          "value": -1.645,
+          "value": -1.617,
           "pass": false
         },
         "C3": {
           "bar": "perm_p < 0.05",
-          "value": 0.6169,
+          "value": 0.602,
           "pass": false
         }
       },
@@ -292,39 +318,39 @@
     },
     "market_kept": {
       "full": {
-        "n": 2403,
-        "ann_pct": -9.736828840201605,
-        "sharpe": -0.09805171791442283,
+        "n": 2413,
+        "ann_pct": -9.602578648798431,
+        "sharpe": -0.09480179970213345,
         "mdd_pct": -78.57454125255549,
-        "total_pct": -35.17142857142938,
-        "nav": 0.36463
+        "total_pct": -34.085714285715454,
+        "nav": 0.368478
       },
       "oos": {
-        "n": 713,
-        "ann_pct": -37.66232355674588,
-        "sharpe": -1.6453944015894293,
+        "n": 723,
+        "ann_pct": -37.030779423524685,
+        "sharpe": -1.6170126136116432,
         "mdd_pct": -75.29615635445246,
-        "total_pct": -127.68571428571389,
-        "nav": 0.251324
+        "total_pct": -126.59999999999995,
+        "nav": 0.253977
       },
       "perm": {
         "trials": 200,
         "p_value": 0.472636815920398,
-        "real_pct": -3.5714285714293794,
-        "null_median_pct": -12.5714285714281,
-        "null_p95_pct": 142.57142857142924
+        "real_pct": -2.285714285715451,
+        "null_median_pct": -11.714285714285824,
+        "null_p95_pct": 175.7142857142871
       },
-      "turnovers": 158,
-      "in_market_share": 0.6575,
+      "turnovers": 159,
+      "in_market_share": 0.6585,
       "criteria": {
         "C1": {
           "bar": "ann_pct >= 3.0",
-          "value": -9.737,
+          "value": -9.603,
           "pass": false
         },
         "C2": {
           "bar": "oos_sharpe >= 0.70",
-          "value": -1.645,
+          "value": -1.617,
           "pass": false
         },
         "C3": {
@@ -345,49 +371,49 @@
     },
     "single_only": {
       "full": {
-        "n": 2403,
-        "ann_pct": -12.432499403496688,
-        "sharpe": -0.1887759805495475,
-        "mdd_pct": -84.10536613884183,
-        "total_pct": -66.74285714285807,
-        "nav": 0.270503
+        "n": 2413,
+        "ann_pct": -12.95950918666151,
+        "sharpe": -0.20794809522940605,
+        "mdd_pct": -85.26325337376065,
+        "total_pct": -73.51428571428715,
+        "nav": 0.253445
       },
       "oos": {
-        "n": 713,
-        "ann_pct": -40.3958003841559,
-        "sharpe": -1.922227851653616,
+        "n": 723,
+        "ann_pct": -39.75459695069997,
+        "sharpe": -1.8902234321407296,
         "mdd_pct": -78.32996171443196,
-        "total_pct": -141.68571428571374,
-        "nav": 0.22046
+        "total_pct": -140.59999999999982,
+        "nav": 0.222787
       },
       "perm": {
         "trials": 200,
-        "p_value": 0.5771144278606966,
-        "real_pct": -35.14285714285806,
-        "null_median_pct": -14.14285714285565,
-        "null_p95_pct": 137.14285714285788
+        "p_value": 0.582089552238806,
+        "real_pct": -41.71428571428716,
+        "null_median_pct": -15.499999999997474,
+        "null_p95_pct": 175.5714285714313
       },
-      "turnovers": 158,
-      "in_market_share": 0.6575,
+      "turnovers": 159,
+      "in_market_share": 0.6585,
       "criteria": {
         "C1": {
           "bar": "ann_pct >= 3.0",
-          "value": -12.432,
+          "value": -12.96,
           "pass": false
         },
         "C2": {
           "bar": "oos_sharpe >= 0.70",
-          "value": -1.922,
+          "value": -1.89,
           "pass": false
         },
         "C3": {
           "bar": "perm_p < 0.05",
-          "value": 0.5771,
+          "value": 0.5821,
           "pass": false
         }
       },
       "verdict": "KILL",
-      "masked_days": 10,
+      "masked_days": 12,
       "masked_dates": [
         "2017-01-25",
         "2017-02-07",
@@ -395,7 +421,9 @@
         "2019-05-17",
         "2020-04-07",
         "2020-05-22",
+        "2020-05-25",
         "2020-06-02",
+        "2020-08-20",
         "2022-11-18",
         "2023-02-21",
         "2024-09-27"
@@ -406,7 +434,7 @@
     "KILL"
   ],
   "envelope": "包络：四种掩码（published / none / market_kept / single_only）判决全部为 KILL，r1691 关闭这条线不依赖掩码的选择。",
-  "headline": "r1691 用一条按**跳变大小**判换月的规则去掩码，而这件工具的换月幅度（0.1-0.4 点）和普通日波动同量级，规则抓不到真换月、却把 8 天真实行情当成换月抹掉。把掩码换掉重跑，全窗年化在 -12.98% ~ -9.53% 之间、OOS 夏普在 -1.92 ~ -1.65 之间，判决四种掩码一致（KILL）。",
+  "headline": "r1691 用一条按**跳变大小**判换月的规则去掩码，而这件工具的换月幅度（0.1-0.4 点）和普通日波动同量级，规则抓不到真换月、却把 10 天真实行情当成换月抹掉。把掩码换掉重跑，全窗年化在 -12.96% ~ -9.60% 之间、OOS 夏普在 -1.89 ~ -1.62 之间，判决四种掩码一致（KILL）。",
   "not_done": [
     "真换月的日子没有合约级数据可用：面板只有主力连续收盘，没有前后月合约价，所以“哪一天是换月”只能靠代理判据，四种掩码的包络就是这份不确定性的披露面。",
     "没有重建换月的实际价差成本（本面只测掩码选择对已冻结机制读数的影响）。",

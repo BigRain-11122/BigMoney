@@ -1,6 +1,6 @@
 # Index-futures roll days: how many the mask finds, and what the misses cost
 
-Face `results/idx_fut_roll_gap.json` · evidence cutoff **2026-12-11** · verdict **ROLL_MASK_INCOMPLETE**
+Face `results/idx_fut_roll_gap.json` · evidence cutoff **2026-12-25** · verdict **ROLL_MASK_INCOMPLETE**
 
 ## Why the mask is not optional
 
@@ -11,16 +11,16 @@ same money. The jump is a level reset (like a split), not a return. So the
 roller's return is the series with the splice days masked, and what those
 surviving days add up to is the carry. The unmasked price series is printed below
 only to show what happens when a splice is left in: on IF it reads
-+0.29%/yr against a carry of +5.97%/yr.
++0.14%/yr against a carry of +6.01%/yr.
 
 ## What the published detector actually finds
 
 | pair | published mask days | calendar roll days | missed | missed share | carry under published mask | carry under calendar mask | gap | state |
 |---|---|---|---|---|---|---|---|---|
-| IF | 29 | 118 | 89 | 75% | +1.83%/yr | +5.97%/yr | +4.14 | MASK_INCOMPLETE |
-| IC | 22 | 118 | 96 | 81% | +3.02%/yr | +9.94%/yr | +6.92 | MASK_INCOMPLETE |
-| IH | 36 | 118 | 82 | 70% | +1.39%/yr | +5.51%/yr | +4.12 | MASK_INCOMPLETE |
-| IM | 18 | 51 | 33 | 65% | +6.12%/yr | +12.28%/yr | +6.17 | MASK_INCOMPLETE |
+| IF | 30 | 119 | 89 | 75% | +1.89%/yr | +6.01%/yr | +4.13 | MASK_INCOMPLETE |
+| IC | 23 | 119 | 96 | 81% | +3.05%/yr | +9.95%/yr | +6.89 | MASK_INCOMPLETE |
+| IH | 37 | 119 | 82 | 69% | +1.48%/yr | +5.59%/yr | +4.11 | MASK_INCOMPLETE |
+| IM | 19 | 52 | 33 | 64% | +6.15%/yr | +12.27%/yr | +6.12 | MASK_INCOMPLETE |
 
 The index futures expire once a month. The published rule (`8x the median basis
 step and above 0.5%`) fires a few times a year, so most splices stay in the
@@ -31,10 +31,10 @@ size of the misses.
 
 | pair | rolls | per year | step median | step mean | sum %/yr | positive steps | months covered |
 |---|---|---|---|---|---|---|---|
-| IF | 118 | 12.0 | -0.387% | -0.450% | -5.39 | 1/118 | 98.3% |
-| IC | 118 | 12.0 | -0.619% | -0.760% | -9.12 | 1/118 | 98.3% |
-| IH | 118 | 12.0 | -0.273% | -0.417% | -5.00 | 1/118 | 98.3% |
-| IM | 51 | 11.7 | -0.577% | -0.944% | -11.04 | 0/51 | 94.4% |
+| IF | 119 | 12.0 | -0.389% | -0.464% | -5.58 | 1/119 | 99.2% |
+| IC | 119 | 12.0 | -0.620% | -0.776% | -9.34 | 1/119 | 99.2% |
+| IH | 119 | 12.0 | -0.274% | -0.433% | -5.21 | 1/119 | 99.2% |
+| IM | 52 | 11.8 | -0.601% | -0.975% | -11.52 | 0/52 | 96.3% |
 
 A negative step is the discount the next contract hands you; the month after pays
 it back as it converges. That is why the step is not a cost to add on top — it is
@@ -47,15 +47,15 @@ is which splice days are left in the return series.
 
 | pair | A published | A calendar | B published | B calendar | B-A published | B-A calendar |
 |---|---|---|---|---|---|---|
-| IF | +3.93 | +5.50 | +5.15 | +5.29 | +1.22 | -0.21 |
-| IC | +3.82 | +6.08 | +3.69 | +3.98 | -0.13 | -2.09 |
-| IH | +4.03 | +5.65 | +5.23 | +5.93 | +1.21 | +0.28 |
-| IM | +3.85 | +5.49 | +1.95 | +2.68 | -1.90 | -2.81 |
+| IF | +3.85 | +5.42 | +5.06 | +5.21 | +1.21 | -0.21 |
+| IC | +3.73 | +5.97 | +3.63 | +3.92 | -0.10 | -2.06 |
+| IH | +3.98 | +5.60 | +5.22 | +5.92 | +1.24 | +0.31 |
+| IM | +3.60 | +5.22 | +2.02 | +2.74 | -1.58 | -2.48 |
 
 The published run reproduces r1690's B column to the last decimal and its A
 column to within the extra roll charge (one calendar roll a month instead of
 the two or three a year the detector caught). Under the complete mask the
-waiting arm's margin moves by **-1.18pp** median (A-over-B +1.18pp, range +0.92 .. +1.97).
+waiting arm's margin moves by **-1.18pp** median (A-over-B +1.18pp, range +0.90 .. +1.96).
 
 W1 asks for +0.50pp. The margin the published reading gave the waiting arm on
 IF and IH is smaller than this movement and has the same sign as it, so the

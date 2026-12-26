@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T15:25:05",
-  "evidence_cutoff": "2026-12-11",
+  "generated": "2026-12-26T20:40:50",
+  "evidence_cutoff": "2026-12-25",
   "kind": "roll_cost_measured_from_high_low",
   "estimator": "Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, one-bar lag; imported from etf_book_cost_tape.cs_spread",
   "criteria": {
@@ -23,58 +23,58 @@
     "IF": {
       "status": "ok",
       "product": "IF",
-      "rolls_n": 74,
-      "rolls_per_year": 9.14,
-      "carry_gross_ann_pct": 3.704,
-      "breakeven_bp_per_roll": 7.7,
+      "rolls_n": 75,
+      "rolls_per_year": 9.21,
+      "carry_gross_ann_pct": 3.756,
+      "breakeven_bp_per_roll": 8.21,
       "published_floor_bp": 1.5,
       "measured": {
-        "n": 74,
-        "median_bp": 19.843,
-        "mean_bp": 20.49,
+        "n": 75,
+        "median_bp": 19.659,
+        "mean_bp": 20.445,
         "p25_bp": 9.77,
         "p75_bp": 30.272,
         "max_bp": 74.252,
-        "share_at_or_below_floor_pct": 13.5
+        "share_at_or_below_floor_pct": 13.3
       },
       "estimator_bias": {
         "terciles": [
           {
             "label": "quiet",
             "n": 24,
-            "median_range_pct": 0.911,
-            "median_cost_bp": 20.415
+            "median_range_pct": 0.897,
+            "median_cost_bp": 18.907
           },
           {
             "label": "middle",
-            "n": 23,
-            "median_range_pct": 1.27,
-            "median_cost_bp": 16.928
+            "n": 24,
+            "median_range_pct": 1.254,
+            "median_cost_bp": 17.242
           },
           {
             "label": "violent",
             "n": 24,
             "median_range_pct": 2.219,
-            "median_cost_bp": 19.934
+            "median_cost_bp": 19.843
           }
         ],
-        "violent_over_quiet": 0.98,
+        "violent_over_quiet": 1.05,
         "contaminated": false
       },
-      "quiet_third_bp": 20.415,
+      "quiet_third_bp": 18.907,
       "cost_band_bp": [
         1.5,
         30.272
       ],
       "breakeven_inside_band": true,
       "unpriced_rolls": 6,
-      "fill_bp": 19.843,
-      "contracts_with_tape": 92,
+      "fill_bp": 19.659,
+      "contracts_with_tape": 93,
       "net_ann_pct": {
-        "at_published_floor": 3.567,
-        "at_measured_p25": 2.811,
-        "at_measured_median": 1.89,
-        "at_measured_p75": 0.937
+        "at_published_floor": 3.618,
+        "at_measured_p25": 2.856,
+        "at_measured_median": 1.945,
+        "at_measured_p75": 0.968
       },
       "admitted": {
         "at_published_floor": true,
@@ -82,13 +82,6 @@
         "at_measured_p75": false
       },
       "roll_ledger_sample": [
-        {
-          "date": "2025-06-16",
-          "from": "IF2506",
-          "to": "IF2509",
-          "range_pct": 0.006925422502454954,
-          "cost_bp": 14.459
-        },
         {
           "date": "2025-09-12",
           "from": "IF2509",
@@ -123,25 +116,32 @@
           "to": "IF2612",
           "range_pct": 0.01385619753963664,
           "cost_bp": 26.772
+        },
+        {
+          "date": "2026-12-17",
+          "from": "IF2612",
+          "to": "IF2701",
+          "range_pct": 0.007508634930169695,
+          "cost_bp": 18.155
         }
       ]
     },
     "IC": {
       "status": "ok",
       "product": "IC",
-      "rolls_n": 63,
-      "rolls_per_year": 7.78,
-      "carry_gross_ann_pct": 8.877,
-      "breakeven_bp_per_roll": 75.55,
+      "rolls_n": 64,
+      "rolls_per_year": 7.86,
+      "carry_gross_ann_pct": 8.871,
+      "breakeven_bp_per_roll": 74.67,
       "published_floor_bp": 1.5,
       "measured": {
-        "n": 63,
-        "median_bp": 30.792,
-        "mean_bp": 32.16,
+        "n": 64,
+        "median_bp": 31.104,
+        "mean_bp": 32.276,
         "p25_bp": 17.66,
         "p75_bp": 44.554,
         "max_bp": 83.529,
-        "share_at_or_below_floor_pct": 7.9
+        "share_at_or_below_floor_pct": 7.8
       },
       "estimator_bias": {
         "terciles": [
@@ -153,9 +153,9 @@
           },
           {
             "label": "middle",
-            "n": 20,
-            "median_range_pct": 1.436,
-            "median_cost_bp": 30.792
+            "n": 21,
+            "median_range_pct": 1.479,
+            "median_cost_bp": 31.104
           },
           {
             "label": "violent",
@@ -174,13 +174,13 @@
       ],
       "breakeven_inside_band": false,
       "unpriced_rolls": 6,
-      "fill_bp": 30.792,
-      "contracts_with_tape": 92,
+      "fill_bp": 31.104,
+      "contracts_with_tape": 93,
       "net_ann_pct": {
-        "at_published_floor": 8.76,
-        "at_measured_p25": 7.503,
-        "at_measured_median": 6.481,
-        "at_measured_p75": 5.411
+        "at_published_floor": 8.753,
+        "at_measured_p25": 7.483,
+        "at_measured_median": 6.426,
+        "at_measured_p75": 5.369
       },
       "admitted": {
         "at_published_floor": true,
@@ -188,13 +188,6 @@
         "at_measured_p75": true
       },
       "roll_ledger_sample": [
-        {
-          "date": "2025-06-16",
-          "from": "IC2506",
-          "to": "IC2509",
-          "range_pct": 0.009554914700670582,
-          "cost_bp": 28.016
-        },
         {
           "date": "2025-09-15",
           "from": "IC2509",
@@ -229,39 +222,46 @@
           "to": "IC2612",
           "range_pct": 0.018881377416288158,
           "cost_bp": 43.067
+        },
+        {
+          "date": "2026-12-17",
+          "from": "IC2612",
+          "to": "IC2701",
+          "range_pct": 0.015021066129327798,
+          "cost_bp": 37.67
         }
       ]
     },
     "IH": {
       "status": "ok",
       "product": "IH",
-      "rolls_n": 89,
-      "rolls_per_year": 10.99,
-      "carry_gross_ann_pct": 2.532,
+      "rolls_n": 90,
+      "rolls_per_year": 11.06,
+      "carry_gross_ann_pct": 2.531,
       "breakeven_bp_per_roll": 0.0,
       "published_floor_bp": 1.5,
       "measured": {
-        "n": 89,
-        "median_bp": 21.071,
-        "mean_bp": 22.175,
+        "n": 90,
+        "median_bp": 21.472,
+        "mean_bp": 22.281,
         "p25_bp": 7.076,
-        "p75_bp": 32.284,
+        "p75_bp": 32.037,
         "max_bp": 70.121,
-        "share_at_or_below_floor_pct": 16.9
+        "share_at_or_below_floor_pct": 16.7
       },
       "estimator_bias": {
         "terciles": [
           {
             "label": "quiet",
             "n": 29,
-            "median_range_pct": 0.864,
-            "median_cost_bp": 24.289
+            "median_range_pct": 0.859,
+            "median_cost_bp": 25.656
           },
           {
             "label": "middle",
-            "n": 28,
-            "median_range_pct": 1.507,
-            "median_cost_bp": 21.071
+            "n": 29,
+            "median_range_pct": 1.506,
+            "median_cost_bp": 21.472
           },
           {
             "label": "violent",
@@ -270,23 +270,23 @@
             "median_cost_bp": 16.955
           }
         ],
-        "violent_over_quiet": 0.7,
+        "violent_over_quiet": 0.66,
         "contaminated": false
       },
-      "quiet_third_bp": 24.289,
+      "quiet_third_bp": 25.656,
       "cost_band_bp": [
         1.5,
-        32.284
+        32.037
       ],
       "breakeven_inside_band": false,
       "unpriced_rolls": 6,
-      "fill_bp": 21.071,
-      "contracts_with_tape": 92,
+      "fill_bp": 21.472,
+      "contracts_with_tape": 93,
       "net_ann_pct": {
-        "at_published_floor": 2.367,
-        "at_measured_p25": 1.754,
-        "at_measured_median": 0.216,
-        "at_measured_p75": -1.016
+        "at_published_floor": 2.365,
+        "at_measured_p25": 1.748,
+        "at_measured_median": 0.156,
+        "at_measured_p75": -1.012
       },
       "admitted": {
         "at_published_floor": false,
@@ -294,13 +294,6 @@
         "at_measured_p75": false
       },
       "roll_ledger_sample": [
-        {
-          "date": "2025-06-18",
-          "from": "IH2506",
-          "to": "IH2509",
-          "range_pct": 0.008590423545230447,
-          "cost_bp": 36.836
-        },
         {
           "date": "2025-09-15",
           "from": "IH2509",
@@ -335,25 +328,32 @@
           "to": "IH2612",
           "range_pct": 0.007271710250314546,
           "cost_bp": 21.071
+        },
+        {
+          "date": "2026-12-18",
+          "from": "IH2612",
+          "to": "IH2701",
+          "range_pct": 0.0055539526832083415,
+          "cost_bp": 29.362
         }
       ]
     },
     "IM": {
       "status": "ok",
       "product": "IM",
-      "rolls_n": 23,
-      "rolls_per_year": 5.27,
-      "carry_gross_ann_pct": 10.385,
-      "breakeven_bp_per_roll": 140.01,
+      "rolls_n": 24,
+      "rolls_per_year": 5.45,
+      "carry_gross_ann_pct": 10.309,
+      "breakeven_bp_per_roll": 134.06,
       "published_floor_bp": 1.5,
       "measured": {
-        "n": 23,
-        "median_bp": 28.232,
-        "mean_bp": 31.441,
+        "n": 24,
+        "median_bp": 28.172,
+        "mean_bp": 30.807,
         "p25_bp": 11.342,
         "p75_bp": 43.59,
         "max_bp": 100.46,
-        "share_at_or_below_floor_pct": 4.3
+        "share_at_or_below_floor_pct": 4.2
       },
       "estimator_bias": {
         "terciles": [
@@ -365,9 +365,9 @@
           },
           {
             "label": "middle",
-            "n": 7,
-            "median_range_pct": 1.776,
-            "median_cost_bp": 14.464
+            "n": 8,
+            "median_range_pct": 1.739,
+            "median_cost_bp": 15.343
           },
           {
             "label": "violent",
@@ -386,13 +386,13 @@
       ],
       "breakeven_inside_band": false,
       "unpriced_rolls": 0,
-      "fill_bp": 28.232,
-      "contracts_with_tape": 53,
+      "fill_bp": 28.172,
+      "contracts_with_tape": 54,
       "net_ann_pct": {
-        "at_published_floor": 10.306,
-        "at_measured_p25": 9.787,
-        "at_measured_median": 8.897,
-        "at_measured_p75": 8.088
+        "at_published_floor": 10.227,
+        "at_measured_p25": 9.691,
+        "at_measured_median": 8.774,
+        "at_measured_p75": 7.933
       },
       "admitted": {
         "at_published_floor": true,
@@ -400,13 +400,6 @@
         "at_measured_p75": true
       },
       "roll_ledger_sample": [
-        {
-          "date": "2025-06-18",
-          "from": "IM2506",
-          "to": "IM2509",
-          "range_pct": 0.009960484634727802,
-          "cost_bp": 28.232
-        },
         {
           "date": "2025-09-15",
           "from": "IM2509",
@@ -441,6 +434,13 @@
           "to": "IM2612",
           "range_pct": 0.026720214190093756,
           "cost_bp": 49.623
+        },
+        {
+          "date": "2026-12-17",
+          "from": "IM2612",
+          "to": "IM2701",
+          "range_pct": 0.013719806763285141,
+          "cost_bp": 16.223
         }
       ]
     }
@@ -469,19 +469,19 @@
     ],
     "headroom_used": {
       "IF": {
-        "breakeven_bp": 7.7,
-        "measured_bp": 19.843,
-        "headroom_used_pct": 257.7
+        "breakeven_bp": 8.21,
+        "measured_bp": 19.659,
+        "headroom_used_pct": 239.5
       },
       "IC": {
-        "breakeven_bp": 75.55,
-        "measured_bp": 30.792,
-        "headroom_used_pct": 40.8
+        "breakeven_bp": 74.67,
+        "measured_bp": 31.104,
+        "headroom_used_pct": 41.7
       },
       "IM": {
-        "breakeven_bp": 140.01,
-        "measured_bp": 28.232,
-        "headroom_used_pct": 20.2
+        "breakeven_bp": 134.06,
+        "measured_bp": 28.172,
+        "headroom_used_pct": 21.0
       }
     },
     "estimator_contaminated": [

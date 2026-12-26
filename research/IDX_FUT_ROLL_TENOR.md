@@ -4,51 +4,51 @@
 
 **判词：QUARTERLY_WINS_ON_EVERY_COST_BAND**
 
-证据 cutoff `2026-11-20` ｜ generated 2026-12-11T06:20:17
+证据 cutoff `2026-12-18` ｜ generated 2026-12-26T20:40:54
 
-- IF: front pays +0.14pp/yr more gross for +7.67 extra rolls/yr (break-even 1.824 bp/roll; winner at measured median = quarterly)
-- IC: front pays -0.32pp/yr more gross for +7.67 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
-- IH: front pays -0.04pp/yr more gross for +7.67 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
-- IM: front pays -0.67pp/yr more gross for +8.08 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
+- IF: front pays +0.19pp/yr more gross for +7.60 extra rolls/yr (break-even 2.526 bp/roll; winner at measured median = quarterly)
+- IC: front pays -0.37pp/yr more gross for +7.60 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
+- IH: front pays +0.04pp/yr more gross for +7.60 extra rolls/yr (break-even 0.46 bp/roll; winner at measured median = quarterly)
+- IM: front pays -0.80pp/yr more gross for +7.94 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
 
 ## §一 两个政策各自跑出什么
 
 | 品种 | 政策 | 滚/年 | 毛 carry %/yr | 成本 %/yr(中位) | 净 %/yr(中位) | 净 %/yr(p25) | 净 %/yr(底价) | 入场 DTE 中位 |
 |---|---|---|---|---|---|---|---|---|
-| IF | monthly | 11.26 | 3.193 | 2.235 | 0.958 | 2.093 | 3.024 | 28 |
-| IF | next | 3.71 | 3.105 | 0.737 | 2.368 | 2.742 | 3.05 | 91 |
-| IF | quarterly | 3.59 | 3.053 | 0.712 | 2.34 | 2.702 | 2.999 | 91 |
-| IC | monthly | 11.26 | 6.973 | 3.468 | 3.504 | 4.984 | 6.804 | 28 |
-| IC | next | 3.71 | 7.399 | 1.143 | 6.255 | 6.743 | 7.343 | 91 |
-| IC | quarterly | 3.59 | 7.292 | 1.105 | 6.187 | 6.658 | 7.238 | 91 |
-| IH | monthly | 11.26 | 2.111 | 2.373 | -0.262 | 1.314 | 1.942 | 28 |
-| IH | next | 3.71 | 2.247 | 0.782 | 1.465 | 1.985 | 2.192 | 91 |
-| IH | quarterly | 3.59 | 2.156 | 0.756 | 1.399 | 1.902 | 2.102 | 91 |
-| IM | monthly | 11.78 | 9.111 | 3.324 | 5.787 | 7.776 | 8.934 | 28 |
-| IM | next | 3.92 | 10.002 | 1.108 | 8.894 | 9.557 | 9.943 | 91 |
-| IM | quarterly | 3.69 | 9.78 | 1.043 | 8.737 | 9.361 | 9.725 | 91 |
+| IF | monthly | 11.28 | 3.452 | 2.218 | 1.235 | 2.35 | 3.283 | 28 |
+| IF | next | 3.68 | 3.26 | 0.723 | 2.537 | 2.901 | 3.205 | 91 |
+| IF | quarterly | 3.68 | 3.26 | 0.723 | 2.537 | 2.901 | 3.205 | 91 |
+| IC | monthly | 11.28 | 7.165 | 3.509 | 3.656 | 5.173 | 6.996 | 28 |
+| IC | next | 3.68 | 7.532 | 1.144 | 6.388 | 6.883 | 7.477 | 91 |
+| IC | quarterly | 3.68 | 7.532 | 1.144 | 6.388 | 6.883 | 7.477 | 91 |
+| IH | monthly | 11.28 | 2.361 | 2.422 | -0.061 | 1.563 | 2.192 | 28 |
+| IH | next | 3.68 | 2.326 | 0.79 | 1.536 | 2.066 | 2.271 | 91 |
+| IH | quarterly | 3.68 | 2.326 | 0.79 | 1.536 | 2.066 | 2.271 | 91 |
+| IM | monthly | 11.80 | 9.426 | 3.323 | 6.103 | 8.088 | 9.249 | 28 |
+| IM | next | 3.86 | 10.226 | 1.087 | 9.14 | 9.789 | 10.168 | 91 |
+| IM | quarterly | 3.86 | 10.226 | 1.087 | 9.14 | 9.789 | 10.168 | 91 |
 
 ## §二 差在哪：贴水厚度 vs 滚的次数
 
 | 品种 | 月移毛优势 pp/yr | 多滚次数/年 | 打平 bp/次 | 中位成本下净差 pp/yr | 赢家(底价→p25→中位) |
 |---|---|---|---|---|---|
-| IF | +0.140 | +7.67 | 1.824 | -1.382 | tie → quarterly → quarterly |
-| IC | -0.319 | +7.67 | 无（毛都不占优） | -2.683 | quarterly → quarterly → quarterly |
-| IH | -0.045 | +7.67 | 无（毛都不占优） | -1.661 | quarterly → quarterly → quarterly |
-| IM | -0.669 | +8.08 | 无（毛都不占优） | -2.950 | quarterly → quarterly → quarterly |
+| IF | +0.192 | +7.60 | 2.526 | -1.302 | tie → quarterly → quarterly |
+| IC | -0.367 | +7.60 | 无（毛都不占优） | -2.732 | quarterly → quarterly → quarterly |
+| IH | +0.035 | +7.60 | 0.46 | -1.597 | tie → quarterly → quarterly |
+| IM | -0.800 | +7.94 | 无（毛都不占优） | -3.037 | quarterly → quarterly → quarterly |
 
 ## §三 一手一年差多少钱
 
 | 品种 | 一手名义 | 月移 元/年 | 季移 元/年 | 差 元/年（中位成本档） |
 |---|---|---|---|---|
-| IF | 1205084.0 | 11545.0 | 28199.0 | -16654.0 |
-| IC | 1312290.0 | 45983.0 | 81191.0 | -35209.0 |
-| IH | 846852.0 | -2219.0 | 11847.0 | -14066.0 |
-| IM | 1237619.0 | 71621.0 | 108131.0 | -36510.0 |
+| IF | 1170853.0 | 14460.0 | 29705.0 | -15245.0 |
+| IC | 1263554.0 | 46196.0 | 80716.0 | -34520.0 |
+| IH | 825511.0 | -504.0 | 12680.0 | -13183.0 |
+| IM | 1186095.0 | 72387.0 | 108409.0 | -36022.0 |
 
 ## §四 逐年（毛 carry %，避免一个总数字抹平结构）
 
-**IF**（窗口 2018-10-22 → 2026-11-20，1962 日）
+**IF**（窗口 2018-10-22 → 2026-12-18，1982 日）
 
 | 年 | 月移毛 % | 月移滚 | 季移毛 % | 季移滚 |
 |---|---|---|---|---|
@@ -59,9 +59,9 @@
 | 2023 | -0.835 | 12 | 0.021 | 4 |
 | 2024 | 2.391 | 12 | 1.529 | 4 |
 | 2025 | 4.436 | 12 | 4.294 | 4 |
-| 2026 | 5.937 | 10 | 4.421 | 2 |
+| 2026 | 8.297 | 11 | 6.348 | 3 |
 
-**IC**（窗口 2018-10-22 → 2026-11-20，1962 日）
+**IC**（窗口 2018-10-22 → 2026-12-18，1982 日）
 
 | 年 | 月移毛 % | 月移滚 | 季移毛 % | 季移滚 |
 |---|---|---|---|---|
@@ -72,9 +72,9 @@
 | 2023 | 1.1 | 12 | 2.508 | 4 |
 | 2024 | 6.635 | 12 | 5.323 | 4 |
 | 2025 | 10.792 | 12 | 9.593 | 4 |
-| 2026 | 7.365 | 10 | 7.127 | 2 |
+| 2026 | 9.467 | 11 | 9.644 | 3 |
 
-**IH**（窗口 2018-10-22 → 2026-11-20，1962 日）
+**IH**（窗口 2018-10-22 → 2026-12-18，1982 日）
 
 | 年 | 月移毛 % | 月移滚 | 季移毛 % | 季移滚 |
 |---|---|---|---|---|
@@ -85,9 +85,9 @@
 | 2023 | -0.688 | 12 | -0.574 | 4 |
 | 2024 | 2.381 | 12 | 1.716 | 4 |
 | 2025 | 1.867 | 12 | 1.293 | 4 |
-| 2026 | 4.877 | 10 | 2.591 | 2 |
+| 2026 | 7.079 | 11 | 4.145 | 3 |
 
-**IM**（窗口 2022-07-22 → 2026-11-20，1050 日）
+**IM**（窗口 2022-07-22 → 2026-12-18，1070 日）
 
 | 年 | 月移毛 % | 月移滚 | 季移毛 % | 季移滚 |
 |---|---|---|---|---|
@@ -95,13 +95,13 @@
 | 2023 | 2.765 | 12 | 4.883 | 4 |
 | 2024 | 11.149 | 12 | 10.474 | 4 |
 | 2025 | 12.739 | 12 | 12.649 | 4 |
-| 2026 | 8.431 | 10 | 9.27 | 2 |
+| 2026 | 10.518 | 11 | 11.987 | 3 |
 
 ## §五 口径与披露
 
 - 换月成本来源：`results\idx_fut_roll_cost.json`（Corwin-Schultz 高低价有效价差，中位即为该面的 measured.median_bp）；三档=IC=17.66bp, IF=9.77bp, IH=7.08bp, IM=11.34bp。
 - 入场资格要求当日 volume>0 且 hold>0：报价还在但没人成交的那天不算能买（T3）。
-- 中金所同时只挂四张合约（当月 / 下月 / 下季 / 隔季）。所以「次月」政策并不等于「月移」：它滚到排位第二的那张，而那张很快就落到季月梯子上，实测滚 IF 3.71 / IC 3.71 / IH 3.71 / IM 3.92 次/年，与季月同族 —— 故只作参考点，不进判词。
+- 中金所同时只挂四张合约（当月 / 下月 / 下季 / 隔季）。所以「次月」政策并不等于「月移」：它滚到排位第二的那张，而那张很快就落到季月梯子上，实测滚 IF 3.68 / IC 3.68 / IH 3.68 / IM 3.86 次/年，与季月同族 —— 故只作参考点，不进判词。
 - 持有期内某合约连续 5 个交易日无报价则强制换到下一个目标，次数单列 `forced_rolls`。
 - 交割日走第三个周五 + 休市顺延（T4）；IM 面板自 2022-07 起，窗口天然更短。
 - 年化口径是**日超额累计**（Σ 日收益 ÷ 跨度年数，等价于按日历时间年化）。这和基差面 `idx_fut_basis` 的 C1「中位日差 × 244」**不是同一个统计量**：日内价差右偏，均值口径会明显高于中位数口径（IM 尤甚），两个面对同一本书印出不同数字是口径差不是矛盾。判词只用**两个政策之间的差**，该差在两把尺子上同号。

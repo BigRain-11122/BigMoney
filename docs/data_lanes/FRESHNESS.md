@@ -4,7 +4,7 @@ Official reference: last day that must exist by 15:30 = **2026-12-25** (8797 cal
 
 Verdict: **attention** -- 9/16 lanes in sync, 15/16 auditable from this machine, worst = `moneyflow`.
 
-Built on **bm-c** at 2026-12-26T19:30:59: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
+Built on **bm-c** at 2026-12-26T20:33:38: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
 
 
 ## Whose disk these numbers are on
@@ -58,18 +58,15 @@ Each missing day below is classified by its own collector. `takeover_possible` m
 
 A different question from the section above: these machines have written no heartbeat for more than 24.0h, so the lanes they own are being judged from whatever was last committed. A lane here can still read `in_sync` -- the number is old, the owner is gone, and nobody would notice the day the file stops being written.
 
-- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (911.63h ago) -- owns futures, heat, lhb, repo
+- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (912.68h ago) -- owns futures, heat, lhb, repo
   - already covered by a declared stand-in: futures <- bm-c, heat <- bm-c, lhb <- bm-c, repo <- bm-c (nothing to wait for)
-- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (1374.8h ago) -- owns astock_daily, marks
+- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (1375.84h ago) -- owns astock_daily, marks
   - already covered by a declared stand-in: astock_daily <- bm-c, marks <- bm-c (nothing to wait for)
-- `bm-c`: last seen 2026-12-20T21:25:08+08:00 (142.1h ago) -- owns ah_panel, cb_panel, etf_panel, lhb_inst, minute_feed, moneyflow, sina_mf, ths_panel, zt_pool
-  - nobody is covering these: ah_panel, cb_panel, etf_panel, lhb_inst, minute_feed, moneyflow, sina_mf, ths_panel, zt_pool
 
 ## Envelopes older than the panel they describe
 
 A status envelope is a committed file, so a branch switch or a rebase can restore an older copy of it. Where this host can read the panel itself the panel is the measurement: the staleness is printed here instead of being read as a stall.
 
-- `astock_daily`: envelope says 2026-12-18, panel holds 2026-12-25 (5 official days behind)
 - `futures`: envelope says 2026-12-18, panel holds 2026-12-25 (5 official days behind)
 
 ## Members sitting outside the active cohort

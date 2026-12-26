@@ -16,10 +16,10 @@ date. Anything the market did cancels out, so what is left is membership.
 ## Numbers
 
 - median |churn| **2.18 pp**, p90 **5.55 pp**, max **12.06 pp**
-- ordinary (non-swap) day: median **0.84 pp**, p90 **2.80 pp**
-- ratio churn/ordinary **2.61**; biggest swap is **4.31x** an ordinary p90 day
+- ordinary (non-swap) day: median **0.84 pp**, p90 **2.79 pp**
+- ratio churn/ordinary **2.61**; biggest swap is **4.32x** an ordinary p90 day
 - month ends within 10 bars of a swap: **53**, of which a bucket changed: **17**
-- today: reading **9.010%**, nearest edge **1.26 pp** away, swap p90 **5.55 pp** → inside the swap step: **yes**
+- today: reading **27.182%**, nearest edge **9.12 pp** away, swap p90 **5.55 pp** → inside the swap step: **no**
 
 ## How to use it
 

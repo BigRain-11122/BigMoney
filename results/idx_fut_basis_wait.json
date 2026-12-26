@@ -20,70 +20,70 @@
    "index": "sh000300",
    "window": {
     "from": "2017-04-19",
-    "to": "2026-12-11",
-    "days": 2344
+    "to": "2026-12-25",
+    "days": 2354
    },
-   "n_obs": 2343,
+   "n_obs": 2353,
    "repo": {
     "source": "data/repo_daily/GC001.csv",
     "rows_missing_ffill": 0,
     "accrual": "rate% x calendar_days_to_next_trading_day / 365"
    },
    "leash": {
-    "exposure_vol_pct": 19.314,
+    "exposure_vol_pct": 19.278,
     "target_pct": 8.0,
-    "leverage": 0.4142,
+    "leverage": 0.415,
     "note": "same leash on A and B; never above 1.0"
    },
    "costs": {
     "slip_bp_per_side": 1.0,
     "roll_bp_per_held_roll_day": 1.0,
-    "flips": 280,
+    "flips": 281,
     "roll_days_held": 6
    },
    "arms": {
     "A": {
-     "ann_pct": 4.022,
+     "ann_pct": 3.943,
      "vol_pct": 8.006,
-     "maxdd_pct": -15.763,
-     "growth_x": 1.4632,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.2
+     "maxdd_pct": -15.802,
+     "growth_x": 1.4546,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.19
     },
     "B": {
-     "ann_pct": 5.148,
-     "vol_pct": 3.766,
-     "maxdd_pct": -4.988,
-     "growth_x": 1.6234,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.724
+     "ann_pct": 5.066,
+     "vol_pct": 3.769,
+     "maxdd_pct": -4.998,
+     "growth_x": 1.6142,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.703
     },
     "C": {
-     "ann_pct": 2.423,
+     "ann_pct": 2.418,
      "vol_pct": 0.221,
      "maxdd_pct": 0.0,
-     "growth_x": 1.2599,
-     "n_days": 2343,
+     "growth_x": 1.2605,
+     "n_days": 2353,
      "sharpe_vs_cash": 0.0
     }
    },
-   "time_in_market_pct": 20.91,
+   "time_in_market_pct": 21.16,
    "decomposition": {
-    "A_minus_B_ann_pp": -1.126,
-    "foregone_inmarket_pp_per_yr": -0.95,
-    "identity_gap_pp": 0.0,
+    "A_minus_B_ann_pp": -1.123,
+    "foregone_inmarket_pp_per_yr": -0.947,
+    "identity_gap_pp": -0.0,
     "note": "A - B is what the waiting arm did not earn (index drift plus carry on the out-days) net of the costs only B pays; residual is the check"
    },
    "halves": {
     "first": {
-     "A_ann": 6.328,
-     "B_ann": 5.968,
-     "B_minus_A_pp": -0.36
+     "A_ann": 6.466,
+     "B_ann": 5.959,
+     "B_minus_A_pp": -0.507
     },
     "second": {
-     "A_ann": 1.766,
-     "B_ann": 4.334,
-     "B_minus_A_pp": 2.568
+     "A_ann": 1.479,
+     "B_ann": 4.18,
+     "B_minus_A_pp": 2.701
     }
    },
    "W1": true,
@@ -93,77 +93,77 @@
     "W3"
    ],
    "verdict": "HOLD-ALWAYS",
-   "sharpe_gain_B_over_A": 0.524
+   "sharpe_gain_B_over_A": 0.513
   },
   "IC": {
    "status": "ok",
    "index": "sh000905",
    "window": {
     "from": "2017-04-19",
-    "to": "2026-12-11",
-    "days": 2344
+    "to": "2026-12-25",
+    "days": 2354
    },
-   "n_obs": 2343,
+   "n_obs": 2353,
    "repo": {
     "source": "data/repo_daily/GC001.csv",
     "rows_missing_ffill": 0,
     "accrual": "rate% x calendar_days_to_next_trading_day / 365"
    },
    "leash": {
-    "exposure_vol_pct": 23.384,
+    "exposure_vol_pct": 23.364,
     "target_pct": 8.0,
-    "leverage": 0.3421,
+    "leverage": 0.3424,
     "note": "same leash on A and B; never above 1.0"
    },
    "costs": {
     "slip_bp_per_side": 1.0,
     "roll_bp_per_held_roll_day": 1.0,
-    "flips": 318,
+    "flips": 321,
     "roll_days_held": 4
    },
    "arms": {
     "A": {
-     "ann_pct": 3.921,
-     "vol_pct": 8.008,
-     "maxdd_pct": -11.956,
-     "growth_x": 1.4495,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.187
+     "ann_pct": 3.828,
+     "vol_pct": 8.009,
+     "maxdd_pct": -11.968,
+     "growth_x": 1.4391,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.176
     },
     "B": {
-     "ann_pct": 3.697,
-     "vol_pct": 4.343,
-     "maxdd_pct": -9.92,
-     "growth_x": 1.4196,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.293
+     "ann_pct": 3.631,
+     "vol_pct": 4.352,
+     "maxdd_pct": -9.929,
+     "growth_x": 1.4129,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.279
     },
     "C": {
-     "ann_pct": 2.423,
+     "ann_pct": 2.418,
      "vol_pct": 0.221,
      "maxdd_pct": 0.0,
-     "growth_x": 1.2599,
-     "n_days": 2343,
+     "growth_x": 1.2605,
+     "n_days": 2353,
      "sharpe_vs_cash": 0.0
     }
    },
-   "time_in_market_pct": 21.77,
+   "time_in_market_pct": 21.97,
    "decomposition": {
-    "A_minus_B_ann_pp": 0.224,
-    "foregone_inmarket_pp_per_yr": 0.295,
+    "A_minus_B_ann_pp": 0.197,
+    "foregone_inmarket_pp_per_yr": 0.269,
     "identity_gap_pp": -0.0,
     "note": "A - B is what the waiting arm did not earn (index drift plus carry on the out-days) net of the costs only B pays; residual is the check"
    },
    "halves": {
     "first": {
-     "A_ann": 4.431,
-     "B_ann": 6.454,
-     "B_minus_A_pp": 2.023
+     "A_ann": 4.58,
+     "B_ann": 6.439,
+     "B_minus_A_pp": 1.859
     },
     "second": {
-     "A_ann": 3.414,
-     "B_ann": 1.009,
-     "B_minus_A_pp": -2.405
+     "A_ann": 3.082,
+     "B_ann": 0.896,
+     "B_minus_A_pp": -2.186
     }
    },
    "W1": false,
@@ -174,77 +174,77 @@
     "W3"
    ],
    "verdict": "HOLD-ALWAYS",
-   "sharpe_gain_B_over_A": 0.106
+   "sharpe_gain_B_over_A": 0.103
   },
   "IH": {
    "status": "ok",
    "index": "sh000016",
    "window": {
     "from": "2017-04-19",
-    "to": "2026-12-11",
-    "days": 2344
+    "to": "2026-12-25",
+    "days": 2354
    },
-   "n_obs": 2343,
+   "n_obs": 2353,
    "repo": {
     "source": "data/repo_daily/GC001.csv",
     "rows_missing_ffill": 0,
     "accrual": "rate% x calendar_days_to_next_trading_day / 365"
    },
    "leash": {
-    "exposure_vol_pct": 18.588,
+    "exposure_vol_pct": 18.552,
     "target_pct": 8.0,
-    "leverage": 0.4304,
+    "leverage": 0.4312,
     "note": "same leash on A and B; never above 1.0"
    },
    "costs": {
     "slip_bp_per_side": 1.0,
     "roll_bp_per_held_roll_day": 1.0,
-    "flips": 236,
+    "flips": 237,
     "roll_days_held": 14
    },
    "arms": {
     "A": {
-     "ann_pct": 4.114,
-     "vol_pct": 8.003,
-     "maxdd_pct": -17.597,
-     "growth_x": 1.4757,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.211
+     "ann_pct": 4.068,
+     "vol_pct": 8.002,
+     "maxdd_pct": -17.633,
+     "growth_x": 1.4717,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.206
     },
     "B": {
-     "ann_pct": 5.229,
-     "vol_pct": 3.712,
-     "maxdd_pct": -6.818,
-     "growth_x": 1.6355,
-     "n_days": 2343,
-     "sharpe_vs_cash": 0.756
+     "ann_pct": 5.22,
+     "vol_pct": 3.713,
+     "maxdd_pct": -6.832,
+     "growth_x": 1.6374,
+     "n_days": 2353,
+     "sharpe_vs_cash": 0.755
     },
     "C": {
-     "ann_pct": 2.423,
+     "ann_pct": 2.418,
      "vol_pct": 0.221,
      "maxdd_pct": 0.0,
-     "growth_x": 1.2599,
-     "n_days": 2343,
+     "growth_x": 1.2605,
+     "n_days": 2353,
      "sharpe_vs_cash": 0.0
     }
    },
-   "time_in_market_pct": 22.71,
+   "time_in_market_pct": 22.91,
    "decomposition": {
-    "A_minus_B_ann_pp": -1.115,
-    "foregone_inmarket_pp_per_yr": -0.915,
+    "A_minus_B_ann_pp": -1.152,
+    "foregone_inmarket_pp_per_yr": -0.949,
     "identity_gap_pp": 0.0,
     "note": "A - B is what the waiting arm did not earn (index drift plus carry on the out-days) net of the costs only B pays; residual is the check"
    },
    "halves": {
     "first": {
-     "A_ann": 6.574,
-     "B_ann": 6.855,
-     "B_minus_A_pp": 0.281
+     "A_ann": 6.71,
+     "B_ann": 6.843,
+     "B_minus_A_pp": 0.133
     },
     "second": {
-     "A_ann": 1.71,
-     "B_ann": 3.627,
-     "B_minus_A_pp": 1.917
+     "A_ann": 1.491,
+     "B_ann": 3.621,
+     "B_minus_A_pp": 2.13
     }
    },
    "W1": true,
@@ -252,77 +252,77 @@
    "W3": true,
    "failing": [],
    "verdict": "WAIT",
-   "sharpe_gain_B_over_A": 0.545
+   "sharpe_gain_B_over_A": 0.549
   },
   "IM": {
    "status": "ok",
    "index": "sh000852",
    "window": {
     "from": "2022-10-21",
-    "to": "2026-12-11",
-    "days": 1006
+    "to": "2026-12-25",
+    "days": 1016
    },
-   "n_obs": 1005,
+   "n_obs": 1015,
    "repo": {
     "source": "data/repo_daily/GC001.csv",
     "rows_missing_ffill": 0,
     "accrual": "rate% x calendar_days_to_next_trading_day / 365"
    },
    "leash": {
-    "exposure_vol_pct": 26.719,
+    "exposure_vol_pct": 26.696,
     "target_pct": 8.0,
-    "leverage": 0.2994,
+    "leverage": 0.2997,
     "note": "same leash on A and B; never above 1.0"
    },
    "costs": {
     "slip_bp_per_side": 1.0,
     "roll_bp_per_held_roll_day": 1.0,
-    "flips": 118,
+    "flips": 123,
     "roll_days_held": 5
    },
    "arms": {
     "A": {
-     "ann_pct": 3.926,
-     "vol_pct": 8.003,
-     "maxdd_pct": -12.651,
-     "growth_x": 1.1729,
-     "n_days": 1005,
-     "sharpe_vs_cash": 0.26
+     "ann_pct": 3.674,
+     "vol_pct": 8.005,
+     "maxdd_pct": -12.665,
+     "growth_x": 1.1628,
+     "n_days": 1015,
+     "sharpe_vs_cash": 0.229
     },
     "B": {
-     "ann_pct": 1.948,
-     "vol_pct": 4.561,
-     "maxdd_pct": -7.643,
-     "growth_x": 1.0832,
-     "n_days": 1005,
-     "sharpe_vs_cash": 0.022
+     "ann_pct": 2.016,
+     "vol_pct": 4.565,
+     "maxdd_pct": -7.651,
+     "growth_x": 1.087,
+     "n_days": 1015,
+     "sharpe_vs_cash": 0.038
     },
     "C": {
-     "ann_pct": 1.849,
-     "vol_pct": 0.119,
+     "ann_pct": 1.844,
+     "vol_pct": 0.118,
      "maxdd_pct": 0.0,
-     "growth_x": 1.0789,
-     "n_days": 1005,
+     "growth_x": 1.0794,
+     "n_days": 1015,
      "sharpe_vs_cash": 0.0
     }
    },
-   "time_in_market_pct": 27.66,
+   "time_in_market_pct": 27.78,
    "decomposition": {
-    "A_minus_B_ann_pp": 1.978,
-    "foregone_inmarket_pp_per_yr": 2.025,
+    "A_minus_B_ann_pp": 1.658,
+    "foregone_inmarket_pp_per_yr": 1.715,
     "identity_gap_pp": -0.0,
     "note": "A - B is what the waiting arm did not earn (index drift plus carry on the out-days) net of the costs only B pays; residual is the check"
    },
    "halves": {
     "first": {
-     "A_ann": 1.89,
-     "B_ann": 1.784,
-     "B_minus_A_pp": -0.106
+     "A_ann": 1.53,
+     "B_ann": 1.22,
+     "B_minus_A_pp": -0.31
     },
     "second": {
-     "A_ann": 6.002,
-     "B_ann": 2.113,
-     "B_minus_A_pp": -3.889
+     "A_ann": 5.858,
+     "B_ann": 2.813,
+     "B_minus_A_pp": -3.045
     }
    },
    "W1": false,
@@ -334,142 +334,142 @@
     "W3"
    ],
    "verdict": "HOLD-ALWAYS",
-   "sharpe_gain_B_over_A": -0.238
+   "sharpe_gain_B_over_A": -0.191
   }
  },
  "roll_mask": {
   "face": "idx_fut_roll_gap",
   "available": true,
-  "generated": "2026-12-12T11:28:54",
-  "evidence_cutoff": "2026-12-11",
+  "generated": "2026-12-20T19:15:26",
+  "evidence_cutoff": "2026-12-18",
   "verdict": "ROLL_MASK_INCOMPLETE",
   "published_rule": "single-leg basis step > 8x the median step and > 0.5%",
   "carry_pct": {
    "IC": {
-    "published": 3.018,
-    "calendar": 9.939,
-    "missed_share_pct": 81.4,
+    "published": 3.027,
+    "calendar": 9.936,
+    "missed_share_pct": 80.7,
     "published_stats": {
      "hit_rate_pct": 53.3,
-     "mean_ann_pct": 3.018,
+     "mean_ann_pct": 3.027,
      "median_ann_pct": 5.042,
-     "n": 2380,
-     "trimmed_mean_ann_pct": 4.02
+     "n": 2384,
+     "trimmed_mean_ann_pct": 4.027
     },
     "calendar_stats": {
      "hit_rate_pct": 55.7,
-     "mean_ann_pct": 9.939,
+     "mean_ann_pct": 9.936,
      "median_ann_pct": 8.524,
-     "n": 2284,
-     "trimmed_mean_ann_pct": 9.437
+     "n": 2288,
+     "trimmed_mean_ann_pct": 9.434
     },
-    "strictest": 9.982,
+    "strictest": 9.979,
     "strictest_stats": {
      "hit_rate_pct": 55.7,
-     "mean_ann_pct": 9.982,
+     "mean_ann_pct": 9.979,
      "median_ann_pct": 8.524,
-     "n": 2274,
-     "trimmed_mean_ann_pct": 9.436
+     "n": 2278,
+     "trimmed_mean_ann_pct": 9.433
     }
    },
    "IF": {
-    "published": 1.83,
-    "calendar": 5.97,
-    "missed_share_pct": 75.4,
+    "published": 1.866,
+    "calendar": 6.0,
+    "missed_share_pct": 74.8,
     "published_stats": {
-     "hit_rate_pct": 52.1,
-     "mean_ann_pct": 1.83,
-     "median_ann_pct": 2.526,
-     "n": 2373,
-     "trimmed_mean_ann_pct": 2.517
+     "hit_rate_pct": 52.2,
+     "mean_ann_pct": 1.866,
+     "median_ann_pct": 2.605,
+     "n": 2377,
+     "trimmed_mean_ann_pct": 2.556
     },
     "calendar_stats": {
      "hit_rate_pct": 54.6,
-     "mean_ann_pct": 5.97,
-     "median_ann_pct": 5.517,
-     "n": 2284,
-     "trimmed_mean_ann_pct": 6.275
+     "mean_ann_pct": 6.0,
+     "median_ann_pct": 5.592,
+     "n": 2288,
+     "trimmed_mean_ann_pct": 6.309
     },
-    "strictest": 6.494,
+    "strictest": 6.525,
     "strictest_stats": {
-     "hit_rate_pct": 54.6,
-     "mean_ann_pct": 6.494,
-     "median_ann_pct": 5.568,
-     "n": 2263,
-     "trimmed_mean_ann_pct": 6.296
+     "hit_rate_pct": 54.7,
+     "mean_ann_pct": 6.525,
+     "median_ann_pct": 5.617,
+     "n": 2267,
+     "trimmed_mean_ann_pct": 6.33
     }
    },
    "IH": {
-    "published": 1.389,
-    "calendar": 5.508,
-    "missed_share_pct": 69.5,
+    "published": 1.447,
+    "calendar": 5.561,
+    "missed_share_pct": 68.9,
     "published_stats": {
-     "hit_rate_pct": 51.8,
-     "mean_ann_pct": 1.389,
-     "median_ann_pct": 1.759,
-     "n": 2366,
-     "trimmed_mean_ann_pct": 1.697
+     "hit_rate_pct": 51.9,
+     "mean_ann_pct": 1.447,
+     "median_ann_pct": 1.8,
+     "n": 2370,
+     "trimmed_mean_ann_pct": 1.762
     },
     "calendar_stats": {
      "hit_rate_pct": 54.3,
-     "mean_ann_pct": 5.508,
-     "median_ann_pct": 3.97,
-     "n": 2284,
-     "trimmed_mean_ann_pct": 4.893
+     "mean_ann_pct": 5.561,
+     "median_ann_pct": 3.991,
+     "n": 2288,
+     "trimmed_mean_ann_pct": 4.954
     },
-    "strictest": 5.025,
+    "strictest": 5.08,
     "strictest_stats": {
      "hit_rate_pct": 54.2,
-     "mean_ann_pct": 5.025,
-     "median_ann_pct": 3.901,
-     "n": 2260,
-     "trimmed_mean_ann_pct": 4.632
+     "mean_ann_pct": 5.08,
+     "median_ann_pct": 3.911,
+     "n": 2264,
+     "trimmed_mean_ann_pct": 4.694
     }
    },
    "IM": {
-    "published": 6.115,
-    "calendar": 12.284,
-    "missed_share_pct": 64.7,
+    "published": 6.094,
+    "calendar": 12.238,
+    "missed_share_pct": 63.5,
     "published_stats": {
      "hit_rate_pct": 55.9,
-     "mean_ann_pct": 6.115,
+     "mean_ann_pct": 6.094,
      "median_ann_pct": 8.968,
-     "n": 1046,
-     "trimmed_mean_ann_pct": 6.954
+     "n": 1050,
+     "trimmed_mean_ann_pct": 6.927
     },
     "calendar_stats": {
      "hit_rate_pct": 58.2,
-     "mean_ann_pct": 12.284,
+     "mean_ann_pct": 12.238,
      "median_ann_pct": 12.259,
-     "n": 1013,
-     "trimmed_mean_ann_pct": 11.674
+     "n": 1017,
+     "trimmed_mean_ann_pct": 11.625
     },
-    "strictest": 11.903,
+    "strictest": 11.858,
     "strictest_stats": {
-     "hit_rate_pct": 58.3,
-     "mean_ann_pct": 11.903,
+     "hit_rate_pct": 58.2,
+     "mean_ann_pct": 11.858,
      "median_ann_pct": 12.258,
-     "n": 1004,
-     "trimmed_mean_ann_pct": 11.493
+     "n": 1008,
+     "trimmed_mean_ann_pct": 11.445
     }
    }
   },
   "arms_gap_pp": {
    "IC": {
-    "calendar": -2.091,
-    "published": -0.126
+    "calendar": -2.121,
+    "published": -0.158
    },
    "IF": {
     "calendar": -0.208,
-    "published": 1.217
+    "published": 1.216
    },
    "IH": {
-    "calendar": 0.276,
-    "published": 1.205
+    "calendar": 0.313,
+    "published": 1.244
    },
    "IM": {
-    "calendar": -2.815,
-    "published": -1.899
+    "calendar": -2.761,
+    "published": -1.849
    }
   }
  },
@@ -479,32 +479,32 @@
   ],
   "pooled": "HOLD-ALWAYS",
   "B_minus_A_pp_by_pair": {
-   "IF": 1.126,
-   "IC": -0.224,
-   "IH": 1.115,
-   "IM": -1.978
+   "IF": 1.123,
+   "IC": -0.197,
+   "IH": 1.152,
+   "IM": -1.658
   },
-  "median_time_in_market_pct": 22.240000000000002,
+  "median_time_in_market_pct": 22.439999999999998,
   "sharpe_by_pair": {
    "IF": {
-    "A": 0.2,
-    "B": 0.724,
-    "gain": 0.524
+    "A": 0.19,
+    "B": 0.703,
+    "gain": 0.513
    },
    "IC": {
-    "A": 0.187,
-    "B": 0.293,
-    "gain": 0.106
+    "A": 0.176,
+    "B": 0.279,
+    "gain": 0.103
    },
    "IH": {
-    "A": 0.211,
-    "B": 0.756,
-    "gain": 0.545
+    "A": 0.206,
+    "B": 0.755,
+    "gain": 0.549
    },
    "IM": {
-    "A": 0.26,
-    "B": 0.022,
-    "gain": -0.238
+    "A": 0.229,
+    "B": 0.038,
+    "gain": -0.191
    }
   },
   "money_but_unstable_pairs": [
