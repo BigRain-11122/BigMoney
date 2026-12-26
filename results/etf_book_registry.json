@@ -8,7 +8,7 @@
    "in_chain": true,
    "chain_note": "wired as etf_book_order",
    "status": "ok",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-18",
    "n_names": 5,
    "names": [
     "159207",
@@ -20,7 +20,7 @@
    "rule": "beta",
    "rule_param": 0.2,
    "k_now": 0.402137,
-   "artefact": "results/etf_book_order/TICKET-2026-12-10.json"
+   "artefact": "results/etf_book_order/TICKET-2026-12-18.json"
   },
   {
    "id": "card",
@@ -30,7 +30,7 @@
    "in_chain": true,
    "chain_note": "wired as etf_book_production",
    "status": "ok",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-18",
    "n_names": 12,
    "names": [
     "159207",
@@ -59,7 +59,7 @@
    "in_chain": true,
    "chain_note": "wired as etf_book_forward",
    "status": "ok",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-25",
    "n_names": 12,
    "names": [
     "159207",
@@ -77,7 +77,7 @@
    ],
    "rule": "vol",
    "rule_param": 0.08,
-   "k_now": 0.996786719,
+   "k_now": 0.9985745809,
    "artefact": "results/etf_book_forward/LEDGER.json"
   },
   {
@@ -88,38 +88,25 @@
    "in_chain": true,
    "chain_note": "wired as etf_paper_signal",
    "status": "ok",
-   "as_of": "2026-12-10",
-   "n_names": 9,
+   "as_of": "2026-12-25",
+   "n_names": 10,
    "names": [
-    "159207",
-    "510230",
+    "159545",
+    "159569",
+    "159581",
+    "510880",
     "512040",
     "512800",
-    "513140",
-    "515020",
-    "515300",
-    "515650",
+    "512820",
+    "515080",
+    "515290",
     "516310"
    ],
    "rule": "vol",
-   "rule_param": 0.0948,
-   "k_now": 0.8436,
+   "rule_param": 0.103,
+   "k_now": 0.7764,
    "artefact": "results/etf_paper/ledger.jsonl",
-   "config": "bond-free, staggered 5+5, R10, 8% vol target",
-   "next_turn": [
-    {
-     "leg": 0,
-     "due": "2026-12-18",
-     "anchor": "estimate",
-     "clock_anchor": "pos"
-    },
-    {
-     "leg": 1,
-     "due": "2026-12-11",
-     "anchor": "estimate",
-     "clock_anchor": "pos"
-    }
-   ]
+   "config": "bond-free, staggered 5+5, R10, 8% vol target"
   },
   {
    "id": "ceo_page",
@@ -129,7 +116,7 @@
    "in_chain": true,
    "chain_note": "wired as etf_book_ceo_page",
    "status": "ok",
-   "as_of": "2026-12-10",
+   "as_of": "2026-12-18",
    "n_names": 5,
    "names": [
     "159207",
@@ -140,16 +127,19 @@
    ],
    "rule": "beta",
    "rule_param": 0.2,
-   "rule_source": "results/etf_book_order/TICKET-2026-12-10.json",
+   "rule_source": "results/etf_book_order/TICKET-2026-12-18.json",
    "k_now": 0.402137,
-   "generated_for_date": "2026-12-11",
+   "generated_for_date": "2026-12-26",
    "feed_lag_days": 0,
-   "artefact": "docs/live_book/LIVE-BOOK-20261210.json"
+   "artefact": "docs/live_book/LIVE-BOOK-20261226.json"
   }
  ],
  "n_faces": 5,
  "n_live": 5,
  "configs": {
+  "10@vol": [
+   "staggered"
+  ],
   "12@vol": [
    "card",
    "forward"
@@ -157,9 +147,6 @@
   "5@beta": [
    "ceo_page",
    "ticket"
-  ],
-  "9@vol": [
-   "staggered"
   ]
  },
  "distinct_configs": 3,
@@ -189,9 +176,8 @@
    "562060"
   ],
   "card|staggered": [
-   "159207",
-   "512040",
-   "515300"
+   "159569",
+   "512040"
   ],
   "card|ticket": [
    "159207",
@@ -208,7 +194,6 @@
    "512040"
   ],
   "ceo_page|staggered": [
-   "159207",
    "512040"
   ],
   "ceo_page|ticket": [
@@ -219,9 +204,8 @@
    "512040"
   ],
   "forward|staggered": [
-   "159207",
-   "512040",
-   "515300"
+   "159569",
+   "512040"
   ],
   "forward|ticket": [
    "159207",
@@ -231,7 +215,6 @@
    "512040"
   ],
   "staggered|ticket": [
-   "159207",
    "512040"
   ]
  },

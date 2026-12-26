@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-11T07:46:07",
+ "as_of": "2026-12-26T21:39:57",
  "lane_start": "2026-09-24",
  "first_trading_day_seen": "1990-12-19",
- "last_trading_day_seen": "2026-12-11",
- "capture_window_open": true,
+ "last_trading_day_seen": "2026-12-25",
+ "capture_window_open": false,
  "counters": {
-  "trading_days_since_lane_start": 51,
-  "closed_days": 50,
-  "captured": 29,
-  "holes": 21,
-  "pending": 1,
-  "coverage_pct_closed": 58.0
+  "trading_days_since_lane_start": 61,
+  "closed_days": 61,
+  "captured": 30,
+  "holes": 31,
+  "pending": 0,
+  "coverage_pct_closed": 49.18
  },
  "holes": [
   "2026-10-22",
@@ -33,14 +33,24 @@
   "2026-11-25",
   "2026-11-27",
   "2026-12-01",
-  "2026-12-03"
+  "2026-12-03",
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25"
  ],
  "lane_owner": "bm-b",
  "holes_by_cause": {
   "host_offhours": 9,
   "takeover_possible": 4,
   "lane_missed": 1,
-  "host_down": 7
+  "host_down": 17
  },
  "hole_detail": [
   {
@@ -126,10 +136,50 @@
   {
    "date": "2026-12-03",
    "cause": "takeover_possible"
+  },
+  {
+   "date": "2026-12-14",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-15",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-16",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-17",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-18",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-21",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-22",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-23",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-24",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-25",
+   "cause": "host_down"
   }
  ],
- "last_captured": "2026-12-10",
- "verdict": "holes=21",
+ "last_captured": "2026-12-11",
+ "verdict": "holes=31",
  "days": [
   {
    "date": "2026-09-24",
@@ -441,7 +491,60 @@
   },
   {
    "date": "2026-12-11",
-   "status": "pending"
+   "status": "captured",
+   "rows": 18,
+   "non_forced": 18,
+   "traders": 0
+  },
+  {
+   "date": "2026-12-14",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-15",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-16",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-17",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-18",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-21",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-22",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-23",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "missing_historical",
+   "cause": "host_down"
+  },
+  {
+   "date": "2026-12-25",
+   "status": "missing_historical",
+   "cause": "host_down"
   }
  ],
  "authority": {
@@ -449,7 +552,7 @@
   "data_face_machine": "bm-c",
   "writer_machine": "bm-c",
   "took_over_by": "bm-c",
-  "took_over_at": "2026-12-10T15:05:01",
-  "reason": "owner bm-b silent 986.4h >= 120min"
+  "took_over_at": "2026-12-11T15:05:01",
+  "reason": "owner bm-b silent 1010.4h >= 120min"
  }
 }

@@ -1,9 +1,9 @@
 {
- "legs": 553,
- "pairs": 294,
- "reader_faces": 332,
- "writer_faces": 486,
- "paired": 325,
+ "legs": 581,
+ "pairs": 319,
+ "reader_faces": 359,
+ "writer_faces": 513,
+ "paired": 351,
  "findings": [
   {
    "script": "Tools/card_ledger_guard.py",
@@ -52,6 +52,35 @@
    "artifacts": []
   },
   {
+   "script": "scripts/chain_contract_checkonly_audit.py",
+   "scope": [],
+   "legs": [
+    "chain_contract_checkonly_audit"
+   ],
+   "reason": "no writer leg for this script+scope on the chain",
+   "verdict": "WRITER_MODE_EXISTS_NOT_ON_CHAIN",
+   "modes": {
+    "subcommands": [],
+    "flags": [
+     "--budget-sec",
+     "--check",
+     "--no-progress",
+     "--progress",
+     "--selftest"
+    ],
+    "bare_writes": true,
+    "writer_modes": []
+   },
+   "artifacts": [
+    {
+     "artifact": "chain_contract_checkonly_audit.json",
+     "exists": true,
+     "age_h": 145.5,
+     "cutoff": "2026-12-20T19:44:56+0800"
+    }
+   ]
+  },
+  {
    "script": "scripts/lane_source_truth.py",
    "scope": [
     "results/lane_source_truth.json"
@@ -92,8 +121,8 @@
     {
      "artifact": "limitup_broken_board_t1_legal.json",
      "exists": true,
-     "age_h": 25.8,
-     "cutoff": "2026-12-09"
+     "age_h": 350.3,
+     "cutoff": "2026-12-11"
     }
    ]
   },
@@ -115,13 +144,13 @@
     {
      "artifact": "bandit_queue.json",
      "exists": true,
-     "age_h": 1766.7,
+     "age_h": 2128.6,
      "cutoff": "2026-09-23"
     },
     {
      "artifact": "runnable_pool.json",
      "exists": true,
-     "age_h": 9.0,
+     "age_h": 371.0,
      "cutoff": null
     }
    ]
@@ -169,19 +198,20 @@
     {
      "artifact": "stock_industry_neutral_reversal.json",
      "exists": true,
-     "age_h": 9.6,
-     "cutoff": "2026-12-10"
+     "age_h": 348.2,
+     "cutoff": "2026-12-11"
     }
    ]
   }
  ],
- "generated": "2026-12-11T19:27:55+0800",
+ "generated": "2026-12-26T21:25:38+0800",
  "chain": "Tools\\s6_chain_bmc.py",
- "red": 1,
+ "red": 2,
  "disclosed": 6,
  "known": [
   "Tools/card_ledger_guard.py ",
   "Tools/tree_shrink_guard.py . 20",
+  "scripts/chain_contract_checkonly_audit.py ",
   "scripts/lane_source_truth.py results/lane_source_truth.json",
   "scripts/limitup_broken_board_t1_legal.py ",
   "scripts/py_watermark.py ",

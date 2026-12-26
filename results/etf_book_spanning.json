@@ -1,6 +1,6 @@
 {
  "schema": "etf_book_spanning/v1",
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "span": [
   {
    "key": "gold",
@@ -30,34 +30,34 @@
   "cost_bp_per_side": 10.0
  },
  "book": {
-  "cagr": 0.0957,
-  "sharpe": 0.987,
+  "cagr": 0.0954,
+  "sharpe": 0.986,
   "maxdd": -0.1132,
-  "vol": 0.1015,
+  "vol": 0.1013,
   "turnover_per_decision": 0.932,
   "obs": {
-   "full": 1678,
+   "full": 1689,
    "is": 966,
-   "oos": 712
+   "oos": 723
   }
  },
  "full": {
-  "alpha_annual": 0.0604,
-  "alpha_t": 2.046,
+  "alpha_annual": 0.0615,
+  "alpha_t": 2.089,
   "betas": {
-   "518880": 0.1493,
-   "513100": 0.0721,
+   "518880": 0.1474,
+   "513100": 0.0709,
    "510300": 0.2476,
-   "511010": -0.0073
+   "511010": -0.0076
   },
   "beta_t": {
-   "518880": 14.712,
-   "513100": 9.539,
-   "510300": 24.566,
-   "511010": -0.081
+   "518880": 14.557,
+   "513100": 9.412,
+   "510300": 24.589,
+   "511010": -0.085
   },
-  "r2": 0.4442,
-  "n_obs": 1678,
+  "r2": 0.4407,
+  "n_obs": 1689,
   "resid_vol_annual": 0.0758
  },
  "is": {
@@ -80,71 +80,71 @@
   "resid_vol_annual": 0.0638
  },
  "oos": {
-  "alpha_annual": 0.1008,
-  "alpha_t": 2.027,
+  "alpha_annual": 0.102,
+  "alpha_t": 2.067,
   "betas": {
-   "518880": 0.1739,
-   "513100": 0.1034,
-   "510300": 0.1358,
-   "511010": 0.0692
+   "518880": 0.171,
+   "513100": 0.1001,
+   "510300": 0.1357,
+   "511010": 0.0684
   },
   "beta_t": {
-   "518880": 12.355,
-   "513100": 8.1,
-   "510300": 8.45,
-   "511010": 0.381
+   "518880": 12.192,
+   "513100": 7.902,
+   "510300": 8.491,
+   "511010": 0.393
   },
-  "r2": 0.3773,
-  "n_obs": 712,
+  "r2": 0.369,
+  "n_obs": 723,
   "resid_vol_annual": 0.0831
  },
  "walkforward": {
   "alpha_is_annual": 0.041,
-  "oos_mean_resid_annual": 0.0727,
-  "oos_realised_annual": 0.1722,
-  "oos_predicted_annual": 0.0995,
-  "n_oos": 712
+  "oos_mean_resid_annual": 0.0745,
+  "oos_realised_annual": 0.1702,
+  "oos_predicted_annual": 0.0957,
+  "n_oos": 723
  },
  "span_portfolios": {
   "gold": {
    "code": "518880",
    "label": "gold ETF",
-   "cagr": 0.121,
+   "cagr": 0.1145,
    "turnover_total": 1.0,
-   "sharpe": 0.738,
+   "sharpe": 0.704,
    "maxdd": -0.3953,
-   "vol": 0.184,
-   "years": 6.93
+   "vol": 0.1841,
+   "years": 6.97
   },
   "us_tech": {
    "code": "513100",
    "label": "Nasdaq-100 QDII ETF",
-   "cagr": 0.1899,
+   "cagr": 0.2003,
    "turnover_total": 1.0,
-   "sharpe": 0.828,
+   "sharpe": 0.863,
    "maxdd": -0.2745,
-   "vol": 0.2587,
-   "years": 6.93
+   "vol": 0.2589,
+   "years": 6.97
   },
   "csi300": {
    "code": "510300",
    "label": "CSI 300 ETF",
-   "cagr": -0.0018,
+   "cagr": -0.0044,
    "turnover_total": 1.0,
-   "sharpe": 0.09,
+   "sharpe": 0.077,
    "maxdd": -0.4668,
-   "vol": 0.201,
-   "years": 6.93
+   "vol": 0.2004,
+   "years": 6.97
   },
   "bond": {
    "code": "511010",
    "label": "treasury bond ETF",
-   "cagr": 0.0252,
+   "cagr": 0.024,
    "turnover_total": 1.0,
-   "sharpe": 1.222,
+   "sharpe": 1.154,
    "maxdd": -0.0521,
-   "vol": 0.0214,
-   "years": 6.93
+   "vol": 0.0216,
+   "years": 6.97
   },
   "equal_weight_basket": {
    "codes": [
@@ -153,42 +153,42 @@
     "510300",
     "511010"
    ],
-   "cagr": 0.0932,
+   "cagr": 0.0929,
    "turnover_total": 1.0,
-   "sharpe": 0.904,
+   "sharpe": 0.901,
    "maxdd": -0.1519,
    "vol": 0.1091,
-   "years": 6.93
+   "years": 6.97
   }
  },
  "arms": {
   "book": {
    "window": [
     "2020-01-06",
-    "2026-12-10"
+    "2026-12-25"
    ],
    "obs": {
-    "full": 1678,
+    "full": 1689,
     "is": 966,
-    "oos": 712
+    "oos": 723
    },
    "full": {
-    "alpha_annual": 0.0604,
-    "alpha_t": 2.046,
+    "alpha_annual": 0.0615,
+    "alpha_t": 2.089,
     "betas": {
-     "518880": 0.1493,
-     "513100": 0.0721,
+     "518880": 0.1474,
+     "513100": 0.0709,
      "510300": 0.2476,
-     "511010": -0.0073
+     "511010": -0.0076
     },
     "beta_t": {
-     "518880": 14.712,
-     "513100": 9.539,
-     "510300": 24.566,
-     "511010": -0.081
+     "518880": 14.557,
+     "513100": 9.412,
+     "510300": 24.589,
+     "511010": -0.085
     },
-    "r2": 0.4442,
-    "n_obs": 1678,
+    "r2": 0.4407,
+    "n_obs": 1689,
     "resid_vol_annual": 0.0758
    },
    "is": {
@@ -211,37 +211,37 @@
     "resid_vol_annual": 0.0638
    },
    "oos": {
-    "alpha_annual": 0.1008,
-    "alpha_t": 2.027,
+    "alpha_annual": 0.102,
+    "alpha_t": 2.067,
     "betas": {
-     "518880": 0.1739,
-     "513100": 0.1034,
-     "510300": 0.1358,
-     "511010": 0.0692
+     "518880": 0.171,
+     "513100": 0.1001,
+     "510300": 0.1357,
+     "511010": 0.0684
     },
     "beta_t": {
-     "518880": 12.355,
-     "513100": 8.1,
-     "510300": 8.45,
-     "511010": 0.381
+     "518880": 12.192,
+     "513100": 7.902,
+     "510300": 8.491,
+     "511010": 0.393
     },
-    "r2": 0.3773,
-    "n_obs": 712,
+    "r2": 0.369,
+    "n_obs": 723,
     "resid_vol_annual": 0.0831
    },
    "walkforward": {
     "alpha_is_annual": 0.041,
-    "oos_mean_resid_annual": 0.0727,
-    "oos_realised_annual": 0.1722,
-    "oos_predicted_annual": 0.0995,
-    "n_oos": 712
+    "oos_mean_resid_annual": 0.0745,
+    "oos_realised_annual": 0.1702,
+    "oos_predicted_annual": 0.0957,
+    "n_oos": 723
    },
    "stats": {
-    "cagr": 0.0969,
-    "sharpe": 0.998,
+    "cagr": 0.0966,
+    "sharpe": 0.997,
     "maxdd": -0.1132,
-    "vol": 0.1015,
-    "years": 6.93
+    "vol": 0.1013,
+    "years": 6.97
    },
    "config": {
     "n_hold": 12,
@@ -253,31 +253,31 @@
   "staggered": {
    "window": [
     "2020-01-06",
-    "2026-12-10"
+    "2026-12-25"
    ],
    "obs": {
-    "full": 1678,
+    "full": 1689,
     "is": 966,
-    "oos": 712
+    "oos": 723
    },
    "full": {
-    "alpha_annual": 0.0675,
-    "alpha_t": 2.373,
+    "alpha_annual": 0.0693,
+    "alpha_t": 2.439,
     "betas": {
-     "518880": 0.1694,
-     "513100": 0.0547,
-     "510300": 0.2764,
-     "511010": -0.0161
+     "518880": 0.167,
+     "513100": 0.0533,
+     "510300": 0.2765,
+     "511010": -0.0131
     },
     "beta_t": {
-     "518880": 17.321,
-     "513100": 7.513,
-     "510300": 28.466,
-     "511010": -0.186
+     "518880": 17.094,
+     "513100": 7.326,
+     "510300": 28.456,
+     "511010": -0.152
     },
-    "r2": 0.4962,
-    "n_obs": 1678,
-    "resid_vol_annual": 0.073
+    "r2": 0.4915,
+    "n_obs": 1689,
+    "resid_vol_annual": 0.0732
    },
    "is": {
     "alpha_annual": 0.0404,
@@ -299,37 +299,37 @@
     "resid_vol_annual": 0.0633
    },
    "oos": {
-    "alpha_annual": 0.1139,
-    "alpha_t": 2.357,
+    "alpha_annual": 0.1172,
+    "alpha_t": 2.437,
     "betas": {
-     "518880": 0.185,
-     "513100": 0.0779,
+     "518880": 0.1815,
+     "513100": 0.0742,
      "510300": 0.1965,
-     "511010": 0.1583
+     "511010": 0.1599
     },
     "beta_t": {
-     "518880": 13.53,
-     "513100": 6.281,
-     "510300": 12.594,
-     "511010": 0.898
+     "518880": 13.286,
+     "513100": 6.01,
+     "510300": 12.617,
+     "511010": 0.943
     },
-    "r2": 0.4387,
-    "n_obs": 712,
-    "resid_vol_annual": 0.0807
+    "r2": 0.4283,
+    "n_obs": 723,
+    "resid_vol_annual": 0.081
    },
    "walkforward": {
     "alpha_is_annual": 0.0404,
-    "oos_mean_resid_annual": 0.0856,
-    "oos_realised_annual": 0.1883,
-    "oos_predicted_annual": 0.1028,
-    "n_oos": 712
+    "oos_mean_resid_annual": 0.0885,
+    "oos_realised_annual": 0.1869,
+    "oos_predicted_annual": 0.0985,
+    "n_oos": 723
    },
    "stats": {
-    "cagr": 0.1026,
-    "sharpe": 1.04,
+    "cagr": 0.1027,
+    "sharpe": 1.042,
     "maxdd": -0.1141,
-    "vol": 0.1028,
-    "years": 6.93
+    "vol": 0.1025,
+    "years": 6.97
    },
    "config": {
     "n_total": 12,
@@ -352,7 +352,7 @@
    "offset_bars": 10,
    "source": "results/etf_book_stagger_publish.json:machinery"
   },
-  "bars": 1681
+  "bars": 1692
  },
  "caveats": [
   "daily OLS, no HAC correction (non-overlapping daily returns; autocorrelation in the residual would only widen the alpha interval, so a t below 2 is not rescued by it)",
@@ -362,16 +362,16 @@
  ],
  "config_source": "results/etf_book_production/latest.json",
  "stagger_control": {
-  "mine": 0.1026,
+  "mine": 0.1027,
   "published": 0.1041,
-  "delta_pp": 0.15,
+  "delta_pp": 0.14,
   "within_0p5pp": true,
   "source": "results/etf_book_stagger_publish.json:staggered.cagr"
  },
  "panel": {
-  "universe": 1549,
+  "universe": 1565,
   "flips_repaired": 169,
-  "last_bar": "2026-12-10"
+  "last_bar": "2026-12-25"
  },
- "verdict": "book 9.57%/yr SR 0.99 DD -11.3% vs EW span basket 9.32%/yr SR 0.90 DD -15.2% over 2026-12-10; span explains R2=0.44 of daily variance; alpha +6.04%/yr (t=2.05); alpha survives the span at the full-window level; see IS/OOS columns; span arms with a higher Sharpe than the book: bond; staggered 6+6 arm: alpha +6.75%/yr (t=2.37) vs book +6.04%/yr (t=2.05), resid vol 7.3% vs 7.6% -- the arms do not share an intercept (+0.71pp/yr, t 2.37 vs 2.05) -- the clock split is not just a turnover change"
+ "verdict": "book 9.54%/yr SR 0.99 DD -11.3% vs EW span basket 9.29%/yr SR 0.90 DD -15.2% over 2026-12-25; span explains R2=0.44 of daily variance; alpha +6.15%/yr (t=2.09); alpha survives the span at the full-window level; see IS/OOS columns; span arms with a higher Sharpe than the book: bond; staggered 6+6 arm: alpha +6.93%/yr (t=2.44) vs book +6.15%/yr (t=2.09), resid vol 7.3% vs 7.6% -- the arms do not share an intercept (+0.78pp/yr, t 2.44 vs 2.09) -- the clock split is not just a turnover change"
 }

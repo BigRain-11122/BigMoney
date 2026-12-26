@@ -1,8 +1,8 @@
 {
- "evidence_cutoff": "2026-12-10",
- "generated": "2026-12-10T22:48:56+0800",
+ "evidence_cutoff": "2026-12-25",
+ "generated": "2026-12-26T21:24:32+0800",
  "inputs": {
-  "panel_last_bar": "2026-12-10"
+  "panel_last_bar": "2026-12-25"
  },
  "caliber": {
   "engine": "etf_robust_pf.open_to_open_equity (rebal=20, n_hold=5, cost=10bp/side, vol_target=8%)",
@@ -14,31 +14,31 @@
  "arms": {
   "price_lag0": {
    "label": "price_lag0",
-   "years": 6.93,
+   "years": 6.98,
    "start_level": 1.008,
-   "cagr": 0.1143,
-   "vol": 0.1049,
-   "sharpe": 1.126,
+   "cagr": 0.1135,
+   "vol": 0.1046,
+   "sharpe": 1.122,
    "maxdd": -0.1021,
-   "worst_year": 0.0101,
+   "worst_year": 0.0099,
    "neg_years": 0,
    "worst_month": -0.043,
    "pos_months_pct": 0.614,
    "cagr_is": 0.0615,
    "sharpe_is": 0.655,
    "maxdd_is": -0.088,
-   "cagr_oos": 0.1904,
-   "sharpe_oos": 1.738,
+   "cagr_oos": 0.1875,
+   "sharpe_oos": 1.723,
    "maxdd_oos": -0.1021,
    "turnover": 1.071
   },
   "price_lag1": {
    "label": "price_lag1",
-   "years": 6.93,
+   "years": 6.98,
    "start_level": 0.9993,
-   "cagr": 0.1035,
-   "vol": 0.106,
-   "sharpe": 1.02,
+   "cagr": 0.1029,
+   "vol": 0.1057,
+   "sharpe": 1.016,
    "maxdd": -0.0986,
    "worst_year": 0.0238,
    "neg_years": 0,
@@ -47,38 +47,38 @@
    "cagr_is": 0.0455,
    "sharpe_is": 0.497,
    "maxdd_is": -0.0986,
-   "cagr_oos": 0.1878,
-   "sharpe_oos": 1.702,
+   "cagr_oos": 0.185,
+   "sharpe_oos": 1.687,
    "maxdd_oos": -0.0979,
    "turnover": 1.071
   },
   "with_dividends_lag0": {
    "label": "with_dividends_lag0",
-   "years": 6.93,
+   "years": 6.98,
    "start_level": 1.008,
-   "cagr": 0.1178,
-   "vol": 0.1047,
-   "sharpe": 1.159,
+   "cagr": 0.117,
+   "vol": 0.1044,
+   "sharpe": 1.154,
    "maxdd": -0.0997,
-   "worst_year": 0.0126,
+   "worst_year": 0.0124,
    "neg_years": 0,
    "worst_month": -0.043,
    "pos_months_pct": 0.614,
    "cagr_is": 0.0616,
    "sharpe_is": 0.656,
    "maxdd_is": -0.088,
-   "cagr_oos": 0.1991,
-   "sharpe_oos": 1.815,
+   "cagr_oos": 0.1961,
+   "sharpe_oos": 1.799,
    "maxdd_oos": -0.0997,
    "turnover": 1.071
   },
   "with_dividends_lag1": {
    "label": "with_dividends_lag1",
-   "years": 6.93,
+   "years": 6.98,
    "start_level": 0.9993,
-   "cagr": 0.1068,
-   "vol": 0.1059,
-   "sharpe": 1.05,
+   "cagr": 0.1062,
+   "vol": 0.1056,
+   "sharpe": 1.046,
    "maxdd": -0.0986,
    "worst_year": 0.0239,
    "neg_years": 0,
@@ -87,28 +87,28 @@
    "cagr_is": 0.0456,
    "sharpe_is": 0.497,
    "maxdd_is": -0.0986,
-   "cagr_oos": 0.1961,
-   "sharpe_oos": 1.774,
+   "cagr_oos": 0.1931,
+   "sharpe_oos": 1.758,
    "maxdd_oos": -0.0955,
    "turnover": 1.071
   }
  },
  "dividend_credit": {
   "lag0_cagr_pp": 0.35,
-  "lag0_sharpe_delta": 0.033,
+  "lag0_sharpe_delta": 0.032,
   "lag0_maxdd_pp": 0.24,
   "lag1_cagr_pp": 0.33,
   "lag1_sharpe_delta": 0.03,
   "lag1_maxdd_pp": 0.0,
-  "execution_penalty_pp": 1.08,
-  "dividend_to_execution_ratio": 0.306
+  "execution_penalty_pp": 1.06,
+  "dividend_to_execution_ratio": 0.311
  },
  "verdict": "DIVIDENDS_ARE_NOISE",
  "coverage": {
-  "names_held_or_live": 124,
+  "names_held_or_live": 125,
   "names_with_sina_records": 56,
   "names_paying_inside_window": 34,
-  "coverage_pct": 27.4,
+  "coverage_pct": 27.2,
   "events_dropped_as_non_cash": {
    "510230": 1,
    "512040": 1,
@@ -222,6 +222,7 @@
   "513730": 0.0,
   "513850": 0.0,
   "513910": 0.0,
+  "515020": 0.0,
   "515290": 0.0,
   "515350": 0.0,
   "515650": 0.0,
@@ -706,6 +707,11 @@
    "last_ex_date": "2026-10-22",
    "cum_per_share": 0.1925
   },
+  "515020": {
+   "events": 0,
+   "last_ex_date": null,
+   "cum_per_share": 0.0
+  },
   "515080": {
    "events": 18,
    "last_ex_date": "2026-09-16",
@@ -868,13 +874,13 @@
   }
  },
  "live_picks": {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-25",
   "picks": [
    "512040",
-   "159209",
-   "515300",
-   "159207",
-   "159758"
+   "510880",
+   "513140",
+   "515020",
+   "159887"
   ]
  }
 }

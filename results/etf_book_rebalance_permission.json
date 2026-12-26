@@ -1,22 +1,22 @@
 {
  "face": "etf_book_rebalance_permission",
  "decision_date": "2026-12-09",
- "ticket_file": "TICKET-2026-12-10.json",
- "evidence_cutoff": "2026-12-10",
+ "ticket_file": "TICKET-2026-12-18.json",
+ "evidence_cutoff": "2026-12-18",
  "beta_target": 0.2,
  "size_tol": 0.005,
  "k_now": 0.402137,
  "k_rule": 0.45663,
  "nav_cny": 1000000.0,
- "book_amount_cny": 401693.6,
- "cash_amount_cny": 598306.4,
+ "book_amount_cny": 401749.0,
+ "cash_amount_cny": 598251.0,
  "readings": {
   "baseline_published": {
    "k": 0.45663,
    "delta_vs_now_pp": 5.45,
    "kind": "circular",
    "why": "the construction the ticket was priced from (k == k_now by identity)",
-   "bars": 1682
+   "bars": 1688
   },
   "window": {
    "k": 0.411747,
@@ -26,11 +26,11 @@
    "bars": 406
   },
   "universe": {
-   "k": 0.431646,
-   "delta_vs_now_pp": 2.95,
+   "k": 0.430134,
+   "delta_vs_now_pp": 2.8,
    "kind": "path",
-   "why": "measured on 1682 bars",
-   "bars": 1682
+   "why": "measured on 1688 bars",
+   "bars": 1688
   },
   "window_x_universe": {
    "k": 0.402137,
@@ -68,7 +68,7 @@
   "priced_bar": "2026-11-20"
  },
  "permitted_k": 0.402137,
- "permitted_book_cny": 401694.0,
+ "permitted_book_cny": 401749.0,
  "cut_k": 0.0,
  "cut_pp": 0.0,
  "cut_cny": 0.0,
@@ -100,7 +100,7 @@
   ],
   "top2_share": 0.7081,
   "top2_line": 0.7,
-  "asof": "2026-12-10T19:47:55+0800"
+  "asof": "2026-12-20T18:37:07+0800"
  },
  "not_measured": [
   "the wrapper's yearly shape: beta overlay + GC001 cash leg have never been through the year gate (r1438), so a smaller k is not automatically a passing book",
@@ -108,5 +108,5 @@
   "the cost of the cut: the ticket's own reprice delta (CNY 91.7 at the 11-06 bar) is not carried into the gate, and a 6.72pp cut pays one more round of 8bp"
  ],
  "elapsed_sec": 0.01,
- "generated": "2026-12-11T07:39:38+0800"
+ "generated": "2026-12-26T21:34:22+0800"
 }

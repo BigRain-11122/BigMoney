@@ -1,36 +1,38 @@
 # 没有写者的那一半链腿
 
-> 生成 2026-12-20T19:53:15+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 581 腿 / 319 条带写者 / **262 条只有检查**
+> 生成 2026-12-26T21:40:50+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 581 腿 / 319 条带写者 / **262 条只有检查**
 
 ## 一句话
 
 r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时才被买（r1934/r1850）。剩下 262 条腿**没有写者**——它们红了就没有任何人能被买，面会一直红到有人手动重生。这张面第一次给这半条链定价。
 
-读数：**262 条只有检查的腿里，3 条今天红着**（STALE_UNPAYABLE 0 ／ SOURCE_BLOCKED 1 ／ SILENT_FREEZE 0 ／ DEFECT_RED 0 ／ UNEXPLAINED_RED 2），1 条未探到。判词 **INCOMPLETE_SWEEP**。
+读数：**262 条只有检查的腿里，7 条今天红着**（STALE_UNPAYABLE 2 ／ SOURCE_BLOCKED 1 ／ SILENT_FREEZE 1 ／ DEFECT_RED 0 ／ UNEXPLAINED_RED 3），3 条未探到。判词 **INCOMPLETE_SWEEP**。
 
 ## 逐腿
 
 | 腿 | 脚本 | 现在 | 它用来描述「上游动了」的词 | 首行 |
 |---|---|---|---|---|
+| face_input_staleness | `Tools/face_input_staleness.py` | STALE_UNPAYABLE | behind, moved | verdict=STALE compared=3 stale=1 unreadable=0 -> results/face_input_staleness.json |
+| t35_open_fill_verify | `scripts/t35_open_fill_verify.py` | STALE_UNPAYABLE | （一个都没有） | lane_io single-writer guard: results/t35_open_fill_verify.json host=bm-a heartbeat stale 54827min -> stale-takeover deri |
 | lane_source_truth | `scripts/lane_source_truth.py` | SOURCE_BLOCKED | behind | astock_daily   PASS                   panel_tail=2026-12-18 expected=2026-12-18 files=40/5221 log_fail=0/0 |
+| capacity_at_size_write | `scripts/etf_book_capacity_at_size.py` | SILENT_FREEZE | changed | {"artifact": "etf_book_capacity_at_size", "ok": false, "no_op": false, "reason": "INPUTS_CHANGED", "input_key": "f1d98b1 |
+| capacity_at_size | `scripts/etf_book_capacity_at_size.py` | UNEXPLAINED_RED | changed | {"ok": false, "problems": ["给了规模判词却没有定价（准入无价）"], "verdict": "BAR_MISMATCH", "reading_pct": null} |
+| floor_toll | `scripts/etf_book_floor_toll.py` | UNEXPLAINED_RED | drift | [check] CONTROL NOT OK: gap=0.000649 |
 | update_daily | `scripts/update_daily.py` | UNEXPLAINED_RED | behind, drift, changed | === Bigmoney daily update 2026-12-20 19:38:15 === |
-| update_futures_contracts | `scripts/update_futures_contracts.py` | UNEXPLAINED_RED | advanced | {"verdict": "SOURCE_UNAVAILABLE", "panel_max_before": "2026-12-18", "panel_max_after": "2026-12-18", "live": ["IC2612",  |
 | admission_eta | `scripts/etf_book_admission_eta.py` | - | drift, changed | - |
 | admission_eta_write | `scripts/etf_book_admission_eta.py` | - | drift, changed | - |
 | admit_cost_ladder | `scripts/etf_book_admit_cost_ladder.py` | - | behind, moved, drift, changed | - |
 | admit_cost_ladder_write | `scripts/etf_book_admit_cost_ladder.py` | - | behind, moved, drift, changed | - |
-| aggr_paper | `scripts/aggressive_lab.py` | - | drift, changed | - |
-| ah_panel | `scripts/ah_panel_puller.py` | - | behind, moved, drift | - |
-| alloc_paper | `scripts/alloc_paper.py` | - | drift, changed | - |
-| b_layer | `-` | - | （一个都没有） | - |
+| aggr_paper | `scripts/aggressive_lab.py` | UNPROBED_TIMEOUT | drift, changed | TIMEOUT after 120s (attempt 1 of 4) |
+| ah_panel | `scripts/ah_panel_puller.py` | CURRENT | behind, moved, drift | spawned detached refresh: panel not complete (first run or prior fuse-stop) |
+| alloc_paper | `scripts/alloc_paper.py` | CURRENT | drift, changed | no-op: alloc_paper lane owned by bm-b, not this machine (bm-c) |
+| b_layer | `-` | CURRENT | （一个都没有） | mask: 5222 codes / ok_static 3380 / excluded 1842 {'r1_loss': 1641, 'r2_st': 25, 'r1_loss+r2_st': 168, 'not_in_snapshot' |
 | beta_paths | `scripts/etf_book_beta_paths.py` | - | behind, moved, drift | - |
 | beta_paths_write | `scripts/etf_book_beta_paths.py` | - | behind, moved, drift | - |
-| build_status | `-` | - | （一个都没有） | - |
+| build_status | `-` | CURRENT | （一个都没有） | lane_io single-writer guard: results/dashboard_status.json host=bm-a heartbeat stale 54827min -> stale-takeover derive b |
 | cal_audit | `scripts/exchange_calendar_audit.py` | CURRENT | behind, moved, changed | data_lag_audit: in_sync / calendar 1990-12-19..2026-12-31 (8797d) / expected 2026-12-18 / active 1719/1725 syms effectiv |
 | calendar_distance | `scripts/etf_book_calendar_distance.py` | - | drift, changed | - |
-| capacity_at_size | `scripts/etf_book_capacity_at_size.py` | - | changed | - |
-| capacity_at_size_write | `scripts/etf_book_capacity_at_size.py` | - | changed | - |
-| capital_placement | `scripts/capital_placement.py` | - | （一个都没有） | - |
+| capital_placement | `scripts/capital_placement.py` | CURRENT | （一个都没有） | cap=300,000      best=etf_book         spread=CNY 11,250 |
 | card_ledger_guard | `Tools/card_ledger_guard.py` | - | （一个都没有） | - |
 | cash_vehicle | `scripts/etf_book_cash_vehicle.py` | - | moved | - |
 | cash_vehicle_write | `scripts/etf_book_cash_vehicle.py` | - | moved | - |
@@ -41,16 +43,16 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | concentration_levers | `scripts/etf_book_concentration_levers.py` | - | behind, moved, drift, changed | - |
 | concentration_levers_write | `scripts/etf_book_concentration_levers.py` | - | behind, moved, drift, changed | - |
 | count_only_claims | `scripts/count_only_claims.py` | CURRENT | （一个都没有） | {"host": "bm-c", "verdict_counts": {"NAMES_PARTIAL": 2, "COUNT_DISAGREES": 1, "COUNT_CHECKED_LOCAL": 1, "COUNT_CHECKED_T |
-| cut_gate_pass | `scripts/etf_book_cut_gate_pass.py` | - | moved | - |
-| cut_gate_pass_write | `scripts/etf_book_cut_gate_pass.py` | - | moved | - |
-| cut_order_gap | `scripts/etf_book_cut_order_gap.py` | - | behind, moved, drift, changed | - |
-| cut_order_gap_write | `scripts/etf_book_cut_order_gap.py` | - | behind, moved, drift, changed | - |
+| cut_gate_pass | `scripts/etf_book_cut_gate_pass.py` | CURRENT | moved | PASS three arms published (got 3) |
+| cut_gate_pass_write | `scripts/etf_book_cut_gate_pass.py` | CURRENT | moved | no-op: receipt already priced at permission k=0.402137 on decision date 2026-12-09 (panel cutoff 2026-12-18) -- same inp |
+| cut_order_gap | `scripts/etf_book_cut_order_gap.py` | CURRENT | behind, moved, drift, changed | [check] 9/9 OK |
+| cut_order_gap_write | `scripts/etf_book_cut_order_gap.py` | CURRENT | behind, moved, drift, changed | { |
 | daily_report | `scripts/daily_report.py` | - | behind, drift, changed | - |
 | data_lane_freshness | `scripts/data_lane_freshness.py` | CURRENT | behind, moved, advanced, drift, changed | retired  options        tail=2026-09-30 missing=52 |
-| data_lane_freshness_close | `scripts/data_lane_freshness.py` | - | behind, moved, advanced, drift, changed | - |
+| data_lane_freshness_close | `scripts/data_lane_freshness.py` | CURRENT | behind, moved, advanced, drift, changed | retired  options        tail=2026-09-30 missing=57 |
 | data_lane_tail_certification | `scripts/data_lane_freshness.py` | CURRENT | behind, moved, advanced, drift, changed | certified  futures        full=2026-12-18  sample=2026-12-18  files=10/10 holders=10 laggards=0 (carried, scanned 2026-1 |
-| decision_line | `scripts/etf_book_decision_line.py` | - | moved, drift, changed | - |
-| decision_line_write | `scripts/etf_book_decision_line.py` | - | moved, drift, changed | - |
+| decision_line | `scripts/etf_book_decision_line.py` | CURRENT | moved, drift, changed | CHECK_OK 4 fields re-derived from the same receipts |
+| decision_line_write | `scripts/etf_book_decision_line.py` | CURRENT | moved, drift, changed | NO_CUT_OWED |
 | derisk_rule | `scripts/etf_book_derisk_rule.py` | - | moved | - |
 | derisk_rule_write | `scripts/etf_book_derisk_rule.py` | - | moved | - |
 | divlowvol_live_track | `scripts/divlowvol_live_track.py` | CURRENT | moved, drift, changed | {"face": "DIVLOWVOL-LIVE-TRACK", "list_as_of": "2026-12-02", "entry_bar": "2026-12-03", "cutoff": "2026-12-18", "window_ |
@@ -60,15 +62,15 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | etf_book_base_basis_audit | `scripts/etf_book_base_basis_audit.py` | CURRENT | drift | lane guard: docs/live_book is bm-a's face; this machine (bm-c) stdout-only, zero writes |
 | etf_book_bets_face | `scripts/etf_book_bets_face.py` | CURRENT | （一个都没有） | { |
 | etf_book_block_write | `scripts/etf_book_nav_envelope.py` | CURRENT | behind, moved, advanced, drift, changed | block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 47.6 to 51.6, CAGR p50 9.32 to 9.7 |
-| etf_book_capacity_floor_gap | `scripts/etf_book_capacity_floor_gap.py` | - | moved, drift | - |
-| etf_book_capacity_rule | `scripts/etf_book_capacity_rule.py` | - | （一个都没有） | - |
+| etf_book_capacity_floor_gap | `scripts/etf_book_capacity_floor_gap.py` | CURRENT | moved, drift | etf_book_capacity_floor_gap: FLOOR_BEYOND_PRICED_ENVELOPE / floor 20000000 / best 13794151 (priced_envelope_R20) / gap 6 |
+| etf_book_capacity_rule | `scripts/etf_book_capacity_rule.py` | CURRENT | （一个都没有） | window 2020-01-01 -> 2026-12-25 / rule live from 2020-07-15 / k mean 0.716 (min 0.309) |
 | etf_book_card_track | `scripts/etf_book_card_track.py` | CURRENT | moved, drift | CARD-TRACK 2026-12-18 card=12 ledger=12 agreement=AGREE / weights maxdiff=3.2e-05 scale=0.8428/0.8428 cash=0.1572/0.1572 |
 | etf_book_cash_caliber_band | `scripts/etf_book_cash_caliber_band.py` | CURRENT | moved, drift | repo bars 2020-01-03..2026-12-18 n=1687 |
 | etf_book_causal_headline | `scripts/etf_book_causal_headline.py` | CURRENT | moved, drift | causal headline: TABLE_PRINTS_BOTH_ARMS / printed 9.5% vs declared 8.18% vs as-coded 9.49% / cutoff 2026-12-18 / 45.6s |
 | etf_book_causal_rebuild | `scripts/etf_book_causal_rebuild.py` | CURRENT | behind, drift, changed | no-op: face already priced on panel bar 2026-12-18 by this script (r4bf135a2f55edbc4) |
-| etf_book_ceo_page | `scripts/etf_book_ceo_page.py` | - | behind, moved, advanced, drift, changed | - |
+| etf_book_ceo_page | `scripts/etf_book_ceo_page.py` | CURRENT | behind, moved, advanced, drift, changed | etf_book_ceo_page: WRITING AS bm-c -- bm-a has not written its own heartbeat for 913.6 h (> 6 h): this host takes the pe |
 | etf_book_concentration | `scripts/etf_book_concentration.py` | CURRENT | behind, moved, drift, changed | no-op: face already priced on panel bar 2026-12-18 by this script (r4d7b8e56b4fd6d52) |
-| etf_book_day_delta_write | `scripts/etf_book_day_delta.py` | - | behind, moved, advanced, changed | - |
+| etf_book_day_delta_write | `scripts/etf_book_day_delta.py` | CURRENT | behind, moved, advanced, changed | UNEXPLAINED_MOVES moved=408 clock=4 explained=5 unexplained=7 appeared=123 vanished=642 |
 | etf_book_entry_gate | `scripts/etf_book_entry_gate.py` | CURRENT | behind, moved, drift | no-op: face already priced on panel bar 2026-12-18 by this script (r75189b7fb9360e36) |
 | etf_book_entry_lag | `scripts/etf_book_entry_lag.py` | - | （一个都没有） | - |
 | etf_book_exec_delta | `scripts/etf_book_exec_delta.py` | CURRENT | behind, moved, drift, changed | 账上 4 只（**2026-11-10 那本**，不是今天的账） → 票面 5 只：从 2026-11-10 到 2026-12-18 要 卖 **392,404.90 元**、买 **401,749.00 元**，合计动 **794,15 |
@@ -80,7 +82,7 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | etf_book_idle_cash | `scripts/etf_book_idle_cash.py` | CURRENT | moved, drift, changed | bond-free universe 1563, flips repaired 169 |
 | etf_book_ih_hedge | `scripts/etf_book_ih_hedge.py` | CURRENT | （一个都没有） | beta=0.0747 corr=0.142 removable=2.0% -> UNEXECUTABLE_AT_THIS_SIZE |
 | etf_book_ih_tail_ci | `scripts/etf_book_ih_tail_ci.py` | CURRENT | （一个都没有） | tail TAIL_BETA_IS_REAL / hedge HEDGE_NOT_MEASURABLE / dsharpe -0.023 [-0.101, 0.068] |
-| etf_book_live_quote | `scripts/etf_book_live_quote.py` | - | behind, drift, changed | - |
+| etf_book_live_quote | `scripts/etf_book_live_quote.py` | CURRENT | behind, drift, changed | host=bm-c: etf_book_live_quote is bm-a's face -- honest no-op |
 | etf_book_lookahead | `scripts/etf_book_lookahead_audit.py` | CURRENT | behind, moved, drift | CHECK OK: LOOKAHEAD_PRESENT · one-bar price 1.31 pp/yr · mark basis -0.34 pp/yr · 196 faces inherit it |
 | etf_book_lookahead_write | `scripts/etf_book_lookahead_audit.py` | CURRENT | behind, moved, drift | {"mode": "refresh", "status": "UPSTREAM_BEHIND", "face_bar": "2026-12-18", "upstream_bar": "2026-12-14", "ran": false, " |
 | etf_book_lot_floor | `scripts/etf_book_lot_floor.py` | CURRENT | drift | 1,000,000 元账户上，15 个可测品种里有 9 个没法定大小——一手就已经超过账户的 30%（最大的一手是 TS 的 2,056,920 元；最小的是 588000 的 142 元） |
@@ -90,31 +92,31 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | etf_book_order | `scripts/etf_book_order.py` | CURRENT | behind, moved, advanced, drift, changed | price basis: repaired 165 flip prints on 156 symbols before any measurement |
 | etf_book_order_card | `scripts/etf_book_order.py` | CURRENT | behind, moved, advanced, drift, changed | card-config ticket: 2026-12-18 / NAV 1,000,000 / 12 names / k=0.843 / cash 15.9% |
 | etf_book_overnight_gap | `scripts/etf_book_overnight_gap.py` | CURRENT | behind, moved, drift, changed | no-op: face already priced on panel bar 2026-12-18 by this script (r5f1affefbf42194b) |
-| etf_book_phase_atlas | `scripts/etf_book_phase_atlas.py` | - | moved, drift | - |
-| etf_book_phase_atlas_write | `scripts/etf_book_phase_atlas.py` | - | moved, drift | - |
+| etf_book_phase_atlas | `scripts/etf_book_phase_atlas.py` | CURRENT | moved, drift | CHECK OK: 12 cells re-derived from 280 rows; verdict=CONFIG_ORDER_WITHIN_PHASE_NOISE; spread 4.79pp vs band 6.73pp |
+| etf_book_phase_atlas_write | `scripts/etf_book_phase_atlas.py` | UNPROBED_TIMEOUT | moved, drift | TIMEOUT after 120s (attempt 1 of 4) |
 | etf_book_pre2020_write | `scripts/etf_book_pre2020.py` | CURRENT | behind, moved, drift | {"mode": "refresh", "status": "REFRESH_NOOP", "face_bar": "2026-12-18", "upstream_bar": "2026-12-18", "ran": false} |
 | etf_book_preflight | `scripts/etf_book_preflight.py` | - | behind, drift | - |
-| etf_book_premium_leak_write | `scripts/etf_book_premium_leak.py` | - | drift | - |
+| etf_book_premium_leak_write | `scripts/etf_book_premium_leak.py` | CURRENT | drift | [run] verdict=ENTRY_PREMIUM_SMALL  premium CNY 638.12 = 0.16% of the order / 0.06% of NAV |
 | etf_book_production | `scripts/etf_book_production.py` | CURRENT | behind, moved, drift, changed | n5_base {'cagr': 0.157, 'sharpe': 1.011, 'maxdd': -0.1577, 'vol': 0.1632, 'years': 6.96} |
-| etf_book_registry | `scripts/etf_book_registry.py` | - | behind, moved, changed | - |
+| etf_book_registry | `scripts/etf_book_registry.py` | CURRENT | behind, moved, changed | ETF book faces: 5 registered, 5 live, 3 distinct config(s) -> multi-config |
 | etf_book_restatement_shadow | `scripts/etf_book_restatement_shadow.py` | CURRENT | moved, changed | shadow on real products: bar 2026-12-17 published nav=1.45536571 ret=-0.0020072 -> settled nav=1.45869521 ret=+0.0002759 |
 | etf_book_return_regime | `scripts/etf_book_return_regime.py` | CURRENT | behind, moved, advanced, drift | cutoff 2026-12-18 / cash rate observed 1.965% -> today 1.425% (2026-12-18) / quote lag 0 bar(s) |
 | etf_book_settle_audit | `scripts/etf_book_forward_settle_audit.py` | CURRENT | behind, moved, drift | VERDICT no_drift / ledger live / ledger re-derives clean / 23 published bar(s) restated after publication, 23 of them in |
 | etf_book_shock_day | `scripts/etf_book_shock_day.py` | CURRENT | drift | wrote results\etf_book_shock_day.json (verdict BETA_MATCHED) |
-| etf_book_size_rulers | `scripts/etf_book_size_rulers_decision.py` | - | behind, moved, drift | - |
+| etf_book_size_rulers | `scripts/etf_book_size_rulers_decision.py` | CURRENT | behind, moved, drift | [check] 7 field(s) re-derived, 0 mismatch |
 | etf_book_size_rulers_write | `scripts/etf_book_size_rulers_decision.py` | CURRENT | behind, moved, drift | panel: loading |
 | etf_book_spanning | `scripts/etf_book_spanning.py` | CURRENT | drift | { |
 | etf_book_underwater | `scripts/etf_book_underwater.py` | CURRENT | moved | { |
 | etf_book_universe_lock | `scripts/etf_book_universe_lock.py` | CURRENT | behind, moved | CHECK OK: MIXED_ACROSS_PHASES (delta +0.22pp over 4 phases, control reproduces both published arms) |
 | etf_book_universe_lock_write | `scripts/etf_book_universe_lock.py` | CURRENT | behind, moved | panel (5305, 1563) first=2005-02-23 last=2026-12-18 flips=169  66.7s |
 | etf_book_volgate | `scripts/etf_book_volgate.py` | CURRENT | moved, drift | {"verdict": "REFUSE_AS_OVERLAY", "excess_pp": {"gate_long": -9.97, "gate_mid": -10.5, "gate_half": -4.99, "gate_long_x": |
-| etf_book_width_audit | `scripts/etf_book_width_audit.py` | UNPROBED_TIMEOUT | drift | TIMEOUT after 11s (attempt 1 of 4) |
-| etf_book_width_null_production | `scripts/etf_book_width_null_production.py` | - | （一个都没有） | - |
-| etf_book_width_positive_control | `scripts/etf_book_width_positive_control.py` | - | （一个都没有） | - |
+| etf_book_width_audit | `scripts/etf_book_width_audit.py` | CURRENT | drift | n=5   CAGR 10.32%  Sharpe 1.288  DD  -5.89%  cash 55.1%  excess +7.77pp  turn 1.51 |
+| etf_book_width_null_production | `scripts/etf_book_width_null_production.py` | CURRENT | （一个都没有） | real n=3 cagr=0.1492 |
+| etf_book_width_positive_control | `scripts/etf_book_width_positive_control.py` | CURRENT | （一个都没有） | oracle n=3 cagr=4.3439 sharpe=4.385 |
 | etf_equity_alpha | `scripts/etf_equity_alpha.py` | CURRENT | behind, moved, advanced, drift, changed | no-op: face already priced on panel bar 2026-12-18 by this script (rb1ab57459709b996) |
 | etf_lowvol_book | `scripts/etf_lowvol_book.py` | CURRENT | behind, moved, changed | panel 5305 bars x 1674 symbols in 28.1s |
 | etf_nobond_vt | `scripts/etf_nobond_vt.py` | - | moved | - |
-| etf_paper_signal | `scripts/etf_paper_signal.py` | - | drift | - |
+| etf_paper_signal | `scripts/etf_paper_signal.py` | CURRENT | drift | as_of 2026-12-25 nav 0.990398 period_ret -0.002943 vol 0.103 scale 0.7764 |
 | etf_pool_survival | `scripts/etf_pool_survival.py` | - | behind | - |
 | etf_premium | `scripts/etf_premium_face.py` | CURRENT | behind, moved, drift, changed | fetch: no-op -- not a trading session (2026-12-20) |
 | etf_premium_universe_audit | `scripts/etf_premium_universe_audit.py` | - | moved, drift | - |
@@ -128,27 +130,25 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | event_exec_gate_audit | `scripts/event_exec_gate.py` | CURRENT | moved | {"scanned": 4754, "claiming_admission": {"published": 5, "probe": 252}, "unpriced": {"published_trading": 0, "published_ |
 | execution_admission_gap | `scripts/etf_book_execution_admission_gap.py` | - | （一个都没有） | - |
 | face_consumer_census | `scripts/face_consumer_census.py` | - | （一个都没有） | - |
-| face_input_staleness | `Tools/face_input_staleness.py` | - | behind, moved | - |
 | floor_memory | `scripts/etf_book_floor_memory.py` | - | drift | - |
 | floor_memory_write | `scripts/etf_book_floor_memory.py` | - | drift | - |
 | floor_provenance | `scripts/etf_book_floor_provenance.py` | - | behind, moved, drift, changed | - |
 | floor_provenance_write | `scripts/etf_book_floor_provenance.py` | - | behind, moved, drift, changed | - |
-| floor_toll | `scripts/etf_book_floor_toll.py` | - | drift | - |
-| floor_toll_write | `scripts/etf_book_floor_toll.py` | - | drift | - |
-| fund_premium | `scripts/update_fund_premium.py` | - | behind | - |
-| fund_statements | `scripts/update_fund_statements.py` | - | drift | - |
-| fundamental | `scripts/update_fundamental.py` | - | drift | - |
+| floor_toll_write | `scripts/etf_book_floor_toll.py` | CURRENT | drift | {"face": "etf_book_floor_toll", "verdict": "CONTROL_FAILED", "control_ok": false, "control_gap": 0.000649, "max_abs_dk_b |
+| fund_premium | `scripts/update_fund_premium.py` | CURRENT | behind | no-op: weekend (NAV publishes on trading days only) |
+| fund_statements | `scripts/update_fund_statements.py` | CURRENT | drift | no-op: panel complete: 87 periods x 3 faces cover latest statutory-complete 20260930 -> zero network |
+| fundamental | `scripts/update_fundamental.py` | CURRENT | drift | === Bigmoney fundamental eligibility update 2026-12-26 21:36:05 === |
 | futures_book_marks | `scripts/futures_book_marks.py` | CURRENT | behind, drift | futures_book_marks: verdict BOOK_MARKS_SUPPORTED / 0 unbacked mark(s) / CNY 0 |
 | futures_overlay_fliprate | `scripts/futures_overlay_fliprate.py` | CURRENT | moved, changed | tsmom60 lookback=60 |
 | futures_overlay_fliprate_paths | `scripts/futures_overlay_fliprate_paths.py` | CURRENT | moved | cells: full, is, oos, lag2, lag3, loo_AU, loo_IC, loo_IF, loo_IH, loo_IM, loo_RB, loo_SC, loo_T, loo_TF, loo_TS |
 | futures_overlay_sweep | `scripts/futures_overlay_sweep.py` | CURRENT | （一个都没有） | tsmom60  window 2020-01-06..2026-12-18  bars 1686  corr 0.072 |
 | futures_panel_gaps | `scripts/futures_panel_gaps.py` | CURRENT | moved, changed | verdict=SOURCE_SERVES_NONE_CONTROL_HELD |
-| futures_panel_provenance | `scripts/futures_panel_provenance.py` | CURRENT | behind, moved, drift | panel data/futures_contracts cutoff 2026-12-18 / writer scripts/update_futures_contracts.py (every S6 chain pass (Tools/ |
+| futures_panel_provenance | `scripts/futures_panel_provenance.py` | CURRENT | behind, moved, drift | panel data/futures_contracts cutoff 2026-12-25 / writer scripts/update_futures_contracts.py (every S6 chain pass (Tools/ |
 | futures_tsmom_signal | `scripts/futures_tsmom_signal.py` | CURRENT | behind, moved, drift, changed | [tsmom] bar=2026-12-18 legs=10 gross=3.00 long=3/short=7/flat=0 stale=False |
-| gpu_face | `Tools/gpu_face.py` | - | behind, drift | - |
-| grid_paper | `scripts/grid_paper.py` | - | （一个都没有） | - |
-| group_root_dialect_census | `scripts/group_root_dialect_census.py` | - | moved, drift, changed | - |
-| group_root_sweep | `scripts/group_root_sweep.py` | - | drift | - |
+| gpu_face | `Tools/gpu_face.py` | CURRENT | behind, drift | {"ack_after": 380, "ack_before": 380, "applied": ["gpu_face", "gpu_note", "gpu_face_ts", "gpu_util_pct", "gpu_free_mib", |
+| grid_paper | `scripts/grid_paper.py` | CURRENT | （一个都没有） | grid paper GRID-510300: bars=60 last=2026-12-25 cum=-0.02572007 dd=-0.02572 equity=974279.93 |
+| group_root_dialect_census | `scripts/group_root_dialect_census.py` | UNPROBED_TIMEOUT | moved, drift, changed | TIMEOUT after 6s (attempt 1 of 4) |
+| group_root_sweep | `scripts/group_root_sweep.py` | CURRENT | drift | group_root_sweep: PASS files=3183 hits=804 counts={'bare-root-literal': 2, 'deployment-root-literal': 2, 'exempt-resolve |
 | half_year_provenance | `scripts/etf_book_half_year_provenance.py` | - | （一个都没有） | - |
 | half_year_provenance_write | `scripts/etf_book_half_year_provenance.py` | - | （一个都没有） | - |
 | idx_fut_basis | `scripts/idx_fut_basis.py` | CURRENT | drift | verdict=OPEN C1=True C2=True C3=True |
@@ -173,22 +173,22 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | ladderdropcarrier | `scripts/e39_panel_census.py` | - | behind, moved, advanced, drift, changed | - |
 | lane_ownership_declaration | `scripts/lane_ownership_declaration.py` | CURRENT | moved, drift, changed | lane ownership declaration -> docs\lane_ownership\DECLARATION-2026-12-20.md |
 | lane_roster_disk_audit | `scripts/lane_roster_disk_audit.py` | CURRENT | behind | lanes=9 defects=['astock_daily'] cutoff=2026-12-18 |
-| lane_roster_disk_audit_pre_page | `scripts/lane_roster_disk_audit.py` | - | behind | - |
+| lane_roster_disk_audit_pre_page | `scripts/lane_roster_disk_audit.py` | CURRENT | behind | lanes=9 defects=['astock_daily'] cutoff=2026-12-25 |
 | lane_silence | `scripts/lane_silence_audit.py` | CURRENT | behind, drift | lane_silence[bm-c] SILENT_GAP rounds=30/452 median_gap=2.4min longest=2026-12-19T22:21..2026-12-20T13:00 (gap 878.2..887 |
 | live_size_provenance | `scripts/etf_book_live_size_provenance.py` | - | （一个都没有） | - |
 | live_size_provenance_write | `scripts/etf_book_live_size_provenance.py` | - | （一个都没有） | - |
-| machine_health_face | `Tools/machine_health_face.py` | - | drift | - |
-| machine_health_write | `Tools/machine_health_face.py` | - | drift | - |
+| machine_health_face | `Tools/machine_health_face.py` | CURRENT | drift | machine-health: OK machines=3 dropped_junk=0 fields=8/8 bm-a,bm-b,bm-c |
+| machine_health_write | `Tools/machine_health_face.py` | CURRENT | drift | machine-health: rebuilt 3 entries (was=ok) kept=- gaps=- |
 | market_clock | `scripts/market_clock_call.py` | CURRENT | behind, moved, changed | call written: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\market_clock\CALL-2026-12-18.md cell=RED_COOL sleeves=1 acti |
 | market_regime | `scripts/market_regime.py` | CURRENT | drift, changed | regime state -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\regime_state.json |
-| marks_capture | `scripts/update_intraday_marks.py` | - | moved | - |
-| marks_coverage | `scripts/marks_coverage.py` | - | drift | - |
-| minute_feed | `scripts/update_minute_feed.py` | - | behind, drift | - |
-| open_gap | `scripts/etf_book_open_gap.py` | - | （一个都没有） | - |
-| open_gap_write | `scripts/etf_book_open_gap.py` | - | （一个都没有） | - |
-| page_repeat_guard | `Tools/page_repeat_guard.py` | - | （一个都没有） | - |
-| paper_cash_value | `scripts/paper_cash_value.py` | - | moved, drift, changed | - |
-| paper_equity_recheck | `scripts/paper_equity_recheck.py` | - | behind, moved, advanced, drift | - |
+| marks_capture | `scripts/update_intraday_marks.py` | CURRENT | moved | intraday_marks: no-op (outside trading window, 21:39) |
+| marks_coverage | `scripts/marks_coverage.py` | CURRENT | drift | marks_coverage: holes=31 captured 30/61 closed days (49.18%), pending 0, last captured 2026-12-11 -> K:\Fluxgroup\FluxGr |
+| minute_feed | `scripts/update_minute_feed.py` | CURRENT | behind, drift | update_minute_feed: non-workday -- no-op |
+| open_gap | `scripts/etf_book_open_gap.py` | CURRENT | （一个都没有） | [PASS] C1 verdict matches |
+| open_gap_write | `scripts/etf_book_open_gap.py` | CURRENT | （一个都没有） | { |
+| page_repeat_guard | `Tools/page_repeat_guard.py` | CURRENT | （一个都没有） | [repeat] 4 face(s) scanned, 0 repeated sentence(s) |
+| paper_cash_value | `scripts/paper_cash_value.py` | CURRENT | moved, drift, changed | 六员共 4,787,304 元现金（占权益 80.5%）在模型里按 0 计息；按桌面已发布的 GC001 daily roll 车 1.7601%/年折算约 84,261 元/年。 |
+| paper_equity_recheck | `scripts/paper_equity_recheck.py` | CURRENT | behind, moved, advanced, drift | paper_equity_recheck: verdict=PASS traders=6 total_equity=5949817.41 problems=0 price_lags=0 unverified=0 reader_stale=0 |
 | partial_year_caliber | `scripts/etf_book_partial_year_caliber.py` | - | moved, changed | - |
 | permission_vs_size | `scripts/etf_book_permission_vs_size.py` | - | moved, drift | - |
 | permission_vs_size_write | `scripts/etf_book_permission_vs_size.py` | - | moved, drift | - |
@@ -217,20 +217,20 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | reader_text_audit | `scripts/reader_text_audit.py` | - | drift | - |
 | rebal_adoption | `scripts/etf_book_rebal_adoption.py` | - | behind, moved, drift | - |
 | rebal_adoption_write | `scripts/etf_book_rebal_adoption.py` | - | behind, moved, drift | - |
-| rebalance_permission | `scripts/etf_book_rebalance_permission.py` | - | drift, changed | - |
-| rebalance_permission_write | `scripts/etf_book_rebalance_permission.py` | - | drift, changed | - |
+| rebalance_permission | `scripts/etf_book_rebalance_permission.py` | CURRENT | drift, changed | [check] 6/6 OK |
+| rebalance_permission_write | `scripts/etf_book_rebalance_permission.py` | CURRENT | drift, changed | { |
 | refusal_caliber_adoption | `scripts/etf_book_admission_refusal_caliber_adoption.py` | - | changed | - |
 | refusal_caliber_adoption_write | `scripts/etf_book_admission_refusal_caliber_adoption.py` | - | changed | - |
-| regime_cap_vs_book | `scripts/regime_cap_vs_book.py` | - | behind, moved, drift, changed | - |
-| regime_dualarm | `scripts/regime_gate_dualarm.py` | - | （一个都没有） | - |
-| regime_thermo | `scripts/regime_thermo_build.py` | - | （一个都没有） | - |
-| rev_osc_export | `scripts/rev_osc_signal_export.py` | - | drift, changed | - |
+| regime_cap_vs_book | `scripts/regime_cap_vs_book.py` | CURRENT | behind, moved, drift, changed | 市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾 |
+| regime_dualarm | `scripts/regime_gate_dualarm.py` | CURRENT | （一个都没有） | regime_gate_dualarm: not lane owner (bm-b), honest no-op |
+| regime_thermo | `scripts/regime_thermo_build.py` | CURRENT | （一个都没有） | regime_thermo_build: Money02 bars panel absent on this machine -- stdout-only honest no-op |
+| rev_osc_export | `scripts/rev_osc_signal_export.py` | CURRENT | drift, changed | rev_osc_signal_export: lane guard (owner=bm-b, this=bm-c) -- stdout-only honest no-op |
 | reviewwindowcross | `scripts/e39_panel_census.py` | - | behind, moved, advanced, drift, changed | - |
 | reviewwindowfloor | `scripts/e39_panel_census.py` | - | behind, moved, advanced, drift, changed | - |
 | ruler_election | `scripts/etf_book_admission_ruler_election.py` | - | drift, changed | - |
 | ruler_election_write | `scripts/etf_book_admission_ruler_election.py` | - | drift, changed | - |
 | scorecard | `scripts/strategy_scorecard.py` | CURRENT | drift, changed | lane_io single-writer guard: results/strategy_scorecard.json host=bm-a heartbeat stale 46042min -> stale-takeover derive |
-| scorecard_daily | `scripts/daily_scorecard.py` | - | （一个都没有） | - |
+| scorecard_daily | `scripts/daily_scorecard.py` | CURRENT | （一个都没有） | lane_io single-writer guard: results/daily_scorecard.json host=bm-a heartbeat stale 54827min -> stale-takeover derive by |
 | sizing_prereg | `scripts/etf_book_sizing_prereg.py` | - | behind, moved, drift, changed | - |
 | sizing_prereg_write | `scripts/etf_book_sizing_prereg.py` | - | behind, moved, drift, changed | - |
 | smoke_red_triage | `scripts/smoke_red_triage.py` | CURRENT | behind, moved, drift | smoke red triage: 0 red of 965 legs (face ts 2026-12-13T14:09:13) |
@@ -238,23 +238,23 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | supply_calendar_refresh | `scripts/supply_calendar_face.py` | - | changed | - |
 | supply_candidates | `scripts/supply_candidate_face.py` | CURRENT | moved, drift, changed | supply_candidate_face: AGENDA_DEBT ready=0 startable=0 shortfall=3 |
 | supply_gate_decision | `scripts/etf_book_supply_gate_decision.py` | - | moved, drift | - |
-| system_v1 | `scripts/system_v1_paper.py` | - | behind, changed | - |
-| t24_paper | `scripts/t24_prospect_paper.py` | - | drift | - |
-| t24_promote | `scripts/t24_prospect_promotion.py` | - | （一个都没有） | - |
-| t35_export | `scripts/t35_paper_export.py` | - | changed | - |
-| t35_open_fill_verify | `scripts/t35_open_fill_verify.py` | - | （一个都没有） | - |
-| ths_panel | `scripts/update_ths_panel.py` | - | moved, drift, changed | - |
-| token_meter | `scripts/token_meter.py` | - | （一个都没有） | - |
+| system_v1 | `scripts/system_v1_paper.py` | CURRENT | behind, changed | system_v1_paper: lane guard (owner=bm-a, this=bm-c) -- stdout-only honest no-op |
+| t24_paper | `scripts/t24_prospect_paper.py` | CURRENT | drift | lane_io single-writer guard: results/prospect_paper/* host=bm-a heartbeat stale 54824min -> stale-takeover derive by bm- |
+| t24_promote | `scripts/t24_prospect_promotion.py` | CURRENT | （一个都没有） | lane_io single-writer guard: results/prospect_promotion/* host=bm-a heartbeat stale 54825min -> stale-takeover derive by |
+| t35_export | `scripts/t35_paper_export.py` | CURRENT | changed | lane_io single-writer guard: results/paper_export/* host=bm-a heartbeat stale 54827min -> stale-takeover derive by bm-c  |
+| ths_panel | `scripts/update_ths_panel.py` | CURRENT | moved, drift, changed | spawned detached refresh: day file 2026-12-25.csv missing, window open |
+| token_meter | `scripts/token_meter.py` | CURRENT | （一个都没有） | saved: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\token_usage.json |
 | treasury_curve_mask_audit | `scripts/treasury_curve_mask_audit.py` | CURRENT | drift | rendered K:\Fluxgroup\FluxGroup\quant\bigmoney\research\TREASURY_CURVE_MASK_AUDIT.md |
 | treasury_curve_spread | `scripts/treasury_curve_spread.py` | CURRENT | （一个都没有） | { |
-| tree_shrink | `Tools/tree_shrink_guard.py` | - | behind, drift | - |
-| tree_shrink_gates | `Tools/tree_shrink_guard.py` | - | behind, drift | - |
-| tree_shrink_group | `Tools/tree_shrink_guard.py` | - | behind, drift | - |
+| tree_shrink | `Tools/tree_shrink_guard.py` | CURRENT | behind, drift | tree-shrink guard CLEAN: 20 commit(s) in K:\Fluxgroup\FluxGroup\quant\bigmoney, tip has 39136 file(s), no unrepaired los |
+| tree_shrink_gates | `Tools/tree_shrink_guard.py` | CURRENT | behind, drift | tree-shrink gates wired: bigmoney pre-push installed+matches source, canonical gate 4 tokens present / group gate presen |
+| tree_shrink_group | `Tools/tree_shrink_guard.py` | CURRENT | behind, drift | tree-shrink guard CLEAN: group origin/main @ K:\Fluxgroup\FluxGroup, 8 commit(s), tip 10737 file(s) |
 | update_astock_daily | `scripts/update_astock_daily.py` | CURRENT | behind, moved | TAKEOVER: declared stale takeover of bm-b lane by bm-c -- owner bm-b silent 1230.6h >= 120min |
 | update_etf_daily | `scripts/update_etf_daily.py` | CURRENT | behind, moved, drift, changed | TAKEOVER: declared stale takeover of bm-b lane by bm-c -- owner bm-b silent 1230.6h >= 120min |
 | update_etf_wide | `scripts/update_etf_wide.py` | CURRENT | behind, moved, drift | { |
 | update_etf_wide_quote | `scripts/update_etf_wide.py` | CURRENT | behind, moved, drift | { |
 | update_futures | `scripts/update_futures.py` | CURRENT | behind, drift | TAKEOVER: declared stale takeover of bm-a's futures lane by bm-c -- owner bm-a silent 767.4h >= 120min / rows land in th |
+| update_futures_contracts | `scripts/update_futures_contracts.py` | CURRENT | advanced | {"verdict": "ALREADY_CURRENT", "panel_max_before": "2026-12-25", "panel_max_after": "2026-12-25", "live": ["IC2612", "IC |
 | update_heat | `scripts/update_heat.py` | CURRENT | moved, advanced, drift | TAKEOVER: declared stale takeover of bm-a's heat lane by bm-c -- owner bm-a heartbeat silent 767.4h >= 120min / rows lan |
 | update_index_daily | `scripts/update_index_daily.py` | CURRENT | behind, drift | index_daily: no-op (all 4 codes cover 2026-12-18) |
 | update_lhb | `scripts/update_lhb.py` | CURRENT | behind, moved, changed | TAKEOVER: declared stale takeover of bm-a's lhb lane by bm-c -- owner bm-a silent 767.4h >= 120min / rows land in this m |

@@ -1,16 +1,16 @@
 {
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "clock": {
   "cell": "RED_COOL",
-  "asof": "2026-12-10",
+  "asof": "2026-12-25",
   "regime_state": "RED",
-  "regime_asof": "2026-12-10",
-  "days_in_state": 27
+  "regime_asof": "2026-12-25",
+  "days_in_state": 30
  },
  "clock_axis": {
   "verdict": "AXES_ON_ONE_DAY",
-  "bar": "2026-12-10",
-  "heat_asof": "2026-12-10",
+  "bar": "2026-12-25",
+  "heat_asof": "2026-12-25",
   "heat_stale": false,
   "declared_cap": 0.2,
   "cap_matches_ladder": true,
@@ -21,13 +21,13 @@
  "ladder_rule": "REGIME_GUARD v3 政体阶梯（RED 20%/ORANGE 50%/YELLOW 65%/GREEN 80%/GREEN×HOT 95%）",
  "engine": {
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
-  "as_of": "2026-12-10",
-  "close": 4.093,
-  "ma250": 4.625,
-  "dd_from_250d_high": -0.196,
+  "as_of": "2026-12-25",
+  "close": 3.978,
+  "ma250": 4.5969,
+  "dd_from_250d_high": -0.2186,
   "below_ma250": true,
-  "is_major_bear": false,
-  "position_cap": 0.8
+  "is_major_bear": true,
+  "position_cap": 0.2
  },
  "cap_sources": {
   "verdict": "CAP_SOURCES_AGREE",
@@ -62,69 +62,69 @@
   {
    "name": "COMPOSITE-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.8675,
-   "deployed_cny": 861807.81,
-   "equity_cny": 993406.33,
+   "deployed_weight": 0.4744,
+   "deployed_cny": 473341.88,
+   "equity_cny": 997682.28,
    "status": "above_cap",
-   "gap_pp": 66.75,
-   "headroom_pp": -66.75,
-   "multiple_of_cap": 4.34,
-   "excess_cny": 663126.54
+   "gap_pp": 27.44,
+   "headroom_pp": -27.44,
+   "multiple_of_cap": 2.37,
+   "excess_cny": 273805.42
   },
   {
    "name": "COMPOSITE-CE-02",
    "kind": "ladder",
-   "deployed_weight": 0.8055,
-   "deployed_cny": 780405.29,
-   "equity_cny": 968886.04,
+   "deployed_weight": 0.4512,
+   "deployed_cny": 439815.76,
+   "equity_cny": 974806.51,
    "status": "above_cap",
-   "gap_pp": 60.55,
-   "headroom_pp": -60.55,
-   "multiple_of_cap": 4.03,
-   "excess_cny": 586628.08
-  },
-  {
-   "name": "VOLATILITY-CE-01",
-   "kind": "ladder",
-   "deployed_weight": 0.5076,
-   "deployed_cny": 501573.99,
-   "equity_cny": 988152.98,
-   "status": "above_cap",
-   "gap_pp": 30.76,
-   "headroom_pp": -30.76,
-   "multiple_of_cap": 2.54,
-   "excess_cny": 303943.39
+   "gap_pp": 25.12,
+   "headroom_pp": -25.12,
+   "multiple_of_cap": 2.26,
+   "excess_cny": 244854.46
   },
   {
    "name": "ETF-BOOK (beta x vol target, own rule)",
    "kind": "own_rule",
    "deployed_weight": 0.4021,
-   "deployed_cny": 401693.6,
+   "deployed_cny": 401749.0,
    "equity_cny": 1000000.0,
    "status": "own_rule",
    "gap_pp": 20.21,
    "headroom_pp": -20.21,
    "multiple_of_cap": 2.01,
-   "excess_cny": 201693.6
+   "excess_cny": 201749.0
   },
   {
-   "name": "ENGULF-CE-01",
+   "name": "VOLATILITY-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.206,
-   "deployed_cny": 201508.35,
-   "equity_cny": 978412.41,
+   "deployed_weight": 0.2512,
+   "deployed_cny": 249355.84,
+   "equity_cny": 992504.15,
    "status": "above_cap",
-   "gap_pp": 0.6,
-   "headroom_pp": -0.6,
-   "multiple_of_cap": 1.03,
-   "excess_cny": 5825.87
+   "gap_pp": 5.12,
+   "headroom_pp": -5.12,
+   "multiple_of_cap": 1.26,
+   "excess_cny": 50855.01
   },
   {
    "name": "DROUGHT-CE-01",
    "kind": "ladder",
    "deployed_weight": 0.0,
    "deployed_cny": 0,
-   "equity_cny": 988900.87,
+   "equity_cny": 994450.43,
+   "status": "inside_cap",
+   "gap_pp": -20.0,
+   "headroom_pp": 20.0,
+   "multiple_of_cap": 0.0,
+   "excess_cny": 0.0
+  },
+  {
+   "name": "ENGULF-CE-01",
+   "kind": "ladder",
+   "deployed_weight": 0.0,
+   "deployed_cny": 0,
+   "equity_cny": 990374.04,
    "status": "inside_cap",
    "gap_pp": -20.0,
    "headroom_pp": 20.0,
@@ -147,64 +147,60 @@
  "under_engine": {
   "cap": 0.2,
   "n_compared": 6,
-  "n_above": 4,
-  "total_excess_cny": 1559523.88,
-  "n_excess_measured": 4,
+  "n_above": 3,
+  "total_excess_cny": 569514.89,
+  "n_excess_measured": 3,
   "worst_above": {
    "name": "COMPOSITE-CE-01",
-   "deployed_weight": 0.8675,
-   "gap_pp": 66.75,
-   "excess_cny": 663126.54
+   "deployed_weight": 0.4744,
+   "gap_pp": 27.44,
+   "excess_cny": 273805.42
   },
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
   "verdict": "ABOVE_CAP"
  },
  "last_day_moves": {
-  "date": "2026-12-09",
-  "prev_date": "2026-12-08",
+  "date": "2026-12-25",
+  "prev_date": "2026-12-18",
   "accounts": {
    "COMPOSITE-CE-01": {
-    "prev_weight": 0.8701,
+    "prev_weight": 0.4742,
     "entries": []
    },
    "COMPOSITE-CE-02": {
-    "prev_weight": 0.6467,
-    "entries": [
-     "510050"
-    ]
+    "prev_weight": 0.4524,
+    "entries": []
    },
    "DROUGHT-CE-01": {
     "prev_weight": 0.0,
     "entries": []
    },
    "ENGULF-CE-01": {
-    "prev_weight": 0.0518,
-    "entries": [
-     "159915"
-    ]
+    "prev_weight": 0.0,
+    "entries": []
    },
    "NEEDLE-DE-01": {
     "prev_weight": 0.0,
     "entries": []
    },
    "VOLATILITY-CE-01": {
-    "prev_weight": 0.4046,
+    "prev_weight": 0.2516,
     "entries": []
    }
   }
  },
  "excess_at_ladder_cap": {
   "cap": 0.2,
-  "total_excess_cny": 1559523.88,
-  "n_excess_measured": 4
+  "total_excess_cny": 569514.89,
+  "n_excess_measured": 3
  },
  "verdict": {
   "cap": "CAP_SOURCES_AGREE",
   "book": "ABOVE_CAP",
   "n_compared": 6,
-  "n_above": 4
+  "n_above": 3
  },
- "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 4/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 86.8%（超 66.8pp，是帽子的 4.34 倍）。该户上一交易日 87.0%。按帽子折算，已能折算的 4 户合计高出 1559524 元（其中 COMPOSITE-CE-01 一户 663127 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 20% 单户总仓位帽重判：还有 4/6 户在上方（最高 COMPOSITE-CE-01 仓位 86.8%，超 66.8pp）。这两顶帽子折算的是同一批账户、同一笔钱（就是上面那 1559524 元），不是第二处亏空。",
+ "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 47.4%（超 27.4pp，是帽子的 2.37 倍）。该户上一交易日 47.4%。按帽子折算，已能折算的 3 户合计高出 569515 元（其中 COMPOSITE-CE-01 一户 273805 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 20% 单户总仓位帽重判：还有 3/6 户在上方（最高 COMPOSITE-CE-01 仓位 47.4%，超 27.4pp）。这两顶帽子折算的是同一批账户、同一笔钱（就是上面那 569515 元），不是第二处亏空。",
  "engine_caps_seen": {
   "COMPOSITE-CE-01_paper.json": 0.2,
   "COMPOSITE-CE-02_paper.json": 0.2,

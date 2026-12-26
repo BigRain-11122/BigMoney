@@ -1,6 +1,6 @@
 # the carry sleeve's sizing ruler: adopted, with the roads not taken still priced
 
-evidence cutoff: **2026-12-10** | source: `results/idx_fut_carry_capital_ladder.json` | decided 2026-11-17 in bm-c round 1779 | generated 2026-12-11T06:24:39+08:00
+evidence cutoff: **2026-12-25** | source: `results/idx_fut_carry_capital_ladder.json` | decided 2026-11-17 in bm-c round 1779 | generated 2026-12-26T21:14:55+08:00
 
 **Adopted: `A_keep_target_raise_capital`, target 8%, read as hard_cap_vol_le_target.**
 
@@ -16,38 +16,38 @@ What this decision does not change: the vol of the sleeve (no new measurement); 
 
 | capital | target | vol of 1 lot (hedged) | budget at target | lots the ruler allows |
 |---|---|---|---|---|
-| 1,000,000 CNY | 8% | 95,032 CNY | 80,000 CNY | **0** (0.8418) |
+| 1,000,000 CNY | 8% | 94,867 CNY | 80,000 CNY | **0** (0.8433) |
 
-**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 95,032 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,187,905 CNY** (+187,905); holding the desk's 4 lots inside the target would take 4,751,621 CNY.
+**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 94,867 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,185,837 CNY** (+185,837); holding the desk's 4 lots inside the target would take 4,743,348 CNY.
 
-- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.7516x the budget
-- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,187,905 CNY -- **ADOPTED**
-- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.5032% (that target buys 1 lot(s) here) -- not adopted
+- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.7433x the budget
+- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,185,837 CNY -- **ADOPTED**
+- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.4867% (that target buys 1 lot(s) here) -- not adopted
 - C keep both: 0 lot(s) -- not adopted (this is what A reads at today's capital, not a separate road)
 
 | capital rung | multiple of the book | lots |
 |---|---|---|
 | 1,000,000 | 1.0000x | 0 |
-| 1,187,905 | 1.1879x | 1 |
-| 2,375,810 | 2.3758x | 2 |
+| 1,185,837 | 1.1858x | 1 |
+| 2,371,674 | 2.3717x | 2 |
 
 ## IM
 
 | capital | target | vol of 1 lot (hedged) | budget at target | lots the ruler allows |
 |---|---|---|---|---|
-| 1,000,000 CNY | 8% | 93,849 CNY | 80,000 CNY | **0** (0.8524) |
+| 1,000,000 CNY | 8% | 93,711 CNY | 80,000 CNY | **0** (0.8537) |
 
-**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 93,849 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,173,107 CNY** (+173,107); holding the desk's 4 lots inside the target would take 4,692,428 CNY.
+**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 93,711 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,171,386 CNY** (+171,386); holding the desk's 4 lots inside the target would take 4,685,542 CNY.
 
-- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.6924x the budget
-- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,173,107 CNY -- **ADOPTED**
-- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.3849% (that target buys 1 lot(s) here) -- not adopted
+- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.6855x the budget
+- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,171,386 CNY -- **ADOPTED**
+- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.3711% (that target buys 1 lot(s) here) -- not adopted
 - C keep both: 0 lot(s) -- not adopted (this is what A reads at today's capital, not a separate road)
 
 | capital rung | multiple of the book | lots |
 |---|---|---|
 | 1,000,000 | 1.0000x | 0 |
-| 1,173,107 | 1.1731x | 1 |
-| 2,346,214 | 2.3462x | 2 |
+| 1,171,386 | 1.1714x | 1 |
+| 2,342,771 | 2.3428x | 2 |
 
 Fractions of a lot are arithmetic; `lots` is what could be held. Nothing here re-derives volatility -- the per-lot numbers come from the ladder face, which takes them from `SIZING.json`.

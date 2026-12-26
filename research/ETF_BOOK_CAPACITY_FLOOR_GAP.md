@@ -9,7 +9,7 @@ The year gate's `C1_capacity` has failed in every phase, which makes it unreadab
 
 | reading | 1% ADV | 2% ADV | 5% ADV | cagr @5% | maxdd @5% |
 |---|---|---|---|---|---|
-| adopted_5name_rule | 1533884 | 3067767 | 7669417 | 6.30% | -13.39% |
+| adopted_5name_rule | 1533884 | 3067767 | 7669417 | 6.28% | -13.39% |
 | published_card_12@vol | 1824788 | n/a | 9123940 | 9.62% | -11.77% |
 | priced_envelope_R20 | 2758830 | n/a | 13794151 | 12.64% | -22.01% |
 
@@ -19,7 +19,7 @@ Width needed at R20 on the ladder's own slope: **29.6 names** (634643 CNY per ex
 
 Cost of that width, same engine and cadence (N5_R20 -> N20_R20): cagr 15.56% -> 12.64% (**-2.92pp**), maxdd -16.04% -> -22.01% (**-5.97pp**), sharpe 1.002 -> 0.91.
 
-Measured at that width (`results/etf_capacity_frontier_wide.json`, same engine and universe as the ladder): **N35_R20** carries **20808745 CNY** = **104.0%** of the floor, so the extrapolation above is replaced by a real crossing.
+Measured at that width (`results/etf_capacity_frontier_wide.json`, same engine and universe as the ladder): **N35_R20** carries **20812233 CNY** = **104.1%** of the floor, so the extrapolation above is replaced by a real crossing.
 
 Readings come from different engines and are never averaged: the `adopted_5name_rule` and `published_card` rows are this desk's own capacity faces, the `priced_envelope` row is the width ladder's second engine on its own universe.
 

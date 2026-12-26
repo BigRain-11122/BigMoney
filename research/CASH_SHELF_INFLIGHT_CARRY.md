@@ -1,18 +1,18 @@
 # 分批等待期间，在途资金停在回购腿能挣回多少
 
-> 生成 2026-12-10T22:47:07+0800 ｜ 证据截止 2026-12-10 ｜ 上游面 r2043 `results/cash_shelf_build_out_plan.json`（sha256 fcaa4647cef8…）
+> 生成 2026-12-26T21:22:50+0800 ｜ 证据截止 2026-12-25 ｜ 上游面 r2043 `results/cash_shelf_build_out_plan.json`（sha256 1519a5bd7db0…）
 
 ## 一句话
 
-r2043 把等待定价成「均价 ÷ 首日价 − 1」，那是**价格偏移**，不是**成本**：还没花出去的钱不会躺在抽屉里。本面把同一段时间里在途资金按本司已发布的现金腿（GC001，含交易所佣金）重算，得到净等待。票面档下，回购腿能挣回的份额中位数 **59.0%**（区间 38.9% ~ 167.5%）。
+r2043 把等待定价成「均价 ÷ 首日价 − 1」，那是**价格偏移**，不是**成本**：还没花出去的钱不会躺在抽屉里。本面把同一段时间里在途资金按本司已发布的现金腿（GC001，含交易所佣金）重算，得到净等待。票面档下，回购腿能挣回的份额中位数 **63.3%**（区间 40.6% ~ 93.0%）。
 
 ## 票面档（565,246 元）需要多个交易日的货架
 
 | 货架 | 交易日 | r2043 的 p95 等待（元） | 回购腿挣回（元/中位） | 净等待 p95（元） | 净等待 p50（元） | 佣金（bp/窗） | 挣回份额 |
 |---|---|---|---|---|---|---|---|
-| 511380 | 2 | 2,808 | 13 | 2,797 | -10 | +0.05 | 50.9% |
-| 511180 | 3 | 3,168 | 29 | 3,081 | -18 | +0.10 | 167.5% |
-| 511360 | 5 | 263 | 70 | 166 | 20 | +0.20 | 78.6% |
+| 511380 | 2 | 2,801 | 13 | 2,787 | -11 | +0.05 | n/a |
+| 511180 | 3 | 3,161 | 29 | 3,070 | -21 | +0.10 | n/a |
+| 511360 | 5 | 263 | 70 | 166 | 20 | +0.20 | 78.5% |
 
 两项为什么几乎同阶：等额分批把「多等的天数」压成 `(n-1)/2` 个满仓日，滑点与 carry **乘的是同一个天数**，只剩每日期望比赛。
 
@@ -20,8 +20,8 @@ r2043 把等待定价成「均价 ÷ 首日价 − 1」，那是**价格偏移**
 
 | 货架 | 交易日 | 价格每日走（bp） | 回购腿每日付（bp） | 净每日（bp） |
 |---|---|---|---|---|
-| 511380 | 2 | +0.87 | +0.45 | -0.34 |
-| 511180 | 3 | +0.31 | +0.52 | -0.31 |
+| 511380 | 2 | +0.00 | +0.44 | -0.40 |
+| 511180 | 3 | +0.00 | +0.52 | -0.37 |
 | 511360 | 5 | +0.79 | +0.62 | +0.18 |
 
 ## 排期拉长时两项怎么长
@@ -30,56 +30,56 @@ r2043 把等待定价成「均价 ÷ 首日价 − 1」，那是**价格偏移**
 
 | 货架 | 39 日窗口 | 滑点中位（bp） | 净 carry 中位（bp） | 挣回份额 | 满仓天数 |
 |---|---|---|---|---|---|
-| 511380 | 1516 | +26.90 | +13.71 | 51.0% | 19.0 |
-| 511180 | 1516 | +21.38 | +13.71 | 64.1% | 19.0 |
-| 511880 | 1516 | +12.01 | +13.71 | 114.2% | 19.0 |
-| 511360 | 1516 | +16.21 | +13.71 | 84.6% | 19.0 |
-| 511010 | 1516 | +20.81 | +13.71 | 65.9% | 19.0 |
+| 511380 | 1527 | +25.09 | +13.64 | 54.4% | 19.0 |
+| 511180 | 1527 | +19.41 | +13.64 | 70.3% | 19.0 |
+| 511880 | 1527 | +11.97 | +13.64 | 113.9% | 19.0 |
+| 511360 | 1527 | +16.16 | +13.64 | 84.4% | 19.0 |
+| 511010 | 1527 | +20.96 | +13.64 | 65.1% | 19.0 |
 
 ## 逐货架读数
 
 | 货架 | 类 | 档位 | 交易日 | 窗数 | 价格每日（bp） | 滑点 p50 | 净 carry p50 | 佣金 p50 | 净等待 p50 | 判词 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 511380 | convertible | 250000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
-| 511380 | convertible | 565246 | 2 | 1553 | +0.87 | +0.44 | +0.22 | +0.05 | -0.17 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_IS_PAID_IN_FULL |
-| 511380 | convertible | 1000000 | 2 | 1553 | +0.87 | +0.44 | +0.22 | +0.05 | -0.17 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_IS_PAID_IN_FULL |
-| 511380 | convertible | 2000000 | 4 | 1551 | +1.51 | +2.26 | +0.88 | +0.15 | +0.92 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511380 | convertible | 5000000 | 10 | 1545 | +1.44 | +6.48 | +2.97 | +0.45 | +2.81 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511180 | convertible | 250000 | 2 | 1553 | +0.94 | +0.47 | +0.22 | +0.05 | +0.18 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511180 | convertible | 565246 | 3 | 1552 | +0.31 | +0.31 | +0.52 | +0.10 | -0.31 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_IS_PAID_IN_FULL |
-| 511180 | convertible | 1000000 | 5 | 1550 | +0.76 | +1.52 | +1.24 | +0.20 | +0.35 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511180 | convertible | 2000000 | 10 | 1545 | +1.04 | +4.70 | +2.97 | +0.45 | +1.41 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511180 | convertible | 5000000 | 23 | 1532 | +0.94 | +10.31 | +7.59 | +1.10 | +2.10 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511380 | convertible | 565246 | 2 | 1564 | +0.00 | +0.00 | +0.22 | +0.05 | -0.20 | NO_WINDOWS / WAIT_IS_PAID_IN_FULL |
+| 511380 | convertible | 1000000 | 2 | 1564 | +0.00 | +0.00 | +0.22 | +0.05 | -0.20 | NO_WINDOWS / WAIT_IS_PAID_IN_FULL |
+| 511380 | convertible | 2000000 | 4 | 1562 | +1.18 | +1.77 | +0.88 | +0.15 | +0.69 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511380 | convertible | 5000000 | 10 | 1556 | +1.20 | +5.40 | +2.96 | +0.45 | +2.42 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511180 | convertible | 250000 | 2 | 1564 | +0.89 | +0.45 | +0.22 | +0.05 | -0.17 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_IS_PAID_IN_FULL |
+| 511180 | convertible | 565246 | 3 | 1563 | +0.00 | +0.00 | +0.52 | +0.10 | -0.37 | NO_WINDOWS / WAIT_IS_PAID_IN_FULL |
+| 511180 | convertible | 1000000 | 5 | 1561 | +0.67 | +1.33 | +1.24 | +0.20 | -0.09 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_IS_PAID_IN_FULL |
+| 511180 | convertible | 2000000 | 10 | 1556 | +0.98 | +4.39 | +2.96 | +0.45 | +0.94 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511180 | convertible | 5000000 | 23 | 1543 | +0.92 | +10.17 | +7.58 | +1.10 | +2.09 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
 | 511880 | money | 250000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
 | 511880 | money | 565246 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
 | 511880 | money | 1000000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
 | 511880 | money | 2000000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
 | 511880 | money | 5000000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
-| 511360 | money | 250000 | 2 | 1553 | +0.75 | +0.38 | +0.22 | +0.05 | +0.08 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511360 | money | 565246 | 5 | 1550 | +0.79 | +1.58 | +1.24 | +0.20 | +0.36 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511360 | money | 1000000 | 8 | 1547 | +0.80 | +2.80 | +2.26 | +0.35 | +0.61 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511360 | money | 2000000 | 16 | 1539 | +0.80 | +6.01 | +5.05 | +0.75 | +1.19 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511360 | money | 5000000 | 39 | 1516 | +0.85 | +16.21 | +13.71 | +1.90 | +2.81 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511360 | money | 250000 | 2 | 1564 | +0.75 | +0.38 | +0.22 | +0.05 | +0.08 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511360 | money | 565246 | 5 | 1561 | +0.79 | +1.58 | +1.24 | +0.20 | +0.35 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511360 | money | 1000000 | 8 | 1558 | +0.80 | +2.78 | +2.26 | +0.35 | +0.61 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511360 | money | 2000000 | 16 | 1550 | +0.80 | +5.99 | +5.03 | +0.75 | +1.19 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511360 | money | 5000000 | 39 | 1527 | +0.85 | +16.16 | +13.64 | +1.90 | +2.78 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
 | 511010 | bond | 250000 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
 | 511010 | bond | 565246 | 1 | 0 | n/a | n/a | n/a | n/a | n/a | ONE_SESSION_NO_WAIT |
-| 511010 | bond | 1000000 | 2 | 1553 | +1.06 | +0.53 | +0.22 | +0.05 | +0.21 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511010 | bond | 2000000 | 3 | 1552 | +1.28 | +1.28 | +0.52 | +0.10 | +0.65 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
-| 511010 | bond | 5000000 | 8 | 1547 | +1.33 | +4.67 | +2.26 | +0.35 | +2.14 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511010 | bond | 1000000 | 2 | 1564 | +1.06 | +0.53 | +0.22 | +0.05 | +0.21 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511010 | bond | 2000000 | 3 | 1563 | +1.27 | +1.27 | +0.52 | +0.10 | +0.64 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
+| 511010 | bond | 5000000 | 8 | 1558 | +1.34 | +4.69 | +2.26 | +0.35 | +2.16 | CARRY_PAYS_MOST_OF_THE_WAIT / WAIT_WALKS_FASTER_THAN_THE_REPO_LEG |
 
 ## 每只货架的价格是不是「把收益走在了价格里」
 
 | 货架 | 条形数 | 日均（bp） | 日中位（bp） | 单日跌破 −5bp 的天数 |
 |---|---|---|---|---|
-| 511380 | 1553 | +1.29 | +0.87 | 702 |
-| 511180 | 1553 | +0.87 | +0.94 | 664 |
-| 511880 | 1553 | +0.62 | +0.59 | 1 |
-| 511360 | 1553 | +0.91 | +0.75 | 12 |
-| 511010 | 1553 | +0.97 | +1.06 | 325 |
+| 511380 | 1564 | +0.96 | +0.00 | 711 |
+| 511180 | 1564 | +0.58 | +0.89 | 673 |
+| 511880 | 1564 | +0.62 | +0.59 | 1 |
+| 511360 | 1564 | +0.91 | +0.75 | 12 |
+| 511010 | 1564 | +0.92 | +1.06 | 329 |
 
 ## 口径与不做的事
 
 * 滑点与交易日数**不重打**：从 r2043 面读，并在自检里用同一函数重算、逐位比对。
 * 在途权重 `(n-k)/n` 是「每天等额买」的直接后果，和为 `(n-1)/2` 个满仓日（自检钉死）。
 * 回购收益用本司现金腿模块的逐日口径（利息落在合约到期的那一步、佣金落在买进的那一步），**不**另建一个 repo 模型。
-* 未做的事：①佣金按交易所牌价假设，未逐券商核；②在途资金只测「停 GC001」，没有测「停货币 ETF」或「停活期」；③价格偏移仍用收盘价（r2043 的口径），不是次日开盘；④价格指数是**价格**不是全收益：若窗口内有分红派息，先买齐的一方拿到的现金更多，所以本面的净等待是**下界**——上表的「单日跌破 −5bp 天数」就是给读者自查的：短融（511360）在 1553 根 bar 里只有 12 天跌破 5bp，收益确实走在价格里；⑤窗口从 2020-07-16 起，样本只有一段。
+* 未做的事：①佣金按交易所牌价假设，未逐券商核；②在途资金只测「停 GC001」，没有测「停货币 ETF」或「停活期」；③价格偏移仍用收盘价（r2043 的口径），不是次日开盘；④价格指数是**价格**不是全收益：若窗口内有分红派息，先买齐的一方拿到的现金更多，所以本面的净等待是**下界**——上表的「单日跌破 −5bp 天数」就是给读者自查的：短融（511360）在 1564 根 bar 里只有 12 天跌破 5bp，收益确实走在价格里；⑤窗口从 2020-07-16 起，样本只有一段。
 

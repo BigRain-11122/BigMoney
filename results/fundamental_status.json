@@ -1,5 +1,55 @@
 {
-  "ok": false,
-  "updated": "2026-12-11 07:44:18",
-  "error": "ReadTimeout: HTTPConnectionPool(host='vip.stock.finance.sina.com.cn', port=80): Read timed out. (read timeout=15)"
+  "ok": true,
+  "updated": "2026-12-26 21:36:53",
+  "periods": {
+    "annual": "20251231",
+    "interim": "20260930",
+    "interim_prev": "20250930"
+  },
+  "rows": {
+    "annual": 11508,
+    "interim": 5891,
+    "interim_prev": 6043,
+    "st_list": 196,
+    "st_source": "sina_name_markers"
+  },
+  "degraded": {
+    "ttm_ok": true,
+    "prev_err": null
+  },
+  "skipped_dims": [
+    "证监会立案调查",
+    "年报审计非标意见"
+  ],
+  "health_gates": {
+    "annual_rows_ge_min": true,
+    "annual_period_within_18m": true,
+    "annual_np_nonnull_ge_095": true,
+    "st_rows_in_band": true,
+    "st_names_marker_ge_08": true,
+    "verdict_rows_gt_4000": true,
+    "np_ratio": 1.0,
+    "st_marker_ratio": 1.0,
+    "all_pass": true
+  },
+  "verdicts": {
+    "rows": 11513,
+    "eligible": 7525,
+    "r1_loss_total": 3951,
+    "r1_by_reason": {
+      "annual<0": 3507,
+      "ttm<0": 439,
+      "no_data": 5
+    },
+    "r2_st_total": 365,
+    "r2_by_source": {
+      "st_list+name_marker": 196,
+      "name_marker": 169
+    },
+    "ttm_ok_rows": 5891
+  },
+  "coverage_vs_bars": {
+    "bars_dir": "absent"
+  },
+  "snapshot": "data/fundamental/eligibility.csv"
 }
