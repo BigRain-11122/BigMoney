@@ -1,6 +1,6 @@
 {
  "face": "etf_book_floor_toll",
- "asof": "2026-12-26T21:36:01+0800",
+ "asof": "2026-12-26T22:09:48+0800",
  "evidence_cutoff": "2026-12-25",
  "criteria": {
   "path_tol": 1e-09,
@@ -24,11 +24,14 @@
  },
  "control": {
   "arm": "ticket_k_no_cut",
-  "k_last": 0.460979,
+  "k_last": 0.46033,
   "published_k_last": 0.46033,
+  "compared_on": "2026-12-18",
+  "k_last_live": 0.460979,
+  "live_last_date": "2026-12-25",
   "source": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_cut_gate_pass\\CUT-GATE-PASS.json",
-  "gap": 0.000649,
-  "ok": false
+  "gap": 0.0,
+  "ok": true
  },
  "arms": {
   "ticket_k_no_cut": {
@@ -118,10 +121,10 @@
   "toll_pp_per_yr": 0.0
  },
  "flags": {
-  "control_ok": false,
+  "control_ok": true,
   "same_path": true
  },
- "verdict": "CONTROL_FAILED",
- "sentence": "the control arm does not reproduce the published size -- refuse to quote a toll measured on a different book",
- "elapsed_sec": 37.06
+ "verdict": "CONTINUOUS_EQUALS_DECISIONS",
+ "sentence": "clipping every bar and clipping at each decision produce the same path (max |dk| 0.0e+00) -- continuous enforcement adds no safety and costs nothing, so it is not a work item",
+ "elapsed_sec": 39.36
 }

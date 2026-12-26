@@ -1,6 +1,6 @@
 {
  "chain_sha256": "d9616ff749520c1179a141235a45ad060480ce893f4da89704469c577091c24a",
- "saved": "2026-12-20T19:53:15+0800",
+ "saved": "2026-12-26T22:00:04+0800",
  "probed": {
   "dualrun": {
    "state": "CURRENT",
@@ -692,28 +692,28 @@
    "secs": 0.3
   },
   "update_futures_contracts": {
-   "state": "UNEXPLAINED_RED",
-   "rc": 2,
-   "first_line": "{\"verdict\": \"SOURCE_UNAVAILABLE\", \"panel_max_before\": \"2026-12-18\", \"panel_max_after\": \"2026-12-18\", \"live\": [\"IC2612\", \"IF2612\", \"IH2612\", \"IM2612\"], \"appended_rows\": 0, \"mismatch\": []}",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"ALREADY_CURRENT\", \"panel_max_before\": \"2026-12-25\", \"panel_max_after\": \"2026-12-25\", \"live\": [\"IC2612\", \"IC2701\", \"IF2612\", \"IF2701\", \"IH2612\", \"IH2701\", \"IM2612\", \"IM2701\"], \"appended_rows\": 0, \"mismatch\": []}",
    "check_cmd": [
     "python",
     "scripts/update_futures_contracts.py",
     "run"
    ],
-   "script_digest": "e227c7097ba2f7c93d030bf61c34b52c14c15d93dd36d528aab9462c86c86dba",
+   "script_digest": "d65010207e12755b9c790f9f0ae9f35a7d09a0850966061a4b37afbe55f56c45",
    "budget": 120.0,
    "attempts": 0,
-   "secs": 11.7
+   "secs": 19.3
   },
   "futures_panel_provenance": {
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "panel data/futures_contracts cutoff 2026-12-18 | writer scripts/update_futures_contracts.py (every S6 chain pass (Tools/s6_chain_bmc.py leg update_futures_contracts))",
+   "first_line": "panel data/futures_contracts cutoff 2026-12-25 | writer scripts/update_futures_contracts.py (every S6 chain pass (Tools/s6_chain_bmc.py leg update_futures_contracts))",
    "check_cmd": [
     "python",
     "scripts/futures_panel_provenance.py"
    ],
-   "script_digest": "6432695108542679c8537914fe7680dfd096ba31a99db01e26bf65201dac78cf",
+   "script_digest": "8db84f49e47e1189f079b8aab1fa191837e5841cc1f0ea9484b56c3202987099",
    "budget": 120.0,
    "attempts": 0,
    "secs": 0.3
@@ -727,7 +727,7 @@
     "scripts/futures_panel_gaps.py",
     "--write"
    ],
-   "script_digest": "0749e264bfbcf726b94474ae64d070e6c2ef7b6afb1e67f75776276ada989752",
+   "script_digest": "0a9d3ff62dab86aa99e1badbb0b66a465300d660e8b872906362a488933e7593",
    "budget": 120.0,
    "attempts": 0,
    "secs": 0.2
@@ -1689,18 +1689,1306 @@
    "secs": 75.9
   },
   "etf_book_width_audit": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 11s (attempt 1 of 4)",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "n=5   CAGR 10.32%  Sharpe 1.288  DD  -5.89%  cash 55.1%  excess +7.77pp  turn 1.51",
    "check_cmd": [
     "python",
     "scripts/etf_book_width_audit.py",
     "run"
    ],
    "script_digest": "d159c8778128d01b0fe29145a988adb03669437924c061772768819fb4389ad7",
-   "budget": 11.517370100000335,
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 41.9
+  },
+  "etf_book_capacity_rule": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "window 2020-01-01 -> 2026-12-25 | rule live from 2020-07-15 | k mean 0.716 (min 0.309)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_rule.py",
+    "run"
+   ],
+   "script_digest": "6317d7d9df599208eb7005c0b67cceb1d8193e52fc22cedd69574269b903004d",
+   "budget": 120.0,
    "attempts": 0,
-   "secs": 11.7
+   "secs": 51.7
+  },
+  "etf_book_capacity_floor_gap": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_book_capacity_floor_gap: FLOOR_BEYOND_PRICED_ENVELOPE | floor 20000000 | best 13794151 (priced_envelope_R20) | gap 6205849 | 69.0% of floor | needs ~29.6 names at R20 (OUTSIDE_PRICED_ENVELOPE) | widest priced width costs 2.92pp cagr / -5.97pp dd | measured: N35_R20 carries the floor (FLOOR_REACH",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_floor_gap.py"
+   ],
+   "script_digest": "ee9c542941d4aa5cd1e4d3f882c26e471fe05cde0852f0ad7437407a079024f9",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "capital_placement": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "cap=300,000      best=etf_book         spread=CNY 11,250",
+   "check_cmd": [
+    "python",
+    "scripts/capital_placement.py",
+    "run"
+   ],
+   "script_digest": "db4964a623726ba07b9253caa8a3eeb03070d45c8f192729fb7219a3b2a9ae00",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_phase_atlas_write": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 240s (attempt 2 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_atlas.py",
+    "refresh"
+   ],
+   "script_digest": "9cd0c134eed919f92e5aade9b381eee81930f45bea07c34c14bcf0443d068a48",
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 241.6
+  },
+  "etf_book_phase_atlas": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 12 cells re-derived from 280 rows; verdict=CONFIG_ORDER_WITHIN_PHASE_NOISE; spread 4.79pp vs band 6.73pp",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_phase_atlas.py",
+    "--check"
+   ],
+   "script_digest": "9cd0c134eed919f92e5aade9b381eee81930f45bea07c34c14bcf0443d068a48",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 50.3
+  },
+  "etf_book_live_quote": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "host=bm-c: etf_book_live_quote is bm-a's face -- honest no-op",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_quote.py"
+   ],
+   "script_digest": "2d079c2b7813d025275943b3283465ebaaacb5593aa7448f0528268115e4f9c2",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "etf_book_premium_leak_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[run] verdict=ENTRY_PREMIUM_SMALL  premium CNY 638.12 = 0.16% of the order / 0.06% of NAV",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_leak.py",
+    "run"
+   ],
+   "script_digest": "0d0c4c39aa8a942873f2fa58a54589f12fcc2bf1160983d9abfd6afb2fb0ab4e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 6.0
+  },
+  "lane_roster_disk_audit_pre_page": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lanes=9 defects=['astock_daily'] cutoff=2026-12-25",
+   "check_cmd": [
+    "python",
+    "scripts/lane_roster_disk_audit.py",
+    "run"
+   ],
+   "script_digest": "00b83e704cd16da1c0044dc808c12ee9958d302c5ca66d614ff486876dc94d40",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 10.6
+  },
+  "etf_book_ceo_page": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_book_ceo_page: WRITING AS bm-c -- bm-a has not written its own heartbeat for 913.6 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_ceo_page.py",
+    "run"
+   ],
+   "script_digest": "100e6234a8ba0ef6c984bccd3ddf9875c76c46e636565a631dda09c706d7f5d3",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 41.0
+  },
+  "etf_book_day_delta_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "UNEXPLAINED_MOVES moved=408 clock=4 explained=5 unexplained=7 appeared=123 vanished=642",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_day_delta.py",
+    "run"
+   ],
+   "script_digest": "d74ec42a00bfdb22003e1540acaf3f2b3650ac954d2206cb50b60d94c1a0feff",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "page_repeat_guard": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[repeat] 4 face(s) scanned, 0 repeated sentence(s)",
+   "check_cmd": [
+    "python",
+    "Tools/page_repeat_guard.py",
+    "scan"
+   ],
+   "script_digest": "b71a1867cce649a624e2a4532ce7913ff8577a030d3a09edd4114301ca55989f",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "etf_book_width_null_production": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "real n=3 cagr=0.1492",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_null_production.py"
+   ],
+   "script_digest": "6fc10b4bff4b4090fa3c5baf573d919f21005e88297d00edb385d3e6b235164c",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 62.5
+  },
+  "etf_book_width_positive_control": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "oracle n=3 cagr=4.3439 sharpe=4.385",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_positive_control.py"
+   ],
+   "script_digest": "ab8d5c92aac8f153bc685e1ce5ffe026cd0206e431de3385226659639cf36818",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 64.9
+  },
+  "etf_paper_signal": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "as_of 2026-12-25 nav 0.990398 period_ret -0.002943 vol 0.103 scale 0.7764",
+   "check_cmd": [
+    "python",
+    "scripts/etf_paper_signal.py"
+   ],
+   "script_digest": "d1e3b7577f1498edf0a84d00a4bf50f82628db2cd38f36acf41b76bed9a52f77",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 37.1
+  },
+  "etf_book_size_rulers": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 7 field(s) re-derived, 0 mismatch",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_size_rulers_decision.py",
+    "check"
+   ],
+   "script_digest": "5d6ef8b2e726fccfec1f6fc823fc45004e1a1e28a0705879a529b40414df8512",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "rebalance_permission_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebalance_permission.py",
+    "run"
+   ],
+   "script_digest": "fbff7881880ecdb059ef5cebaafd7ad3c7fa27d1ee225719752dd8c2175eee96",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "rebalance_permission": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 6/6 OK",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rebalance_permission.py",
+    "check"
+   ],
+   "script_digest": "fbff7881880ecdb059ef5cebaafd7ad3c7fa27d1ee225719752dd8c2175eee96",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "cut_gate_pass_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: receipt already priced at permission k=0.402137 on decision date 2026-12-09 (panel cutoff 2026-12-18) -- same inputs, nothing to rebuild",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_gate_pass.py",
+    "run"
+   ],
+   "script_digest": "6c8754f5c8e3673f672251472f1e3c1a53ddcbeb01832741dc4ea06921b7d21d",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "cut_gate_pass": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS three arms published (got 3)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_gate_pass.py",
+    "--check"
+   ],
+   "script_digest": "6c8754f5c8e3673f672251472f1e3c1a53ddcbeb01832741dc4ea06921b7d21d",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "cut_order_gap_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_order_gap.py",
+    "run"
+   ],
+   "script_digest": "a3c93e6eb661ff3987659385f1b0c2cecc43836c49ffa4848765796745f366e5",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 23.0
+  },
+  "cut_order_gap": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] 9/9 OK",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cut_order_gap.py",
+    "check"
+   ],
+   "script_digest": "a3c93e6eb661ff3987659385f1b0c2cecc43836c49ffa4848765796745f366e5",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 3.0
+  },
+  "open_gap_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_gap.py",
+    "run"
+   ],
+   "script_digest": "6eebeea2bf8004eeef78a11724b3b677c693480e895c53221fc87137ffb7a7b2",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "open_gap": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[PASS] C1 verdict matches",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_open_gap.py",
+    "check"
+   ],
+   "script_digest": "6eebeea2bf8004eeef78a11724b3b677c693480e895c53221fc87137ffb7a7b2",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "capacity_at_size_write": {
+   "state": "SILENT_FREEZE",
+   "rc": 2,
+   "first_line": "{\"artifact\": \"etf_book_capacity_at_size\", \"ok\": false, \"no_op\": false, \"reason\": \"INPUTS_CHANGED\", \"input_key\": \"f1d98b1f24a2d4def165f69bd8f42c84e90f9e9a1b369d54f5949312de4ed9ea\", \"problems\": [\"给了规模判词却没有定价（准入无价）\"], \"verdict\": \"BAR_MISMATCH\", \"reading_pct\": null, \"binding\": null, \"same_book\": false}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_at_size.py",
+    "run"
+   ],
+   "script_digest": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 31.7
+  },
+  "capacity_at_size": {
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "first_line": "{\"ok\": false, \"problems\": [\"给了规模判词却没有定价（准入无价）\"], \"verdict\": \"BAR_MISMATCH\", \"reading_pct\": null}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_at_size.py",
+    "check"
+   ],
+   "script_digest": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "decision_line_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "NO_CUT_OWED",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_decision_line.py",
+    "run"
+   ],
+   "script_digest": "962b6869787e5ca8561b5335a52254a2a3f94df897b5b5ca86d26fa00785625e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "decision_line": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK 4 fields re-derived from the same receipts",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_decision_line.py",
+    "--check"
+   ],
+   "script_digest": "962b6869787e5ca8561b5335a52254a2a3f94df897b5b5ca86d26fa00785625e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "floor_toll_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTROL_FAILED\", \"control_ok\": false, \"control_gap\": 0.000649, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1565, \"elapsed_sec\": 37.06}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_toll.py",
+    "run"
+   ],
+   "script_digest": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 38.0
+  },
+  "floor_toll": {
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "first_line": "[check] CONTROL NOT OK: gap=0.000649",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_toll.py",
+    "check"
+   ],
+   "script_digest": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "etf_book_registry": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ETF book faces: 5 registered, 5 live, 3 distinct config(s) -> multi-config",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_registry.py",
+    "run"
+   ],
+   "script_digest": "07cc1ceabd8f4abf4b6cc6261065c1eabf8c54fc1d7320fa6c0cb3743a9263c4",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "regime_thermo": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "regime_thermo_build: Money02 bars panel absent on this machine -- stdout-only honest no-op",
+   "check_cmd": [
+    "python",
+    "scripts/regime_thermo_build.py"
+   ],
+   "script_digest": "78af6e527f4ebbc985ecdcb18fcb1266f3729e32c87ff8ee236de00e624dfefb",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.6
+  },
+  "regime_dualarm": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "regime_gate_dualarm: not lane owner (bm-b), honest no-op",
+   "check_cmd": [
+    "python",
+    "scripts/regime_gate_dualarm.py",
+    "run"
+   ],
+   "script_digest": "055a50c8a542f5e0e51951d05d0e8eee04d7012aeaf84564863cbce5c4b13abc",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "rev_osc_export": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "rev_osc_signal_export: lane guard (owner=bm-b, this=bm-c) -- stdout-only honest no-op",
+   "check_cmd": [
+    "python",
+    "scripts/rev_osc_signal_export.py",
+    "run"
+   ],
+   "script_digest": "9853ff3c037926c84b93bf28a9e70e517d1edc25e600e833abb53a8e2e381e5f",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.6
+  },
+  "minute_feed": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "update_minute_feed: non-workday -- no-op",
+   "check_cmd": [
+    "python",
+    "scripts/update_minute_feed.py"
+   ],
+   "script_digest": "13278d6fd731ab3e506cc4bf114f992c3ca5318979d273ef13505ef8535b4233",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "ths_panel": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "spawned detached refresh: day file 2026-12-25.csv missing, window open",
+   "check_cmd": [
+    "python",
+    "scripts/update_ths_panel.py"
+   ],
+   "script_digest": "817f19b3bae6540e866d911cabf619af89e5a7e8531f896bd46373fc3c83a2f7",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.3
+  },
+  "ah_panel": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "spawned detached refresh: panel not complete (first run or prior fuse-stop)",
+   "check_cmd": [
+    "python",
+    "scripts/ah_panel_puller.py"
+   ],
+   "script_digest": "e6f967b5c15b251a0acbfee4167023d22374e39b86f0c3609ab60f9f65dea280",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "fund_premium": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: weekend (NAV publishes on trading days only)",
+   "check_cmd": [
+    "python",
+    "scripts/update_fund_premium.py",
+    "snapshot"
+   ],
+   "script_digest": "506438170354f30bef201dfc94c962130bfa70667ad71830107bec7912d077fa",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "fundamental": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "=== Bigmoney fundamental eligibility update 2026-12-26 21:36:05 ===",
+   "check_cmd": [
+    "python",
+    "scripts/update_fundamental.py"
+   ],
+   "script_digest": "f4debabaa8919eee95bfd9186f79d9035693495e60841ba07229304a0fe8b729",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 49.1
+  },
+  "b_layer": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "mask: 5222 codes | ok_static 3380 | excluded 1842 {'r1_loss': 1641, 'r2_st': 25, 'r1_loss+r2_st': 168, 'not_in_snapshot': 8}",
+   "check_cmd": [
+    "python",
+    "-m",
+    "firm.risk.b_layer_filter"
+   ],
+   "script_digest": null,
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "fund_statements": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: panel complete: 87 periods x 3 faces cover latest statutory-complete 20260930 -> zero network",
+   "check_cmd": [
+    "python",
+    "scripts/update_fund_statements.py"
+   ],
+   "script_digest": "36a0d885aba1e057585fac20db40b1b75cb4e44774b6c27c23b37c6c5f8553de",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.9
+  },
+  "t24_paper": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/prospect_paper/* host=bm-a heartbeat stale 54824min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "scripts/t24_prospect_paper.py",
+    "run"
+   ],
+   "script_digest": "a3c4265a1196216691e8410368cd436ba46c94b8ced36c17ac6605ed99f5053f",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 58.2
+  },
+  "t24_promote": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/prospect_promotion/* host=bm-a heartbeat stale 54825min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "scripts/t24_prospect_promotion.py",
+    "run"
+   ],
+   "script_digest": "727587fc5e9d1a243027a688890e164112bb775f92184846037a08cfd21c4828",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.5
+  },
+  "aggr_paper": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[pool] 20/28 aggr-paper-sleeves",
+   "check_cmd": [
+    "python",
+    "scripts/aggressive_lab.py",
+    "paper"
+   ],
+   "script_digest": "3d5efcf0255249b5fd4884cfdad28af9c9d7409dfb6b0c4c6ec922977e9e1127",
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 145.9
+  },
+  "alloc_paper": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "no-op: alloc_paper lane owned by bm-b, not this machine (bm-c)",
+   "check_cmd": [
+    "python",
+    "scripts/alloc_paper.py",
+    "run"
+   ],
+   "script_digest": "49cb77bacc488b97b2de2da2f295127e33217db1de0ddeb8131312ac8e41f6e8",
+   "budget": 54.97851190000074,
+   "attempts": 0,
+   "secs": 0.6
+  },
+  "grid_paper": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "grid paper GRID-510300: bars=60 last=2026-12-25 cum=-0.02572007 dd=-0.02572 equity=974279.93",
+   "check_cmd": [
+    "python",
+    "scripts/grid_paper.py",
+    "run"
+   ],
+   "script_digest": "d7a3e8cc3b000273f419abc4a6357cb12baf8edfddba1bf798400fe901bc1aae",
+   "budget": 54.370837700000266,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "system_v1": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "system_v1_paper: lane guard (owner=bm-a, this=bm-c) -- stdout-only honest no-op",
+   "check_cmd": [
+    "python",
+    "scripts/system_v1_paper.py",
+    "run"
+   ],
+   "script_digest": "1a3721996b1b614474f61dd123cc920fc1d330c790e08ee51410dabd700c3ca4",
+   "budget": 53.30608930000017,
+   "attempts": 0,
+   "secs": 0.6
+  },
+  "marks_capture": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "intraday_marks: no-op (outside trading window, 21:39)",
+   "check_cmd": [
+    "python",
+    "scripts/update_intraday_marks.py",
+    "--takeover"
+   ],
+   "script_digest": "e3d57a7486ce2df5ec8242c279117530285a914ad0660df8666befd3afdf70e0",
+   "budget": 52.684982599999785,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "marks_coverage": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "marks_coverage: holes=31 captured 30/61 closed days (49.18%), pending 0, last captured 2026-12-11 -> K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\marks_coverage.json",
+   "check_cmd": [
+    "python",
+    "scripts/marks_coverage.py"
+   ],
+   "script_digest": "98c01d752bf98075ea72b1dc1036e387ffc0a0a93f5210e004d0d16f8efa0b22",
+   "budget": 52.56372779999947,
+   "attempts": 0,
+   "secs": 0.5
+  },
+  "t35_export": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/paper_export/* host=bm-a heartbeat stale 54827min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "scripts/t35_paper_export.py",
+    "run"
+   ],
+   "script_digest": "784b01ce177f3378ba5a7a5a710d9379aa69208620036b10547478243d85383c",
+   "budget": 52.07303449999927,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "scorecard_daily": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/daily_scorecard.json host=bm-a heartbeat stale 54827min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "scripts/daily_scorecard.py"
+   ],
+   "script_digest": "f3e768086f0fc6ea6ece907f13b4d435c474ecd0d29837bc0d37e03a7412413e",
+   "budget": 51.847170999999435,
+   "attempts": 0,
+   "secs": 0.4
+  },
+  "paper_equity_recheck": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "paper_equity_recheck: verdict=PASS traders=6 total_equity=5949817.41 problems=0 price_lags=0 unverified=0 reader_stale=0 export_stale=0 -> results/paper_equity_recheck.json",
+   "check_cmd": [
+    "python",
+    "scripts/paper_equity_recheck.py",
+    "run"
+   ],
+   "script_digest": "526789b9cc0b4224c334e50f1cf9be907d3392b9de31f3faac87e4133edcd55e",
+   "budget": 51.43360759999996,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "data_lane_freshness_close": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "retired  options        tail=2026-09-30 missing=57",
+   "check_cmd": [
+    "python",
+    "scripts/data_lane_freshness.py",
+    "run"
+   ],
+   "script_digest": "64d815d0e0dd8901cffd6f5fda9ef8b86c6a9f3b7989bc2a04a47b17ff551bcf",
+   "budget": 51.24276789999931,
+   "attempts": 0,
+   "secs": 3.5
+  },
+  "regime_cap_vs_book": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 47.4%（超 27.4pp，是帽子的 2.37 倍）。该户上一交易日 47.4%。按帽子折算，已能折算的 3 户合计高出 569515 元（其中 COMPOSITE-CE-01 一户 273805 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 20% 单户总",
+   "check_cmd": [
+    "python",
+    "scripts/regime_cap_vs_book.py",
+    "run"
+   ],
+   "script_digest": "1238178d9f25d7f7befb12d39364909b144f5f12a5fea1f94aab2379a68eac21",
+   "budget": 47.72663640000064,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "paper_cash_value": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "六员共 4,787,304 元现金（占权益 80.5%）在模型里按 0 计息；按桌面已发布的 GC001 daily roll 车 1.7601%/年折算约 84,261 元/年。",
+   "check_cmd": [
+    "python",
+    "scripts/paper_cash_value.py",
+    "run"
+   ],
+   "script_digest": "67cd0c12f8929608231ec1d357bd397c52ba683b9b0162285bd8d44285f2bb5b",
+   "budget": 47.020957500000804,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "machine_health_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "machine-health: rebuilt 3 entries (was=ok) kept=- gaps=-",
+   "check_cmd": [
+    "python",
+    "Tools/machine_health_face.py",
+    "rebuild"
+   ],
+   "script_digest": "7003dfb258fd0b5a29457219403d4f9d5028dd9ab54723047f4cade095d6b9e1",
+   "budget": 46.87507890000052,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "machine_health_face": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "machine-health: OK machines=3 dropped_junk=0 fields=8/8 bm-a,bm-b,bm-c",
+   "check_cmd": [
+    "python",
+    "Tools/machine_health_face.py",
+    "check"
+   ],
+   "script_digest": "7003dfb258fd0b5a29457219403d4f9d5028dd9ab54723047f4cade095d6b9e1",
+   "budget": 46.74873619999926,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "t35_open_fill_verify": {
+   "state": "STALE_UNPAYABLE",
+   "rc": 1,
+   "first_line": "lane_io single-writer guard: results/t35_open_fill_verify.json host=bm-a heartbeat stale 54827min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "scripts/t35_open_fill_verify.py"
+   ],
+   "script_digest": "69c1c09a5489c4e652b65a2a97df8b4fc2a842a01f4f76ed12bb1fde472c9eae",
+   "budget": 46.6236871000001,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "face_input_staleness": {
+   "state": "STALE_UNPAYABLE",
+   "rc": 1,
+   "first_line": "verdict=STALE compared=3 stale=1 unreadable=0 -> results/face_input_staleness.json",
+   "check_cmd": [
+    "python",
+    "Tools/face_input_staleness.py",
+    "run"
+   ],
+   "script_digest": "33d050f0652367b8bdaf137e3a45ebc1e8a9d7df2bb95f45c3e2ab515d6dcaf0",
+   "budget": 46.38454920000004,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "build_status": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "lane_io single-writer guard: results/dashboard_status.json host=bm-a heartbeat stale 54827min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law)",
+   "check_cmd": [
+    "python",
+    "-m",
+    "monitor.build_status"
+   ],
+   "script_digest": null,
+   "budget": 46.2634352999994,
+   "attempts": 0,
+   "secs": 23.4
+  },
+  "token_meter": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "saved: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\token_usage.json",
+   "check_cmd": [
+    "python",
+    "scripts/token_meter.py"
+   ],
+   "script_digest": "cf7c0d08fd71feab39f44b27fb8a8a4b5c81ee2682dee5e004cf44c77c71e9a7",
+   "budget": 22.84650150000016,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "gpu_face": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ack_after\": 380, \"ack_before\": 380, \"applied\": [\"gpu_face\", \"gpu_note\", \"gpu_face_ts\", \"gpu_util_pct\", \"gpu_free_mib\", \"gpu_free_mb\", \"gpu_free_vram_mb\", \"gpu_free_vram_mib\", \"gpu_free_mem_mib\", \"gpu_free_vram_gb\", \"gpu_free_gb\", \"gpu_idle_mb\", \"gpu_idle_mib\", \"gpu_idle_vram_mb\", \"gpu_idle_vram_mi",
+   "check_cmd": [
+    "python",
+    "Tools/gpu_face.py",
+    "apply"
+   ],
+   "script_digest": "5e18f94fcb68e1f627a6d9de05a54298250040cd420050771e7be96a91946ba0",
+   "budget": 22.70204879999983,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "tree_shrink": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink guard CLEAN: 20 commit(s) in K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney, tip has 39136 file(s), no unrepaired loss > 0",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check",
+    "--repo",
+    ".",
+    "--commits",
+    "20"
+   ],
+   "script_digest": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "budget": 21.98914490000061,
+   "attempts": 0,
+   "secs": 6.0
+  },
+  "tree_shrink_group": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink guard CLEAN: group origin/main @ K:\\Fluxgroup\\FluxGroup, 8 commit(s), tip 10737 file(s)",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check_group"
+   ],
+   "script_digest": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "budget": 15.947248099999342,
+   "attempts": 0,
+   "secs": 2.6
+  },
+  "tree_shrink_gates": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "tree-shrink gates wired: bigmoney pre-push installed+matches source, canonical gate 4 tokens present | group gate present at K:\\Fluxgroup\\FluxGroup\\Tools\\hooks\\pre-push (hooksPath=Tools/hooks)",
+   "check_cmd": [
+    "python",
+    "Tools/tree_shrink_guard.py",
+    "check_gates"
+   ],
+   "script_digest": "0cc4f8c3e1795eb0fd51a26c7040702ea05cfc7db9b2d4c6387cbc40e2b26531",
+   "budget": 13.389893699999448,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "group_root_sweep": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "group_root_sweep: PASS files=3183 hits=804 counts={'bare-root-literal': 2, 'deployment-root-literal': 2, 'exempt-resolver': 20, 'group-root-hint': 7, 'one-off': 217, 'repo-root-literal': 544, 'sibling-repo-literal': 11, 'validated-walk': 1}",
+   "check_cmd": [
+    "python",
+    "scripts/group_root_sweep.py",
+    "run"
+   ],
+   "script_digest": "add9f649ac3e8d98b253119981e2c0e42bc5da84423c0d2bf6731430c34f2142",
+   "budget": 13.149334300000191,
+   "attempts": 0,
+   "secs": 6.4
+  },
+  "group_root_dialect_census": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[d11] shape A: 275 ps files / 0 hits / 275 unaffected",
+   "check_cmd": [
+    "python",
+    "scripts/group_root_dialect_census.py"
+   ],
+   "script_digest": "9cb79b996487fe6ecbb6aea32ddd65f25f814fd60353c41a360bc41afd67e1bf",
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 4.5
+  },
+  "etf_pool_survival": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "etf_pool_survival: cutoff=2026-12-25 files=1725 sessions=5310",
+   "check_cmd": [
+    "python",
+    "scripts/etf_pool_survival.py",
+    "run"
+   ],
+   "script_digest": "3646b7f29c2a0bad0bbfafe4ccc8331a8d0bcc3d2e3311561a0c1bc58e68bf0d",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 2.9
+  },
+  "reader_text_audit": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/reader_text_audit.py",
+    "run"
+   ],
+   "script_digest": "0c12cd458c67dfc121e3d118143ecc788ec70321230c48aa283f20f4afed2138",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 120.1
+  },
+  "half_year_provenance_write": {
+   "state": "UNEXPLAINED_RED",
+   "rc": 3,
+   "first_line": "REFUSED: calibers do not reproduce the published phase receipt: ['nobond_vt08_adopted/2020-01-01 net_top2_share 0.708256 != published 0.708141', 'nobond_vt08_adopted/2020-01-08 net_top2_share 0.770376 != published 0.772553', 'nobond_vt08_adopted/2020-01-15 net_top2_share 0.774174 != published 0.7844",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_half_year_provenance.py"
+   ],
+   "script_digest": "08edef82c414db725753f2617b0f5831c1baf6a748b748e0c3f3fb04d2387b21",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 72.6
+  },
+  "half_year_provenance": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check PASS: 3 book(s), 0 problem(s)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_half_year_provenance.py",
+    "check"
+   ],
+   "script_digest": "08edef82c414db725753f2617b0f5831c1baf6a748b748e0c3f3fb04d2387b21",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "supply_calendar_refresh": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share, C1_capacity (phase spread 11.55pp vs margin 8.44pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2",
+   "check_cmd": [
+    "python",
+    "scripts/supply_calendar_face.py",
+    "run"
+   ],
+   "script_digest": "fb4c68c778bfb5453fcea4548285329066683bc74519e3f87175718f26215125",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "calendar_distance": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"verdict\": \"WAIT_ON_A_WATCHABLE_NUMBER\", \"sentence\": \"nobond_base is 0.27pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.26%\", \"n_candidates\": 4, \"n_finite\": 2, \"n_unreachable\": 0, \"n_admit_now\": 0, \"n_readings_disagree\": 0, \"nearest\": \"nobond_base\", \"nearest_distance_pp\"",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_calendar_distance.py",
+    "run"
+   ],
+   "script_digest": "f7afdcbb22481e011913244b43bd29002939a980f031ad6051a54a2105c353c5",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "concentration_levers_write": {
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "first_line": "bond-free universe 1565 (flips repaired 169)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration_levers.py",
+    "refresh"
+   ],
+   "script_digest": "76380f1c908f538261ea88323818103e7a78f5d9aa564e589817a4ab1b4a6f29",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 62.7
+  },
+  "concentration_levers": {
+   "state": "SILENT_FREEZE",
+   "rc": 1,
+   "first_line": "[check] DRIFT REPRODUCES_FALSE the control does not reproduce the published calendar years: {'2026': -0.0132} (cagr 11.3500 matches the quoted receipt)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_concentration_levers.py",
+    "check"
+   ],
+   "script_digest": "76380f1c908f538261ea88323818103e7a78f5d9aa564e589817a4ab1b4a6f29",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "admit_cost_ladder_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_STALE a quoted face moved since this ladder was priced: {'published_arms': 'd8b8f1fd0e2b1c2becba73acf3e9bbe8f20892b1b3b6a8386650ebaf0fd9d7f9', 'control_receipt': '1bdccea0df71194b938e4f7e15510507d00b979069ccb74fe35eaf6e9c0198dc'} -> {'published_arms': '53995c98de1063383a98f460a762d8fad9df6a6",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admit_cost_ladder.py",
+    "refresh"
+   ],
+   "script_digest": "b51bd262abbd4afe5f1233cc99b0b73ee5d31bd1a67b5f3e9ac13e4a9e5a3155",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 95.7
+  },
+  "admit_cost_ladder": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] OK | verdict=NO_ARMS_PRICED | n_arms=0 survivors_20bp=[] | problems=[]",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_admit_cost_ladder.py",
+    "check"
+   ],
+   "script_digest": "b51bd262abbd4afe5f1233cc99b0b73ee5d31bd1a67b5f3e9ac13e4a9e5a3155",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "premium_leak": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK verdict=ENTRY_PREMIUM_SMALL premium=CNY 638.12 (0.16% of the order) names>=95.0 pctile: -",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_leak.py",
+    "check"
+   ],
+   "script_digest": "0d0c4c39aa8a942873f2fa58a54589f12fcc2bf1160983d9abfd6afb2fb0ab4e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.7
+  },
+  "etf_premium_universe_audit": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK OK sessions=25 latest=2026-12-18 n=1669 max=1670 decay=1 verdict=UNIVERSE_SHRANK_WITHOUT_TRADING",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_universe_audit.py",
+    "check"
+   ],
+   "script_digest": "47f58c32d53c200ded17da446af99e68e21892579af1ffe35151cff3745103c4",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "premium_session_delta_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_session_delta.py",
+    "run"
+   ],
+   "script_digest": "0d19075cb94994cc2e9f21647e0f303d1a24ae22be9ce60ff283221367eb41d0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "premium_session_delta": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rows=4 sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40 excluded=0/0",
+   "check_cmd": [
+    "python",
+    "scripts/etf_premium_session_delta.py",
+    "check"
+   ],
+   "script_digest": "0d19075cb94994cc2e9f21647e0f303d1a24ae22be9ce60ff283221367eb41d0",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "premium_choice_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "premium_choice: INPUTS_CHANGED key=8b41944986446e9c -- rebuilding",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_choice.py",
+    "--if-stale"
+   ],
+   "script_digest": "82b8a9a7a99bfa7a4a8801c8cb23d29ef4dc8c837d1f104f5beb1f9e12969889",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 51.8
+  },
+  "premium_choice": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"NO_STRETCHED_LEG\", \"moved_inputs\": [], \"tenure_windows\": 1.5799, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cny\", \"stretched\", \"saving CNY\", \"per-window give-up\", \"break-even windows/years\", \"p*\", \"window-ruler word\", \"annual-ruler word\", \"billing on ",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_premium_choice.py",
+    "--check"
+   ],
+   "script_digest": "82b8a9a7a99bfa7a4a8801c8cb23d29ef4dc8c837d1f104f5beb1f9e12969889",
+   "budget": 95.36083160000089,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "positions_unpriced_bar": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_positions_unpriced_repro.py"
+   ],
+   "script_digest": "df22a3437eb7ab8643ec0524f027a5ca891e6b4b8c269f6ba70b11ee1592f59e",
+   "budget": 94.35194300000148,
+   "attempts": 0,
+   "secs": 4.7
+  },
+  "floor_memory_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "bond-free universe 1565 (flips repaired 169) floor_k=0.402137",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_memory.py",
+    "run"
+   ],
+   "script_digest": "3362c35fea690e227e897ed6a9c99a73fea41f2e01812f320743a273357968fd",
+   "budget": 89.6357065000011,
+   "attempts": 0,
+   "secs": 82.4
+  },
+  "floor_memory": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK verdict=CONTROL_FAILED cells=20",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_memory.py",
+    "check"
+   ],
+   "script_digest": "3362c35fea690e227e897ed6a9c99a73fea41f2e01812f320743a273357968fd",
+   "budget": 7.280058600001212,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "floor_provenance_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-18 (0.0s)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_provenance.py",
+    "refresh"
+   ],
+   "script_digest": "da7ea91f823b5c01200ae916bd04ebf0b71f315ac532c7e29efd5abe9fa93d75",
+   "budget": 6.278080300000511,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "floor_provenance": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK floor=0.402137 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=2.8 universe_pp=0.96",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_floor_provenance.py",
+    "check"
+   ],
+   "script_digest": "da7ea91f823b5c01200ae916bd04ebf0b71f315ac532c7e29efd5abe9fa93d75",
+   "budget": 6.164702400001261,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "execution_admission_gap": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "verdict: EXECUTES_REFUSED_BOOK",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_execution_admission_gap.py",
+    "run"
+   ],
+   "script_digest": "1bac8bda0a784a7b9c05a1ed73e384d786c9055d011d0bbec0be2b3e7622038a",
+   "budget": 6.053418200001033,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "partial_year_caliber": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[caliber] 26 books  A={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 14, 'ADMIT': 7, 'REFUSE': 4} P={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 15, 'ADMIT': 6, 'REFUSE': 4}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_partial_year_caliber.py",
+    "run"
+   ],
+   "script_digest": "8124e74d6ee123b028b69791de6dae015d64e55c777949a73831b8a18ed1f8da",
+   "budget": 5.937808100001348,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "supply_gate_decision": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[supply_gate_decision] CALIBER_IRRELEVANT_TO_MONEY  executed=nobond_vt08_adopted class=INVARIANT  gifts=3  floored=0  0.0s",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_supply_gate_decision.py",
+    "run"
+   ],
+   "script_digest": "bdc1e721553e4f6c3437abcc06f29d8574518f855d9dfaa3ad938311f61a9bbe",
+   "budget": 5.819140600000537,
+   "attempts": 0,
+   "secs": 0.1
+  },
+  "permission_vs_size_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"face\": \"etf_book_permission_vs_size\", \"verdict\": \"SIZE_IS_THE_ONLY_KNOB\", \"permission\": \"ADMIT\", \"lot\": \"TRADABLE_AT_1000000\", \"share_identical\": true, \"money_linear\": true}",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_permission_vs_size.py",
+    "run"
+   ],
+   "script_digest": "520310ccb210c484a2129aabbb53d318ea4fb4dee41c36cdec7f529ccc20fbbf",
+   "budget": 5.68426940000063,
+   "attempts": 0,
+   "secs": 1.1
+  },
+  "permission_vs_size": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_permission_vs_size.py",
+    "check"
+   ],
+   "script_digest": "520310ccb210c484a2129aabbb53d318ea4fb4dee41c36cdec7f529ccc20fbbf",
+   "budget": 4.542443100001037,
+   "attempts": 0,
+   "secs": 1.0
+  },
+  "year_line_reach_write": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 3s (attempt 1 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_year_line_reach.py",
+    "run"
+   ],
+   "script_digest": "b9dd3f2321e6dce393d2e6ab9c1dd7048a4d61707556f2bf230623efad8a7e8e",
+   "budget": 3.570472300001711,
+   "attempts": 0,
+   "secs": 3.7
   }
  },
  "classifier_sha256": "c640e9a7e96b120cc59de30297ad56f35451c263d71c0cad653288f5890009f9"

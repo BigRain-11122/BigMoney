@@ -173,14 +173,38 @@ def published_uncut_k(path: str = CUT_GATE_PASS) -> dict:
     try:
         with io.open(path, encoding="utf-8") as fh:
             d = json.load(fh)
+        w = d.get("window") or {}
         for blk in d.get("books") or []:
             if blk.get("book") == "ticket_k_no_cut":
                 k = blk.get("k") or {}
                 return {"last": k.get("last"), "mean": k.get("mean"),
-                        "cagr_pct": blk.get("cagr_pct"), "source": CUT_GATE_PASS}
+                        "cagr_pct": blk.get("cagr_pct"),
+                        "window_last": w.get("last"), "source": CUT_GATE_PASS}
     except (OSError, ValueError):
         pass
-    return {"last": None, "mean": None, "cagr_pct": None, "source": None}
+    return {"last": None, "mean": None, "cagr_pct": None,
+            "window_last": None, "source": None}
+
+
+def control_at_cutoff(k_series, published):
+    """Compare the control on the receipt's own window, not on today's last bar.
+
+    The receipt was struck on a shorter panel.  A later bar can add a target decision
+    and move the live k_last while both books are still identical on every bar the
+    receipt judged; reading that move as a control failure would fail a face that did
+    not change (r2758 same-window rule).
+    """
+    pub_last = published.get("last")
+    cutoff = published.get("window_last")
+    if (pub_last is None or not cutoff or k_series is None
+            or not len(k_series)):
+        return None, None, False
+    s = k_series.loc[:cutoff]
+    if not len(s):
+        return None, None, False
+    k_at = round(float(s.iloc[-1]), 6)
+    gap = round(abs(k_at - float(pub_last)), 8)
+    return k_at, gap, gap <= CONTROL_TOL
 
 
 def run_arms(perm=None, close=None, openp=None, amt=None, feats=None) -> dict:
@@ -268,10 +292,9 @@ def build() -> dict:
         faces[n] = blk
 
     pub = published_uncut_k()
-    k_last = faces["ticket_k_no_cut"]["k_last"]
-    control_gap = (None if pub.get("last") is None
-                   else round(abs(float(k_last) - float(pub["last"])), 8))
-    control_ok = (control_gap is not None and control_gap <= CONTROL_TOL)
+    k_series = arms["ticket_k_no_cut"]["k"]
+    k_last = round(float(k_series.iloc[-1]), 6)
+    k_at, control_gap, control_ok = control_at_cutoff(k_series, pub)
 
     gap_k = path_gap(arms["cap_at_decisions"]["k"], arms["cap_every_bar"]["k"])
     gap_nav = path_gap(arms["cap_at_decisions"]["nav"], arms["cap_every_bar"]["nav"])
@@ -302,8 +325,12 @@ def build() -> dict:
         "window": {"first": str(ctx["common"][0].date()),
                    "last": str(ctx["common"][-1].date()),
                    "bars": int(len(ctx["common"])), "decisions": ctx["n_sched"]},
-        "control": {"arm": "ticket_k_no_cut", "k_last": k_last,
-                    "published_k_last": pub.get("last"), "source": pub.get("source"),
+        "control": {"arm": "ticket_k_no_cut", "k_last": k_at,
+                    "published_k_last": pub.get("last"),
+                    "compared_on": pub.get("window_last"),
+                    "k_last_live": k_last,
+                    "live_last_date": str(k_series.index[-1].date()),
+                    "source": pub.get("source"),
                     "gap": control_gap, "ok": bool(control_ok)},
         "arms": faces,
         "rules": {"max_abs_dk_between_rules": gap_k,
@@ -341,8 +368,19 @@ def check(path: str = OUT) -> int:
         print("[check] MISSING ARMS: %s" % missing)
         return 2
 
-    # 1. control leg reproduces the published same-lineage number
+    # 1. control leg reproduces the published same-lineage number on the receipt's window
     ctl = d.get("control") or {}
+    _ck, _pk = ctl.get("k_last"), ctl.get("published_k_last")
+    if _ck is not None and _pk is not None:
+        _re_gap = round(abs(float(_ck) - float(_pk)), 8)
+        if ctl.get("gap") is None or abs(float(ctl["gap"]) - _re_gap) > 1e-9:
+            ok = False
+            print("[check] CONTROL GAP DRIFT: printed %s vs re-derived %s"
+                  % (ctl.get("gap"), _re_gap))
+        if bool(ctl.get("ok")) != (_re_gap <= CONTROL_TOL):
+            ok = False
+            print("[check] CONTROL OK DRIFT: printed %s vs gap %s"
+                  % (ctl.get("ok"), _re_gap))
     if not ctl.get("ok"):
         ok = False
         print("[check] CONTROL NOT OK: gap=%s" % ctl.get("gap"))
@@ -462,6 +500,20 @@ def selftest() -> int:
     leg("P different rules, expensive => CONTINUOUS_COSTS_MONEY",
         verdict_of(True, 0.2, 0.5, 0.50)[0] == "CONTINUOUS_COSTS_MONEY")
     leg("Q missing reading is UNKNOWN, never a pass", verdict_of(True, None, 0.0, 0.0)[0] == "UNKNOWN")
+
+    k_two = pd.Series([0.4603304639760892, 0.46097937007837525],
+                      index=pd.date_range("2026-12-18", periods=2, freq="D"))
+    k_at, gap_at, ok_at = control_at_cutoff(
+        k_two, {"last": 0.46033, "window_last": "2026-12-18"})
+    leg("R control reads the receipt's own window, not a later bar's k",
+        ok_at and abs(k_at - 0.46033) < 1e-9 and gap_at <= CONTROL_TOL,
+        (k_at, gap_at, ok_at))
+    _ka, gap_s, ok_s = control_at_cutoff(
+        k_two, {"last": 0.46033, "window_last": "2026-12-25"})
+    leg("S a moved reading inside the receipt's window still fails the control",
+        not ok_s and gap_s is not None and gap_s > CONTROL_TOL, (gap_s, ok_s))
+    leg("T a receipt without its window date fails closed",
+        control_at_cutoff(k_two, {"last": 0.46033}) == (None, None, False))
 
     n_ok = sum(1 for _n, ok, _e in legs if ok)
     for name, ok, extra in legs:
