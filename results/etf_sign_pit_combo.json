@@ -1,6 +1,7 @@
 {
- "evidence_cutoff": "2026-12-10",
- "universe": 1658,
+ "evidence_cutoff": "2026-12-25",
+ "script_digest": "a521df192dfd285c",
+ "universe": 1676,
  "question": "E205 priced a per-factor IC sign; E208 priced all 64 vectors on one window. The operator's actual procedure is neither: pick one vector from history and run it. Does trailing-Sharpe re-selection of the 64 vectors earn anything point-in-time, on the declared cells, against the equal-weight control?",
  "declared": {
   "cells": [
@@ -138,17 +139,17 @@
    "rebal": 20,
    "n_hold": 12,
    "control": {
-    "cagr": 0.0164,
-    "sharpe": 0.184,
+    "cagr": 0.012,
+    "sharpe": 0.16,
     "maxdd": -0.4013,
-    "bars": 1681,
+    "bars": 1692,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0605,
-    "sharpe": 0.644,
+    "cagr": 0.0595,
+    "sharpe": 0.635,
     "maxdd": -0.1207,
-    "bars": 1682,
+    "bars": 1693,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -161,26 +162,26 @@
    },
    "best": {
     "id": "mom_12_1-|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-    "cagr": 0.0845,
-    "sharpe": 0.385,
+    "cagr": 0.0861,
+    "sharpe": 0.391,
     "maxdd": -0.225,
-    "bars": 1682,
+    "bars": 1693,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0489,
-     "sharpe": -0.304,
+     "cagr": -0.0484,
+     "sharpe": -0.301,
      "maxdd": -0.4022,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
-     "n_events": 24,
-     "picks_distinct": 13,
-     "mean_lift_per_bar": -5.57e-05,
-     "lift_positive_frac": 0.5833,
+     "n_events": 25,
+     "picks_distinct": 14,
+     "mean_lift_per_bar": 0.00018437,
+     "lift_positive_frac": 0.6,
      "events": [
       {
        "date": "2021-01-13",
@@ -395,24 +396,33 @@
        "trailing_sharpe": 1.6598,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00155933,
-       "fwd_mean_all": -0.00260479
+       "fwd_mean": -0.00136856,
+       "fwd_mean_all": -0.00253533
+      },
+      {
+       "date": "2026-12-23",
+       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
+       "trailing_sharpe": 0.8849,
+       "rank": 1,
+       "n_valid": 64,
+       "fwd_mean": 0.00059231,
+       "fwd_mean_all": -0.00523255
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.0718,
-     "sharpe": -0.432,
+     "cagr": -0.0723,
+     "sharpe": -0.438,
      "maxdd": -0.3513,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
      "picks_distinct": 9,
-     "mean_lift_per_bar": -0.00022292,
-     "lift_positive_frac": 0.45,
+     "mean_lift_per_bar": -0.00019434,
+     "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2022-01-24",
@@ -591,24 +601,24 @@
        "trailing_sharpe": 1.6071,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00195563,
-       "fwd_mean_all": -0.00165943
+       "fwd_mean": -0.00165042,
+       "fwd_mean_all": -0.00192575
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.0005,
-     "sharpe": 0.068,
+     "cagr": -0.0095,
+     "sharpe": 0.003,
      "maxdd": -0.238,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
-     "n_events": 12,
-     "picks_distinct": 8,
-     "mean_lift_per_bar": 0.00015163,
-     "lift_positive_frac": 0.6667,
+     "n_events": 13,
+     "picks_distinct": 9,
+     "mean_lift_per_bar": 0.00055687,
+     "lift_positive_frac": 0.6923,
      "events": [
       {
        "date": "2021-01-13",
@@ -715,23 +725,32 @@
        "trailing_sharpe": 2.7017,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00063989,
-       "fwd_mean_all": -0.00194948
+       "fwd_mean": -0.00105393,
+       "fwd_mean_all": -0.00195844
+      },
+      {
+       "date": "2026-12-23",
+       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
+       "trailing_sharpe": 0.8849,
+       "rank": 1,
+       "n_valid": 64,
+       "fwd_mean": 0.00059231,
+       "fwd_mean_all": -0.00523255
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0337,
-     "sharpe": -0.103,
+     "cagr": -0.0483,
+     "sharpe": -0.189,
      "maxdd": -0.371,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -2.589e-05,
+     "mean_lift_per_bar": -6.98e-05,
      "lift_positive_frac": 0.6,
      "events": [
       {
@@ -821,23 +840,23 @@
        "trailing_sharpe": 1.4364,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00097733,
-       "fwd_mean_all": -0.00157079
+       "fwd_mean": -0.00154993,
+       "fwd_mean_all": -0.00170433
       }
      ]
     },
     "S250_L250": {
      "reselect": 250,
      "lookback": 250,
-     "cagr": -0.0424,
-     "sharpe": -0.234,
+     "cagr": -0.0426,
+     "sharpe": -0.237,
      "maxdd": -0.5301,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 6,
-     "mean_lift_per_bar": 9.09e-06,
+     "mean_lift_per_bar": 2.646e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -891,23 +910,23 @@
        "trailing_sharpe": 2.4752,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00021258,
-       "fwd_mean_all": -0.00104214
+       "fwd_mean": -0.00021669,
+       "fwd_mean_all": -0.00115045
       }
      ]
     },
     "S250_L500": {
      "reselect": 250,
      "lookback": 500,
-     "cagr": -0.0362,
-     "sharpe": -0.154,
+     "cagr": -0.0364,
+     "sharpe": -0.157,
      "maxdd": -0.4823,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 4,
-     "mean_lift_per_bar": 8.25e-06,
+     "mean_lift_per_bar": 2.528e-05,
      "lift_positive_frac": 0.4,
      "events": [
       {
@@ -952,8 +971,8 @@
        "trailing_sharpe": 1.7758,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00015104,
-       "fwd_mean_all": -0.00104214
+       "fwd_mean": 0.00012787,
+       "fwd_mean_all": -0.00115045
       }
      ]
     }
@@ -963,17 +982,17 @@
    "rebal": 20,
    "n_hold": 5,
    "control": {
-    "cagr": 0.0164,
-    "sharpe": 0.184,
+    "cagr": 0.012,
+    "sharpe": 0.16,
     "maxdd": -0.4013,
-    "bars": 1681,
+    "bars": 1692,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0742,
-    "sharpe": 0.778,
+    "cagr": 0.0737,
+    "sharpe": 0.775,
     "maxdd": -0.1538,
-    "bars": 1682,
+    "bars": 1693,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -986,26 +1005,26 @@
    },
    "best": {
     "id": "mom_12_1-|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-    "cagr": 0.1224,
-    "sharpe": 0.342,
+    "cagr": 0.1238,
+    "sharpe": 0.343,
     "maxdd": -0.2977,
-    "bars": 1682,
+    "bars": 1693,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0484,
-     "sharpe": -0.132,
+     "cagr": -0.0544,
+     "sharpe": -0.162,
      "maxdd": -0.5348,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
-     "n_events": 24,
-     "picks_distinct": 14,
-     "mean_lift_per_bar": -2.595e-05,
-     "lift_positive_frac": 0.5417,
+     "n_events": 25,
+     "picks_distinct": 15,
+     "mean_lift_per_bar": 0.0003379,
+     "lift_positive_frac": 0.56,
      "events": [
       {
        "date": "2021-01-13",
@@ -1220,23 +1239,32 @@
        "trailing_sharpe": 1.3168,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00274015,
-       "fwd_mean_all": -0.00267147
+       "fwd_mean": -0.00325077,
+       "fwd_mean_all": -0.00258003
+      },
+      {
+       "date": "2026-12-23",
+       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60+|intraday_range-",
+       "trailing_sharpe": 0.8327,
+       "rank": 1,
+       "n_valid": 64,
+       "fwd_mean": 0.0046956,
+       "fwd_mean_all": -0.00497681
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.0559,
-     "sharpe": -0.352,
+     "cagr": -0.0554,
+     "sharpe": -0.35,
      "maxdd": -0.2727,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -0.00015442,
+     "mean_lift_per_bar": -0.00013631,
      "lift_positive_frac": 0.45,
      "events": [
       {
@@ -1416,24 +1444,24 @@
        "trailing_sharpe": 1.6749,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0006637,
-       "fwd_mean_all": -0.0017523
+       "fwd_mean": -0.00051915,
+       "fwd_mean_all": -0.00197005
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.0524,
-     "sharpe": -0.126,
+     "cagr": -0.0624,
+     "sharpe": -0.172,
      "maxdd": -0.6092,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
-     "n_events": 12,
-     "picks_distinct": 9,
-     "mean_lift_per_bar": -4.799e-05,
-     "lift_positive_frac": 0.6667,
+     "n_events": 13,
+     "picks_distinct": 10,
+     "mean_lift_per_bar": 0.00067796,
+     "lift_positive_frac": 0.6923,
      "events": [
       {
        "date": "2021-01-13",
@@ -1540,23 +1568,32 @@
        "trailing_sharpe": 2.4249,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00524312,
-       "fwd_mean_all": -0.00180987
+       "fwd_mean": -0.00553788,
+       "fwd_mean_all": -0.00182159
+      },
+      {
+       "date": "2026-12-23",
+       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60+|intraday_range-",
+       "trailing_sharpe": 0.8327,
+       "rank": 1,
+       "n_valid": 64,
+       "fwd_mean": 0.0046956,
+       "fwd_mean_all": -0.00497681
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0533,
-     "sharpe": -0.207,
+     "cagr": -0.0528,
+     "sharpe": -0.205,
      "maxdd": -0.3228,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 6,
-     "mean_lift_per_bar": -0.00010751,
+     "mean_lift_per_bar": -9.384e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -1646,23 +1683,23 @@
        "trailing_sharpe": 1.7575,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -2.957e-05,
-       "fwd_mean_all": -0.00146
+       "fwd_mean": -2.35e-05,
+       "fwd_mean_all": -0.00159059
       }
      ]
     },
     "S250_L250": {
      "reselect": 250,
      "lookback": 250,
-     "cagr": -0.0399,
-     "sharpe": -0.119,
+     "cagr": -0.0396,
+     "sharpe": -0.118,
      "maxdd": -0.3923,
-     "bars": 1433,
+     "bars": 1444,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 5,
-     "mean_lift_per_bar": 1.802e-05,
+     "mean_lift_per_bar": 4.005e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -1716,23 +1753,23 @@
        "trailing_sharpe": 2.4802,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0003328,
-       "fwd_mean_all": -0.00084708
+       "fwd_mean": -0.00031196,
+       "fwd_mean_all": -0.00095847
       }
      ]
     },
     "S250_L500": {
      "reselect": 250,
      "lookback": 500,
-     "cagr": -0.0314,
-     "sharpe": -0.093,
+     "cagr": -0.0311,
+     "sharpe": -0.092,
      "maxdd": -0.3694,
-     "bars": 1183,
+     "bars": 1194,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 5,
-     "mean_lift_per_bar": -1.221e-05,
+     "mean_lift_per_bar": 1.423e-05,
      "lift_positive_frac": 0.6,
      "events": [
       {
@@ -1777,8 +1814,8 @@
        "trailing_sharpe": 1.9222,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0003328,
-       "fwd_mean_all": -0.00084708
+       "fwd_mean": -0.00031196,
+       "fwd_mean_all": -0.00095847
       }
      ]
     }
@@ -1790,145 +1827,145 @@
    {
     "cell": "R20_N12",
     "variant": "S60_L250",
-    "cagr": -0.0489,
-    "sharpe": -0.304,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0484,
+    "sharpe": -0.301,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": -5.57e-05
+    "mean_lift_per_bar": 0.00018437
    },
    {
     "cell": "R20_N12",
     "variant": "S60_L500",
-    "cagr": -0.0718,
-    "sharpe": -0.432,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0723,
+    "sharpe": -0.438,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00022292
+    "mean_lift_per_bar": -0.00019434
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L250",
-    "cagr": -0.0005,
-    "sharpe": 0.068,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0095,
+    "sharpe": 0.003,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": 0.00015163
+    "mean_lift_per_bar": 0.00055687
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L500",
-    "cagr": -0.0337,
-    "sharpe": -0.103,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0483,
+    "sharpe": -0.189,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": -2.589e-05
+    "mean_lift_per_bar": -6.98e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L250",
-    "cagr": -0.0424,
-    "sharpe": -0.234,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0426,
+    "sharpe": -0.237,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": 9.09e-06
+    "mean_lift_per_bar": 2.646e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L500",
-    "cagr": -0.0362,
-    "sharpe": -0.154,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0605,
+    "cagr": -0.0364,
+    "sharpe": -0.157,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0595,
     "beat_control": false,
-    "mean_lift_per_bar": 8.25e-06
+    "mean_lift_per_bar": 2.528e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L250",
-    "cagr": -0.0484,
-    "sharpe": -0.132,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0544,
+    "sharpe": -0.162,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": -2.595e-05
+    "mean_lift_per_bar": 0.0003379
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L500",
-    "cagr": -0.0559,
-    "sharpe": -0.352,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0554,
+    "sharpe": -0.35,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00015442
+    "mean_lift_per_bar": -0.00013631
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L250",
-    "cagr": -0.0524,
-    "sharpe": -0.126,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0624,
+    "sharpe": -0.172,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": -4.799e-05
+    "mean_lift_per_bar": 0.00067796
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L500",
-    "cagr": -0.0533,
-    "sharpe": -0.207,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0528,
+    "sharpe": -0.205,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00010751
+    "mean_lift_per_bar": -9.384e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L250",
-    "cagr": -0.0399,
-    "sharpe": -0.119,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0396,
+    "sharpe": -0.118,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": 1.802e-05
+    "mean_lift_per_bar": 4.005e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L500",
-    "cagr": -0.0314,
-    "sharpe": -0.093,
-    "control_cagr": 0.0164,
-    "prod_cagr": 0.0742,
+    "cagr": -0.0311,
+    "sharpe": -0.092,
+    "control_cagr": 0.012,
+    "prod_cagr": 0.0737,
     "beat_control": false,
-    "mean_lift_per_bar": -1.221e-05
+    "mean_lift_per_bar": 1.423e-05
    }
   ],
   "verdict": "pit_combo_no_value",
   "n": 12,
   "n_beat": 0,
   "n_positive": 0,
-  "median_cagr": -0.0454,
-  "median_d_cagr_vs_control": -0.0618,
+  "median_cagr": -0.04835,
+  "median_d_cagr_vs_control": -0.06035,
   "prod_cagr_by_cell": {
-   "R20_N12": 0.0605,
-   "R20_N5": 0.0742
+   "R20_N12": 0.0595,
+   "R20_N5": 0.0737
   },
   "best_cagr_by_cell": {
-   "R20_N12": 0.0845,
-   "R20_N5": 0.1224
+   "R20_N12": 0.0861,
+   "R20_N5": 0.1238
   },
   "control_cagr_by_cell": {
-   "R20_N12": 0.0164,
-   "R20_N5": 0.0164
+   "R20_N12": 0.012,
+   "R20_N5": 0.012
   },
-  "oracle_minus_pit_median_pp": 0.11275,
+  "oracle_minus_pit_median_pp": 0.11495,
   "n_trials_declared": 64,
-  "elapsed_s": 117.9
+  "elapsed_s": 113.3
  },
  "caveats": [
   "Both oracle arms (PROD, BEST) are in-sample by construction: their signs were read off this panel (E205/E208). Only the PIT arms are candidates for a live claim.",

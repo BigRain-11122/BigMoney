@@ -1,16 +1,16 @@
 {
  "CEO 三行": {
-  "下个里程碑": "S6 链续跑 147..581（剩 435 腿）+ 收 check-only 清扫 190..262（≤48h）",
-  "当前活": "续跑 S6 链 2876 切片 6（3 腿 rc0·done 146/581·腿 147 etf_book_pre2020_write 在飞）+ 续跑 check-only 契约清扫（190/262）",
-  "最近实物": "results/_s6chain_r2876f.out.txt（144–146 三腿 rc0）＋ results/face_orphan_census.json（CHECK_OK cited=1966 orphan=1 hard=0）＋ results/etf_book_forward_settle_audit.json ＋ results/etf_book_spanning.json（rc0）"
+  "下个里程碑": "S6 链续跑腿 166..581（剩余 416 腿）＋ 排查新露出的 year_line_reach Traceback（≤48h）",
+  "当前活": "收 S6 链 2876 切片（腿 148–165 共 18 腿 rc0，done 165/581，切片 j 在飞）+ check-only 复扫（226/262，floor_toll 转 CURRENT）",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\_s6chain_r2876i.out.txt（160–165 六腿 rc0）＋ results\\chain_contract_checkonly_audit.json（floor_toll CURRENT · 226/262）＋ qa\\chain-slice-148-165-r2883.md"
  },
  "CEO 三行_zh": "当前活 / 最近实物 / 下个里程碑 见 CEO 三行",
  "CPU核数": "32 logical",
  "GPU空闲VRAM": 15285,
  "active_lane": "工程/研究",
  "activity": "r2868: etf_book_premium_leak_write NO_IOPV_SNAPSHOT healed (explicit 12-18 snapshot re-capture) + entry_reader names published unit NAV; selftest 55/55; premium family chain rc0",
- "activity_now": "r2881: S6 chain 2876 slice 6 legs 144-146 rc0 (done 146/581; leg 147 etf_book_pre2020_write in flight) + checkonly sweep resumed 190/262 (check-only legs observed writing shared faces)",
- "activity_now_round": 2881,
+ "activity_now": "r2883: S6 chain 2876 legs 148-165 all rc0 (done 165/581) + checkonly sweep 226/262 floor_toll CURRENT",
+ "activity_now_round": 2883,
  "agenda_starved": false,
  "ahead_origin": 0,
  "ahead_origin_note": "r2870 delivery 46309d005d on origin, 0/0",
@@ -54,7 +54,7 @@
  ],
  "chain_round": 2847,
  "chain_total": 538,
- "clock_read": "2026-12-26T22:14:53+08:00",
+ "clock_read": "2026-12-26T22:43:29+08:00",
  "comfy_free_vram_mb": 15285,
  "commit_r2659": "cf3a9a5a3f9af27bf793231a06aa34e8cafd38d7",
  "commit_r2819": "0e757fa5b3",
@@ -114,7 +114,7 @@
  "cur_task": "r2848 candidate-leg triage (new-file only under contention)",
  "current": "r2871: futures header-only shells live (80 rows materialized)",
  "current_activity": "checkonly sweep hung at row 127 (ProcessPool workers held stdout pipe after probe killed only its direct child); probe now kills the tree; sweep resumed 126->140/262",
- "current_task": "r2882: floor_toll control compares at CUT-GATE-PASS window (gap 0.0, CONTINUOUS_EQUALS_DECISIONS; selftest 21/21) + S6 chain 147/581, next slice pid 8744 in flight",
+ "current_task": "r2883: S6 chain 2876 slices h+i collected legs 148-165 rc0 (done 165/581, slice j in flight) + checkonly sweep 226/262 (floor_toll -> CURRENT, 11 red)",
  "current_task_short": "r2871 futures header-only shells",
  "current_task_ts": "2026-12-20T20:08:37+08:00",
  "d19_r2639": "decisions.md origin blob sha16 c10c245eb1408329 == last_decisions_sha -> zero action",
@@ -163,7 +163,7 @@
  "gpu": "NVIDIA GeForce RTX 3070",
  "gpu_face": "nvidia-smi 0% / 1099 MiB used of 16384 MiB",
  "gpu_face_source": "nvidia-smi",
- "gpu_face_ts": "2026-12-26T22:14:42+08:00",
+ "gpu_face_ts": "2026-12-26T22:42:49+08:00",
  "gpu_free": "15285, 16384",
  "gpu_free_gb": 14.9,
  "gpu_free_mb": 15285,
@@ -210,7 +210,7 @@
  "guard_r2742": "attrition CLEAN (4 ledgers, historical shrinks healed); saturation_engine status rc0 idle",
  "guards_r2760": "pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45) / py_watermark insufficient_history (n=1, py_cpu 0.1%, 8 py procs, 0 runnable batch) / attrition + compute_audit NOT re-driven this round (multi-host: co-resident session holds uncommitted shared faces)",
  "heal_r2735": "三条冒烟红当场翻绿：etf_book_promotion_provenance（重推 run）、premium 512040（重推 etf_book_order run 后票面与生产者一致）、PREMIUM-FORWARD sentence（同一 run 重写页面后逐字在页）；第四条 etf_book_forward_capacity 的「重算后没有可量的腿」是真缺陷——r2734 把票面写成空态后这一面永远红，已加空态分支（selftest ALL PASS + CHECK OK NO_PENDING_DECISION）；第五条 dashboard_status 代际红属 bm-a 单机执笔守卫，本机不可写，如实记",
- "heartbeat_epoch_utc": 1798294493,
+ "heartbeat_epoch_utc": 1798296209,
  "idle_ram_gb": 35.91,
  "idle_rounds": 0,
  "lane": "研究/风控",
@@ -223,7 +223,7 @@
  "last_product": "r2871: live_symbols includes future header-only contracts; live 4->8, header_only 83->79, not_listed_yet 4->0",
  "last_round": 2881,
  "last_round_verdict": "PRODUCT: bench queue bank-answer blind spot fixed -- answer_truth reads bank answer.result, 6 blocked cells settled (RECORDED 41/UNRUN 2/clean True)",
- "last_seen": "2026-12-26T22:14:53+08:00",
+ "last_seen": "2026-12-26T22:43:29+08:00",
  "last_seen_note": "r2873: bench queue bank-answer blind spot fixed (answer_truth reads bank answer.result; 6 blocked cells settled clean=True); S6 chain resume slice r2859 leg 148+ in flight",
  "latest_artifact": "data/futures_contracts/IC2701.csv .. IM2701.csv (20 rows each, 2026-11-23..2026-12-18); results/futures_contracts_refresh.json (live 8, appended 80); qa/futures-contracts-shell-live-r2871.md",
  "local_behind_origin": 0,
@@ -706,7 +706,7 @@
  "recent_artifact": "qa/deploy-price-wait-years-r2859.md",
  "refresh_note_r2617": "44 faces: 41 rc0 first pass + etf_book_premium_swap(sheet) / etf_book_premium_choice(paths) / etf_book_cost_year_split(44.5s) / etf_book_brake_sensitivity(bare) / capital_union_decision(bare) / paper_equity_recheck(all green on re-run). Evidence results/_r2617_refresh.json + _r2617_refresh2.json + _r2617_refresh.log.txt + _r2617_refresh2.log.txt",
  "retention_note_r2867": "see state-bm-c.json r2867 / qa/probe-timeout-tree-kill-r2867.md",
- "round": 2882,
+ "round": 2883,
  "round_2746": {
   "board": {
    "after": {
@@ -728,7 +728,7 @@
  },
  "round_2754_note_keep": true,
  "round_count": 2873,
- "round_no": 2882,
+ "round_no": 2883,
  "round_note_r2693": "product round; no shared-face edits; two wiring edits (chain leg + smoke product leg)",
  "round_note_r2755": "the ticket's 12,357,242 is a median-day reading: holds on 22.7% of 4166 decision days, nine-in-ten 4,372,787, last-250 floor 3,705,784",
  "round_note_r2810": "state-bm-c.json round_no stood at 2808 while r2809 had already run and reported (that round never wrote the state); this round sets 2809..2810 -> 2810 directly (= its own round number) and the skipped 2809 is recorded here so the number is never reused",
@@ -1015,7 +1015,7 @@
  "task": "r2875: verdict book evidence reconcile (published missing 8 -> 0)",
  "total_ram_gb": 55.9,
  "total_ram_gib": 55.9,
- "ts": "2026-12-26T22:14:53+08:00",
+ "ts": "2026-12-26T22:43:29+08:00",
  "verdict": "GREEN",
  "verify_r2690": "selftest 15/15; run rc0; check CHECK OK cells=16 funded=9 pareto=4 money=N35_R20; join gate 16/16 (cutoff+tape same); STALE path live-fired rc1; two runs byte-identical after elapsed_sec",
  "verify_r2691": "selftest 11/11; run rc0; check CHECK OK levels=3 carriers=[16,11,1] ceiling=N40_R20_VT08; L3 leg re-derives the ladder's own 20M money cell; two runs byte-identical after elapsed_sec; smoke leg and chain leg both wired",
@@ -1133,5 +1133,5 @@
  "空闲RAM_GB": 37.27,
  "空闲RAM_MB": 38169,
  "竞争": "CLEAN rc0 (single codely host on this tree, 11 write patterns excluded; probed 20:30)",
- "轮报告": "round_reports-bm-c.md (2026-12-26 | 2880 | bm-c)"
+ "轮报告": "round_reports-bm-c.md (2026-12-26 | 2883 | bm-c)"
 }

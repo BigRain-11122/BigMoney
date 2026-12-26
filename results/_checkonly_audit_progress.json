@@ -1,6 +1,6 @@
 {
  "chain_sha256": "d9616ff749520c1179a141235a45ad060480ce893f4da89704469c577091c24a",
- "saved": "2026-12-26T22:00:04+0800",
+ "saved": "2026-12-26T22:40:59+0800",
  "probed": {
   "dualrun": {
    "state": "CURRENT",
@@ -1744,18 +1744,18 @@
    "secs": 0.1
   },
   "etf_book_phase_atlas_write": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 240s (attempt 2 of 4)",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[pool] 20/280 cells",
    "check_cmd": [
     "python",
     "scripts/etf_book_phase_atlas.py",
     "refresh"
    ],
    "script_digest": "9cd0c134eed919f92e5aade9b381eee81930f45bea07c34c14bcf0443d068a48",
-   "budget": 240.0,
-   "attempts": 1,
-   "secs": 241.6
+   "budget": 480.0,
+   "attempts": 2,
+   "secs": 293.7
   },
   "etf_book_phase_atlas": {
    "state": "CURRENT",
@@ -2078,30 +2078,30 @@
   "floor_toll_write": {
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTROL_FAILED\", \"control_ok\": false, \"control_gap\": 0.000649, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1565, \"elapsed_sec\": 37.06}",
+   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTINUOUS_EQUALS_DECISIONS\", \"control_ok\": true, \"control_gap\": 0.0, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1565, \"elapsed_sec\": 53.3}",
    "check_cmd": [
     "python",
     "scripts/etf_book_floor_toll.py",
     "run"
    ],
-   "script_digest": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "script_digest": "5c1201af7dd6b046a5d9d4eb06baaec4112a7e4e3af9d9c6f1259ad3dadce643",
    "budget": 120.0,
    "attempts": 0,
-   "secs": 38.0
+   "secs": 54.6
   },
   "floor_toll": {
-   "state": "UNEXPLAINED_RED",
-   "rc": 1,
-   "first_line": "[check] CONTROL NOT OK: gap=0.000649",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK_OK  verdict=CONTINUOUS_EQUALS_DECISIONS  |dk|=0.0  price_of_obedience=0.56pp/yr",
    "check_cmd": [
     "python",
     "scripts/etf_book_floor_toll.py",
     "check"
    ],
-   "script_digest": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "script_digest": "5c1201af7dd6b046a5d9d4eb06baaec4112a7e4e3af9d9c6f1259ad3dadce643",
    "budget": 120.0,
    "attempts": 0,
-   "secs": 1.0
+   "secs": 0.9
   },
   "etf_book_registry": {
    "state": "CURRENT",
@@ -2629,18 +2629,18 @@
    "secs": 2.9
   },
   "reader_text_audit": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 120s (attempt 1 of 4)",
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "files 17010  hits 1137  verdict PASS",
    "check_cmd": [
     "python",
     "scripts/reader_text_audit.py",
     "run"
    ],
    "script_digest": "0c12cd458c67dfc121e3d118143ecc788ec70321230c48aa283f20f4afed2138",
-   "budget": 120.0,
-   "attempts": 0,
-   "secs": 120.1
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 212.7
   },
   "half_year_provenance_write": {
    "state": "UNEXPLAINED_RED",
@@ -2977,18 +2977,158 @@
    "secs": 1.0
   },
   "year_line_reach_write": {
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "first_line": "TIMEOUT after 3s (attempt 1 of 4)",
+   "state": "UNEXPLAINED_RED",
+   "rc": 2,
+   "first_line": "[cell] N3_R10_10bp cagr=11.1 top2=0.675561",
    "check_cmd": [
     "python",
     "scripts/etf_book_year_line_reach.py",
     "run"
    ],
    "script_digest": "b9dd3f2321e6dce393d2e6ab9c1dd7048a4d61707556f2bf230623efad8a7e8e",
-   "budget": 3.570472300001711,
+   "budget": 240.0,
+   "attempts": 1,
+   "secs": 68.3
+  },
+  "year_line_reach": {
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "first_line": "Traceback (most recent call last):",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_year_line_reach.py",
+    "check"
+   ],
+   "script_digest": "b9dd3f2321e6dce393d2e6ab9c1dd7048a4d61707556f2bf230623efad8a7e8e",
+   "budget": 120.0,
    "attempts": 0,
-   "secs": 3.7
+   "secs": 0.9
+  },
+  "live_size_provenance_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "panel: loading",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_size_provenance.py",
+    "run"
+   ],
+   "script_digest": "32e54fe58f547bc2ee3843d7e4a107007e7272666b19fcbdafb1f07ec2fbc683",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 58.3
+  },
+  "live_size_provenance": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "ok   ticket file matches the newest on disk",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_live_size_provenance.py",
+    "--check"
+   ],
+   "script_digest": "32e54fe58f547bc2ee3843d7e4a107007e7272666b19fcbdafb1f07ec2fbc683",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 0.2
+  },
+  "punctuality_write": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_punctuality.py",
+    "refresh"
+   ],
+   "script_digest": "347d240636ac59091e171d0b83b4995144e4b108e0ae293e249a479b311ed44e",
+   "budget": 120.0,
+   "attempts": 0,
+   "secs": 120.1
+  },
+  "punctuality": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS control_replays_the_engine",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_punctuality.py",
+    "check"
+   ],
+   "script_digest": "347d240636ac59091e171d0b83b4995144e4b108e0ae293e249a479b311ed44e",
+   "budget": 90.17590890000065,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "derisk_rule_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "none          top2=0.7018 cagr=0.1565 mdd=-0.1577 de_risk=0.00 verdict=CONDITIONAL",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_derisk_rule.py",
+    "run"
+   ],
+   "script_digest": "a0d447c07d3ef9acf3918d38ad1a231d8f237150bdb550a39341bee7b6f839e3",
+   "budget": 89.2594855999996,
+   "attempts": 0,
+   "secs": 56.2
+  },
+  "derisk_rule": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK_OK rules=5 answer=NO_RULE_CLEARS_BOTH",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_derisk_rule.py",
+    "check"
+   ],
+   "script_digest": "a0d447c07d3ef9acf3918d38ad1a231d8f237150bdb550a39341bee7b6f839e3",
+   "budget": 33.08678390000023,
+   "attempts": 0,
+   "secs": 1.2
+  },
+  "cash_vehicle_write": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[cash_vehicle] {'start': '2020-07-16', 'end': '2026-12-25', 'bars': 1565} (1565 bars)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cash_vehicle.py",
+    "run"
+   ],
+   "script_digest": "9aafdef9a74cbc3f1d0a2e0d60295e0880a7cf27634fd83287e83384ce383101",
+   "budget": 31.891546400000152,
+   "attempts": 0,
+   "secs": 1.5
+  },
+  "cash_vehicle": {
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "PASS every vehicle is on the receipt (got 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_cash_vehicle.py",
+    "check"
+   ],
+   "script_digest": "9aafdef9a74cbc3f1d0a2e0d60295e0880a7cf27634fd83287e83384ce383101",
+   "budget": 30.41193209999983,
+   "attempts": 0,
+   "secs": 0.9
+  },
+  "vt_ladder": {
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "first_line": "TIMEOUT after 29s (attempt 1 of 4)",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_vt_ladder.py",
+    "refresh"
+   ],
+   "script_digest": "eb087e6e1a75f1f54f5ee7160c671852b2c461e9c8859f91eb4100ba8e7df412",
+   "budget": 29.499794700001075,
+   "attempts": 0,
+   "secs": 29.6
   }
  },
  "classifier_sha256": "c640e9a7e96b120cc59de30297ad56f35451c263d71c0cad653288f5890009f9"

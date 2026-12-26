@@ -1,12 +1,12 @@
 # 没有写者的那一半链腿
 
-> 生成 2026-12-26T22:00:04+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 581 腿 / 319 条带写者 / **262 条只有检查**
+> 生成 2026-12-26T22:40:59+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 581 腿 / 319 条带写者 / **262 条只有检查**
 
 ## 一句话
 
 r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时才被买（r1934/r1850）。剩下 262 条腿**没有写者**——它们红了就没有任何人能被买，面会一直红到有人手动重生。这张面第一次给这半条链定价。
 
-读数：**262 条只有检查的腿里，10 条今天红着**（STALE_UNPAYABLE 2 ／ SOURCE_BLOCKED 1 ／ SILENT_FREEZE 2 ／ DEFECT_RED 0 ／ UNEXPLAINED_RED 5），3 条未探到。判词 **INCOMPLETE_SWEEP**。
+读数：**262 条只有检查的腿里，11 条今天红着**（STALE_UNPAYABLE 2 ／ SOURCE_BLOCKED 1 ／ SILENT_FREEZE 2 ／ DEFECT_RED 0 ／ UNEXPLAINED_RED 6），2 条未探到。判词 **INCOMPLETE_SWEEP**。
 
 ## 逐腿
 
@@ -19,9 +19,10 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | concentration_levers | `scripts/etf_book_concentration_levers.py` | SILENT_FREEZE | behind, moved, drift, changed | [check] DRIFT REPRODUCES_FALSE the control does not reproduce the published calendar years: {'2026': -0.0132} (cagr 11.3 |
 | capacity_at_size | `scripts/etf_book_capacity_at_size.py` | UNEXPLAINED_RED | changed | {"ok": false, "problems": ["给了规模判词却没有定价（准入无价）"], "verdict": "BAR_MISMATCH", "reading_pct": null} |
 | concentration_levers_write | `scripts/etf_book_concentration_levers.py` | UNEXPLAINED_RED | behind, moved, drift, changed | bond-free universe 1565 (flips repaired 169) |
-| floor_toll | `scripts/etf_book_floor_toll.py` | UNEXPLAINED_RED | drift | [check] CONTROL NOT OK: gap=0.000649 |
 | half_year_provenance_write | `scripts/etf_book_half_year_provenance.py` | UNEXPLAINED_RED | （一个都没有） | REFUSED: calibers do not reproduce the published phase receipt: ['nobond_vt08_adopted/2020-01-01 net_top2_share 0.708256 |
 | update_daily | `scripts/update_daily.py` | UNEXPLAINED_RED | behind, drift, changed | === Bigmoney daily update 2026-12-20 19:38:15 === |
+| year_line_reach | `scripts/etf_book_year_line_reach.py` | UNEXPLAINED_RED | moved | Traceback (most recent call last): |
+| year_line_reach_write | `scripts/etf_book_year_line_reach.py` | UNEXPLAINED_RED | moved | [cell] N3_R10_10bp cagr=11.1 top2=0.675561 |
 | admission_eta | `scripts/etf_book_admission_eta.py` | - | drift, changed | - |
 | admission_eta_write | `scripts/etf_book_admission_eta.py` | - | drift, changed | - |
 | admit_cost_ladder | `scripts/etf_book_admit_cost_ladder.py` | CURRENT | behind, moved, drift, changed | [check] OK / verdict=NO_ARMS_PRICED / n_arms=0 survivors_20bp=[] / problems=[] |
@@ -37,8 +38,8 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | calendar_distance | `scripts/etf_book_calendar_distance.py` | CURRENT | drift, changed | {"verdict": "WAIT_ON_A_WATCHABLE_NUMBER", "sentence": "nobond_base is 0.27pp of 2026 return away from ADMIT; the remaini |
 | capital_placement | `scripts/capital_placement.py` | CURRENT | （一个都没有） | cap=300,000      best=etf_book         spread=CNY 11,250 |
 | card_ledger_guard | `Tools/card_ledger_guard.py` | - | （一个都没有） | - |
-| cash_vehicle | `scripts/etf_book_cash_vehicle.py` | - | moved | - |
-| cash_vehicle_write | `scripts/etf_book_cash_vehicle.py` | - | moved | - |
+| cash_vehicle | `scripts/etf_book_cash_vehicle.py` | CURRENT | moved | PASS every vehicle is on the receipt (got 4) |
+| cash_vehicle_write | `scripts/etf_book_cash_vehicle.py` | CURRENT | moved | [cash_vehicle] {'start': '2020-07-16', 'end': '2026-12-25', 'bars': 1565} (1565 bars) |
 | ceo_live_usage | `scripts/ceo_live_usage.py` | - | behind, moved, drift, changed | - |
 | chain_writer_audit | `Tools/chain_writer_audit.py` | CURRENT | behind, moved | verdict                                        CHECK_WITHOUT_WRITER |
 | chain_writer_audit_check | `Tools/chain_writer_audit.py` | CURRENT | behind, moved | check: 8 faces checked, 8 known check-only, 0 newly paired |
@@ -54,8 +55,8 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | data_lane_tail_certification | `scripts/data_lane_freshness.py` | CURRENT | behind, moved, advanced, drift, changed | certified  futures        full=2026-12-18  sample=2026-12-18  files=10/10 holders=10 laggards=0 (carried, scanned 2026-1 |
 | decision_line | `scripts/etf_book_decision_line.py` | CURRENT | moved, drift, changed | CHECK_OK 4 fields re-derived from the same receipts |
 | decision_line_write | `scripts/etf_book_decision_line.py` | CURRENT | moved, drift, changed | NO_CUT_OWED |
-| derisk_rule | `scripts/etf_book_derisk_rule.py` | - | moved | - |
-| derisk_rule_write | `scripts/etf_book_derisk_rule.py` | - | moved | - |
+| derisk_rule | `scripts/etf_book_derisk_rule.py` | CURRENT | moved | CHECK_OK rules=5 answer=NO_RULE_CLEARS_BOTH |
+| derisk_rule_write | `scripts/etf_book_derisk_rule.py` | CURRENT | moved | none          top2=0.7018 cagr=0.1565 mdd=-0.1577 de_risk=0.00 verdict=CONDITIONAL |
 | divlowvol_live_track | `scripts/divlowvol_live_track.py` | CURRENT | moved, drift, changed | {"face": "DIVLOWVOL-LIVE-TRACK", "list_as_of": "2026-12-02", "entry_bar": "2026-12-03", "cutoff": "2026-12-18", "window_ |
 | divlowvol_live_track_check | `scripts/divlowvol_live_track.py` | CURRENT | moved, drift, changed | CHECK_OK DIVLOWVOL-LIVE-TRACK window 2026-12-03..2026-12-18 n=20 ret=+3.50% net=+3.41% (cost ROTATION 9.38bp) bench=-1.3 |
 | dualrun | `scripts/pool_dualrun_reconcile.py` | CURRENT | drift | [pool_dualrun] ZERO-DRIFT (merged view == shared blob, 751 entries, drift-free streak 51, cutoff 2026-12-11T10:45:00+08: |
@@ -94,7 +95,7 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | etf_book_order_card | `scripts/etf_book_order.py` | CURRENT | behind, moved, advanced, drift, changed | card-config ticket: 2026-12-18 / NAV 1,000,000 / 12 names / k=0.843 / cash 15.9% |
 | etf_book_overnight_gap | `scripts/etf_book_overnight_gap.py` | CURRENT | behind, moved, drift, changed | no-op: face already priced on panel bar 2026-12-18 by this script (r5f1affefbf42194b) |
 | etf_book_phase_atlas | `scripts/etf_book_phase_atlas.py` | CURRENT | moved, drift | CHECK OK: 12 cells re-derived from 280 rows; verdict=CONFIG_ORDER_WITHIN_PHASE_NOISE; spread 4.79pp vs band 6.73pp |
-| etf_book_phase_atlas_write | `scripts/etf_book_phase_atlas.py` | UNPROBED_TIMEOUT | moved, drift | TIMEOUT after 240s (attempt 2 of 4) |
+| etf_book_phase_atlas_write | `scripts/etf_book_phase_atlas.py` | CURRENT | moved, drift | [pool] 20/280 cells |
 | etf_book_pre2020_write | `scripts/etf_book_pre2020.py` | CURRENT | behind, moved, drift | {"mode": "refresh", "status": "REFRESH_NOOP", "face_bar": "2026-12-18", "upstream_bar": "2026-12-18", "ran": false} |
 | etf_book_preflight | `scripts/etf_book_preflight.py` | - | behind, drift | - |
 | etf_book_premium_leak_write | `scripts/etf_book_premium_leak.py` | CURRENT | drift | [run] verdict=ENTRY_PREMIUM_SMALL  premium CNY 638.12 = 0.16% of the order / 0.06% of NAV |
@@ -135,7 +136,8 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | floor_memory_write | `scripts/etf_book_floor_memory.py` | CURRENT | drift | bond-free universe 1565 (flips repaired 169) floor_k=0.402137 |
 | floor_provenance | `scripts/etf_book_floor_provenance.py` | CURRENT | behind, moved, drift, changed | CHECK_OK floor=0.402137 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=2.8 universe_pp=0.96 |
 | floor_provenance_write | `scripts/etf_book_floor_provenance.py` | CURRENT | behind, moved, drift, changed | REFRESH_NOOP evidence_cutoff=2026-12-18 (0.0s) |
-| floor_toll_write | `scripts/etf_book_floor_toll.py` | CURRENT | drift | {"face": "etf_book_floor_toll", "verdict": "CONTROL_FAILED", "control_ok": false, "control_gap": 0.000649, "max_abs_dk_b |
+| floor_toll | `scripts/etf_book_floor_toll.py` | CURRENT | moved, drift | [check] CHECK_OK  verdict=CONTINUOUS_EQUALS_DECISIONS  /dk/=0.0  price_of_obedience=0.56pp/yr |
+| floor_toll_write | `scripts/etf_book_floor_toll.py` | CURRENT | moved, drift | {"face": "etf_book_floor_toll", "verdict": "CONTINUOUS_EQUALS_DECISIONS", "control_ok": true, "control_gap": 0.0, "max_a |
 | fund_premium | `scripts/update_fund_premium.py` | CURRENT | behind | no-op: weekend (NAV publishes on trading days only) |
 | fund_statements | `scripts/update_fund_statements.py` | CURRENT | drift | no-op: panel complete: 87 periods x 3 faces cover latest statutory-complete 20260930 -> zero network |
 | fundamental | `scripts/update_fundamental.py` | CURRENT | drift | === Bigmoney fundamental eligibility update 2026-12-26 21:36:05 === |
@@ -175,8 +177,8 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | lane_roster_disk_audit | `scripts/lane_roster_disk_audit.py` | CURRENT | behind | lanes=9 defects=['astock_daily'] cutoff=2026-12-18 |
 | lane_roster_disk_audit_pre_page | `scripts/lane_roster_disk_audit.py` | CURRENT | behind | lanes=9 defects=['astock_daily'] cutoff=2026-12-25 |
 | lane_silence | `scripts/lane_silence_audit.py` | CURRENT | behind, drift | lane_silence[bm-c] SILENT_GAP rounds=30/452 median_gap=2.4min longest=2026-12-19T22:21..2026-12-20T13:00 (gap 878.2..887 |
-| live_size_provenance | `scripts/etf_book_live_size_provenance.py` | - | （一个都没有） | - |
-| live_size_provenance_write | `scripts/etf_book_live_size_provenance.py` | - | （一个都没有） | - |
+| live_size_provenance | `scripts/etf_book_live_size_provenance.py` | CURRENT | （一个都没有） | ok   ticket file matches the newest on disk |
+| live_size_provenance_write | `scripts/etf_book_live_size_provenance.py` | CURRENT | （一个都没有） | panel: loading |
 | machine_health_face | `Tools/machine_health_face.py` | CURRENT | drift | machine-health: OK machines=3 dropped_junk=0 fields=8/8 bm-a,bm-b,bm-c |
 | machine_health_write | `Tools/machine_health_face.py` | CURRENT | drift | machine-health: rebuilt 3 entries (was=ok) kept=- gaps=- |
 | market_clock | `scripts/market_clock_call.py` | CURRENT | behind, moved, changed | call written: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\market_clock\CALL-2026-12-18.md cell=RED_COOL sleeves=1 acti |
@@ -211,10 +213,10 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | premium_session_delta_write | `scripts/etf_premium_session_delta.py` | CURRENT | moved, drift, changed | WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40 |
 | premium_subscription | `scripts/etf_book_premium_subscription.py` | - | behind, moved, advanced, changed | - |
 | premium_subscription_write | `scripts/etf_book_premium_subscription.py` | - | behind, moved, advanced, changed | - |
-| punctuality | `scripts/etf_book_punctuality.py` | - | behind, moved, drift | - |
-| punctuality_write | `scripts/etf_book_punctuality.py` | - | behind, moved, drift | - |
+| punctuality | `scripts/etf_book_punctuality.py` | CURRENT | behind, moved, drift | PASS control_replays_the_engine |
+| punctuality_write | `scripts/etf_book_punctuality.py` | UNPROBED_TIMEOUT | behind, moved, drift | TIMEOUT after 120s (attempt 1 of 4) |
 | py_watermark | `scripts/py_watermark.py` | CURRENT | changed | {"ts": "2026-12-20 19:11:49", "epoch": 1797765103.0, "machine": "bm-c", "cpu_total_pct": 57.0, "cores": 32, "py_cpu_pct" |
-| reader_text_audit | `scripts/reader_text_audit.py` | UNPROBED_TIMEOUT | drift | TIMEOUT after 120s (attempt 1 of 4) |
+| reader_text_audit | `scripts/reader_text_audit.py` | CURRENT | drift | files 17010  hits 1137  verdict PASS |
 | rebal_adoption | `scripts/etf_book_rebal_adoption.py` | - | behind, moved, drift | - |
 | rebal_adoption_write | `scripts/etf_book_rebal_adoption.py` | - | behind, moved, drift | - |
 | rebalance_permission | `scripts/etf_book_rebalance_permission.py` | CURRENT | drift, changed | [check] 6/6 OK |
@@ -264,7 +266,7 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | update_repo | `scripts/update_repo.py` | CURRENT | behind, drift | TAKEOVER: declared stale takeover of bm-a repo-rates lane by bm-c -- owner bm-a heartbeat silent 767.5h >= 120min |
 | update_sina_mf | `scripts/update_sina_mf.py` | CURRENT | drift, changed | no-op: panel cutoff 2026-11-24 within 20 trading days of 2026-12-18 (rolling 250td window keeps it gapless) -> zero netw |
 | update_zt_pool | `scripts/update_zt_pool.py` | CURRENT | drift | no-op: panel covers all bar-landed trading days |
-| vt_ladder | `scripts/etf_book_vt_ladder.py` | - | moved, drift | - |
+| vt_ladder | `scripts/etf_book_vt_ladder.py` | UNPROBED_TIMEOUT | moved, drift | TIMEOUT after 29s (attempt 1 of 4) |
 | vt_ladder_check | `scripts/etf_book_vt_ladder.py` | - | moved, drift | - |
 | vt_phases | `scripts/etf_book_vt_phases.py` | - | moved, changed | - |
 | vt_phases_check | `scripts/etf_book_vt_phases.py` | - | moved, changed | - |
@@ -272,8 +274,6 @@ r2841 只量了带写者的 317 条腿：写者只在探针印出 **STALE** 时�
 | weight_provenance_write | `scripts/etf_book_weight_provenance.py` | - | behind, moved | - |
 | y4_denominator | `scripts/etf_book_y4_denominator.py` | CURRENT | moved | CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical |
 | y4_denominator_refresh | `scripts/etf_book_y4_denominator.py` | CURRENT | moved | STALE: the source face moved since this face was derived (sha 1a3d1adc1ffc.. vs a4a01bd54e01..) |
-| year_line_reach | `scripts/etf_book_year_line_reach.py` | - | moved | - |
-| year_line_reach_write | `scripts/etf_book_year_line_reach.py` | UNPROBED_TIMEOUT | moved | TIMEOUT after 3s (attempt 1 of 4) |
 
 ## 这张面不回答什么
 

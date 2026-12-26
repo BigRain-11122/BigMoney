@@ -2,8 +2,8 @@
  "artifact": "chain_contract_checkonly_audit",
  "face": "results/chain_contract_checkonly_audit.json",
  "script": "scripts/chain_contract_checkonly_audit.py",
- "generated": "2026-12-26T22:00:04+0800",
- "evidence_cutoff": "2026-12-20T20:04:14+0800",
+ "generated": "2026-12-26T22:40:59+0800",
+ "evidence_cutoff": "2026-12-26T22:09:01+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable",
@@ -15,12 +15,12 @@
  "n_legs": 581,
  "n_writer_legs": 319,
  "n_checkonly": 262,
- "n_probed": 216,
- "n_red": 10,
- "resumed": 186,
+ "n_probed": 226,
+ "n_red": 11,
+ "resumed": 211,
  "budget_sec": 900.0,
  "incomplete": true,
- "n_unprobed_timeout": 3,
+ "n_unprobed_timeout": 2,
  "n_source_blocked": 1,
  "verdict": "INCOMPLETE_SWEEP",
  "elapsed_sec": 900.2,
@@ -2430,10 +2430,10 @@
     "moved",
     "drift"
    ],
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "secs": 241.6,
-   "first_line": "TIMEOUT after 240s (attempt 2 of 4)"
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 293.7,
+   "first_line": "[pool] 20/280 cells"
   },
   {
    "leg": "etf_book_phase_atlas",
@@ -2867,15 +2867,16 @@
     "scripts/etf_book_floor_toll.py",
     "run"
    ],
-   "script_sha256": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "script_sha256": "5c1201af7dd6b046a5d9d4eb06baaec4112a7e4e3af9d9c6f1259ad3dadce643",
    "contract_in_source": false,
    "drift_words": [
+    "moved",
     "drift"
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTROL_FAILED\", \"control_ok\": false, \"control_gap\": 0.000649, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1565, \"elapsed_sec\": 37.06}",
-   "secs": 38.0
+   "secs": 54.6,
+   "first_line": "{\"face\": \"etf_book_floor_toll\", \"verdict\": \"CONTINUOUS_EQUALS_DECISIONS\", \"control_ok\": true, \"control_gap\": 0.0, \"max_abs_dk_between_rules\": 0.0, \"price_of_obedience_pp_per_yr\": 0.56, \"uncut_max_overage\": 0.076686, \"bars\": 1565, \"elapsed_sec\": 53.3}"
   },
   {
    "leg": "floor_toll",
@@ -2885,15 +2886,16 @@
     "scripts/etf_book_floor_toll.py",
     "check"
    ],
-   "script_sha256": "824252f3cb87a23571df9cd708b215c5ba865633557963a9b9e2d5724dfd389f",
+   "script_sha256": "5c1201af7dd6b046a5d9d4eb06baaec4112a7e4e3af9d9c6f1259ad3dadce643",
    "contract_in_source": false,
    "drift_words": [
+    "moved",
     "drift"
    ],
-   "state": "UNEXPLAINED_RED",
-   "rc": 1,
-   "first_line": "[check] CONTROL NOT OK: gap=0.000649",
-   "secs": 1.0
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.9,
+   "first_line": "[check] CHECK_OK  verdict=CONTINUOUS_EQUALS_DECISIONS  |dk|=0.0  price_of_obedience=0.56pp/yr"
   },
   {
    "leg": "etf_book_registry",
@@ -3137,8 +3139,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 145.9,
-   "first_line": "[pool] 20/28 aggr-paper-sleeves"
+   "first_line": "[pool] 20/28 aggr-paper-sleeves",
+   "secs": 145.9
   },
   {
    "leg": "alloc_paper",
@@ -3559,8 +3561,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 4.5,
-   "first_line": "[d11] shape A: 275 ps files / 0 hits / 275 unaffected"
+   "first_line": "[d11] shape A: 275 ps files / 0 hits / 275 unaffected",
+   "secs": 4.5
   },
   {
    "leg": "etf_pool_survival",
@@ -3577,8 +3579,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 2.9,
-   "first_line": "etf_pool_survival: cutoff=2026-12-25 files=1725 sessions=5310"
+   "first_line": "etf_pool_survival: cutoff=2026-12-25 files=1725 sessions=5310",
+   "secs": 2.9
   },
   {
    "leg": "reader_text_audit",
@@ -3593,10 +3595,10 @@
    "drift_words": [
     "drift"
    ],
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "secs": 120.1,
-   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 212.7,
+   "first_line": "files 17010  hits 1137  verdict PASS"
   },
   {
    "leg": "half_year_provenance_write",
@@ -3610,8 +3612,8 @@
    "drift_words": [],
    "state": "UNEXPLAINED_RED",
    "rc": 3,
-   "secs": 72.6,
-   "first_line": "REFUSED: calibers do not reproduce the published phase receipt: ['nobond_vt08_adopted/2020-01-01 net_top2_share 0.708256 != published 0.708141', 'nobond_vt08_adopted/2020-01-08 net_top2_share 0.770376 != published 0.772553', 'nobond_vt08_adopted/2020-01-15 net_top2_share 0.774174 != published 0.7844"
+   "first_line": "REFUSED: calibers do not reproduce the published phase receipt: ['nobond_vt08_adopted/2020-01-01 net_top2_share 0.708256 != published 0.708141', 'nobond_vt08_adopted/2020-01-08 net_top2_share 0.770376 != published 0.772553', 'nobond_vt08_adopted/2020-01-15 net_top2_share 0.774174 != published 0.7844",
+   "secs": 72.6
   },
   {
    "leg": "half_year_provenance",
@@ -3626,8 +3628,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "check PASS: 3 book(s), 0 problem(s)"
+   "first_line": "check PASS: 3 book(s), 0 problem(s)",
+   "secs": 0.9
   },
   {
    "leg": "supply_calendar_refresh",
@@ -3644,8 +3646,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share, C1_capacity (phase spread 11.55pp vs margin 8.44pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2"
+   "first_line": "supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share, C1_capacity (phase spread 11.55pp vs margin 8.44pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2",
+   "secs": 1.0
   },
   {
    "leg": "calendar_distance",
@@ -3663,8 +3665,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.7,
-   "first_line": "{\"verdict\": \"WAIT_ON_A_WATCHABLE_NUMBER\", \"sentence\": \"nobond_base is 0.27pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.26%\", \"n_candidates\": 4, \"n_finite\": 2, \"n_unreachable\": 0, \"n_admit_now\": 0, \"n_readings_disagree\": 0, \"nearest\": \"nobond_base\", \"nearest_distance_pp\""
+   "first_line": "{\"verdict\": \"WAIT_ON_A_WATCHABLE_NUMBER\", \"sentence\": \"nobond_base is 0.27pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.26%\", \"n_candidates\": 4, \"n_finite\": 2, \"n_unreachable\": 0, \"n_admit_now\": 0, \"n_readings_disagree\": 0, \"nearest\": \"nobond_base\", \"nearest_distance_pp\"",
+   "secs": 0.7
   },
   {
    "leg": "concentration_levers_write",
@@ -3684,8 +3686,8 @@
    ],
    "state": "UNEXPLAINED_RED",
    "rc": 1,
-   "secs": 62.7,
-   "first_line": "bond-free universe 1565 (flips repaired 169)"
+   "first_line": "bond-free universe 1565 (flips repaired 169)",
+   "secs": 62.7
   },
   {
    "leg": "concentration_levers",
@@ -3705,8 +3707,8 @@
    ],
    "state": "SILENT_FREEZE",
    "rc": 1,
-   "secs": 1.0,
-   "first_line": "[check] DRIFT REPRODUCES_FALSE the control does not reproduce the published calendar years: {'2026': -0.0132} (cagr 11.3500 matches the quoted receipt)"
+   "first_line": "[check] DRIFT REPRODUCES_FALSE the control does not reproduce the published calendar years: {'2026': -0.0132} (cagr 11.3500 matches the quoted receipt)",
+   "secs": 1.0
   },
   {
    "leg": "admit_cost_ladder_write",
@@ -3726,8 +3728,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 95.7,
-   "first_line": "REFRESH_STALE a quoted face moved since this ladder was priced: {'published_arms': 'd8b8f1fd0e2b1c2becba73acf3e9bbe8f20892b1b3b6a8386650ebaf0fd9d7f9', 'control_receipt': '1bdccea0df71194b938e4f7e15510507d00b979069ccb74fe35eaf6e9c0198dc'} -> {'published_arms': '53995c98de1063383a98f460a762d8fad9df6a6"
+   "first_line": "REFRESH_STALE a quoted face moved since this ladder was priced: {'published_arms': 'd8b8f1fd0e2b1c2becba73acf3e9bbe8f20892b1b3b6a8386650ebaf0fd9d7f9', 'control_receipt': '1bdccea0df71194b938e4f7e15510507d00b979069ccb74fe35eaf6e9c0198dc'} -> {'published_arms': '53995c98de1063383a98f460a762d8fad9df6a6",
+   "secs": 95.7
   },
   {
    "leg": "admit_cost_ladder",
@@ -3747,8 +3749,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "[check] OK | verdict=NO_ARMS_PRICED | n_arms=0 survivors_20bp=[] | problems=[]"
+   "first_line": "[check] OK | verdict=NO_ARMS_PRICED | n_arms=0 survivors_20bp=[] | problems=[]",
+   "secs": 0.9
   },
   {
    "leg": "premium_leak",
@@ -3765,8 +3767,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.7,
-   "first_line": "[check] CHECK_OK verdict=ENTRY_PREMIUM_SMALL premium=CNY 638.12 (0.16% of the order) names>=95.0 pctile: -"
+   "first_line": "[check] CHECK_OK verdict=ENTRY_PREMIUM_SMALL premium=CNY 638.12 (0.16% of the order) names>=95.0 pctile: -",
+   "secs": 0.7
   },
   {
    "leg": "etf_premium_universe_audit",
@@ -3784,8 +3786,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "[check] CHECK OK sessions=25 latest=2026-12-18 n=1669 max=1670 decay=1 verdict=UNIVERSE_SHRANK_WITHOUT_TRADING"
+   "first_line": "[check] CHECK OK sessions=25 latest=2026-12-18 n=1669 max=1670 decay=1 verdict=UNIVERSE_SHRANK_WITHOUT_TRADING",
+   "secs": 1.0
   },
   {
    "leg": "premium_session_delta_write",
@@ -3804,8 +3806,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40"
+   "first_line": "WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40",
+   "secs": 0.1
   },
   {
    "leg": "premium_session_delta",
@@ -3824,8 +3826,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "CHECK_OK rows=4 sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40 excluded=0/0"
+   "first_line": "CHECK_OK rows=4 sessions=2026-12-11,2026-12-18 verdict=PREMIUM_FLAT total_delta=363.40 excluded=0/0",
+   "secs": 0.1
   },
   {
    "leg": "premium_choice_write",
@@ -3845,8 +3847,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 51.8,
-   "first_line": "premium_choice: INPUTS_CHANGED key=8b41944986446e9c -- rebuilding"
+   "first_line": "premium_choice: INPUTS_CHANGED key=8b41944986446e9c -- rebuilding",
+   "secs": 51.8
   },
   {
    "leg": "premium_choice",
@@ -3866,8 +3868,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"NO_STRETCHED_LEG\", \"moved_inputs\": [], \"tenure_windows\": 1.5799, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cny\", \"stretched\", \"saving CNY\", \"per-window give-up\", \"break-even windows/years\", \"p*\", \"window-ruler word\", \"annual-ruler word\", \"billing on "
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"NO_STRETCHED_LEG\", \"moved_inputs\": [], \"tenure_windows\": 1.5799, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cny\", \"stretched\", \"saving CNY\", \"per-window give-up\", \"break-even windows/years\", \"p*\", \"window-ruler word\", \"annual-ruler word\", \"billing on ",
+   "secs": 1.0
   },
   {
    "leg": "positions_unpriced_bar",
@@ -3881,8 +3883,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 4.7,
-   "first_line": "{"
+   "first_line": "{",
+   "secs": 4.7
   },
   {
    "leg": "floor_memory_write",
@@ -3899,8 +3901,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 82.4,
-   "first_line": "bond-free universe 1565 (flips repaired 169) floor_k=0.402137"
+   "first_line": "bond-free universe 1565 (flips repaired 169) floor_k=0.402137",
+   "secs": 82.4
   },
   {
    "leg": "floor_memory",
@@ -3917,8 +3919,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "CHECK_OK verdict=CONTROL_FAILED cells=20"
+   "first_line": "CHECK_OK verdict=CONTROL_FAILED cells=20",
+   "secs": 1.0
   },
   {
    "leg": "floor_provenance_write",
@@ -3938,8 +3940,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-18 (0.0s)"
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-18 (0.0s)",
+   "secs": 0.1
   },
   {
    "leg": "floor_provenance",
@@ -3959,8 +3961,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "CHECK_OK floor=0.402137 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=2.8 universe_pp=0.96"
+   "first_line": "CHECK_OK floor=0.402137 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=2.8 universe_pp=0.96",
+   "secs": 0.1
   },
   {
    "leg": "execution_admission_gap",
@@ -3975,8 +3977,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "verdict: EXECUTES_REFUSED_BOOK"
+   "first_line": "verdict: EXECUTES_REFUSED_BOOK",
+   "secs": 0.1
   },
   {
    "leg": "partial_year_caliber",
@@ -3994,8 +3996,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "[caliber] 26 books  A={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 14, 'ADMIT': 7, 'REFUSE': 4} P={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 15, 'ADMIT': 6, 'REFUSE': 4}"
+   "first_line": "[caliber] 26 books  A={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 14, 'ADMIT': 7, 'REFUSE': 4} P={'CAPACITY_LIMITED': 1, 'CONDITIONAL': 15, 'ADMIT': 6, 'REFUSE': 4}",
+   "secs": 0.1
   },
   {
    "leg": "supply_gate_decision",
@@ -4013,8 +4015,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "[supply_gate_decision] CALIBER_IRRELEVANT_TO_MONEY  executed=nobond_vt08_adopted class=INVARIANT  gifts=3  floored=0  0.0s"
+   "first_line": "[supply_gate_decision] CALIBER_IRRELEVANT_TO_MONEY  executed=nobond_vt08_adopted class=INVARIANT  gifts=3  floored=0  0.0s",
+   "secs": 0.1
   },
   {
    "leg": "permission_vs_size_write",
@@ -4032,8 +4034,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "{\"face\": \"etf_book_permission_vs_size\", \"verdict\": \"SIZE_IS_THE_ONLY_KNOB\", \"permission\": \"ADMIT\", \"lot\": \"TRADABLE_AT_1000000\", \"share_identical\": true, \"money_linear\": true}"
+   "first_line": "{\"face\": \"etf_book_permission_vs_size\", \"verdict\": \"SIZE_IS_THE_ONLY_KNOB\", \"permission\": \"ADMIT\", \"lot\": \"TRADABLE_AT_1000000\", \"share_identical\": true, \"money_linear\": true}",
+   "secs": 1.1
   },
   {
    "leg": "permission_vs_size",
@@ -4051,8 +4053,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5"
+   "first_line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5",
+   "secs": 1.0
   },
   {
    "leg": "year_line_reach_write",
@@ -4067,10 +4069,10 @@
    "drift_words": [
     "moved"
    ],
-   "state": "UNPROBED_TIMEOUT",
-   "rc": 124,
-   "secs": 3.7,
-   "first_line": "TIMEOUT after 3s (attempt 1 of 4)"
+   "state": "UNEXPLAINED_RED",
+   "rc": 2,
+   "secs": 68.3,
+   "first_line": "[cell] N3_R10_10bp cagr=11.1 top2=0.675561"
   },
   {
    "leg": "year_line_reach",
@@ -4084,7 +4086,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "UNEXPLAINED_RED",
+   "rc": 1,
+   "secs": 0.9,
+   "first_line": "Traceback (most recent call last):"
   },
   {
    "leg": "live_size_provenance_write",
@@ -4096,7 +4102,11 @@
    ],
    "script_sha256": "32e54fe58f547bc2ee3843d7e4a107007e7272666b19fcbdafb1f07ec2fbc683",
    "contract_in_source": true,
-   "drift_words": []
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 58.3,
+   "first_line": "panel: loading"
   },
   {
    "leg": "live_size_provenance",
@@ -4108,7 +4118,11 @@
    ],
    "script_sha256": "32e54fe58f547bc2ee3843d7e4a107007e7272666b19fcbdafb1f07ec2fbc683",
    "contract_in_source": true,
-   "drift_words": []
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.2,
+   "first_line": "ok   ticket file matches the newest on disk"
   },
   {
    "leg": "punctuality_write",
@@ -4124,7 +4138,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 120.1,
+   "first_line": "TIMEOUT after 120s (attempt 1 of 4)"
   },
   {
    "leg": "punctuality",
@@ -4140,7 +4158,11 @@
     "behind",
     "moved",
     "drift"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.9,
+   "first_line": "PASS control_replays_the_engine"
   },
   {
    "leg": "derisk_rule_write",
@@ -4154,7 +4176,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 56.2,
+   "first_line": "none          top2=0.7018 cagr=0.1565 mdd=-0.1577 de_risk=0.00 verdict=CONDITIONAL"
   },
   {
    "leg": "derisk_rule",
@@ -4168,7 +4194,11 @@
    "contract_in_source": true,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.2,
+   "first_line": "CHECK_OK rules=5 answer=NO_RULE_CLEARS_BOTH"
   },
   {
    "leg": "cash_vehicle_write",
@@ -4182,7 +4212,11 @@
    "contract_in_source": false,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 1.5,
+   "first_line": "[cash_vehicle] {'start': '2020-07-16', 'end': '2026-12-25', 'bars': 1565} (1565 bars)"
   },
   {
    "leg": "cash_vehicle",
@@ -4196,7 +4230,11 @@
    "contract_in_source": false,
    "drift_words": [
     "moved"
-   ]
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "secs": 0.9,
+   "first_line": "PASS every vehicle is on the receipt (got 4)"
   },
   {
    "leg": "vt_ladder",
@@ -4211,7 +4249,11 @@
    "drift_words": [
     "moved",
     "drift"
-   ]
+   ],
+   "state": "UNPROBED_TIMEOUT",
+   "rc": 124,
+   "secs": 29.6,
+   "first_line": "TIMEOUT after 29s (attempt 1 of 4)"
   },
   {
    "leg": "vt_ladder_check",
