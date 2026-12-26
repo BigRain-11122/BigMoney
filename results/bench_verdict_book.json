@@ -1,16 +1,16 @@
 {
- "cards": 106,
+ "cards": 124,
  "dispositions": {
   "CANDIDATE": 7,
   "DATA_GAP": 1,
   "EXHAUSTED": 77,
-  "OTHER": 19,
+  "OTHER": 37,
   "REVALIDATED": 1,
   "UNKNOWN": 1
  },
  "duplicate_questions": [],
- "evidence_cutoff": "2026-12-10",
- "generated": "2026-12-11T08:19:48+08:00",
+ "evidence_cutoff": "2026-12-20",
+ "generated": "2026-12-26T20:14:00+08:00",
  "missing_evidence": [],
  "rows": [
   {
@@ -1548,7 +1548,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "OTHER",
-   "evidence_digest": "0bab32976dd0",
+   "evidence_digest": "36855d279b08",
    "family": "paper",
    "family_label": "paper",
    "fingerprint_size": 40,
@@ -1586,7 +1586,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c1b07c62f481",
+   "evidence_digest": "3b66441a499a",
    "family": "minute",
    "family_label": "minute",
    "fingerprint_size": 20,
@@ -1793,7 +1793,7 @@
   {
    "account_view": null,
    "arm": null,
-   "disposition": "UNKNOWN",
+   "disposition": "OTHER",
    "evidence_digest": null,
    "family": "rebal10",
    "family_label": "rebal10",
@@ -1806,14 +1806,364 @@
    "question": "rebal=10（bond-free、n_hold=5、vol_target=0.08、成本=实测 5.29bp/边）这条臂，在 2,000 万与 5,000 万本金下按各名 20 日均额 ADV 口径，单名单次下单 <= 该名当日成交额 5% 时，净年化是否仍 >= 控制臂（rebal=20）且不低于 5%？",
    "result": null,
    "result_present": false,
-   "state": "ANSWERED_UNPROVEN",
+   "state": "ANSWERED",
+   "verdict": "ARM_UNDECIDABLE_AT_20M"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "UNKNOWN",
+   "evidence_digest": null,
+   "family": "card12",
+   "family_label": "card12",
+   "fingerprint_size": 133,
+   "finished": null,
+   "gates": null,
+   "headline": {},
+   "id": "card12_capacity_toll_at_floor",
+   "off_bank": false,
+   "question": "交付卡（n_hold=12、vol_target=0.08、次日开盘成交、10bp/边）按 2,000 万地板报价；在卡自己的口径下，2,000 万这笔钱在每个决策日的单名参与率是否仍 <=5% ADV，年度冲击成本（k=5 平方根冲击尺子）是多少 pp/年，卡自己全决策日最低的容量上限是多少（不是入场日单点）？",
+   "result": null,
+   "result_present": false,
+   "state": "ANSWERED",
    "verdict": null
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": null,
+   "family": "dca",
+   "family_label": "dca",
+   "fingerprint_size": 191,
+   "finished": null,
+   "gates": null,
+   "headline": {},
+   "id": "dca_money_weighted_vs_index",
+   "off_bank": false,
+   "question": "按 BEHAVIOR_GUARDRAILS 护栏一（每月首个交易日固定金额、按目标权重买入、零市场触发）往生产候选书（bond-free、n_hold=5、rebal=20、vol_target=0.08、10bp/边、entry_lag=1）里投 24 个月、每月 5 万元，到同一 cutoff 的资金加权年化（IRR）是否比把同样的钱按同一日历投进 510300 高出 2pp 以上，并在 ≥70% 的起投月上成立？",
+   "result": null,
+   "result_present": false,
+   "state": "ANSWERED",
+   "verdict": "DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "49ec1eeb44a9",
+   "family": "dca",
+   "family_label": "dca",
+   "fingerprint_size": 107,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "dca_calendar_day_sensitivity",
+   "off_bank": false,
+   "question": "护栏一规定注资在「每月首个交易日」。读者实际发薪日不一定是那天：把同一笔月度注资改到月内第 5/10/15/20 个交易日，58 个起投月的资金加权年化（IRR）中位差是否 <=1.0pp？若超过，护栏条文要不要改成固定日历日之外的口径？",
+   "result": "results/etf_book_dca_day_offset.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"
+  },
+  {
+   "account_view": null,
+   "arm": "same_day_uncapped",
+   "disposition": "OTHER",
+   "evidence_digest": "4b564ec4db1c",
+   "family": "execution",
+   "family_label": "execution",
+   "fingerprint_size": 181,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {
+    "sharpe": 1.019
+   },
+   "id": "execution_line_1pct_vs_5pct",
+   "off_bank": false,
+   "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
+   "result": "results/etf_book_split_fill.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS"
+  },
+  {
+   "account_view": null,
+   "arm": "split_1d_at_cap",
+   "disposition": "OTHER",
+   "evidence_digest": "4b564ec4db1c",
+   "family": "execution",
+   "family_label": "execution",
+   "fingerprint_size": 181,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {
+    "sharpe": 1.036
+   },
+   "id": "execution_line_1pct_vs_5pct",
+   "off_bank": false,
+   "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
+   "result": "results/etf_book_split_fill.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS"
+  },
+  {
+   "account_view": null,
+   "arm": "split_2d_at_cap",
+   "disposition": "OTHER",
+   "evidence_digest": "4b564ec4db1c",
+   "family": "execution",
+   "family_label": "execution",
+   "fingerprint_size": 181,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {
+    "sharpe": 0.995
+   },
+   "id": "execution_line_1pct_vs_5pct",
+   "off_bank": false,
+   "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
+   "result": "results/etf_book_split_fill.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS"
+  },
+  {
+   "account_view": null,
+   "arm": "split_3d_at_cap",
+   "disposition": "OTHER",
+   "evidence_digest": "4b564ec4db1c",
+   "family": "execution",
+   "family_label": "execution",
+   "fingerprint_size": 181,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {
+    "sharpe": 0.996
+   },
+   "id": "execution_line_1pct_vs_5pct",
+   "off_bank": false,
+   "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
+   "result": "results/etf_book_split_fill.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": null,
+   "family": "return",
+   "family_label": "return",
+   "fingerprint_size": 157,
+   "finished": null,
+   "gates": null,
+   "headline": {},
+   "id": "return_skew_seventh_factor",
+   "off_bank": false,
+   "question": "书的六个打分面里没有收益偏度。同一面板的 84 个因子面上 return_skew 的 20 日持有期 IC -0.0462（第 4 强，n=1551），且它读的是分布形状、不是位置或尺度。把它以 -1 号作第 7 个面加进书里，在唯一可执行口径（次日开盘、8% 波动目标、20 日调仓、持 5 名、10bp/边）下，全窗年化/夏普/最差年/样本外是否变好？",
+   "result": null,
+   "result_present": false,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN"
+  },
+  {
+   "account_view": null,
+   "arm": "arm1",
+   "disposition": "OTHER",
+   "evidence_digest": "5bd955e6adbe",
+   "family": "factor",
+   "family_label": "factor",
+   "fingerprint_size": 190,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "factor_family_saturation",
+   "off_bank": false,
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "result": "results/etf_factor_family_scan.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN"
+  },
+  {
+   "account_view": null,
+   "arm": "arm2",
+   "disposition": "OTHER",
+   "evidence_digest": "5bd955e6adbe",
+   "family": "factor",
+   "family_label": "factor",
+   "fingerprint_size": 190,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "factor_family_saturation",
+   "off_bank": false,
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "result": "results/etf_factor_family_scan.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN"
+  },
+  {
+   "account_view": null,
+   "arm": "arm3",
+   "disposition": "OTHER",
+   "evidence_digest": "5bd955e6adbe",
+   "family": "factor",
+   "family_label": "factor",
+   "fingerprint_size": 190,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "factor_family_saturation",
+   "off_bank": false,
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "result": "results/etf_factor_family_scan.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN"
+  },
+  {
+   "account_view": null,
+   "arm": "arm4",
+   "disposition": "OTHER",
+   "evidence_digest": "5bd955e6adbe",
+   "family": "factor",
+   "family_label": "factor",
+   "fingerprint_size": 190,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "factor_family_saturation",
+   "off_bank": false,
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "result": "results/etf_factor_family_scan.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "f6810562c72a",
+   "family": "universe",
+   "family_label": "universe",
+   "fingerprint_size": 131,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "universe_liquidity_gate_width",
+   "off_bank": false,
+   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+   "result": "results/etf_book_liquidity_gate_width.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "7457602b882e",
+   "family": "k",
+   "family_label": "k",
+   "fingerprint_size": 218,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "k_rule_vs_ticket_gap_money",
+   "off_bank": false,
+   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
+   "result": "results/etf_book_k_rule_gap_series.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "GAP_IS_CALIBER"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "65bb635a963d",
+   "family": "floor",
+   "family_label": "floor",
+   "fingerprint_size": 248,
+   "finished": "2026-12-20T20:45:18+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "floor_refresh_cadence",
+   "off_bank": false,
+   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
+   "result": "results/etf_book_floor_refresh_cadence.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "GAP_IS_A_FORWARD_LABEL"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "81faecf02493",
+   "family": "permit",
+   "family_label": "permit",
+   "fingerprint_size": 256,
+   "finished": "2026-12-20T21:37:19+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "permit_value_clock_identifiability",
+   "off_bank": false,
+   "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
+   "result": "results/bench_permit_value_clock_identifiability.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "CLOCK_IDENTIFIABLE"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": null,
+   "family": "premium",
+   "family_label": "premium",
+   "fingerprint_size": 107,
+   "finished": null,
+   "gates": null,
+   "headline": {},
+   "id": "premium_universe_self_feeding",
+   "off_bank": false,
+   "question": "r2780 的红说 etf_book_premium_leak 读到 NO_IOPV_SNAPSHOT：这是写入顺序（等写手落盘即愈），还是板子本身丢了名字（等多久都不会有）？票面那 20% 无法定价的腿里，到底有没有藏入场溢价？",
+   "result": null,
+   "result_present": false,
+   "state": "ANSWERED",
+   "verdict": "UNIVERSE_DECAY_IS_SELF_FEEDING"
+  },
+  {
+   "account_view": null,
+   "arm": null,
+   "disposition": "OTHER",
+   "evidence_digest": "aff3aff09a2c",
+   "family": "premium",
+   "family_label": "premium",
+   "fingerprint_size": 104,
+   "finished": "2026-12-20T21:37:19+08:00",
+   "gates": null,
+   "headline": {},
+   "id": "premium_universe_restore_check",
+   "off_bank": false,
+   "question": "并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是「批次又失败」「新一场不再打印」还是「无本地面板」——并集是否足以让这条面不再靠运气，需要这一场来回答。",
+   "result": "results/bench_premium_universe_restore_check.json",
+   "result_present": true,
+   "state": "ANSWERED",
+   "verdict": "UNIVERSE_RESTORED_AT_NEXT_BOARD"
   },
   {
    "account_view": null,
    "arm": "tsmom",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c97ca3e9ff8a",
+   "evidence_digest": "1d697547790d",
    "family": "fut",
    "family_label": "期货趋势族",
    "fingerprint_size": 0,
@@ -1825,11 +2175,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": 6.38,
+    "ann_pct": 6.85,
     "mdd_pct": -23.05,
-    "sharpe": 0.522,
-    "t_stat": 1.63,
-    "vol_pct": 13.64
+    "sharpe": 0.555,
+    "t_stat": 1.73,
+    "vol_pct": 13.62
    },
    "id": "fut_trend",
    "off_bank": true,
@@ -1843,7 +2193,7 @@
    "account_view": null,
    "arm": "ma_cross",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c97ca3e9ff8a",
+   "evidence_digest": "1d697547790d",
    "family": "fut",
    "family_label": "期货趋势族",
    "fingerprint_size": 0,
@@ -1853,11 +2203,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": 13.55,
+    "ann_pct": 14.01,
     "mdd_pct": -20.86,
-    "sharpe": 1.001,
-    "t_stat": 3.12,
-    "vol_pct": 13.62
+    "sharpe": 1.032,
+    "t_stat": 3.23,
+    "vol_pct": 13.6
    },
    "id": "fut_trend",
    "off_bank": true,
@@ -1871,7 +2221,7 @@
    "account_view": null,
    "arm": "donchian",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c97ca3e9ff8a",
+   "evidence_digest": "1d697547790d",
    "family": "fut",
    "family_label": "期货趋势族",
    "fingerprint_size": 0,
@@ -1879,7 +2229,6 @@
    "gates": {
     "failed": [
      "H1_full_ge_6pct",
-     "H2_oos_ge_4pct_and_sr_ge_0.5",
      "H3_both_halves_positive",
      "H4_drop_best_year_ge_2pct",
      "H5_control_p_lt_0.05"
@@ -1887,11 +2236,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": -2.21,
-    "mdd_pct": -40.04,
-    "sharpe": -0.094,
-    "t_stat": -0.29,
-    "vol_pct": 13.77
+    "ann_pct": -1.76,
+    "mdd_pct": -39.48,
+    "sharpe": -0.06,
+    "t_stat": -0.19,
+    "vol_pct": 13.74
    },
    "id": "fut_trend",
    "off_bank": true,
@@ -1905,7 +2254,7 @@
    "account_view": null,
    "arm": "reversal",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c97ca3e9ff8a",
+   "evidence_digest": "1d697547790d",
    "family": "fut",
    "family_label": "期货趋势族",
    "fingerprint_size": 0,
@@ -1921,11 +2270,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": -0.26,
-    "mdd_pct": -35.75,
-    "sharpe": 0.049,
-    "t_stat": 0.15,
-    "vol_pct": 13.66
+    "ann_pct": -0.37,
+    "mdd_pct": -35.78,
+    "sharpe": 0.041,
+    "t_stat": 0.13,
+    "vol_pct": 13.65
    },
    "id": "fut_trend",
    "off_bank": true,
@@ -1939,7 +2288,7 @@
    "account_view": null,
    "arm": "xs_mom",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c97ca3e9ff8a",
+   "evidence_digest": "1d697547790d",
    "family": "fut",
    "family_label": "期货趋势族",
    "fingerprint_size": 0,
@@ -1952,11 +2301,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": 4.24,
+    "ann_pct": 4.67,
     "mdd_pct": -30.9,
-    "sharpe": 0.348,
-    "t_stat": 1.09,
-    "vol_pct": 15.28
+    "sharpe": 0.376,
+    "t_stat": 1.18,
+    "vol_pct": 15.23
    },
    "id": "fut_trend",
    "off_bank": true,
@@ -1970,7 +2319,7 @@
    "account_view": null,
    "arm": "T-TF:zrev",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -1985,11 +2334,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": 1.71,
+    "ann_pct": 1.69,
     "mdd_pct": -12.6,
-    "sharpe": 0.43,
-    "t_stat": 1.35,
-    "vol_pct": 4.14
+    "sharpe": 0.426,
+    "t_stat": 1.34,
+    "vol_pct": 4.13
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2003,7 +2352,7 @@
    "account_view": null,
    "arm": "T-TF:trend",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2019,11 +2368,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": -1.79,
+    "ann_pct": -1.77,
     "mdd_pct": -19.27,
-    "sharpe": -0.393,
-    "t_stat": -1.23,
-    "vol_pct": 4.34
+    "sharpe": -0.39,
+    "t_stat": -1.22,
+    "vol_pct": 4.33
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2037,7 +2386,7 @@
    "account_view": null,
    "arm": "T-TS:zrev",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2054,10 +2403,10 @@
    },
    "headline": {
     "ann_pct": -1.17,
-    "mdd_pct": -21.42,
-    "sharpe": -0.187,
+    "mdd_pct": -21.93,
+    "sharpe": -0.188,
     "t_stat": -0.54,
-    "vol_pct": 5.48
+    "vol_pct": 5.46
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2071,7 +2420,7 @@
    "account_view": null,
    "arm": "T-TS:trend",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2087,11 +2436,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": -1.85,
+    "ann_pct": -1.83,
     "mdd_pct": -27.96,
-    "sharpe": -0.311,
+    "sharpe": -0.308,
     "t_stat": -0.89,
-    "vol_pct": 5.51
+    "vol_pct": 5.5
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2105,7 +2454,7 @@
    "account_view": null,
    "arm": "TF-TS:zrev",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2122,10 +2471,10 @@
    },
    "headline": {
     "ann_pct": -0.78,
-    "mdd_pct": -12.43,
-    "sharpe": -0.184,
+    "mdd_pct": -12.74,
+    "sharpe": -0.183,
     "t_stat": -0.53,
-    "vol_pct": 3.87
+    "vol_pct": 3.86
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2139,7 +2488,7 @@
    "account_view": null,
    "arm": "TF-TS:trend",
    "disposition": "EXHAUSTED",
-   "evidence_digest": "61cff52d40e9",
+   "evidence_digest": "55c718a12761",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2155,11 +2504,11 @@
     "n": 5
    },
    "headline": {
-    "ann_pct": -3.55,
+    "ann_pct": -3.53,
     "mdd_pct": -28.83,
-    "sharpe": -0.897,
+    "sharpe": -0.894,
     "t_stat": -2.58,
-    "vol_pct": 3.95
+    "vol_pct": 3.94
    },
    "id": "bond_curve",
    "off_bank": true,
@@ -2173,7 +2522,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "EXHAUSTED",
-   "evidence_digest": "c9ec8753e616",
+   "evidence_digest": "7ba6b8bd4a35",
    "family": "astock",
    "family_label": "A 股选股",
    "fingerprint_size": 0,
@@ -2200,7 +2549,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "EXHAUSTED",
-   "evidence_digest": "f1994d961515",
+   "evidence_digest": "1cf97d5e1c28",
    "family": "bond",
    "family_label": "国债/债券",
    "fingerprint_size": 0,
@@ -2224,11 +2573,11 @@
    "account_view": null,
    "arm": null,
    "disposition": "REVALIDATED",
-   "evidence_digest": "99d4ef736537",
+   "evidence_digest": "11019c24dece",
    "family": "revalidate",
    "family_label": "复验通行证（不是策略）",
    "fingerprint_size": 0,
-   "finished": "2026-12-10T12:22:39+08:00",
+   "finished": "2026-12-13T13:51:22+08:00",
    "gates": null,
    "headline": {},
    "id": "revalidate",
@@ -2243,7 +2592,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "OTHER",
-   "evidence_digest": "76b232c41d57",
+   "evidence_digest": "3b07240e23e3",
    "family": "idx",
    "family_label": "idx",
    "fingerprint_size": 0,
@@ -2262,7 +2611,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "EXHAUSTED",
-   "evidence_digest": "63e1fffd5aba",
+   "evidence_digest": "8d51e3e66ad5",
    "family": "cb",
    "family_label": "cb",
    "fingerprint_size": 0,
@@ -2346,7 +2695,7 @@
    "account_view": null,
    "arm": null,
    "disposition": "OTHER",
-   "evidence_digest": "6862699958a3",
+   "evidence_digest": "de3f12bacfd4",
    "family": "basis",
    "family_label": "basis",
    "fingerprint_size": 0,
@@ -2367,38 +2716,38 @@
   {
    "account_view": {
     "cash": "results/basis_timing_cash/CASH.json",
-    "cash_digest": "5420eb9d0c83",
-    "cutoff": "2026-12-10",
+    "cash_digest": "c0155602920a",
+    "cutoff": "2026-12-11",
     "frames": "results/basis_timing_frames/FRAMES.json",
-    "frames_digest": "7276101ebf07",
-    "generated": "2026-12-11T02:28:39+08:00",
+    "frames_digest": "cae2c4e8f55a",
+    "generated": "2026-12-12T07:12:34+08:00",
     "rows": [
      {
-      "account_pp": 3.0674673012665687,
+      "account_pp": 3.066170873002072,
       "account_with_cash_pp": 4.37,
-      "breakeven_pp": 7.2,
-      "carry_pp": 10.265587446149404,
+      "breakeven_pp": 7.19,
+      "carry_pp": 10.26110155040032,
       "sym": "IC"
      },
      {
-      "account_pp": 1.0122528106876194,
+      "account_pp": 1.011296650843141,
       "account_with_cash_pp": 1.79,
-      "breakeven_pp": 8.54,
-      "carry_pp": 9.551735753828972,
+      "breakeven_pp": 8.53,
+      "carry_pp": 9.542343256115116,
       "sym": "IM"
      }
     ]
    },
    "arm": null,
    "disposition": "CANDIDATE",
-   "evidence_digest": "f341adc35b7d",
+   "evidence_digest": "cbd69812bf17",
    "family": "basis",
    "family_label": "basis",
    "fingerprint_size": 0,
    "finished": null,
    "gates": null,
    "headline": {
-    "ann_pct": 10.27,
+    "ann_pct": 10.28,
     "mdd_pct": -1.89
    },
    "id": "basis_timing_size",
@@ -2725,39 +3074,39 @@
   {
    "account_view": {
     "cash": "results/basis_timing_cash/CASH.json",
-    "cash_digest": "5420eb9d0c83",
-    "cutoff": "2026-12-10",
+    "cash_digest": "c0155602920a",
+    "cutoff": "2026-12-11",
     "frames": "results/basis_timing_frames/FRAMES.json",
-    "frames_digest": "7276101ebf07",
-    "generated": "2026-12-11T02:28:39+08:00",
+    "frames_digest": "cae2c4e8f55a",
+    "generated": "2026-12-12T07:12:34+08:00",
     "rows": [
      {
-      "account_pp": 3.0674673012665687,
+      "account_pp": 3.066170873002072,
       "account_with_cash_pp": 4.37,
-      "breakeven_pp": 7.2,
-      "carry_pp": 10.265587446149404,
+      "breakeven_pp": 7.19,
+      "carry_pp": 10.26110155040032,
       "sym": "IC"
      },
      {
-      "account_pp": 1.0122528106876194,
+      "account_pp": 1.011296650843141,
       "account_with_cash_pp": 1.79,
-      "breakeven_pp": 8.54,
-      "carry_pp": 9.551735753828972,
+      "breakeven_pp": 8.53,
+      "carry_pp": 9.542343256115116,
       "sym": "IM"
      }
     ]
    },
    "arm": null,
    "disposition": "CANDIDATE",
-   "evidence_digest": "8a7237f3b567",
+   "evidence_digest": "94409db1b8e0",
    "family": "basis",
    "family_label": "basis",
    "fingerprint_size": 0,
    "finished": null,
    "gates": null,
    "headline": {
-    "ann_pct": 10.27,
-    "excess_pp": 7.4
+    "ann_pct": 10.28,
+    "excess_pp": 7.35
    },
    "id": "basis_timing_perm",
    "off_bank": true,
@@ -2769,8 +3118,8 @@
   }
  ],
  "schema": "bench-verdict-book/v1",
- "source_digest": "6fceac638c49",
- "sources": 42,
+ "source_digest": "e22e342764e0",
+ "sources": 54,
  "to_order": {
   "basis_timing_perm": [
    {
@@ -2779,21 +3128,21 @@
     "what": "成本"
    },
    {
-    "source": "results/idx_fut_carry_open_capital.json @2026-12-11T06:24:39+08:00",
-    "stamp": "results/idx_fut_carry_open_capital.json#5330263be65b",
-    "text": "首档 1 手要 ￥1,187,905，本金 ￥1,000,000，差 ￥187,905（18.79%）；可执行票状态 WITHDRAWN",
+    "source": "results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00",
+    "stamp": "results/idx_fut_carry_open_capital.json#eb0fb727c096",
+    "text": "首档 1 手要 ￥1,187,469，本金 ￥1,000,000，差 ￥187,469（18.75%）；可执行票状态 WITHDRAWN",
     "what": "资本线 IC"
    },
    {
-    "source": "results/idx_fut_carry_open_capital.json @2026-12-11T06:24:39+08:00",
-    "stamp": "results/idx_fut_carry_open_capital.json#5330263be65b",
-    "text": "首档 1 手要 ￥1,173,107，本金 ￥1,000,000，差 ￥173,107（17.31%）；可执行票状态 WITHDRAWN",
+    "source": "results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00",
+    "stamp": "results/idx_fut_carry_open_capital.json#eb0fb727c096",
+    "text": "首档 1 手要 ￥1,173,123，本金 ￥1,000,000，差 ￥173,123（17.31%）；可执行票状态 WITHDRAWN",
     "what": "资本线 IM"
    },
    {
-    "source": "results/bench_basis_capacity.json @2026-12-10T12:22:21+08:00",
-    "stamp": "results/bench_basis_capacity.json#6862699958a3",
-    "text": "CAPACITY_OK_AND_SIZED·总容量 4319.3× 本书",
+    "source": "results/bench_basis_capacity.json @2026-12-26T19:21:53+08:00",
+    "stamp": "results/bench_basis_capacity.json#de3f12bacfd4",
+    "text": "CAPACITY_OK_AND_SIZED·总容量 4183.1× 本书",
     "what": "容量"
    },
    {
@@ -2809,21 +3158,21 @@
     "what": "成本"
    },
    {
-    "source": "results/idx_fut_carry_open_capital.json @2026-12-11T06:24:39+08:00",
-    "stamp": "results/idx_fut_carry_open_capital.json#5330263be65b",
-    "text": "首档 1 手要 ￥1,187,905，本金 ￥1,000,000，差 ￥187,905（18.79%）；可执行票状态 WITHDRAWN",
+    "source": "results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00",
+    "stamp": "results/idx_fut_carry_open_capital.json#eb0fb727c096",
+    "text": "首档 1 手要 ￥1,187,469，本金 ￥1,000,000，差 ￥187,469（18.75%）；可执行票状态 WITHDRAWN",
     "what": "资本线 IC"
    },
    {
-    "source": "results/idx_fut_carry_open_capital.json @2026-12-11T06:24:39+08:00",
-    "stamp": "results/idx_fut_carry_open_capital.json#5330263be65b",
-    "text": "首档 1 手要 ￥1,173,107，本金 ￥1,000,000，差 ￥173,107（17.31%）；可执行票状态 WITHDRAWN",
+    "source": "results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00",
+    "stamp": "results/idx_fut_carry_open_capital.json#eb0fb727c096",
+    "text": "首档 1 手要 ￥1,173,123，本金 ￥1,000,000，差 ￥173,123（17.31%）；可执行票状态 WITHDRAWN",
     "what": "资本线 IM"
    },
    {
-    "source": "results/bench_basis_capacity.json @2026-12-10T12:22:21+08:00",
-    "stamp": "results/bench_basis_capacity.json#6862699958a3",
-    "text": "CAPACITY_OK_AND_SIZED·总容量 4319.3× 本书",
+    "source": "results/bench_basis_capacity.json @2026-12-26T19:21:53+08:00",
+    "stamp": "results/bench_basis_capacity.json#de3f12bacfd4",
+    "text": "CAPACITY_OK_AND_SIZED·总容量 4183.1× 本书",
     "what": "容量"
    },
    {
@@ -2835,7 +3184,7 @@
   "census_commodity": [
    {
     "source": "results/bench_census_commodity.json；价取自 results/bench_face_verdict_cost.json",
-    "stamp": "results/bench_face_verdict_cost.json#8745dc210094",
+    "stamp": "results/bench_face_verdict_cost.json#0841d3078681",
     "text": "这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据",
     "what": "脸级判词"
    },
@@ -2845,27 +3194,27 @@
     "what": "成本"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥4,546,614，本金 ￥1,000,000，差 ￥3,546,614（354.66%）；可执行票状态 WITHDRAWN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥4,658,262，本金 ￥1,000,000，差 ￥3,658,262（365.83%）；可执行票状态 WITHDRAWN",
     "what": "资本线 AU"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥60,759，本金 ￥1,000,000 够，余 ￥939,241（93.92%）；可执行票状态 OPEN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥61,049，本金 ￥1,000,000 够，余 ￥938,951（93.90%）；可执行票状态 OPEN",
     "what": "资本线 RB"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥7,230,472，本金 ￥1,000,000，差 ￥6,230,472（623.05%）；可执行票状态 WITHDRAWN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥7,212,061，本金 ￥1,000,000，差 ￥6,212,061（621.21%）；可执行票状态 WITHDRAWN",
     "what": "资本线 SC"
    },
    {
-    "source": "results/bench_cmdty_capacity.json @2026-12-11T02:21:14+08:00",
-    "stamp": "results/bench_cmdty_capacity.json#706a7b6ef2ba",
-    "text": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3981.9× 本书",
+    "source": "results/bench_cmdty_capacity.json @2026-12-12T07:01:16+08:00",
+    "stamp": "results/bench_cmdty_capacity.json#bb37a1e216b0",
+    "text": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3994.1× 本书",
     "what": "容量"
    },
    {
@@ -2877,7 +3226,7 @@
   "fut_trend_volfilter": [
    {
     "source": "results/bench_fut_trend_volfilter.json；价取自 results/bench_face_verdict_cost.json",
-    "stamp": "results/bench_face_verdict_cost.json#8745dc210094",
+    "stamp": "results/bench_face_verdict_cost.json#0841d3078681",
     "text": "这张卡自己的证据面判 **FILTER_NO_EFFECT**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：2 臂里 1 臂 GO；已 GO 的 B_filtered，最近的未过臂 A_unfiltered 年化 9.05%，置换 p=0，它的面没公布检查明细，只给读数：夏普 0.754、样本外年化 18.78%. 复验的价：要 24.1 年数据才拉进目标分辨率→超过二十年，不是计划",
     "what": "脸级判词"
    },
@@ -2900,37 +3249,37 @@
   "robust_tsmom_commodity": [
    {
     "source": "results/bench_robust_tsmom_commodity.json；价取自 results/bench_face_verdict_cost.json",
-    "stamp": "results/bench_face_verdict_cost.json#8745dc210094",
+    "stamp": "results/bench_face_verdict_cost.json#0841d3078681",
     "text": "这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge",
     "what": "脸级判词"
    },
    {
     "source": "results/bench_robust_tsmom_commodity.json；成本取自 results/bench_cmdty_impact_funding.json",
-    "text": "按 3 bp/边计；另两项已实测：价差 0.0377 + 冲击 0.0041 + 资金 0.2085 = 0.2503 pp/年（250d 臂）；补上后 8% 目标下超额 2.069 pp/年，面判 NET_SURVIVES_THE_TWO_COSTS——成本不是缺口",
+    "text": "按 3 bp/边计；另两项已实测：价差 0.0382 + 冲击 0.0042 + 资金 0.2084 = 0.2508 pp/年（250d 臂）；补上后 8% 目标下超额 2.101 pp/年，面判 NET_SURVIVES_THE_TWO_COSTS——成本不是缺口",
     "what": "成本"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥4,546,614，本金 ￥1,000,000，差 ￥3,546,614（354.66%）；可执行票状态 WITHDRAWN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥4,658,262，本金 ￥1,000,000，差 ￥3,658,262（365.83%）；可执行票状态 WITHDRAWN",
     "what": "资本线 AU"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥60,759，本金 ￥1,000,000 够，余 ￥939,241（93.92%）；可执行票状态 OPEN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥61,049，本金 ￥1,000,000 够，余 ￥938,951（93.90%）；可执行票状态 OPEN",
     "what": "资本线 RB"
    },
    {
-    "source": "results/bench_cmdty_open_capital.json @2026-12-11T02:21:16+08:00",
-    "stamp": "results/bench_cmdty_open_capital.json#c83b3320df35",
-    "text": "首档 1 手要 ￥7,230,472，本金 ￥1,000,000，差 ￥6,230,472（623.05%）；可执行票状态 WITHDRAWN",
+    "source": "results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00",
+    "stamp": "results/bench_cmdty_open_capital.json#7d375bfe997c",
+    "text": "首档 1 手要 ￥7,212,061，本金 ￥1,000,000，差 ￥6,212,061（621.21%）；可执行票状态 WITHDRAWN",
     "what": "资本线 SC"
    },
    {
-    "source": "results/bench_cmdty_capacity.json @2026-12-11T02:21:14+08:00",
-    "stamp": "results/bench_cmdty_capacity.json#706a7b6ef2ba",
-    "text": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3981.9× 本书",
+    "source": "results/bench_cmdty_capacity.json @2026-12-12T07:01:16+08:00",
+    "stamp": "results/bench_cmdty_capacity.json#bb37a1e216b0",
+    "text": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3994.1× 本书",
     "what": "容量"
    },
    {

@@ -1,7 +1,7 @@
 {
  "schema": "lane-ownership/v1",
- "generated": "2026-12-12T15:21:53",
- "source_freshness_as_of": "2026-12-12T15:16:49",
+ "generated": "2026-12-26T20:13:15",
+ "source_freshness_as_of": "2026-12-26T19:30:59",
  "lanes": [
   {
    "lane": "options",
@@ -14,8 +14,8 @@
    "observed_how": "unattributed",
    "copy_face": null,
    "observation": "retired",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   },
@@ -29,9 +29,9 @@
    "observed_writer": "bm-c",
    "observed_how": "host_envelope",
    "copy_face": null,
-   "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -45,9 +45,9 @@
    "observed_writer": "bm-c",
    "observed_how": "host_envelope",
    "copy_face": null,
-   "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -61,11 +61,27 @@
    "observed_writer": null,
    "observed_how": "host_copy",
    "copy_face": "bm-c",
-   "observation": "behind_1d",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
+  },
+  {
+   "lane": "marks",
+   "declared_host": "bm-b",
+   "authority": "data_lane_freshness.LANES",
+   "code_default": "bm-b",
+   "config_value": null,
+   "source_divergence": false,
+   "observed_writer": "bm-c",
+   "observed_how": "declared_takeover",
+   "copy_face": null,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 1374.8,
+   "declared_takeover_by": "bm-c",
+   "verdict": "DECLARED_TAKEOVER"
   },
   {
    "lane": "ah_panel",
@@ -77,11 +93,27 @@
    "observed_writer": null,
    "observed_how": "host_copy",
    "copy_face": null,
-   "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
+  },
+  {
+   "lane": "ths_panel",
+   "declared_host": "bm-c",
+   "authority": "config/lane_hosts.json",
+   "code_default": null,
+   "config_value": "bm-c",
+   "source_divergence": false,
+   "observed_writer": "bm-c",
+   "observed_how": "host_envelope",
+   "copy_face": null,
+   "observation": "stalled",
+   "host_alive": false,
+   "host_age_h": 142.1,
+   "declared_takeover_by": null,
+   "verdict": "DECLARED_AND_OBSERVED"
   },
   {
    "lane": "astock_daily",
@@ -95,7 +127,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 1034.56,
+   "host_age_h": 1374.8,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -110,8 +142,8 @@
    "observed_how": "host_copy",
    "copy_face": "bm-c",
    "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   },
@@ -126,8 +158,8 @@
    "observed_how": "host_envelope",
    "copy_face": null,
    "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -143,7 +175,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 571.4,
+   "host_age_h": 911.63,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -159,7 +191,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 571.4,
+   "host_age_h": 911.63,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -175,7 +207,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 571.4,
+   "host_age_h": 911.63,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -190,26 +222,10 @@
    "observed_how": "host_envelope",
    "copy_face": null,
    "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
-  },
-  {
-   "lane": "marks",
-   "declared_host": "bm-b",
-   "authority": "data_lane_freshness.LANES",
-   "code_default": "bm-b",
-   "config_value": null,
-   "source_divergence": false,
-   "observed_writer": "bm-c",
-   "observed_how": "declared_takeover",
-   "copy_face": null,
-   "observation": "in_sync",
-   "host_alive": false,
-   "host_age_h": 1034.56,
-   "declared_takeover_by": "bm-c",
-   "verdict": "DECLARED_TAKEOVER"
   },
   {
    "lane": "repo",
@@ -223,25 +239,9 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 571.4,
+   "host_age_h": 911.63,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
-  },
-  {
-   "lane": "ths_panel",
-   "declared_host": "bm-c",
-   "authority": "config/lane_hosts.json",
-   "code_default": null,
-   "config_value": "bm-c",
-   "source_divergence": false,
-   "observed_writer": "bm-c",
-   "observed_how": "host_envelope",
-   "copy_face": null,
-   "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
-   "declared_takeover_by": null,
-   "verdict": "DECLARED_AND_OBSERVED"
   },
   {
    "lane": "zt_pool",
@@ -254,8 +254,8 @@
    "observed_how": "host_copy",
    "copy_face": null,
    "observation": "in_sync",
-   "host_alive": true,
-   "host_age_h": 0.47,
+   "host_alive": false,
+   "host_age_h": 142.1,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   }
@@ -278,11 +278,11 @@
    "zt_pool"
   ],
   "declared_takeover_lanes": {
+   "marks": "bm-c",
    "astock_daily": "bm-c",
    "futures": "bm-c",
    "heat": "bm-c",
    "lhb": "bm-c",
-   "marks": "bm-c",
    "repo": "bm-c"
   },
   "stale_envelopes": {},

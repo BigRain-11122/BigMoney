@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2877,
+  "round_no": 2878,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,7 +3444,7 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "非竞争轮把新格 verdict 登记进 research/BENCH-QUEUE.json 候选格并重算线态；续跑 checkonly 扫描清 update_futures_contracts/update_daily 红（≤48h）",
+  "下个里程碑": "S6 链续跑 59..581（剩 523 腿）+ 收 sina_mf/astock 在飞 refresh + stalled lane 复核（≤48h）",
   "下个里程碑_due": "2026-12-21",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
@@ -5437,5 +5437,19 @@
     "s6": "resume slice 14 legs 25..38; chain 2876 done 38/581 remaining 543 (~197 min at 480s/slice); IN_FLIGHT at round close",
     "s7": "state round_no 2876->2877 + r2877 record; heartbeat heartbeat_write apply; targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
     "not_done": "chain legs 39..581; sina_mf + astock refresh in flight not settled; bench verdict book stale (inputs moved with the 12-25 data refresh; reconcile check rc3) not refreshed; stalled lanes moneyflow (source down), minute_feed/marks/ah_panel/ths_panel not run; update_repo 2 laggards (GC001/R-001) not retried"
-  }
+  },
+  "r2878": {
+    "ts": "2026-12-26T20:25:22+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy; 20:00:03 scheduler probe wrote it; not re-probed by hand)",
+    "s0": "machine_id=bm-c; HEAD 98f0d26ed4 == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces 6, resident_servers 1); repo_write_contention rc0 CLEAN (single codely host pid 15324, 11 write patterns excluded; probed twice 20:11 and 20:20); round-open worktree 776 entries (720 M / 55 ?? / 1 D, 12-08..12-20 leftovers, not this round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale-ack historical notes of other-machine orders); group decisions blob sha16 1915b1bb5e78460c (256527B) == self watermark -> zero new decisions; inbox empty; double-scan at close also CLEAN",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (965 legs, 965 pass, 0 fail @2026-12-13T14:09:13) -> adopted per r2412, not re-run",
+    "product": "bench verdict book rebuilt + S6 chain 2876 slice 3: (1) `python scripts/bench_verdict_book.py` (prior --verify rc3 STALE because evidence/account stamps moved with the 12-25 data refresh while source_digest stayed e22e342764e0) -> cards 124 from 54 sources: CANDIDATE=7 / DATA_GAP=1 / EXHAUSTED=77 / OTHER=37 / REVALIDATED=1 / UNKNOWN=1, missing evidence 0, duplicates 0 -> results/bench_verdict_book.json + research/BENCH-VERDICT-BOOK.md (generated 20:14:00); --verify rc0 OK re-derives byte-for-byte; bench_verdict_book_evidence_reconcile run -> BOOK_CURRENT (published cutoff 2026-12-20 == fresh; missing 0->0, changed cards 0) + check rc0 CHECK OK; (2) S6 chain 2876 continuation slice 3: pythonw Tools/run_chain_detached.py results/_s6chain_r2876c.out.txt 2876 24 480 (wrapper pid 27360 -> child 13288; 20:12:06 -> 20:20:57) ran 20 legs 39..58 all rc0 (531s): etf_book_width_gate_headroom (CASH_LEG_IS_TOO_EXPENSIVE w_star 0.325 cagr 0.0517 cutoff 2026-12-25), etf_book_class_cap_year_axis (CAP_DOES_NOT_FIX_THE_YEAR_GATE), etf_book_industry_neutral_year_axis (INDUSTRY_CAP_DOES_NOT_FIX_THE_YEAR_GATE), etf_book_year_gate_benchmark_ruler (Y4_IS_THE_MARKET_TABLE), etf_book_ladder_benchmark_ruler, lane_ownership_declaration, lane_silence, market_regime (breadth 0.73>=65%), scorecard (6 strategy/28 trader/7 portfolio cards), market_clock (CALL-2026-12-25 cell=RED_COOL), update_lhb/update_lhb_inst/update_cb_dual_low (no-ops @2026-12-25), cb_dual_low_credit_proxy_floor (FLOOR_COSTS_RETURN_CUTS_DRAWDOWN cutoff 2026-12-25), cb_dual_low_young_sleeve_ladder (DIVERSIFICATION_IS_CHEAP cstar=60), cb_dual_low_young_sleeve_mix (MIX_GAIN_IS_ARITHMETIC), cb_dual_low_young_sleeve_risk, cb_dual_low_young_sleeve_sheet (EXECUTABLE_IN_WALLET_BAND k=15), cb_book_ticket_floor, book_pair_blend (DIVERSIFICATION_PAYS) -> done 38->58/581 (remaining 523); (3) in-flight collectors alive: update_sina_mf.py refresh-repull (pid 13564 since 19:17) and update_astock_daily.py refresh (pid 13780 since 19:57; todo 4833/5227 coverage 7.4% cutoff 2026-12-25).",
+    "verify": "attrition_ledger_guard scan CLEAN (4 ledgers, 5 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51); orphan_face_probe orphans=0; bench_verdict_book --verify rc0 OK; evidence_reconcile check rc0 CHECK OK; chain slice EXIT 0 rc0=20/20; idle_trigger --worked -> idle_rounds 0 agenda_starved false",
+    "s6": "chain 2876 slice 3: 20 legs (39..58) rc0; chain 58/581, remaining 523; IN_FLIGHT at round close (picked up from 38)",
+    "s7": "state round_no 2877->2878 + r2878 record; heartbeat heartbeat_write apply (epoch int / ISO T); targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
+    "not_done": "chain legs 59..581 (523); sina_mf + astock refresh in flight not settled; stalled lanes moneyflow (source down, prior probe), minute_feed (bm-b lane), marks, ah_panel/ths_panel (bm-a lane) not run; update_repo 2 laggards (GC001/R-001) not retried; data/daily & other leftovers in working tree not committed"
+  },
+  "watermark_r2878": "GREEN (red=false lane=healthy; 20:00 face, not re-probed); guards: attrition CLEAN / pool_dualrun ZERO-DRIFT / chain slice rc0=20/20 / verdict book OK + BOOK_CURRENT"
 }
