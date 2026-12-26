@@ -1,8 +1,8 @@
 # 有战绩的那本书能装多少钱（前向 12 名 · 最薄日口径）
 
-产出：`results/etf_book_forward_capacity.json` ｜ 脚本：`scripts/etf_book_forward_capacity.py` ｜ 证据日：2026-12-10
+产出：`results/etf_book_forward_capacity.json` ｜ 脚本：`scripts/etf_book_forward_capacity.py` ｜ 证据日：2026-12-18
 
-前向整手单今天没有待执行决策（2026-12-10）——没有单子就没有可量的规模，今天不印上限。
+前向整手单今天没有待执行决策（2026-12-18）——没有单子就没有可量的规模，今天不印上限。
 
 ## 另一本（执行单）的上限——并排，不比较
 

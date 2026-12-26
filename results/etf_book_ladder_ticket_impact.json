@@ -1,12 +1,12 @@
 {
  "schema": "etf-book-ladder-ticket-impact/v1",
- "generated": "2026-12-20T12:48:45+08:00",
- "evidence_cutoff": "2026-12-18",
+ "generated": "2026-12-26T20:01:23+08:00",
+ "evidence_cutoff": "2026-12-25",
  "source": {
   "engine": "etf_book_capacity_ladder._run_arm / etf_robust_pf.open_to_open_equity",
   "ruler": "etf_book_binding_leg_swap.ceilings_for (5% of the thinnest of 120 sessions)",
   "cost_model": "etf_book_capacity.ImpactCost (base + k*sqrt(participation/1%) per side)",
-  "ladder_sha16": "7001c0905c5cc115",
+  "ladder_sha16": "526afcc6097860dc",
   "panel_flips_repaired": 169
  },
  "criteria": {
@@ -39,7 +39,7 @@
   "ok": true,
   "why": null,
   "compared": 2,
-  "published_sha16": "7001c0905c5cc115",
+  "published_sha16": "526afcc6097860dc",
   "max_abs_ceiling_gap_cny": 0.0
  },
  "rungs_prefix": [
@@ -110,28 +110,28 @@
   "decided_bar": "2026-12-09",
   "is_decision_bar": false,
   "flat": {
-   "cagr_full": 0.0949,
+   "cagr_full": 0.0951,
    "cagr_oos": 0.1717,
    "maxdd_full": -0.1132,
-   "sharpe_full": 0.981,
+   "sharpe_full": 0.984,
    "turnover_per_decision": 0.93
   },
   "impact": [
    {
-    "cagr_full": 0.0906,
+    "cagr_full": 0.0908,
     "cagr_oos": 0.1667,
     "maxdd_full": -0.1174,
-    "sharpe_full": 0.941,
+    "sharpe_full": 0.943,
     "turnover_per_decision": 0.93,
     "k_bp": 5.0,
-    "retention_full": 0.954689,
+    "retention_full": 0.954784,
     "delta_pp_vs_flat": -0.43
    },
    {
-    "cagr_full": 0.0863,
-    "cagr_oos": 0.1616,
+    "cagr_full": 0.0865,
+    "cagr_oos": 0.1617,
     "maxdd_full": -0.1215,
-    "sharpe_full": 0.9,
+    "sharpe_full": 0.903,
     "turnover_per_decision": 0.93,
     "n_decisions": 85,
     "impact_bp_side_mean": 7.0097,
@@ -141,17 +141,17 @@
     "participation_median": 0.002842,
     "missing_adv_decisions": 0,
     "k_bp": 10.0,
-    "retention_full": 0.909378,
+    "retention_full": 0.909569,
     "delta_pp_vs_flat": -0.86
    },
    {
-    "cagr_full": 0.0777,
-    "cagr_oos": 0.1516,
+    "cagr_full": 0.0779,
+    "cagr_oos": 0.1517,
     "maxdd_full": -0.1298,
-    "sharpe_full": 0.818,
+    "sharpe_full": 0.821,
     "turnover_per_decision": 0.93,
     "k_bp": 20.0,
-    "retention_full": 0.818757,
+    "retention_full": 0.819138,
     "delta_pp_vs_flat": -1.72
    }
   ]
@@ -176,28 +176,28 @@
   "decided_bar": "2026-12-09",
   "is_decision_bar": false,
   "flat": {
-   "cagr_full": 0.0949,
-   "cagr_oos": 0.1716,
+   "cagr_full": 0.0954,
+   "cagr_oos": 0.1722,
    "maxdd_full": -0.1132,
-   "sharpe_full": 0.981,
+   "sharpe_full": 0.986,
    "turnover_per_decision": 0.932
   },
   "impact": [
    {
-    "cagr_full": 0.0926,
-    "cagr_oos": 0.1689,
+    "cagr_full": 0.0931,
+    "cagr_oos": 0.1696,
     "maxdd_full": -0.1154,
-    "sharpe_full": 0.959,
+    "sharpe_full": 0.964,
     "turnover_per_decision": 0.932,
     "k_bp": 5.0,
-    "retention_full": 0.975764,
+    "retention_full": 0.975891,
     "delta_pp_vs_flat": -0.23
    },
    {
-    "cagr_full": 0.0903,
-    "cagr_oos": 0.1662,
+    "cagr_full": 0.0908,
+    "cagr_oos": 0.1669,
     "maxdd_full": -0.1176,
-    "sharpe_full": 0.938,
+    "sharpe_full": 0.943,
     "turnover_per_decision": 0.932,
     "n_decisions": 85,
     "impact_bp_side_mean": 3.6911,
@@ -207,25 +207,25 @@
     "participation_median": 0.000787,
     "missing_adv_decisions": 0,
     "k_bp": 10.0,
-    "retention_full": 0.951528,
+    "retention_full": 0.951782,
     "delta_pp_vs_flat": -0.46
    },
    {
-    "cagr_full": 0.0857,
-    "cagr_oos": 0.1609,
+    "cagr_full": 0.0862,
+    "cagr_oos": 0.1616,
     "maxdd_full": -0.122,
-    "sharpe_full": 0.894,
+    "sharpe_full": 0.9,
     "turnover_per_decision": 0.932,
     "k_bp": 20.0,
-    "retention_full": 0.903056,
+    "retention_full": 0.903564,
     "delta_pp_vs_flat": -0.92
    }
   ]
  },
  "deltas_pp_vs_baseline": {
-  "k_5": -0.2,
-  "k_10": -0.4,
-  "k_20": -0.8
+  "k_5": -0.23,
+  "k_10": -0.43,
+  "k_20": -0.83
  },
  "one_off": {
   "priced_on_bar": "2026-12-09",
@@ -361,17 +361,17 @@
   "nav_target_cny": 6470890.0,
   "nav_baseline_cny": 1792252.0,
   "extra_capital_cny": 4678638.0,
-  "annual_net_target_cny": 558437.81,
-  "annual_net_baseline_cny": 161840.36,
-  "annual_extra_cny": 396597.45
+  "annual_net_target_cny": 559731.98,
+  "annual_net_baseline_cny": 162736.48,
+  "annual_extra_cny": 396995.5
  },
  "verdict": "K_DEPENDENT",
  "stop_reason": "held_rung_found",
- "elapsed_sec": 62.6,
+ "elapsed_sec": 59.8,
  "sentences": [
-  "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.49% 压到 8.63%（-0.86pp），在同一把尺子下与基线书差 -0.40pp。",
-  "三档 k 给出的方向不一致（k_5=-0.20pp、k_10=-0.40pp、k_20=-0.80pp）：冲击系数本机没有标定，这条面不挑一个好看的说。",
+  "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.51% 压到 8.65%（-0.86pp），在同一把尺子下与基线书差 -0.43pp。",
+  "三档 k 给出的方向不一致（k_5=-0.23pp、k_10=-0.43pp、k_20=-0.83pp）：冲击系数本机没有标定，这条面不挑一个好看的说。",
   "和基线书相比，这一级换掉的是 159549，顶上来的是 510760。"
  ],
- "sentence": "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.49% 压到 8.63%（-0.86pp），在同一把尺子下与基线书差 -0.40pp。"
+ "sentence": "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.51% 压到 8.65%（-0.86pp），在同一把尺子下与基线书差 -0.43pp。"
 }
