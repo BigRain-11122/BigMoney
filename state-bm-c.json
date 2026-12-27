@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2903,
+  "round_no": 2904,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5806,5 +5806,18 @@
     "s7": "register_loop_task phase ok (pin 0, first fire 2026-12-27 20:30); Bigmoney-LoopWatchdog in place but S4U XML flip refused (access denied -> InteractiveToken regression noted, manual S4U re-pass needed); .git/hooks/pre-commit and pre-push byte-equal to Tools/git-hooks; state round_no 2902->2903; heartbeat via heartbeat_write + gpu_face/mem_cpu_face; zero GPU zero cloud",
     "in_flight": "none: smoke r2902d finished 967/967 0 fail; no detached process left by this round",
     "next": "r2904+: on the next new-bar pass verify etf_book_rulers_after_livebook refreshes the three rulers and etf_book_money_face_witness stays SAME_BAR_MONEY_FIELDS_AGREE without hand --only; if still red, inspect whether census JSON consumers (legs 22/26) also need the late refresh; consider moving witness after signed_capital_origin in a separate round"
+  },
+  "watermark_r2904": "GREEN (results/watermark_red.json red=false lane=healthy; 20:38 scheduler probe; pool_dualrun ZERO-DRIFT 751 entries streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 insufficient_history n=2; attrition CLEAN 4 ledgers)",
+  "r2904": {
+    "ts": "2026-12-27T20:48:19+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy; 20:38 scheduler probe; pool_dualrun ZERO-DRIFT 751 entries streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 insufficient_history n=2; attrition CLEAN 4 ledgers)",
+    "s0": "machine_id=bm-c; HEAD eba61e4bc4 == origin/main; fetch 0/0; orphan_face_probe orphans=0 py_faces=4 resident=3 killed=[]; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 22572); worktree dirty = old leftovers (12-12..12-20) -> targeted add only",
+    "s0_5": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin/main subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == watermark; orders.md 132944B sha16 c6db87dd324b78d9 == watermark -> zero new rows; inbox 0; tasks open 0",
+    "s1": "smoke_reuse_probe = SMOKE_FINISHED 967 legs / 967 pass / 0 fail @2026-12-27T20:27:09 (adopted per r2412; no second suite launched)",
+    "s3": "S6 chain round 2876 completed: pending last leg etf_book_rulers_after_livebook paid 2.1s rc0 -> 582/582 COMPLETE_WITH_RED (resident_red=18 journal-frozen; reds subcommand attempted foreground and killed at 5-min silence, orphans=0, it had refreshed 5 etf_book_* faces 20:41-20:43). Witness went STALE (5 input faces newer) -> witness run rc0 SAME_BAR_MONEY_FIELDS_AGREE rows=12 divergences=0 witnessed=6 sole=6. Product: chain-order fix - moved etf_book_money_face_witness leg after its writer etf_book_signed_capital_origin (witness reads etf_book_*.json glob by mtime); chain selftest 20/20; order index origin 575 < witness 576; --only both legs rc0 (1.2s + 0.1s); QA qa/r2904-witness-after-origin.md; methodology E-20261227-r2904",
+    "guards": "pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar, 4 candidates refused); py_watermark rc0 insufficient_history n=2; attrition CLEAN (4 ledgers, 3 historical shrinks healed); saturation_engine status rc0 idle; idle_trigger green_idle=true idle_rounds=5 agenda_starved=true",
+    "in_flight": "none",
+    "next": "r2905: 5-multiple HANDOVER check; verify witness-order effect on the next full chain pass; run reds detached to reclassify the 18 resident reds (HEALED/STILL_RED/BLOCKED_SOURCE)"
   }
 }

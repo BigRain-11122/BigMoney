@@ -4416,16 +4416,6 @@ LEGS = [
     ("etf_factor_family_scan",
      ["python", "scripts/etf_factor_family_scan.py", "check"],
      ["python", "scripts/etf_factor_family_scan.py", "run"]),
-    # r2825 (the r2807/r2810 next-pointer): the money-face witness reads every
-    # etf_book_*.json face, so it must run after they are written and before the page.
-    # Its check is a pure re-derivation from the published rows; when the newest bar has a
-    # signed money field that only ONE face prints, check exits 4 -- a red a rebuild cannot
-    # cure, and the text never says "stale", so run_leg records it instead of re-running.
-    # It says STALE (rc2) only when an input face is newer than its own, which is the one
-    # repair that does help.
-    ("etf_book_money_face_witness",
-     ["python", "scripts/etf_book_money_face_witness.py", "check"],
-     ["python", "scripts/etf_book_money_face_witness.py", "run"]),
     # r2833 (r2832's next-pointer): the witness reports `signed_capital_cny` as SOLE on three
     # rows and asked for a second independent face. That request was the wrong shape: the
     # signed ¥ is not computed anywhere, it is declared -- seven module literals plus three
@@ -4436,6 +4426,22 @@ LEGS = [
     ("etf_book_signed_capital_origin",
      ["python", "scripts/etf_book_signed_capital_origin.py", "check"],
      ["python", "scripts/etf_book_signed_capital_origin.py", "run"]),
+    # r2904: this leg reads EVERY results/etf_book_*.json face (its stale probe compares
+    # mtimes of the whole glob) and r2901-r2903 showed the reader sitting ahead of a writer:
+    # etf_book_signed_capital_origin writes its own etf_book_*.json face, so whenever that
+    # census refreshed, this witness was STALE on the very next check. Same family as r2766
+    # (face must not stand in front of its producer). It now sits after the census it reads
+    # and remains the last etf_book reader before the page.
+    # r2825 (the r2807/r2810 next-pointer): the money-face witness reads every
+    # etf_book_*.json face, so it must run after they are written and before the page.
+    # Its check is a pure re-derivation from the published rows; when the newest bar has a
+    # signed money field that only ONE face prints, check exits 4 -- a red a rebuild cannot
+    # cure, and the text never says "stale", so run_leg records it instead of re-running.
+    # It says STALE (rc2) only when an input face is newer than its own, which is the one
+    # repair that does help.
+    ("etf_book_money_face_witness",
+     ["python", "scripts/etf_book_money_face_witness.py", "check"],
+     ["python", "scripts/etf_book_money_face_witness.py", "run"]),
     # r2766: the CEO page is the last consumer in this table (see the note at `daily_report`).
     # Its inputs include the ticket, the fill-window pair, the year-gate family, punctuality,
     # late_sheet_price, do_or_wait and the capacity faces -- every one of them is refreshed

@@ -19166,3 +19166,10 @@ r2903：三条独立钱尺（ceiling/kallow 独立尺 + thin_day_census）读最
 
 **更快判据**：当一个晚写手（如活书）的读者必须排在早段给别的下游用，别搬整簇——在晚写手之后加一条只做「同契约复检 + STALE 才刷新」的腿；它打的是同一个缺口，成本 O(只读 check)。
 正身=Tools/etf_book_rulers_after_livebook.py + Tools/s6_chain_bmc.py + qa/r2903-rulers-after-livebook.md。
+
+## E-20261227-r2904 · 「读全族面的读者」必须排在它读的每一张面写手之后
+
+r2904：`etf_book_money_face_witness` 的 check 用 results/etf_book_*.json 全族 glob 做 mtime 输入比较（任一输入面比它新 → STALE rc2），而它在链里紧贴在 `etf_book_signed_capital_origin` 之前——后者写自己的 `results/etf_book_signed_capital_origin.json`（同为 etf_book_*.json）。于是只要那张 census 刷新一次，witness 下一次 check 必被自己的输入面推成 STALE。本轮实测：reds 探针付了几张 etf_book_* 面刷新（20:41–20:43）→ witness check 立刻 STALE（5 input face(s) newest=etf_book_cash_caliber_band.json）。正法=把 witness 腿整块移到 signed_capital_origin 之后（仍留在 CEO 页之前），腿名/命令不变；s6_chain_bmc selftest 20/20，--only 顺序跑 1.2s+0.1s 双 rc0，witness run 后 SAME_BAR_MONEY_FIELDS_AGREE。
+
+**更快判据**：任何面若用「glob 全族 mtime」当输入，它就必须排在那一族**最后一名写手**之后；只要族里有人在它后面写盘，这个 reader 每轮都必 STALE（r2766 同族，不是偶发）。
+正身=Tools/s6_chain_bmc.py + scripts/etf_book_money_face_witness.py + qa/r2904-witness-after-origin.md。
