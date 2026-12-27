@@ -1,24 +1,24 @@
-# Premium vs the fund's own purchase channel -- 2026-12-10
+# Premium vs the fund's own purchase channel -- 2026-12-25
 
 **Answer (derived):** 1/5 legs show no open primary subscription anywhere in coverage; 4 leg(s) carry no status data; exchange-only on their latest stamp: 512040; closed channel is consistent with a standing premium, not a verdict on it
 
-**Session (derived):** premiums priced on 2026-12-10 against a ticket of 2026-12-10 -- every leg prices the ticket's own session; the price/IOPV column comes from the 2026-12-10 board face (ticket_session)
+**Session (derived):** premiums priced on 2026-12-25 against a ticket of 2026-12-18 -- these legs do NOT price the ticket's day and are printed as their own reading: 512040 (2026-12-25, ahead the ticket); the price/IOPV column comes from the 2026-12-18 board face (ticket_session)
 
 Ruler: panel close / the newest unit NAV stamped strictly before that close - 1. Status joined on: 申购状态 printed on the NAV stamp the premium used.
 
 | leg | class | amount CNY | premium (NAV ruler) | board (price/IOPV) | ruler gap pp | priced session | stamp | 申购状态 on stamp | hard-suspended sessions | premium>=10% sessions | share closed at high | window verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 512040 | equity | 80,342 | +2.20% | n/a | n/a | 2026-12-10 | 2026-12-01 | 场内买入 | 0 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
-| 159209 | equity | 80,368 | n/a | +0.07% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
-| 510100 | equity | 80,206 | n/a | +0.14% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
-| 159207 | equity | 80,360 | n/a | -0.06% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
-| 159758 | equity | 80,418 | n/a | n/a | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
+| 512040 | equity | 80,326 | +3.37% | +0.11% | +3.27 | 2026-12-25 | 2026-12-01 | 场内买入 | 0 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
+| 159209 | equity | 80,368 | n/a | +0.25% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
+| 510100 | equity | 80,332 | n/a | +0.13% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
+| 159207 | equity | 80,362 | n/a | +0.19% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
+| 159758 | equity | 80,360 | n/a | +0.13% | n/a | n/a | None | (none) | 0 | 0 | n/a | NO_STATUS_DATA |
 
 ## Within-leg contrast: hard-suspended vs exchange-only
 
 | leg | verdict | median premium, 暂停申购 | median premium, 场内买入 | gap pp | n |
 |---|---|---|---|---|---|
-| 512040 | NO_CONTRAST | n/a | +0.02% | n/a | 0 / 1925 |
+| 512040 | NO_CONTRAST | n/a | +0.02% | n/a | 0 / 1936 |
 | 159209 | NO_CONTRAST | n/a | n/a | n/a | 0 / 0 |
 | 510100 | NO_CONTRAST | n/a | n/a | n/a | 0 / 0 |
 | 159207 | NO_CONTRAST | n/a | n/a | n/a | 0 / 0 |
@@ -131,7 +131,7 @@ closure calendar (NYSE closures, rule-derived: New Year, MLK, Presidents, Good F
 | NYSE | rule list, window (prev_stamp, stamp] | 0/0 | n/a | 4.7% | n/a | no |
 | HKEX | measured on HSI (no bar / half day / shut weekday in the gap) | 0/0 | n/a | 6.2% | n/a | no |
 
-HKEX series used here: **3277 sessions, 2013-08-20..2026-12-10** (read: fetched). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 0/0 runs at 50% of trailing turnover, 0 at 60%, 0 at 70% -- and the page quotes no single one as the answer.
+HKEX series used here: **3287 sessions, 2013-08-20..2026-12-24** (read: fetched). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 0/0 runs at 50% of trailing turnover, 0 at 60%, 0 at 70% -- and the page quotes no single one as the answer.
 
 ### What this changes in the reading
 

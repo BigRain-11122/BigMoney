@@ -14,20 +14,20 @@
     "zone": "outside"
    }
   ],
-  "inside_pp": 12.18,
-  "noise_pp": 12.18,
+  "inside_pp": 16.15,
+  "noise_pp": 16.15,
   "production_effect": "advisory in v1 -- the ticket's k is unchanged until the band reproduces twice",
   "unit": "pp of k",
-  "warn_pp": 24.36
+  "warn_pp": 32.3
  },
- "bars_paired": 1681,
+ "bars_paired": 1692,
  "beta_target": 0.2,
  "cap": {
   "binding": {
    "bars_capped": 0,
    "beta_at_max": null,
    "binds": false,
-   "decision_bars": 1555,
+   "decision_bars": 1566,
    "first_capped": null,
    "k_raw_max": null,
    "last_capped": null,
@@ -35,11 +35,11 @@
    "share_capped": 0.0
   },
   "capped_arm": {
-   "bars": 1553,
-   "cagr": 0.07919675244783053,
-   "mdd": -0.05688370966693446,
-   "sharpe": 1.3284056228059211,
-   "vol": 0.058679148721474395
+   "bars": 1564,
+   "cagr": 0.07845298260362354,
+   "mdd": -0.05688370966693479,
+   "sharpe": 1.319725331912933,
+   "vol": 0.05853619819209847
   },
   "delta_cagr_pp": 0.0,
   "delta_mdd_pp": 0.0,
@@ -47,13 +47,13 @@
   "estimator_in_production": "expanding beta (etf_phase_beta_target.k_schedule)",
   "expanding_beta_min": 0.4222,
   "rule": "k = min(1.0, beta_target / beta) -- de-risking only, never leverage",
-  "sentence": "under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1555 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 69 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.783pp of CAGR with -0.0101 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.",
+  "sentence": "under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1566 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 70 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.69pp of CAGR with -0.0092 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.",
   "uncapped_arm": {
-   "bars": 1553,
-   "cagr": 0.07919675244783053,
-   "mdd": -0.05688370966693446,
-   "sharpe": 1.3284056228059211,
-   "vol": 0.058679148721474395
+   "bars": 1564,
+   "cagr": 0.07845298260362354,
+   "mdd": -0.05688370966693479,
+   "sharpe": 1.319725331912933,
+   "vol": 0.05853619819209847
   },
   "verdict": "CAP_NEVER_BINDS",
   "window_estimator_arm": {
@@ -61,31 +61,31 @@
     "bars_capped": 17,
     "beta_at_max": 0.0664,
     "binds": true,
-    "decision_bars": 69,
+    "decision_bars": 70,
     "first_capped": "2024-08-22",
     "k_raw_max": 3.0106,
     "last_capped": "2025-12-18",
     "risk_withheld_pp_max": 93.357,
-    "share_capped": 0.246377
+    "share_capped": 0.242857
    },
    "capped_arm": {
-    "bars": 1375,
-    "cagr": 0.14075685310921204,
-    "mdd": -0.13842675226479972,
-    "sharpe": 1.221901020164234,
-    "vol": 0.11303022979352398
+    "bars": 1386,
+    "cagr": 0.13936419713263204,
+    "mdd": -0.1384267522647996,
+    "sharpe": 1.2151134501028071,
+    "vol": 0.11261747542209867
    },
-   "delta_cagr_pp": 9.783,
+   "delta_cagr_pp": 9.69,
    "delta_mdd_pp": -11.501,
-   "delta_sharpe": -0.0101,
+   "delta_sharpe": -0.0092,
    "estimator": "trailing 306-bar beta (the floor's own reading)",
    "note": "this estimator does not size the book; it is reported because the desk has been arguing about the window, not about the engine rule",
    "uncapped_arm": {
-    "bars": 1375,
-    "cagr": 0.2385820385592019,
-    "mdd": -0.25343397308648397,
-    "sharpe": 1.2118369477752204,
-    "vol": 0.1921755786486288
+    "bars": 1386,
+    "cagr": 0.23626243977770778,
+    "mdd": -0.25343397308648363,
+    "sharpe": 1.2059628292767812,
+    "vol": 0.19143587574992726
    },
    "verdict": "CAP_COSTS_NOTHING_RISK_ADJUSTED"
   }
@@ -120,19 +120,19 @@
   },
   "2026": {
    "beta_max": 0.622,
-   "beta_min": 0.4602,
+   "beta_min": 0.4142,
    "cap_share": 0.0,
    "capped": 0,
-   "k_raw_max": 0.4345,
+   "k_raw_max": 0.4829,
    "k_raw_min": 0.3215,
-   "windows": 11
+   "windows": 12
   }
  },
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "face": "etf_book_sizing_prereg",
  "noise_source": "results/etf_book_beta_paths.json (block bootstrap, r1475)",
- "sentence": "the floor is signed by a 306-bar window and the reading carries 12.18pp of its own k-noise, so the band is fixed at +/-12.18pp (warn at 24.36pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds nowhere: 0 of 1555 decision bars are capped and 2020_2022, 2023, 2026 stay uncapped, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book",
- "symbols_graded": 1548,
+ "sentence": "the floor is signed by a 306-bar window and the reading carries 16.15pp of its own k-noise, so the band is fixed at +/-16.15pp (warn at 32.3pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds nowhere: 0 of 1566 decision bars are capped and 2020_2022, 2023, 2026 stay uncapped, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book",
+ "symbols_graded": 1564,
  "verdict": "PREREG_PINNED",
  "window_pin": {
   "anchor": "trailing window ending on the last graded decision bar",
@@ -140,6 +140,6 @@
   "length": 306,
   "may_change_only_by": "pre-registered amendment (new receipt), never per round",
   "ruler_face": "results/etf_book_size_rulers_decision.json",
-  "why": "the reading carries 12.18pp of its own k-noise; re-choosing the window inside that noise is arithmetic below the ruler's resolution"
+  "why": "the reading carries 16.15pp of its own k-noise; re-choosing the window inside that noise is arithmetic below the ruler's resolution"
  }
 }

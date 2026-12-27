@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_grid_floor",
  "machine": "bm-c",
- "generated": "2026-12-11T08:27:10",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-27T15:07:59",
+ "evidence_cutoff": "2026-12-25",
  "prereg": {
   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-FLOOR.md",
   "sha256": "fab90b1cd75c4de390fa1df53cc9a003bfae40e6652dc947d6e73678349fd2bb",
@@ -24,9 +24,9 @@
    "commodity",
    "convertible"
   ],
-  "symbols": 1549,
+  "symbols": 1565,
   "flips_repaired": 169,
-  "sessions": 5299,
+  "sessions": 5310,
   "n_hold": 5,
   "rebal": 20,
   "vol_target": 0.08,
@@ -42,27 +42,27 @@
   "turnover_per_year": 13.4973,
   "cost_assumed_bp": 10.0,
   "cost_floor_bp": 3.5494,
-  "cost_assumed_pp": 1.313,
-  "cost_floor_pp": 0.466,
-  "cost_gap_pp": 0.8469,
+  "cost_assumed_pp": 1.3052,
+  "cost_floor_pp": 0.4633,
+  "cost_gap_pp": 0.842,
   "share_notional_dearer_than_const": 0.0,
   "max_side_bp": 7.7736,
   "min_side_bp": 1.015,
-  "cagr_free_pct": 12.89,
-  "cagr_const_pct": 11.43,
-  "cagr_floor_pct": 12.37,
+  "cagr_free_pct": 12.8,
+  "cagr_const_pct": 11.35,
+  "cagr_floor_pct": 12.29,
   "cagr_gap_pp": -0.94,
-  "sharpe_const": 1.126,
-  "sharpe_floor": 1.209,
+  "sharpe_const": 1.122,
+  "sharpe_floor": 1.205,
   "maxdd_const": -0.1021,
   "maxdd_floor": -0.1012,
-  "years": 6.93,
-  "sessions": 1681
+  "years": 6.98,
+  "sessions": 1692
  },
  "control": {
   "hook_vs_scalar_max_abs_gap": 0.0,
-  "published_nobond_vt08_cagr_pct": 11.43,
-  "my_const_minus_published_pp": 0.0,
+  "published_nobond_vt08_cagr_pct": 11.39,
+  "my_const_minus_published_pp": -0.04,
   "note": "two pins on 'this is the same book': the cost_fn hook must reproduce the scalar run bit for bit, and my constant-cost stream must reproduce the published nobond_vt08 CAGR (same panel repair, same universe)"
  },
  "per_name": [
@@ -1068,7 +1068,7 @@
   "min_cagr_keep_pct": 2.0
  },
  "verdict": "ASSUMED_SIDE_COST_COVERS_GRID",
- "verdict_note": "traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.55 bp/side at the measured grid -> 1.31 vs 0.47 pp/yr of cost, a +0.85 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)",
+ "verdict_note": "traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.55 bp/side at the measured grid -> 1.31 vs 0.46 pp/yr of cost, a +0.84 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)",
  "claim": "the production book's constant 10 bp/side is replaced by each name's own quotation grid (half a 0.001 step + 1 bp impact) on the production engine's exact path, with the hook pinned to the scalar run",
  "caveats": [
   "one quotation step is a LOWER bound on the spread; a real fill often crosses several.",

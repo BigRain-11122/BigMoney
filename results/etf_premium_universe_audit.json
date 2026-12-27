@@ -1,26 +1,26 @@
 {
  "artifact": "etf_premium_universe_audit",
- "generated": "2026-12-27T11:07:01+0800",
- "evidence_cutoff": "2026-12-18",
+ "generated": "2026-12-27T14:46:59+0800",
+ "evidence_cutoff": "2026-12-25",
  "criteria": {
   "loss_traded_min_share": 0.5,
   "ticket_share_warn_pct": 10.0
  },
  "inputs": {
-  "snapshots_sha": "90f6e7cb1dbc7030",
-  "snapshots_n": 25
+  "snapshots_sha": "61cdbb1aad40930b",
+  "snapshots_n": 26
  },
  "universe": {
-  "sessions": 25,
+  "sessions": 26,
   "first_session": "2026-11-06",
-  "latest_session": "2026-12-18",
-  "latest_n": 1669,
+  "latest_session": "2026-12-25",
+  "latest_n": 1668,
   "max_n": 1670,
   "max_session": "2026-11-20",
-  "decay_n": 1,
-  "decay_pct": 0.0599,
-  "names_lost_ever": 161,
-  "names_lost_still_missing": 1,
+  "decay_n": 2,
+  "decay_pct": 0.1198,
+  "names_lost_ever": 162,
+  "names_lost_still_missing": 2,
   "names_recovered": 160
  },
  "sessions": [
@@ -273,6 +273,16 @@
    "lost_untraded": 0,
    "lost_unknown": 0,
    "lost_traded_share_pct": null
+  },
+  {
+   "session": "2026-12-25",
+   "n": 1668,
+   "lost_vs_prev": 1,
+   "gained_vs_prev": 0,
+   "lost_traded": 0,
+   "lost_untraded": 1,
+   "lost_unknown": 0,
+   "lost_traded_share_pct": 0.0
   }
  ],
  "loss_events": [
@@ -466,6 +476,17 @@
     "589720",
     "589770"
    ]
+  },
+  {
+   "session": "2026-12-25",
+   "lost": 1,
+   "lost_traded": 0,
+   "lost_untraded": 1,
+   "lost_unknown": 0,
+   "lost_traded_share_pct": 0.0,
+   "names": [
+    "159895"
+   ]
   }
  ],
  "recoveries": [
@@ -648,9 +669,9 @@
  "probe_all": null,
  "face_at_build": {
   "path": "results/etf_book_premium_leak.json",
-  "ticket": "TICKET-2026-12-18.json",
+  "ticket": "TICKET-2026-12-25.json",
   "verdict": "ENTRY_PREMIUM_SMALL",
-  "premium_paid_cny": 638.12,
+  "premium_paid_cny": 48.01,
   "n_unverifiable": 0
  },
  "verdict": "UNIVERSE_SHRANK_WITHOUT_TRADING",

@@ -9,15 +9,15 @@
 一格宽度只用决策日**之前**的 250 根收盘（严格因果）；读不出一格的名字按常数记账并计数，不剔除。
 
 <!-- GRID-FLOOR:begin -->
-**判词 `ASSUMED_SIDE_COST_COVERS_GRID`** ｜ cutoff 2026-12-10 ｜ 重平 85 次 ｜ 已定价名字 124 ｜ 成交名义可定价 100.0% ｜ 读不出一格 0 笔
+**判词 `ASSUMED_SIDE_COST_COVERS_GRID`** ｜ cutoff 2026-12-25 ｜ 重平 85 次 ｜ 已定价名字 124 ｜ 成交名义可定价 100.0% ｜ 读不出一格 0 笔
 
-traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.55 bp/side at the measured grid -> 1.31 vs 0.47 pp/yr of cost, a +0.85 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)
+traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.55 bp/side at the measured grid -> 1.31 vs 0.46 pp/yr of cost, a +0.84 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)
 
 | 口径 | 每边 bp | 年成本 pp | CAGR % |
 |---|---|---|---|
-| 零成本（上界） | 0.00 | 0.00 | +12.89 |
-| 常数假设（生产口径 10 bp） | 10.00 | 1.31 | +11.43 |
-| 实测栅格地板（半格 + 1 bp） | 3.55 | 0.47 | +12.37 |
+| 零成本（上界） | 0.00 | 0.00 | +12.80 |
+| 常数假设（生产口径 10 bp） | 10.00 | 1.31 | +11.35 |
+| 实测栅格地板（半格 + 1 bp） | 3.55 | 0.46 | +12.29 |
 
 | 名字 | 成交名义占比 | 单边地板 bp | 一格 bp | 价格 |
 |---|---|---|---|---|
