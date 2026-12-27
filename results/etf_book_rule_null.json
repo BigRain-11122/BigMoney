@@ -15,12 +15,12 @@
  "rules_source": "scripts/etf_book_phase_atlas_arms.py::judge (imported, not copied)",
  "source": {
   "face": "results/etf_book_phase_atlas_arms.json",
-  "inputs_sha256": "a14e4f04885acc77fd002200c48a2a7dff9bb92055cd527acba8ce05d5ee70f8"
+  "inputs_sha256": "6cb4c190cb0a2f4960bb108fe100d722321443d89df17ac5224b3d43614985bc"
  },
  "null": {
   "trials": 20000,
   "label_frequency": {
-   "NOT-SEPARABLE": 0.0367,
+   "NOT-SEPARABLE": 0.0366,
    "REJECT": 0.9634
   },
   "shift_pp": 0.0,
@@ -29,23 +29,23 @@
  "observed": [
   {
    "arm": "buffer_k05",
-   "median_delta_pp": 0.048,
+   "median_delta_pp": 0.09,
    "cells_beyond_own_band": 0,
-   "verdict": "NOT-SEPARABLE",
+   "verdict": "REJECT",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0367
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "cost05",
-   "median_delta_pp": 0.725,
+   "median_delta_pp": 0.712,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
-   "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0367
+   "verdict_published_on_arms_face": true,
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "cost20",
-   "median_delta_pp": -1.373,
+   "median_delta_pp": -1.345,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
@@ -53,7 +53,7 @@
   },
   {
    "arm": "cost40",
-   "median_delta_pp": -4.152,
+   "median_delta_pp": -4.143,
    "cells_beyond_own_band": 4,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
@@ -61,56 +61,56 @@
   },
   {
    "arm": "buffer_k10",
-   "median_delta_pp": 0.095,
+   "median_delta_pp": 0.075,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0367
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "buffer_k20",
-   "median_delta_pp": 0.165,
+   "median_delta_pp": 0.268,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0367
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "buffer_k02",
-   "median_delta_pp": -0.01,
+   "median_delta_pp": -0.013,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0367
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "buffer_k40",
-   "median_delta_pp": 0.55,
+   "median_delta_pp": 0.665,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0367
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "buffer_k05_cost20",
-   "median_delta_pp": -1.433,
-   "cells_beyond_own_band": 0,
+   "median_delta_pp": -1.415,
+   "cells_beyond_own_band": 1,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
    "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "cost0",
-   "median_delta_pp": 1.453,
+   "median_delta_pp": 1.427,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
-   "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0367
+   "verdict_published_on_arms_face": true,
+   "null_p_same_or_worse": 0.0366
   }
  ],
  "verdict": "REJECT_IS_THE_DEFAULT",
  "verdict_reasons": [
-  "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.6x smaller than one sigma (2.04pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
+  "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.9x smaller than one sigma (2.08pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
  ],
- "evidence_cutoff": "2026-12-10"
+ "evidence_cutoff": "2026-12-25"
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T21:30:55",
+ "generated": "2026-12-27T13:21:03",
  "evidence_cutoff": "2026-12-25",
  "lanes": [
   {
@@ -74,14 +74,16 @@
    "dir": "data/astock_daily/per",
    "scope": "closed",
    "roster_source": "update_astock_daily.universe_codes() over data/fundamental/eligibility.csv (lane's own market_of() skip rule applied)",
-   "declared_n": 5227,
+   "declared_n": 5229,
    "disk_n": 5221,
    "declared_not_on_disk": [
     "001235",
     "001381",
     "301639",
     "301661",
+    "301685",
     "301698",
+    "603295",
     "688815",
     "688827",
     "688845",
@@ -98,11 +100,11 @@
    "skip_buckets": {
     "0": 1494,
     "2": 36,
-    "3": 1414,
-    "4": 513,
-    "6": 2319,
-    "8": 5337,
-    "9": 402
+    "3": 1415,
+    "4": 516,
+    "6": 2320,
+    "8": 5329,
+    "9": 403
    },
    "skip_note": "eligibility rows the lane itself skips (B shares 2/9, Beijing 4/8/920); not counted as missing",
    "missing_disposition": {
@@ -119,7 +121,9 @@
     ],
     "pending": [],
     "unexplained": [
-     "301698"
+     "301685",
+     "301698",
+     "603295"
     ]
    },
    "missing_disposition_note": null,
@@ -150,7 +154,7 @@
    "scope": "closed",
    "roster_source": "data/ah_panel/_universe_em.json:h_code (frozen EM mapping, 211 pairs)",
    "declared_n": 211,
-   "disk_n": 189,
+   "disk_n": 190,
    "declared_not_on_disk": [
     "00038",
     "00187",
@@ -172,7 +176,6 @@
     "03757",
     "03993",
     "06066",
-    "06727",
     "09607"
    ],
    "on_disk_not_declared": [],
@@ -208,19 +211,18 @@
      "03757",
      "03993",
      "06066",
-     "06727",
      "09607"
     ]
    },
    "missing_disposition_note": null,
-   "panel_newest_bar": "2026-12-18",
+   "panel_newest_bar": "2026-12-24",
    "observed_verdict": "DECLARED_BUT_ABSENT",
    "local_copy": true,
    "owner": "bm-a",
    "laneside": {
-    "value": 180,
+    "value": 181,
     "source": "results/ah_panel_status.json:fresh_pairs",
-    "local_disk_n": 189,
+    "local_disk_n": 190,
     "note": null,
     "agree": false
    }

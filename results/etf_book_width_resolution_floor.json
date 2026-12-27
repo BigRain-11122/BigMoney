@@ -6,53 +6,53 @@
   "slope_pp_per_name": "pp of median CAGR per additional name",
   "ruler_pp": "the baseline grid's median per-cell band (p95-p05)"
  },
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "rule": {
   "min_rungs": 4,
   "sign_agreement_min": 0.75,
   "priced_width_max": 20,
   "frozen": "written before the first read of the width floor: the axis is the published baseline grid's own medians, the ruler is the same baseline median cell band the buffer floor used, and the sign test runs before the slope"
  },
- "ruler_pp": 6.72,
+ "ruler_pp": 6.838,
  "widths": {
   "3": {
    "n_hold": 3,
    "cadences": 3,
-   "median_cagr_pp": 8.82,
+   "median_cagr_pp": 8.73,
    "by_cadence": {
-    "10": 10.685,
-    "20": 8.82,
-    "40": 6.73
+    "10": 10.725,
+    "20": 8.73,
+    "40": 6.765
    }
   },
   "5": {
    "n_hold": 5,
    "cadences": 3,
-   "median_cagr_pp": 9.08,
+   "median_cagr_pp": 9.14,
    "by_cadence": {
-    "10": 11.135,
-    "20": 9.08,
-    "40": 7.73
+    "10": 11.12,
+    "20": 9.14,
+    "40": 7.725
    }
   },
   "8": {
    "n_hold": 8,
    "cadences": 3,
-   "median_cagr_pp": 9.92,
+   "median_cagr_pp": 9.79,
    "by_cadence": {
-    "10": 11.515,
-    "20": 9.92,
-    "40": 7.82
+    "10": 11.27,
+    "20": 9.79,
+    "40": 7.75
    }
   },
   "12": {
    "n_hold": 12,
    "cadences": 3,
-   "median_cagr_pp": 9.24,
+   "median_cagr_pp": 9.15,
    "by_cadence": {
-    "10": 10.96,
-    "20": 9.24,
-    "40": 7.225
+    "10": 10.915,
+    "20": 9.15,
+    "40": 7.195
    }
   }
  },
@@ -61,63 +61,63 @@
    "rebal": 10,
    "from": 3,
    "to": 5,
-   "step_pp": 0.45,
+   "step_pp": 0.395,
    "up": true
   },
   {
    "rebal": 10,
    "from": 5,
    "to": 8,
-   "step_pp": 0.38,
+   "step_pp": 0.15,
    "up": true
   },
   {
    "rebal": 10,
+   "from": 8,
+   "to": 12,
+   "step_pp": -0.355,
+   "up": false
+  },
+  {
+   "rebal": 20,
+   "from": 3,
+   "to": 5,
+   "step_pp": 0.41,
+   "up": true
+  },
+  {
+   "rebal": 20,
+   "from": 5,
+   "to": 8,
+   "step_pp": 0.65,
+   "up": true
+  },
+  {
+   "rebal": 20,
+   "from": 8,
+   "to": 12,
+   "step_pp": -0.64,
+   "up": false
+  },
+  {
+   "rebal": 40,
+   "from": 3,
+   "to": 5,
+   "step_pp": 0.96,
+   "up": true
+  },
+  {
+   "rebal": 40,
+   "from": 5,
+   "to": 8,
+   "step_pp": 0.025,
+   "up": true
+  },
+  {
+   "rebal": 40,
    "from": 8,
    "to": 12,
    "step_pp": -0.555,
-   "up": false
-  },
-  {
-   "rebal": 20,
-   "from": 3,
-   "to": 5,
-   "step_pp": 0.26,
-   "up": true
-  },
-  {
-   "rebal": 20,
-   "from": 5,
-   "to": 8,
-   "step_pp": 0.84,
-   "up": true
-  },
-  {
-   "rebal": 20,
-   "from": 8,
-   "to": 12,
-   "step_pp": -0.68,
-   "up": false
-  },
-  {
-   "rebal": 40,
-   "from": 3,
-   "to": 5,
-   "step_pp": 1.0,
-   "up": true
-  },
-  {
-   "rebal": 40,
-   "from": 5,
-   "to": 8,
-   "step_pp": 0.09,
-   "up": true
-  },
-  {
-   "rebal": 40,
-   "from": 8,
-   "to": 12,
-   "step_pp": -0.595,
    "up": false
   }
  ],
@@ -193,24 +193,24 @@
   "sign_flips_by_cadence": true
  },
  "fit": {
-  "slope_pp_per_name": 0.0583,
-  "intercept_pp": 8.8572,
-  "r2": 0.2359,
+  "slope_pp_per_name": 0.0509,
+  "intercept_pp": 8.8464,
+  "r2": 0.207,
   "n_points": 4
  },
- "dn_required": 115.35,
- "width_required": 118.35,
+ "dn_required": 134.41,
+ "width_required": 137.41,
  "sweep_span_pp": 0.42,
- "sweep_share_of_ruler": 0.0625,
+ "sweep_share_of_ruler": 0.0614,
  "verdict": "DIRECTION_NOT_A_SIZE",
  "verdict_reasons": [
   "9 rungs over 4 widths (need >= 4)",
   "6 of 9 rungs point up (sign agreement 0.667; floor 0.75) -- a line through a hill has a slope, so the sign test runs first",
   "peak width 8 with turnover inside the tested grid = True",
-  "slope +0.0583pp per name, r2 0.236 on 4 widths",
-  "ruler = median cell band 6.72pp; names of runway required = 115.35",
-  "width required = 118.3 (thinnest tested 3 + runway; widest PRICED rung = 20)",
-  "the whole ladder spans 0.420pp = 0.062 of the ruler",
+  "slope +0.0509pp per name, r2 0.207 on 4 widths",
+  "ruler = median cell band 6.84pp; names of runway required = 134.41",
+  "width required = 137.4 (thinnest tested 3 + runway; widest PRICED rung = 20)",
+  "the whole ladder spans 0.420pp = 0.061 of the ruler",
   "the rungs disagree about the sign, so no single number of names buys the ruler: width is a trade (CAGR against capacity), not a resolution knob",
   "cross-check on the capacity face's own engine (7 rungs, 0.429 up): sign flips between cadences = True -- a hill that a second engine cannot reproduce is a panel artefact, not a property of width"
  ]

@@ -1,13 +1,13 @@
 {
  "buffer_ladder": {
   "band_pp": [
-   6.72,
-   6.681,
-   6.559,
-   6.44,
-   6.374,
+   6.838,
+   6.803,
+   6.487,
+   6.367,
+   6.323,
    5.891,
-   6.212
+   6.092
   ],
   "buffer_k": [
    0.0,
@@ -31,18 +31,18 @@
   "reasons": [
    "1 of 7 buffer strengths clear the band (one draw in 7 if the label were coin-flip)",
    "spread drifts up with k (rank corr 0.821) but only 1 rung ever clears the band, so the correlation is carried by rungs that never clear it",
-   "band is flat (5.89 .. 6.72pp), so the label moves on spread alone",
+   "band is flat (5.89 .. 6.84pp), so the label moves on spread alone",
    "a strength ladder whose only crossing is non-monotone is the r1325 single-arm reading again: the ladder, not the arm, is the ruler"
   ],
   "rungs": 7,
   "spread_pp": [
-   4.785,
-   4.56,
-   4.64,
-   5.515,
-   5.285,
+   4.505,
+   4.35,
+   4.455,
+   5.385,
+   5.29,
    6.25,
-   6.095
+   5.805
   ],
   "spread_rank_corr_with_k": 0.8214285714285714,
   "verdict": "SINGLE_RUNG_CROSSING_IS_ONE_DRAW"
@@ -64,44 +64,44 @@
  "faces": {
   "buffer": [
    {
-    "band_pp": 6.72,
+    "band_pp": 6.838,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas.json",
-    "spread_pp": 4.785
+    "spread_pp": 4.505
    },
    {
-    "band_pp": 6.681,
+    "band_pp": 6.803,
     "buffer_k": 0.02,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas_buffer_k02.json",
-    "spread_pp": 4.56
+    "spread_pp": 4.35
    },
    {
-    "band_pp": 6.559,
+    "band_pp": 6.487,
     "buffer_k": 0.05,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas_buffer_k05.json",
-    "spread_pp": 4.64
+    "spread_pp": 4.455
    },
    {
-    "band_pp": 6.44,
+    "band_pp": 6.367,
     "buffer_k": 0.1,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas_buffer_k10.json",
-    "spread_pp": 5.515
+    "spread_pp": 5.385
    },
    {
-    "band_pp": 6.374,
+    "band_pp": 6.323,
     "buffer_k": 0.2,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas_buffer_k20.json",
-    "spread_pp": 5.285
+    "spread_pp": 5.29
    },
    {
     "band_pp": 5.891,
@@ -112,61 +112,61 @@
     "spread_pp": 6.25
    },
    {
-    "band_pp": 6.212,
+    "band_pp": 6.092,
     "buffer_k": 0.4,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas_buffer_k40.json",
-    "spread_pp": 6.095
+    "spread_pp": 5.805
    }
   ],
   "toll": [
    {
-    "band_pp": 6.777,
+    "band_pp": 6.89,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.0,
     "file": "etf_book_phase_atlas_cost0.json",
-    "spread_pp": 6.435
+    "spread_pp": 6.17
    },
    {
-    "band_pp": 6.746,
+    "band_pp": 6.868,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.0005,
     "file": "etf_book_phase_atlas_cost05.json",
-    "spread_pp": 5.58
+    "spread_pp": 5.335
    },
    {
-    "band_pp": 6.72,
+    "band_pp": 6.838,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.001,
     "file": "etf_book_phase_atlas.json",
-    "spread_pp": 4.785
+    "spread_pp": 4.505
    },
    {
-    "band_pp": 6.654,
+    "band_pp": 6.785,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.002,
     "file": "etf_book_phase_atlas_cost20.json",
-    "spread_pp": 3.135
+    "spread_pp": 2.88
    },
    {
-    "band_pp": 6.532,
+    "band_pp": 6.5,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.004,
     "file": "etf_book_phase_atlas_cost40.json",
-    "spread_pp": 2.72
+    "spread_pp": 2.75
    }
   ]
  },
  "question": "the atlas's 12-cell ordering is judged against each cell's own phase band; both the spread and the band move with the toll. At what toll does the ordering stop clearing its own noise, and is the decay monotone?",
  "script": "scripts/etf_book_atlas_toll_ladder.py",
- "sources_bar": "2026-12-10",
- "sources_digest": "38c40491d6b3ab6446f3e8519c8a70add8af156785e7d5020bc8ee26662e379f",
+ "sources_bar": "2026-12-25",
+ "sources_digest": "15d4b7703dcc044d21c4ed60078ab8e3222dcf21f74af83427f03c1f6b91befd",
  "spec": {
   "baseline_cost_fraction": 0.001,
   "cadence_pair": [
@@ -184,69 +184,69 @@
    12
   ]
  },
- "statement": "NOT QUOTABLE: the 12-cell ordering never clears its own phase noise at any of the 5 toll rungs -- the spread is already 6.43pp against a 6.78pp band at zero cost, so the ordering sits below its own noise before any toll is charged.",
+ "statement": "NOT QUOTABLE: the 12-cell ordering never clears its own phase noise at any of the 5 toll rungs -- the spread is already 6.17pp against a 6.89pp band at zero cost, so the ordering sits below its own noise before any toll is charged.",
  "toll_ladder": {
   "argmax_cells": [
    {
     "file": "etf_book_phase_atlas_cost0.json",
-    "median_cagr_pp": 14.01,
+    "median_cagr_pp": 13.735,
     "n_hold": 8,
     "rebal": 10,
     "toll_bp": 0.0
    },
    {
     "file": "etf_book_phase_atlas_cost05.json",
-    "median_cagr_pp": 12.77,
+    "median_cagr_pp": 12.495,
     "n_hold": 8,
     "rebal": 10,
     "toll_bp": 5.0
    },
    {
     "file": "etf_book_phase_atlas.json",
-    "median_cagr_pp": 11.515,
+    "median_cagr_pp": 11.27,
     "n_hold": 8,
     "rebal": 10,
     "toll_bp": 10.0
    },
    {
     "file": "etf_book_phase_atlas_cost20.json",
-    "median_cagr_pp": 9.125,
+    "median_cagr_pp": 8.855,
     "n_hold": 8,
     "rebal": 10,
     "toll_bp": 20.0
    },
    {
     "file": "etf_book_phase_atlas_cost40.json",
-    "median_cagr_pp": 5.79,
+    "median_cagr_pp": 5.755,
     "n_hold": 8,
     "rebal": 20,
     "toll_bp": 40.0
    }
   ],
   "argmax_identity_stable": false,
-  "band_at_production_toll_pp": 6.73,
+  "band_at_production_toll_pp": 6.85,
   "band_pp": [
-   6.777,
-   6.746,
-   6.72,
-   6.654,
-   6.532
+   6.89,
+   6.868,
+   6.838,
+   6.785,
+   6.5
   ],
   "break_even_toll_bp": null,
   "cadence_effect_median_pp": [
-   5.432,
-   4.6,
-   3.715,
-   2.077,
-   -1.283
+   5.268,
+   4.433,
+   3.62,
+   1.982,
+   -1.302
   ],
   "cadence_sign_flip_toll_bp": 40.0,
   "cadence_spread_pp": [
-   5.433,
-   4.6,
-   3.715,
-   2.078,
-   1.36
+   5.267,
+   4.433,
+   3.62,
+   1.983,
+   1.375
   ],
   "clears_band": [
    false,
@@ -256,22 +256,22 @@
    false
   ],
   "reasons": [
-   "spread falls from 6.43pp at 0bp to 2.72pp at 40bp (rank corr -1.000)",
-   "median cell band stays 6.78 -> 6.53pp across the same rungs (band is not the mover)",
-   "at the production toll (8bp) interpolated spread 5.10pp vs band 6.73pp",
-   "the FAST cadence is worth +5.43pp at 0bp and -1.28pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side",
-   "the width knob moves the other way: +0.28 -> +1.11pp (rank corr +1.000), i.e. wider is worth more as the toll rises",
-   "no rung clears its own band: at zero cost the spread is already 6.43pp against a 6.78pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.72pp at 40bp)"
+   "spread falls from 6.17pp at 0bp to 2.75pp at 40bp (rank corr -1.000)",
+   "median cell band stays 6.89 -> 6.50pp across the same rungs (band is not the mover)",
+   "at the production toll (8bp) interpolated spread 4.84pp vs band 6.85pp",
+   "the FAST cadence is worth +5.27pp at 0bp and -1.30pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side",
+   "the width knob moves the other way: +0.21 -> +1.04pp (rank corr +1.000), i.e. wider is worth more as the toll rises",
+   "no rung clears its own band: at zero cost the spread is already 6.17pp against a 6.89pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.75pp at 40bp)"
   ],
   "rungs": 5,
   "rungs_that_clear": [],
-  "spread_at_production_toll_pp": 5.103,
+  "spread_at_production_toll_pp": 4.837,
   "spread_pp": [
-   6.435,
-   5.58,
-   4.785,
-   3.135,
-   2.72
+   6.17,
+   5.335,
+   4.505,
+   2.88,
+   2.75
   ],
   "spread_rank_corr_with_toll": -1.0,
   "toll_bp": [
@@ -283,19 +283,19 @@
   ],
   "verdict": "ORDERING_NEVER_CLEARS_ITS_BAND",
   "width_effect_median_pp": [
-   0.275,
-   0.37,
+   0.215,
+   0.32,
    0.42,
-   0.705,
-   1.115
+   0.59,
+   1.04
   ],
   "width_effect_rank_corr_with_toll": 1.0,
   "width_spread_pp": [
-   0.965,
-   0.99,
-   1.09,
-   1.105,
-   1.35
+   0.905,
+   0.95,
+   0.985,
+   1.055,
+   1.305
   ]
  },
  "units": {

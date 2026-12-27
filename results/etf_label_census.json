@@ -1,11 +1,11 @@
 {
  "artifact": "etf_label_census",
  "board": {
-  "n_labels": 1082,
-  "n_labels_multi": 70,
-  "n_pairs": 421,
-  "n_pairs_priced": 387,
-  "n_rows": 1509
+  "n_labels": 1170,
+  "n_labels_multi": 74,
+  "n_pairs": 388,
+  "n_pairs_priced": 381,
+  "n_rows": 1668
  },
  "caveats": [
   "one session of premiums and one price history per pair: the group says these tickers hold the same basket, it does not say the basket is worth its price",
@@ -14,7 +14,32 @@
   "the 0.30 pp line is the r1803 ruler; --check echoes it, so a refit is a new face and not a silent edit",
   "labels are the board's own residual names after the house prefix is stripped; two different words for one basket (alias families) are NOT merged here"
  ],
- "chains": [],
+ "chains": [
+  {
+   "labels": [
+    "软件ETF"
+   ],
+   "members": [
+    "159852",
+    "515230",
+    "561010",
+    "562930"
+   ],
+   "n": 4,
+   "pairs_not_accepted": [
+    [
+     "159852",
+     "561010"
+    ],
+    [
+     "561010",
+     "562930"
+    ]
+   ],
+   "state": "CHAIN_NOT_CLIQUE",
+   "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+  }
+ ],
  "criteria": {
   "gap_median_pp": 0.3,
   "liq_floor_cny": 20000000.0,
@@ -41,8 +66,150 @@
     {
      "a": "159611",
      "b": "561560",
-     "days": 1112,
-     "median_pp": 0.1353,
+     "days": 1123,
+     "median_pp": 0.1345,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 15,
+   "class": "ONE_BASKET",
+   "label": "科创综指ETF",
+   "live": [
+    "589000",
+    "589080",
+    "589660",
+    "589680",
+    "589800",
+    "589860"
+   ],
+   "n_live": 6,
+   "n_pairs": 15,
+   "n_priced": 15,
+   "n_tickers": 13,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "589000",
+     "b": "589080",
+     "days": 443,
+     "median_pp": 0.1129,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589660",
+     "days": 443,
+     "median_pp": 0.1338,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589680",
+     "days": 443,
+     "median_pp": 0.1178,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589800",
+     "days": 443,
+     "median_pp": 0.1218,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589860",
+     "days": 443,
+     "median_pp": 0.1214,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589660",
+     "days": 443,
+     "median_pp": 0.1246,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589680",
+     "days": 443,
+     "median_pp": 0.1535,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589800",
+     "days": 443,
+     "median_pp": 0.1538,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589860",
+     "days": 443,
+     "median_pp": 0.1271,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589660",
+     "b": "589680",
+     "days": 443,
+     "median_pp": 0.1452,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589660",
+     "b": "589800",
+     "days": 443,
+     "median_pp": 0.149,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589660",
+     "b": "589860",
+     "days": 443,
+     "median_pp": 0.1378,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589680",
+     "b": "589800",
+     "days": 443,
+     "median_pp": 0.1409,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589680",
+     "b": "589860",
+     "days": 443,
+     "median_pp": 0.1385,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589800",
+     "b": "589860",
+     "days": 443,
+     "median_pp": 0.1507,
      "state": "BASKET",
      "why": ""
     }
@@ -71,41 +238,193 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "512820",
-     "b": "159887",
-     "days": 1350,
-     "median_pp": 0.1159,
+     "a": "159887",
+     "b": "512410",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "159887",
+     "b": "512700",
+     "days": 1361,
+     "median_pp": 0.1125,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "512820",
+     "a": "159887",
      "b": "512800",
-     "days": 1951,
-     "median_pp": 0.1094,
+     "days": 1361,
+     "median_pp": 0.1142,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159887",
+     "b": "512820",
+     "days": 1361,
+     "median_pp": 0.1143,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159887",
+     "b": "515020",
+     "days": 1361,
+     "median_pp": 0.1156,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159887",
+     "b": "515290",
+     "days": 1361,
+     "median_pp": 0.1103,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159887",
+     "b": "516310",
+     "days": 1355,
+     "median_pp": 0.1117,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512410",
+     "b": "512700",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "512800",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "512820",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "515020",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "515290",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "516310",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512700",
+     "b": "512800",
+     "days": 2282,
+     "median_pp": 0.1072,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512700",
+     "b": "512820",
+     "days": 1962,
+     "median_pp": 0.1168,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512700",
+     "b": "515020",
+     "days": 1714,
+     "median_pp": 0.1118,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512700",
+     "b": "515290",
+     "days": 1454,
+     "median_pp": 0.0903,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512700",
+     "b": "516310",
+     "days": 1355,
+     "median_pp": 0.1034,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512800",
+     "b": "512820",
+     "days": 1962,
+     "median_pp": 0.1102,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512800",
+     "b": "515020",
+     "days": 1714,
+     "median_pp": 0.1209,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512800",
+     "b": "515290",
+     "days": 1454,
+     "median_pp": 0.0983,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512800",
+     "b": "516310",
+     "days": 1355,
+     "median_pp": 0.1149,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512820",
      "b": "515020",
-     "days": 1703,
-     "median_pp": 0.1155,
+     "days": 1714,
+     "median_pp": 0.1145,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512820",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512820",
      "b": "515290",
-     "days": 1443,
+     "days": 1454,
      "median_pp": 0.1026,
      "state": "BASKET",
      "why": ""
@@ -113,184 +432,32 @@
     {
      "a": "512820",
      "b": "516310",
-     "days": 1344,
-     "median_pp": 0.1121,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512820",
-     "b": "512700",
-     "days": 1951,
-     "median_pp": 0.1172,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159887",
-     "b": "512800",
-     "days": 1350,
-     "median_pp": 0.1147,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159887",
-     "b": "515020",
-     "days": 1350,
-     "median_pp": 0.1163,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159887",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "159887",
-     "b": "515290",
-     "days": 1350,
-     "median_pp": 0.1105,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159887",
-     "b": "516310",
-     "days": 1344,
-     "median_pp": 0.1119,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159887",
-     "b": "512700",
-     "days": 1350,
-     "median_pp": 0.1129,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512800",
-     "b": "515020",
-     "days": 1703,
-     "median_pp": 0.1204,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512800",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512800",
-     "b": "515290",
-     "days": 1443,
-     "median_pp": 0.0984,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512800",
-     "b": "516310",
-     "days": 1344,
-     "median_pp": 0.1151,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512800",
-     "b": "512700",
-     "days": 2271,
-     "median_pp": 0.1072,
+     "days": 1355,
+     "median_pp": 0.1116,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "515020",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "515020",
      "b": "515290",
-     "days": 1443,
-     "median_pp": 0.11,
+     "days": 1454,
+     "median_pp": 0.1099,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "515020",
      "b": "516310",
-     "days": 1344,
-     "median_pp": 0.1124,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515020",
-     "b": "512700",
-     "days": 1703,
-     "median_pp": 0.1124,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512410",
-     "b": "515290",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512410",
-     "b": "516310",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512410",
-     "b": "512700",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "515290",
-     "b": "516310",
-     "days": 1344,
-     "median_pp": 0.1077,
+     "days": 1355,
+     "median_pp": 0.112,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "515290",
-     "b": "512700",
-     "days": 1443,
-     "median_pp": 0.0905,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516310",
-     "b": "512700",
-     "days": 1344,
-     "median_pp": 0.1038,
+     "b": "516310",
+     "days": 1355,
+     "median_pp": 0.1071,
      "state": "BASKET",
      "why": ""
     }
@@ -298,65 +465,65 @@
    "partial": true,
    "unpriced": [
     {
-     "a": "512820",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
      "a": "159887",
      "b": "512410",
-     "days": 106,
+     "days": 117,
      "median_pp": null,
      "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512800",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "515020",
-     "b": "512410",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512410",
-     "b": "515290",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
-    },
-    {
-     "a": "512410",
-     "b": "516310",
-     "days": 106,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
+     "why": "117 common days < 120"
     },
     {
      "a": "512410",
      "b": "512700",
-     "days": 106,
+     "days": 117,
      "median_pp": null,
      "state": "SHORT_HISTORY",
-     "why": "106 common days < 120"
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "512800",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "512820",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "515020",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "515290",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "516310",
+     "days": 117,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "117 common days < 120"
     }
    ]
   },
   {
-   "basket_pairs": 55,
+   "basket_pairs": 66,
    "class": "ONE_BASKET",
    "label": "科创50ETF",
    "live": [
@@ -375,1325 +542,535 @@
    ],
    "n_live": 12,
    "n_pairs": 66,
-   "n_priced": 55,
+   "n_priced": 66,
    "n_tickers": 12,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "588050",
-     "b": "588060",
-     "days": 1301,
-     "median_pp": 0.1349,
+     "a": "588000",
+     "b": "588040",
+     "days": 416,
+     "median_pp": 0.1851,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588050",
-     "b": "588870",
-     "days": 453,
+     "a": "588000",
+     "b": "588050",
+     "days": 1484,
+     "median_pp": 0.1108,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588060",
+     "days": 1312,
+     "median_pp": 0.1439,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588080",
+     "days": 1484,
      "median_pp": 0.1003,
      "state": "BASKET",
      "why": ""
     },
     {
+     "a": "588000",
+     "b": "588090",
+     "days": 1484,
+     "median_pp": 0.1082,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588150",
+     "days": 1217,
+     "median_pp": 0.161,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588280",
+     "days": 1253,
+     "median_pp": 0.1439,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588870",
+     "days": 464,
+     "median_pp": 0.1148,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1331,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.1689,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588000",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1533,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588050",
+     "days": 416,
+     "median_pp": 0.2006,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588060",
+     "days": 416,
+     "median_pp": 0.1934,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588080",
+     "days": 416,
+     "median_pp": 0.1964,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588090",
+     "days": 416,
+     "median_pp": 0.1865,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588150",
+     "days": 416,
+     "median_pp": 0.1946,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588280",
+     "days": 416,
+     "median_pp": 0.1852,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588870",
+     "days": 416,
+     "median_pp": 0.1879,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.2002,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.2184,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588040",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1696,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
      "a": "588050",
-     "b": "588000",
-     "days": 1473,
-     "median_pp": 0.1114,
+     "b": "588060",
+     "days": 1312,
+     "median_pp": 0.1351,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588050",
+     "b": "588080",
+     "days": 1484,
+     "median_pp": 0.1008,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
      "b": "588090",
-     "days": 1473,
-     "median_pp": 0.1098,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588050",
-     "b": "588280",
-     "days": 1242,
-     "median_pp": 0.1514,
+     "days": 1484,
+     "median_pp": 0.109,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
      "b": "588150",
-     "days": 1206,
-     "median_pp": 0.1638,
+     "days": 1217,
+     "median_pp": 0.1621,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.2008,
+     "b": "588280",
+     "days": 1253,
+     "median_pp": 0.1512,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.2022,
+     "b": "588870",
+     "days": 464,
+     "median_pp": 0.1001,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
      "b": "588940",
-     "days": 373,
-     "median_pp": 0.1411,
+     "days": 384,
+     "median_pp": 0.1374,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588050",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.19,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588050",
      "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
+     "days": 125,
+     "median_pp": 0.1388,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "588050",
+     "a": "588060",
      "b": "588080",
-     "days": 1473,
-     "median_pp": 0.1011,
+     "days": 1312,
+     "median_pp": 0.149,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588060",
+     "b": "588090",
+     "days": 1312,
+     "median_pp": 0.155,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588060",
+     "b": "588150",
+     "days": 1217,
+     "median_pp": 0.1848,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588060",
+     "b": "588280",
+     "days": 1253,
+     "median_pp": 0.1818,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588060",
      "b": "588870",
-     "days": 453,
-     "median_pp": 0.1357,
+     "days": 464,
+     "median_pp": 0.1353,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588060",
-     "b": "588000",
-     "days": 1301,
-     "median_pp": 0.1441,
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1469,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588060",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.1893,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588060",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1386,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588080",
      "b": "588090",
-     "days": 1301,
-     "median_pp": 0.1551,
+     "days": 1484,
+     "median_pp": 0.1056,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588060",
-     "b": "588280",
-     "days": 1242,
-     "median_pp": 0.1815,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588060",
+     "a": "588080",
      "b": "588150",
-     "days": 1206,
-     "median_pp": 0.1854,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588060",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1917,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588060",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.1901,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588060",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.1485,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588060",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588060",
-     "b": "588080",
-     "days": 1301,
-     "median_pp": 0.149,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588000",
-     "days": 453,
-     "median_pp": 0.1156,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588090",
-     "days": 453,
-     "median_pp": 0.1058,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588280",
-     "days": 453,
-     "median_pp": 0.1394,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588150",
-     "days": 453,
-     "median_pp": 0.1536,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1898,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.193,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.1422,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588870",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588870",
-     "b": "588080",
-     "days": 453,
-     "median_pp": 0.0985,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "588090",
-     "days": 1473,
-     "median_pp": 0.1095,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "588280",
-     "days": 1242,
-     "median_pp": 0.144,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "588150",
-     "days": 1206,
-     "median_pp": 0.1641,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1879,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.1711,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.134,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588000",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588000",
-     "b": "588080",
-     "days": 1473,
-     "median_pp": 0.1004,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "588280",
-     "days": 1242,
-     "median_pp": 0.1529,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "588150",
-     "days": 1206,
-     "median_pp": 0.1741,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1906,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.1626,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.1282,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588090",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588090",
-     "b": "588080",
-     "days": 1473,
-     "median_pp": 0.1057,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588280",
-     "b": "588150",
-     "days": 1206,
-     "median_pp": 0.1798,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588280",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1883,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588280",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.2025,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588280",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.1495,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588280",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588280",
-     "b": "588080",
-     "days": 1242,
-     "median_pp": 0.1533,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588150",
-     "b": "588040",
-     "days": 405,
-     "median_pp": 0.1971,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588150",
-     "b": "589150",
-     "days": 226,
-     "median_pp": 0.2032,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588150",
-     "b": "588940",
-     "days": 373,
-     "median_pp": 0.1554,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588150",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588150",
-     "b": "588080",
-     "days": 1206,
+     "days": 1217,
      "median_pp": 0.1702,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588040",
+     "a": "588080",
+     "b": "588280",
+     "days": 1253,
+     "median_pp": 0.1531,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588080",
+     "b": "588870",
+     "days": 464,
+     "median_pp": 0.0983,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588080",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1255,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588080",
      "b": "589150",
-     "days": 226,
-     "median_pp": 0.2239,
+     "days": 237,
+     "median_pp": 0.1668,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588040",
+     "a": "588080",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1294,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588090",
+     "b": "588150",
+     "days": 1217,
+     "median_pp": 0.1728,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588090",
+     "b": "588280",
+     "days": 1253,
+     "median_pp": 0.1523,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588090",
+     "b": "588870",
+     "days": 464,
+     "median_pp": 0.1056,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588090",
      "b": "588940",
-     "days": 373,
-     "median_pp": 0.2019,
+     "days": 384,
+     "median_pp": 0.1254,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588040",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588040",
-     "b": "588080",
-     "days": 405,
-     "median_pp": 0.1933,
+     "a": "588090",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.1616,
      "state": "BASKET",
      "why": ""
-    },
-    {
-     "a": "589150",
-     "b": "588940",
-     "days": 226,
-     "median_pp": 0.1794,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589150",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "589150",
-     "b": "588080",
-     "days": 226,
-     "median_pp": 0.1743,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588940",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588940",
-     "b": "588080",
-     "days": 373,
-     "median_pp": 0.1261,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589360",
-     "b": "588080",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    }
-   ],
-   "partial": true,
-   "unpriced": [
-    {
-     "a": "588050",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588060",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588870",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588000",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
     },
     {
      "a": "588090",
      "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588280",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
+     "days": 125,
+     "median_pp": 0.1455,
+     "state": "BASKET",
+     "why": ""
     },
     {
      "a": "588150",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588040",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "589150",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "588940",
-     "b": "589360",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "589360",
-     "b": "588080",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    }
-   ]
-  },
-  {
-   "basket_pairs": 21,
-   "class": "ONE_BASKET",
-   "label": "科创综指ETF",
-   "live": [
-    "589000",
-    "589080",
-    "589630",
-    "589660",
-    "589680",
-    "589800",
-    "589900"
-   ],
-   "n_live": 7,
-   "n_pairs": 21,
-   "n_priced": 21,
-   "n_tickers": 12,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "589800",
-     "b": "589080",
-     "days": 432,
-     "median_pp": 0.1503,
+     "b": "588280",
+     "days": 1217,
+     "median_pp": 0.1793,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "589800",
-     "b": "589680",
-     "days": 432,
-     "median_pp": 0.1383,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589800",
-     "b": "589000",
-     "days": 432,
-     "median_pp": 0.1213,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589800",
-     "b": "589630",
-     "days": 427,
-     "median_pp": 0.2117,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589800",
-     "b": "589900",
-     "days": 432,
-     "median_pp": 0.1684,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589800",
-     "b": "589660",
-     "days": 432,
-     "median_pp": 0.1477,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589080",
-     "b": "589680",
-     "days": 432,
-     "median_pp": 0.1487,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589080",
-     "b": "589000",
-     "days": 432,
-     "median_pp": 0.1126,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589080",
-     "b": "589630",
-     "days": 427,
-     "median_pp": 0.1767,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589080",
-     "b": "589900",
-     "days": 432,
-     "median_pp": 0.1543,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589080",
-     "b": "589660",
-     "days": 432,
-     "median_pp": 0.1231,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589680",
-     "b": "589000",
-     "days": 432,
-     "median_pp": 0.1175,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589680",
-     "b": "589630",
-     "days": 427,
-     "median_pp": 0.1764,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589680",
-     "b": "589900",
-     "days": 432,
-     "median_pp": 0.1776,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589680",
-     "b": "589660",
-     "days": 432,
-     "median_pp": 0.1437,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589000",
-     "b": "589630",
-     "days": 427,
-     "median_pp": 0.1756,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589000",
-     "b": "589900",
-     "days": 432,
-     "median_pp": 0.1526,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589000",
-     "b": "589660",
-     "days": 432,
-     "median_pp": 0.1339,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589630",
-     "b": "589900",
-     "days": 427,
-     "median_pp": 0.1977,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589630",
-     "b": "589660",
-     "days": 427,
-     "median_pp": 0.1742,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589900",
-     "b": "589660",
-     "days": 432,
-     "median_pp": 0.1568,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "光伏ETF",
-   "live": [
-    "159857",
-    "515370",
-    "515790"
-   ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
-   "n_tickers": 11,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "515370",
-     "b": "515790",
-     "days": 259,
+     "a": "588150",
+     "b": "588870",
+     "days": 464,
      "median_pp": 0.1521,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "515370",
-     "b": "159857",
-     "days": 259,
-     "median_pp": 0.1606,
+     "a": "588150",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1487,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "515790",
-     "b": "159857",
-     "days": 1407,
-     "median_pp": 0.1409,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 55,
-   "class": "ONE_BASKET",
-   "label": "科创芯片ETF",
-   "live": [
-    "588200",
-    "588290",
-    "588750",
-    "588810",
-    "588890",
-    "588920",
-    "588990",
-    "589100",
-    "589130",
-    "589160",
-    "589190"
-   ],
-   "n_live": 11,
-   "n_pairs": 55,
-   "n_priced": 55,
-   "n_tickers": 11,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "588920",
-     "b": "588990",
-     "days": 334,
-     "median_pp": 0.1103,
+     "a": "588150",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.194,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "588750",
-     "days": 334,
-     "median_pp": 0.1124,
+     "a": "588150",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1707,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "588810",
-     "days": 334,
-     "median_pp": 0.1076,
+     "a": "588280",
+     "b": "588870",
+     "days": 464,
+     "median_pp": 0.1395,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "589130",
-     "days": 224,
-     "median_pp": 0.1062,
+     "a": "588280",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1509,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "588290",
-     "days": 334,
-     "median_pp": 0.1076,
+     "a": "588280",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.2002,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "589100",
-     "days": 334,
-     "median_pp": 0.1201,
+     "a": "588280",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1642,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1352,
+     "a": "588870",
+     "b": "588940",
+     "days": 384,
+     "median_pp": 0.1412,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588920",
-     "b": "588890",
-     "days": 334,
-     "median_pp": 0.108,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588920",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1297,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588920",
-     "b": "588200",
-     "days": 334,
-     "median_pp": 0.1247,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "588750",
-     "days": 474,
-     "median_pp": 0.125,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "588810",
-     "days": 465,
-     "median_pp": 0.1169,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "589130",
-     "days": 224,
-     "median_pp": 0.1104,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "588290",
-     "days": 561,
-     "median_pp": 0.1112,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "589100",
-     "days": 410,
-     "median_pp": 0.12,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1323,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "588890",
-     "days": 561,
-     "median_pp": 0.111,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1458,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588990",
-     "b": "588200",
-     "days": 561,
-     "median_pp": 0.1171,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "588810",
-     "days": 465,
-     "median_pp": 0.1214,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "589130",
-     "days": 224,
-     "median_pp": 0.1099,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "588290",
-     "days": 474,
-     "median_pp": 0.109,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "589100",
-     "days": 410,
-     "median_pp": 0.1158,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1375,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "588890",
-     "days": 474,
-     "median_pp": 0.1213,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1422,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588750",
-     "b": "588200",
-     "days": 474,
-     "median_pp": 0.1193,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "589130",
-     "days": 224,
-     "median_pp": 0.1036,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "588290",
-     "days": 465,
-     "median_pp": 0.1102,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "589100",
-     "days": 410,
-     "median_pp": 0.1115,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1556,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "588890",
-     "days": 465,
-     "median_pp": 0.1229,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1515,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588810",
-     "b": "588200",
-     "days": 465,
-     "median_pp": 0.1256,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "588290",
-     "days": 224,
-     "median_pp": 0.1214,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "589100",
-     "days": 224,
-     "median_pp": 0.1333,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1502,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "588890",
-     "days": 224,
-     "median_pp": 0.1093,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.153,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589130",
-     "b": "588200",
-     "days": 224,
-     "median_pp": 0.1242,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588290",
-     "b": "589100",
-     "days": 410,
-     "median_pp": 0.1012,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588290",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1647,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588290",
-     "b": "588890",
-     "days": 640,
-     "median_pp": 0.1094,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588290",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1499,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588290",
-     "b": "588200",
-     "days": 1002,
-     "median_pp": 0.1061,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589100",
-     "b": "589160",
-     "days": 208,
-     "median_pp": 0.1631,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589100",
-     "b": "588890",
-     "days": 410,
-     "median_pp": 0.1091,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589100",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1514,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589100",
-     "b": "588200",
-     "days": 410,
-     "median_pp": 0.1075,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589160",
-     "b": "588890",
-     "days": 208,
-     "median_pp": 0.142,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589160",
-     "b": "589190",
-     "days": 208,
+     "a": "588870",
+     "b": "589150",
+     "days": 237,
      "median_pp": 0.1898,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "589160",
-     "b": "588200",
-     "days": 208,
-     "median_pp": 0.1544,
+     "a": "588870",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1651,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588890",
-     "b": "589190",
-     "days": 211,
-     "median_pp": 0.1451,
+     "a": "588940",
+     "b": "589150",
+     "days": 237,
+     "median_pp": 0.1794,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588890",
-     "b": "588200",
-     "days": 640,
-     "median_pp": 0.1089,
+     "a": "588940",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1453,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "589190",
-     "b": "588200",
-     "days": 211,
-     "median_pp": 0.162,
+     "a": "589150",
+     "b": "589360",
+     "days": 125,
+     "median_pp": 0.1785,
      "state": "BASKET",
      "why": ""
     }
@@ -1702,243 +1079,172 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
+   "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "科创芯片设计ETF",
+   "label": "光伏ETF",
    "live": [
-    "589030",
-    "589070",
-    "589210",
-    "589350",
-    "589390",
-    "589430"
+    "159857",
+    "515790"
    ],
-   "n_live": 6,
-   "n_pairs": 15,
-   "n_priced": 3,
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
    "n_tickers": 11,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "589430",
-     "b": "589350",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
-    },
-    {
-     "a": "589430",
-     "b": "589390",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
-    },
-    {
-     "a": "589430",
-     "b": "589030",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
-    },
-    {
-     "a": "589430",
-     "b": "589070",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
-    },
-    {
-     "a": "589430",
-     "b": "589210",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
-    },
-    {
-     "a": "589350",
-     "b": "589390",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
-    },
-    {
-     "a": "589350",
-     "b": "589030",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
-    },
-    {
-     "a": "589350",
-     "b": "589070",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
-    },
-    {
-     "a": "589350",
-     "b": "589210",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
-    },
-    {
-     "a": "589390",
-     "b": "589030",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
-    },
-    {
-     "a": "589390",
-     "b": "589070",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
-    },
-    {
-     "a": "589390",
-     "b": "589210",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
-    },
-    {
-     "a": "589030",
-     "b": "589070",
-     "days": 213,
-     "median_pp": 0.1331,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589030",
-     "b": "589210",
-     "days": 217,
-     "median_pp": 0.162,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "589070",
-     "b": "589210",
-     "days": 213,
-     "median_pp": 0.1453,
+     "a": "159857",
+     "b": "515790",
+     "days": 1418,
+     "median_pp": 0.1412,
      "state": "BASKET",
      "why": ""
     }
    ],
-   "partial": true,
-   "unpriced": [
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 15,
+   "class": "ONE_BASKET",
+   "label": "沪深300ETF",
+   "live": [
+    "510300",
+    "510310",
+    "510330",
+    "510360",
+    "515390",
+    "561930"
+   ],
+   "n_live": 6,
+   "n_pairs": 15,
+   "n_priced": 15,
+   "n_tickers": 11,
+   "not_basket_pairs": 0,
+   "pairs": [
     {
-     "a": "589430",
-     "b": "589350",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
+     "a": "510300",
+     "b": "510310",
+     "days": 3344,
+     "median_pp": 0.0906,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589430",
-     "b": "589390",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
+     "a": "510300",
+     "b": "510330",
+     "days": 3387,
+     "median_pp": 0.0646,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589430",
-     "b": "589030",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
+     "a": "510300",
+     "b": "510360",
+     "days": 2745,
+     "median_pp": 0.1085,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589430",
-     "b": "589070",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
+     "a": "510300",
+     "b": "515390",
+     "days": 1687,
+     "median_pp": 0.0903,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589430",
-     "b": "589210",
-     "days": 64,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "64 common days < 120"
+     "a": "510300",
+     "b": "561930",
+     "days": 549,
+     "median_pp": 0.1055,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589350",
-     "b": "589390",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
+     "a": "510310",
+     "b": "510330",
+     "days": 3344,
+     "median_pp": 0.0893,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589350",
-     "b": "589030",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
+     "a": "510310",
+     "b": "510360",
+     "days": 2745,
+     "median_pp": 0.1173,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589350",
-     "b": "589070",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
+     "a": "510310",
+     "b": "515390",
+     "days": 1687,
+     "median_pp": 0.0977,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589350",
-     "b": "589210",
-     "days": 112,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "112 common days < 120"
+     "a": "510310",
+     "b": "561930",
+     "days": 549,
+     "median_pp": 0.1049,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589390",
-     "b": "589030",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
+     "a": "510330",
+     "b": "510360",
+     "days": 2745,
+     "median_pp": 0.1127,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589390",
-     "b": "589070",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
+     "a": "510330",
+     "b": "515390",
+     "days": 1687,
+     "median_pp": 0.0917,
+     "state": "BASKET",
+     "why": ""
     },
     {
-     "a": "589390",
-     "b": "589210",
-     "days": 104,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "104 common days < 120"
+     "a": "510330",
+     "b": "561930",
+     "days": 549,
+     "median_pp": 0.105,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510360",
+     "b": "515390",
+     "days": 1687,
+     "median_pp": 0.1045,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510360",
+     "b": "561930",
+     "days": 549,
+     "median_pp": 0.1109,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515390",
+     "b": "561930",
+     "days": 549,
+     "median_pp": 0.1167,
+     "state": "BASKET",
+     "why": ""
     }
-   ]
+   ],
+   "partial": false,
+   "unpriced": []
   },
   {
    "basket_pairs": 15,
@@ -1959,122 +1265,478 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "588190",
-     "b": "588220",
-     "days": 782,
-     "median_pp": 0.1278,
+     "a": "588030",
+     "b": "588120",
+     "days": 793,
+     "median_pp": 0.1395,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588190",
-     "b": "588210",
-     "days": 744,
-     "median_pp": 0.1381,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588190",
-     "b": "588030",
-     "days": 782,
+     "a": "588030",
+     "b": "588190",
+     "days": 793,
      "median_pp": 0.1231,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588190",
-     "b": "588800",
-     "days": 744,
-     "median_pp": 0.1205,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588190",
-     "b": "588120",
-     "days": 782,
-     "median_pp": 0.1278,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588220",
+     "a": "588030",
      "b": "588210",
-     "days": 744,
-     "median_pp": 0.1441,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588220",
-     "b": "588030",
-     "days": 782,
-     "median_pp": 0.129,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588220",
-     "b": "588800",
-     "days": 744,
-     "median_pp": 0.1348,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588220",
-     "b": "588120",
-     "days": 782,
-     "median_pp": 0.1289,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588210",
-     "b": "588030",
-     "days": 744,
+     "days": 755,
      "median_pp": 0.1498,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588210",
-     "b": "588800",
-     "days": 744,
-     "median_pp": 0.1311,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588210",
-     "b": "588120",
-     "days": 744,
-     "median_pp": 0.1451,
+     "a": "588030",
+     "b": "588220",
+     "days": 793,
+     "median_pp": 0.1293,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588030",
      "b": "588800",
-     "days": 744,
-     "median_pp": 0.1252,
+     "days": 755,
+     "median_pp": 0.125,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588030",
-     "b": "588120",
-     "days": 782,
-     "median_pp": 0.1394,
+     "a": "588120",
+     "b": "588190",
+     "days": 793,
+     "median_pp": 0.127,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588800",
-     "b": "588120",
-     "days": 744,
-     "median_pp": 0.1292,
+     "a": "588120",
+     "b": "588210",
+     "days": 755,
+     "median_pp": 0.146,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588120",
+     "b": "588220",
+     "days": 793,
+     "median_pp": 0.1304,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588120",
+     "b": "588800",
+     "days": 755,
+     "median_pp": 0.1293,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588190",
+     "b": "588210",
+     "days": 755,
+     "median_pp": 0.1392,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588190",
+     "b": "588220",
+     "days": 793,
+     "median_pp": 0.1282,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588190",
+     "b": "588800",
+     "days": 755,
+     "median_pp": 0.1206,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588210",
+     "b": "588220",
+     "days": 755,
+     "median_pp": 0.1443,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588210",
+     "b": "588800",
+     "days": 755,
+     "median_pp": 0.1329,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588220",
+     "b": "588800",
+     "days": 755,
+     "median_pp": 0.1346,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 36,
+   "class": "ONE_BASKET",
+   "label": "科创芯片ETF",
+   "live": [
+    "588200",
+    "588290",
+    "588750",
+    "588810",
+    "588890",
+    "588990",
+    "589100",
+    "589130",
+    "589190"
+   ],
+   "n_live": 9,
+   "n_pairs": 36,
+   "n_priced": 36,
+   "n_tickers": 11,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588200",
+     "b": "588290",
+     "days": 1013,
+     "median_pp": 0.1064,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "588750",
+     "days": 485,
+     "median_pp": 0.1167,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "588810",
+     "days": 476,
+     "median_pp": 0.1259,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "588890",
+     "days": 651,
+     "median_pp": 0.1088,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "588990",
+     "days": 572,
+     "median_pp": 0.1175,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.1123,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1207,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588200",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.153,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "588750",
+     "days": 485,
+     "median_pp": 0.1089,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "588810",
+     "days": 476,
+     "median_pp": 0.1102,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "588890",
+     "days": 651,
+     "median_pp": 0.1094,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "588990",
+     "days": 572,
+     "median_pp": 0.1142,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.102,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1234,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588290",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.1479,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "588810",
+     "days": 476,
+     "median_pp": 0.1211,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "588890",
+     "days": 485,
+     "median_pp": 0.1211,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "588990",
+     "days": 485,
+     "median_pp": 0.1251,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.1159,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1094,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588750",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.1412,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588810",
+     "b": "588890",
+     "days": 476,
+     "median_pp": 0.123,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588810",
+     "b": "588990",
+     "days": 476,
+     "median_pp": 0.1184,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588810",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.1147,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588810",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1064,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588810",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.1477,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588890",
+     "b": "588990",
+     "days": 572,
+     "median_pp": 0.1125,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588890",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.1102,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588890",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1095,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588890",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.1444,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588990",
+     "b": "589100",
+     "days": 421,
+     "median_pp": 0.123,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588990",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.11,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588990",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.1448,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589100",
+     "b": "589130",
+     "days": 235,
+     "median_pp": 0.1312,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589100",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.154,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589130",
+     "b": "589190",
+     "days": 222,
+     "median_pp": 0.153,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "科创芯片设计ETF",
+   "live": [
+    "589030",
+    "589070",
+    "589210"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 11,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "589030",
+     "b": "589070",
+     "days": 224,
+     "median_pp": 0.1327,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589030",
+     "b": "589210",
+     "days": 228,
+     "median_pp": 0.1653,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589070",
+     "b": "589210",
+     "days": 224,
+     "median_pp": 0.1402,
      "state": "BASKET",
      "why": ""
     }
@@ -2103,169 +1765,313 @@
    "pairs": [
     {
      "a": "159841",
+     "b": "512570",
+     "days": 1424,
+     "median_pp": 0.123,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "512880",
+     "days": 1424,
+     "median_pp": 0.1042,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "512900",
+     "days": 1424,
+     "median_pp": 0.1131,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "515010",
+     "days": 1424,
+     "median_pp": 0.1013,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "515850",
+     "days": 1424,
+     "median_pp": 0.12,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
      "b": "560090",
-     "days": 908,
-     "median_pp": 0.1067,
+     "days": 919,
+     "median_pp": 0.1072,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "159841",
+     "a": "512570",
+     "b": "512880",
+     "days": 2273,
+     "median_pp": 0.1768,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512570",
+     "b": "512900",
+     "days": 2273,
+     "median_pp": 0.1787,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512570",
+     "b": "515010",
+     "days": 1732,
+     "median_pp": 0.1349,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512570",
      "b": "515850",
-     "days": 1413,
-     "median_pp": 0.1204,
+     "days": 1663,
+     "median_pp": 0.1348,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "159841",
-     "b": "512880",
-     "days": 1413,
-     "median_pp": 0.1048,
+     "a": "512570",
+     "b": "560090",
+     "days": 919,
+     "median_pp": 0.1222,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "159841",
-     "b": "515010",
-     "days": 1413,
-     "median_pp": 0.101,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159841",
+     "a": "512880",
      "b": "512900",
-     "days": 1413,
-     "median_pp": 0.113,
+     "days": 2355,
+     "median_pp": 0.1131,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "159841",
-     "b": "512570",
-     "days": 1413,
-     "median_pp": 0.1249,
+     "a": "512880",
+     "b": "515010",
+     "days": 1732,
+     "median_pp": 0.1133,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "560090",
+     "a": "512880",
      "b": "515850",
-     "days": 908,
-     "median_pp": 0.1045,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "560090",
-     "b": "512880",
-     "days": 908,
-     "median_pp": 0.1055,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "560090",
-     "b": "515010",
-     "days": 908,
-     "median_pp": 0.1046,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "560090",
-     "b": "512900",
-     "days": 908,
-     "median_pp": 0.1144,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "560090",
-     "b": "512570",
-     "days": 908,
-     "median_pp": 0.1223,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515850",
-     "b": "512880",
-     "days": 1652,
-     "median_pp": 0.118,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515850",
-     "b": "515010",
-     "days": 1652,
-     "median_pp": 0.1149,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515850",
-     "b": "512900",
-     "days": 1652,
-     "median_pp": 0.1216,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515850",
-     "b": "512570",
-     "days": 1652,
-     "median_pp": 0.1354,
+     "days": 1663,
+     "median_pp": 0.1178,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512880",
-     "b": "515010",
-     "days": 1721,
-     "median_pp": 0.1137,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512880",
-     "b": "512900",
-     "days": 2344,
-     "median_pp": 0.1132,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512880",
-     "b": "512570",
-     "days": 2262,
-     "median_pp": 0.178,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515010",
-     "b": "512900",
-     "days": 1721,
-     "median_pp": 0.114,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515010",
-     "b": "512570",
-     "days": 1721,
-     "median_pp": 0.1352,
+     "b": "560090",
+     "days": 919,
+     "median_pp": 0.1056,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512900",
-     "b": "512570",
-     "days": 2262,
-     "median_pp": 0.1791,
+     "b": "515010",
+     "days": 1732,
+     "median_pp": 0.1129,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512900",
+     "b": "515850",
+     "days": 1663,
+     "median_pp": 0.1214,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512900",
+     "b": "560090",
+     "days": 919,
+     "median_pp": 0.1135,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515010",
+     "b": "515850",
+     "days": 1663,
+     "median_pp": 0.1147,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515010",
+     "b": "560090",
+     "days": 919,
+     "median_pp": 0.1039,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515850",
+     "b": "560090",
+     "days": 919,
+     "median_pp": 0.1046,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "科创200ETF",
+   "live": [
+    "588230",
+    "588240",
+    "588270"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 10,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588230",
+     "b": "588240",
+     "days": 449,
+     "median_pp": 0.1694,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588230",
+     "b": "588270",
+     "days": 375,
+     "median_pp": 0.2233,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588240",
+     "b": "588270",
+     "days": 375,
+     "median_pp": 0.1976,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 10,
+   "class": "ONE_BASKET",
+   "label": "科创人工智能ETF",
+   "live": [
+    "588730",
+    "588760",
+    "588930",
+    "589010",
+    "589520"
+   ],
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
+   "n_tickers": 10,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588730",
+     "b": "588760",
+     "days": 465,
+     "median_pp": 0.1171,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588730",
+     "b": "588930",
+     "days": 465,
+     "median_pp": 0.1157,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588730",
+     "b": "589010",
+     "days": 419,
+     "median_pp": 0.1007,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588730",
+     "b": "589520",
+     "days": 437,
+     "median_pp": 0.1261,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588760",
+     "b": "588930",
+     "days": 466,
+     "median_pp": 0.1324,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588760",
+     "b": "589010",
+     "days": 419,
+     "median_pp": 0.1323,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588760",
+     "b": "589520",
+     "days": 437,
+     "median_pp": 0.1354,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588930",
+     "b": "589010",
+     "days": 419,
+     "median_pp": 0.1298,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588930",
+     "b": "589520",
+     "days": 437,
+     "median_pp": 0.1326,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589010",
+     "b": "589520",
+     "days": 419,
+     "median_pp": 0.139,
      "state": "BASKET",
      "why": ""
     }
@@ -2276,64 +2082,64 @@
   {
    "basket_pairs": 6,
    "class": "ONE_BASKET",
-   "label": "科创200ETF",
+   "label": "中证500ETF",
    "live": [
-    "588230",
-    "588240",
-    "588270",
-    "589220"
+    "510500",
+    "510510",
+    "510580",
+    "512500"
    ],
    "n_live": 4,
    "n_pairs": 6,
    "n_priced": 6,
-   "n_tickers": 10,
+   "n_tickers": 9,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "589220",
-     "b": "588270",
-     "days": 212,
-     "median_pp": 0.194,
+     "a": "510500",
+     "b": "510510",
+     "days": 3303,
+     "median_pp": 0.1074,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "589220",
-     "b": "588230",
-     "days": 212,
-     "median_pp": 0.2156,
+     "a": "510500",
+     "b": "510580",
+     "days": 2703,
+     "median_pp": 0.1493,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "589220",
-     "b": "588240",
-     "days": 212,
-     "median_pp": 0.1804,
+     "a": "510500",
+     "b": "512500",
+     "days": 2769,
+     "median_pp": 0.0926,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588270",
-     "b": "588230",
-     "days": 364,
-     "median_pp": 0.2247,
+     "a": "510510",
+     "b": "510580",
+     "days": 2703,
+     "median_pp": 0.1665,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588270",
-     "b": "588240",
-     "days": 364,
-     "median_pp": 0.1978,
+     "a": "510510",
+     "b": "512500",
+     "days": 2769,
+     "median_pp": 0.1283,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "588230",
-     "b": "588240",
-     "days": 438,
-     "median_pp": 0.1703,
+     "a": "510580",
+     "b": "512500",
+     "days": 2703,
+     "median_pp": 0.151,
      "state": "BASKET",
      "why": ""
     }
@@ -2356,9 +2162,9 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "511700",
-     "b": "511620",
-     "days": 1378,
+     "a": "511620",
+     "b": "511700",
+     "days": 1389,
      "median_pp": 0.003,
      "state": "BASKET",
      "why": ""
@@ -2368,108 +2174,7 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 10,
-   "class": "ONE_BASKET",
-   "label": "中证500ETF",
-   "live": [
-    "510500",
-    "510510",
-    "510580",
-    "512500",
-    "561350"
-   ],
-   "n_live": 5,
-   "n_pairs": 10,
-   "n_priced": 10,
-   "n_tickers": 9,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "510580",
-     "b": "512500",
-     "days": 2692,
-     "median_pp": 0.1513,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510580",
-     "b": "510500",
-     "days": 2692,
-     "median_pp": 0.1498,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510580",
-     "b": "510510",
-     "days": 2692,
-     "median_pp": 0.1669,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510580",
-     "b": "561350",
-     "days": 1277,
-     "median_pp": 0.128,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512500",
-     "b": "510500",
-     "days": 2758,
-     "median_pp": 0.0925,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512500",
-     "b": "510510",
-     "days": 2758,
-     "median_pp": 0.1284,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512500",
-     "b": "561350",
-     "days": 1277,
-     "median_pp": 0.122,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510500",
-     "b": "510510",
-     "days": 3292,
-     "median_pp": 0.1074,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510500",
-     "b": "561350",
-     "days": 1277,
-     "median_pp": 0.1139,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510510",
-     "b": "561350",
-     "days": 1277,
-     "median_pp": 0.1189,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 28,
+   "basket_pairs": 15,
    "class": "ONE_BASKET",
    "label": "恒生科技ETF",
    "live": [
@@ -2478,331 +2183,131 @@
     "513180",
     "513260",
     "513380",
-    "513580",
-    "520570",
     "520920"
    ],
-   "n_live": 8,
-   "n_pairs": 28,
-   "n_priced": 28,
+   "n_live": 6,
+   "n_pairs": 15,
+   "n_priced": 15,
    "n_tickers": 9,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513180",
+     "a": "513010",
      "b": "513130",
-     "days": 1342,
-     "median_pp": 0.1478,
+     "days": 1353,
+     "median_pp": 0.1397,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513180",
-     "b": "520570",
-     "days": 260,
-     "median_pp": 0.1567,
+     "a": "513010",
+     "b": "513180",
+     "days": 1358,
+     "median_pp": 0.1384,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513180",
+     "a": "513010",
      "b": "513260",
-     "days": 1028,
-     "median_pp": 0.1373,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513180",
-     "b": "513010",
-     "days": 1347,
-     "median_pp": 0.138,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513180",
-     "b": "513380",
-     "days": 1114,
-     "median_pp": 0.1479,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513180",
-     "b": "513580",
-     "days": 1345,
-     "median_pp": 0.1677,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513180",
-     "b": "520920",
-     "days": 288,
-     "median_pp": 0.1453,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "520570",
-     "days": 260,
-     "median_pp": 0.134,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "513260",
-     "days": 1028,
-     "median_pp": 0.1403,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "513010",
-     "days": 1342,
-     "median_pp": 0.1398,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "513380",
-     "days": 1114,
-     "median_pp": 0.1468,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "513580",
-     "days": 1342,
-     "median_pp": 0.1626,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513130",
-     "b": "520920",
-     "days": 288,
-     "median_pp": 0.1468,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520570",
-     "b": "513260",
-     "days": 260,
-     "median_pp": 0.1171,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520570",
-     "b": "513010",
-     "days": 260,
-     "median_pp": 0.1303,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520570",
-     "b": "513380",
-     "days": 260,
-     "median_pp": 0.142,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520570",
-     "b": "513580",
-     "days": 260,
-     "median_pp": 0.162,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520570",
-     "b": "520920",
-     "days": 260,
-     "median_pp": 0.1778,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513260",
-     "b": "513010",
-     "days": 1028,
-     "median_pp": 0.128,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513260",
-     "b": "513380",
-     "days": 1028,
-     "median_pp": 0.1311,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513260",
-     "b": "513580",
-     "days": 1028,
-     "median_pp": 0.134,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513260",
-     "b": "520920",
-     "days": 288,
-     "median_pp": 0.1402,
+     "days": 1039,
+     "median_pp": 0.1285,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "513010",
      "b": "513380",
-     "days": 1114,
-     "median_pp": 0.1423,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513010",
-     "b": "513580",
-     "days": 1345,
-     "median_pp": 0.1511,
+     "days": 1125,
+     "median_pp": 0.1428,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "513010",
      "b": "520920",
-     "days": 288,
-     "median_pp": 0.1574,
+     "days": 299,
+     "median_pp": 0.1594,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513380",
-     "b": "513580",
-     "days": 1114,
-     "median_pp": 0.1476,
+     "a": "513130",
+     "b": "513180",
+     "days": 1353,
+     "median_pp": 0.1475,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513380",
+     "a": "513130",
+     "b": "513260",
+     "days": 1039,
+     "median_pp": 0.14,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513130",
+     "b": "513380",
+     "days": 1125,
+     "median_pp": 0.147,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513130",
      "b": "520920",
-     "days": 288,
-     "median_pp": 0.1558,
+     "days": 299,
+     "median_pp": 0.1459,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513580",
+     "a": "513180",
+     "b": "513260",
+     "days": 1039,
+     "median_pp": 0.1364,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513180",
+     "b": "513380",
+     "days": 1125,
+     "median_pp": 0.1474,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513180",
      "b": "520920",
-     "days": 288,
+     "days": 299,
      "median_pp": 0.1472,
      "state": "BASKET",
      "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 6,
-   "class": "ONE_BASKET",
-   "label": "沪深300ETF",
-   "live": [
-    "510360",
-    "515310",
-    "515330",
-    "515390"
-   ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
-   "n_tickers": 8,
-   "not_basket_pairs": 0,
-   "pairs": [
+    },
     {
-     "a": "515390",
-     "b": "510360",
-     "days": 1676,
-     "median_pp": 0.1048,
+     "a": "513260",
+     "b": "513380",
+     "days": 1039,
+     "median_pp": 0.1314,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "515390",
-     "b": "515310",
-     "days": 1676,
-     "median_pp": 0.1239,
+     "a": "513260",
+     "b": "520920",
+     "days": 299,
+     "median_pp": 0.1397,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "515390",
-     "b": "515330",
-     "days": 1676,
-     "median_pp": 0.1059,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510360",
-     "b": "515310",
-     "days": 1687,
-     "median_pp": 0.1211,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "510360",
-     "b": "515330",
-     "days": 1686,
-     "median_pp": 0.1141,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "515310",
-     "b": "515330",
-     "days": 1686,
-     "median_pp": 0.1207,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "工程机械ETF",
-   "live": [
-    "515970",
-    "560280"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 8,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "515970",
-     "b": "560280",
-     "days": 199,
-     "median_pp": 0.1671,
+     "a": "513380",
+     "b": "520920",
+     "days": 299,
+     "median_pp": 0.1563,
      "state": "BASKET",
      "why": ""
     }
@@ -2830,17 +2335,129 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "563220",
-     "b": "512020",
-     "days": 492,
-     "median_pp": 0.0988,
+     "a": "512020",
+     "b": "512050",
+     "days": 503,
+     "median_pp": 0.1056,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "560610",
+     "days": 503,
+     "median_pp": 0.1092,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563220",
+     "days": 503,
+     "median_pp": 0.0986,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563360",
+     "days": 503,
+     "median_pp": 0.0973,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563800",
+     "days": 503,
+     "median_pp": 0.0989,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563880",
+     "days": 503,
+     "median_pp": 0.1056,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512050",
+     "b": "560610",
+     "days": 514,
+     "median_pp": 0.104,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512050",
+     "b": "563220",
+     "days": 514,
+     "median_pp": 0.1015,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512050",
+     "b": "563360",
+     "days": 514,
+     "median_pp": 0.0815,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512050",
+     "b": "563800",
+     "days": 513,
+     "median_pp": 0.093,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512050",
+     "b": "563880",
+     "days": 508,
+     "median_pp": 0.1018,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560610",
+     "b": "563220",
+     "days": 537,
+     "median_pp": 0.1047,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560610",
+     "b": "563360",
+     "days": 537,
+     "median_pp": 0.1034,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560610",
+     "b": "563800",
+     "days": 513,
+     "median_pp": 0.1055,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560610",
+     "b": "563880",
+     "days": 508,
+     "median_pp": 0.1073,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "563220",
      "b": "563360",
-     "days": 526,
+     "days": 537,
      "median_pp": 0.0989,
      "state": "BASKET",
      "why": ""
@@ -2848,152 +2465,40 @@
     {
      "a": "563220",
      "b": "563800",
-     "days": 502,
-     "median_pp": 0.0978,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563220",
-     "b": "512050",
-     "days": 503,
-     "median_pp": 0.102,
+     "days": 513,
+     "median_pp": 0.0975,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "563220",
      "b": "563880",
-     "days": 497,
+     "days": 508,
      "median_pp": 0.102,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563220",
-     "b": "560610",
-     "days": 526,
-     "median_pp": 0.1045,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512020",
-     "b": "563360",
-     "days": 492,
-     "median_pp": 0.0978,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512020",
-     "b": "563800",
-     "days": 492,
-     "median_pp": 0.0987,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512020",
-     "b": "512050",
-     "days": 492,
-     "median_pp": 0.1064,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512020",
-     "b": "563880",
-     "days": 492,
-     "median_pp": 0.1061,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512020",
-     "b": "560610",
-     "days": 492,
-     "median_pp": 0.1076,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "563360",
      "b": "563800",
-     "days": 502,
-     "median_pp": 0.0898,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563360",
-     "b": "512050",
-     "days": 503,
-     "median_pp": 0.0814,
+     "days": 513,
+     "median_pp": 0.0901,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "563360",
      "b": "563880",
-     "days": 497,
-     "median_pp": 0.1029,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563360",
-     "b": "560610",
-     "days": 526,
-     "median_pp": 0.1033,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563800",
-     "b": "512050",
-     "days": 502,
-     "median_pp": 0.0923,
+     "days": 508,
+     "median_pp": 0.1025,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "563800",
      "b": "563880",
-     "days": 497,
-     "median_pp": 0.0957,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563800",
-     "b": "560610",
-     "days": 502,
-     "median_pp": 0.1054,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512050",
-     "b": "563880",
-     "days": 497,
-     "median_pp": 0.1022,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512050",
-     "b": "560610",
-     "days": 503,
-     "median_pp": 0.1038,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563880",
-     "b": "560610",
-     "days": 497,
-     "median_pp": 0.1073,
+     "days": 508,
+     "median_pp": 0.0959,
      "state": "BASKET",
      "why": ""
     }
@@ -3004,22 +2509,22 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "上证50ETF",
+   "label": "工程机械ETF",
    "live": [
-    "510050",
-    "510100"
+    "515970",
+    "560280"
    ],
    "n_live": 2,
    "n_pairs": 1,
    "n_priced": 1,
-   "n_tickers": 7,
+   "n_tickers": 8,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "510100",
-     "b": "510050",
-     "days": 1741,
-     "median_pp": 0.0676,
+     "a": "515970",
+     "b": "560280",
+     "days": 210,
+     "median_pp": 0.1601,
      "state": "BASKET",
      "why": ""
     }
@@ -3045,24 +2550,151 @@
     {
      "a": "159755",
      "b": "561160",
-     "days": 1074,
-     "median_pp": 0.3849,
+     "days": 1085,
+     "median_pp": 0.3852,
      "state": "NOT_BASKET",
      "why": ""
     },
     {
      "a": "159755",
      "b": "561910",
-     "days": 1291,
-     "median_pp": 0.3754,
+     "days": 1302,
+     "median_pp": 0.3751,
      "state": "NOT_BASKET",
      "why": ""
     },
     {
      "a": "561160",
      "b": "561910",
-     "days": 1074,
-     "median_pp": 0.1896,
+     "days": 1085,
+     "median_pp": 0.1894,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "上证50ETF",
+   "live": [
+    "510050",
+    "510100"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 7,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "510050",
+     "b": "510100",
+     "days": 1752,
+     "median_pp": 0.0677,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 6,
+   "class": "MIXED",
+   "label": "卫星ETF",
+   "live": [
+    "159206",
+    "512630",
+    "563230",
+    "563530",
+    "563790"
+   ],
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
+   "n_tickers": 6,
+   "not_basket_pairs": 4,
+   "pairs": [
+    {
+     "a": "159206",
+     "b": "512630",
+     "days": 289,
+     "median_pp": 0.3724,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "159206",
+     "b": "563230",
+     "days": 308,
+     "median_pp": 0.3994,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "159206",
+     "b": "563530",
+     "days": 272,
+     "median_pp": 0.394,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "159206",
+     "b": "563790",
+     "days": 238,
+     "median_pp": 0.435,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "512630",
+     "b": "563230",
+     "days": 289,
+     "median_pp": 0.1031,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512630",
+     "b": "563530",
+     "days": 272,
+     "median_pp": 0.1012,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512630",
+     "b": "563790",
+     "days": 238,
+     "median_pp": 0.1434,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "563230",
+     "b": "563530",
+     "days": 272,
+     "median_pp": 0.105,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "563230",
+     "b": "563790",
+     "days": 238,
+     "median_pp": 0.1373,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "563530",
+     "b": "563790",
+     "days": 238,
+     "median_pp": 0.1541,
      "state": "BASKET",
      "why": ""
     }
@@ -3086,261 +2718,26 @@
    "not_basket_pairs": 2,
    "pairs": [
     {
-     "a": "516080",
-     "b": "515120",
-     "days": 1408,
+     "a": "515120",
+     "b": "516080",
+     "days": 1419,
      "median_pp": 0.1633,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "516080",
-     "b": "517380",
-     "days": 1294,
-     "median_pp": 0.4338,
-     "state": "NOT_BASKET",
-     "why": ""
-    },
-    {
      "a": "515120",
      "b": "517380",
-     "days": 1294,
-     "median_pp": 0.4202,
-     "state": "NOT_BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 6,
-   "class": "ONE_BASKET",
-   "label": "港股通信息技术ETF",
-   "live": [
-    "513240",
-    "520710",
-    "526000",
-    "526030",
-    "526050"
-   ],
-   "n_live": 5,
-   "n_pairs": 10,
-   "n_priced": 6,
-   "n_tickers": 6,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "526050",
-     "b": "526030",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526050",
-     "b": "520710",
-     "days": 132,
-     "median_pp": 0.1373,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "526050",
-     "b": "513240",
-     "days": 148,
-     "median_pp": 0.1382,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "526050",
-     "b": "526000",
-     "days": 151,
-     "median_pp": 0.1403,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "526030",
-     "b": "520710",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526030",
-     "b": "513240",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526030",
-     "b": "526000",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "520710",
-     "b": "513240",
-     "days": 132,
-     "median_pp": 0.1427,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "520710",
-     "b": "526000",
-     "days": 132,
-     "median_pp": 0.1598,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "513240",
-     "b": "526000",
-     "days": 148,
-     "median_pp": 0.1352,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": true,
-   "unpriced": [
-    {
-     "a": "526050",
-     "b": "526030",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526030",
-     "b": "520710",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526030",
-     "b": "513240",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    },
-    {
-     "a": "526030",
-     "b": "526000",
-     "days": 114,
-     "median_pp": null,
-     "state": "SHORT_HISTORY",
-     "why": "114 common days < 120"
-    }
-   ]
-  },
-  {
-   "basket_pairs": 6,
-   "class": "MIXED",
-   "label": "卫星ETF",
-   "live": [
-    "159206",
-    "512630",
-    "563230",
-    "563530",
-    "563790"
-   ],
-   "n_live": 5,
-   "n_pairs": 10,
-   "n_priced": 10,
-   "n_tickers": 6,
-   "not_basket_pairs": 4,
-   "pairs": [
-    {
-     "a": "563530",
-     "b": "563230",
-     "days": 261,
-     "median_pp": 0.1085,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563530",
-     "b": "512630",
-     "days": 261,
-     "median_pp": 0.1019,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563530",
-     "b": "563790",
-     "days": 227,
-     "median_pp": 0.1547,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563530",
-     "b": "159206",
-     "days": 261,
-     "median_pp": 0.3899,
+     "days": 1305,
+     "median_pp": 0.4221,
      "state": "NOT_BASKET",
      "why": ""
     },
     {
-     "a": "563230",
-     "b": "512630",
-     "days": 278,
-     "median_pp": 0.1025,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563230",
-     "b": "563790",
-     "days": 227,
-     "median_pp": 0.1306,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "563230",
-     "b": "159206",
-     "days": 297,
-     "median_pp": 0.3969,
-     "state": "NOT_BASKET",
-     "why": ""
-    },
-    {
-     "a": "512630",
-     "b": "563790",
-     "days": 227,
-     "median_pp": 0.1483,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512630",
-     "b": "159206",
-     "days": 278,
-     "median_pp": 0.3709,
-     "state": "NOT_BASKET",
-     "why": ""
-    },
-    {
-     "a": "563790",
-     "b": "159206",
-     "days": 227,
-     "median_pp": 0.4339,
+     "a": "516080",
+     "b": "517380",
+     "days": 1305,
+     "median_pp": 0.4351,
      "state": "NOT_BASKET",
      "why": ""
     }
@@ -3365,8 +2762,8 @@
     {
      "a": "510880",
      "b": "515180",
-     "days": 1690,
-     "median_pp": 0.1985,
+     "days": 1701,
+     "median_pp": 0.1975,
      "state": "BASKET",
      "why": ""
     }
@@ -3389,10 +2786,10 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "516810",
-     "b": "159825",
-     "days": 1191,
-     "median_pp": 0.1522,
+     "a": "159825",
+     "b": "516810",
+     "days": 1202,
+     "median_pp": 0.1523,
      "state": "BASKET",
      "why": ""
     }
@@ -3401,51 +2798,67 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 0,
-   "class": "NOT_A_BASKET",
-   "label": "医药ETF",
+   "basket_pairs": 4,
+   "class": "MIXED",
+   "label": "软件ETF",
    "live": [
-    "159929",
-    "512010"
+    "159852",
+    "515230",
+    "561010",
+    "562930"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
    "n_tickers": 5,
-   "not_basket_pairs": 1,
+   "not_basket_pairs": 2,
    "pairs": [
     {
-     "a": "512010",
-     "b": "159929",
-     "days": 2756,
-     "median_pp": 0.3068,
+     "a": "159852",
+     "b": "515230",
+     "days": 1414,
+     "median_pp": 0.2222,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159852",
+     "b": "561010",
+     "days": 738,
+     "median_pp": 0.3023,
      "state": "NOT_BASKET",
      "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "新能源ETF",
-   "live": [
-    "516090",
-    "516160"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 5,
-   "not_basket_pairs": 0,
-   "pairs": [
+    },
     {
-     "a": "516090",
-     "b": "516160",
-     "days": 1389,
-     "median_pp": 0.166,
+     "a": "159852",
+     "b": "562930",
+     "days": 865,
+     "median_pp": 0.1497,
      "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515230",
+     "b": "561010",
+     "days": 738,
+     "median_pp": 0.2404,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515230",
+     "b": "562930",
+     "days": 865,
+     "median_pp": 0.2276,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "561010",
+     "b": "562930",
+     "days": 738,
+     "median_pp": 0.315,
+     "state": "NOT_BASKET",
      "why": ""
     }
    ],
@@ -3468,26 +2881,26 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
+     "a": "159870",
+     "b": "516020",
+     "days": 1410,
+     "median_pp": 0.1584,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159870",
+     "b": "516120",
+     "days": 1409,
+     "median_pp": 0.1617,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
      "a": "516020",
      "b": "516120",
-     "days": 1398,
-     "median_pp": 0.1463,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516020",
-     "b": "159870",
-     "days": 1399,
-     "median_pp": 0.1585,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516120",
-     "b": "159870",
-     "days": 1398,
-     "median_pp": 0.1624,
+     "days": 1409,
+     "median_pp": 0.1464,
      "state": "BASKET",
      "why": ""
     }
@@ -3496,42 +2909,25 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "软件ETF",
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "消费ETF",
    "live": [
-    "159852",
-    "515230",
-    "562930"
+    "159928",
+    "510630"
    ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
    "n_tickers": 5,
-   "not_basket_pairs": 0,
+   "not_basket_pairs": 1,
    "pairs": [
     {
-     "a": "159852",
-     "b": "562930",
-     "days": 854,
-     "median_pp": 0.148,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159852",
-     "b": "515230",
-     "days": 1403,
-     "median_pp": 0.2222,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "562930",
-     "b": "515230",
-     "days": 854,
-     "median_pp": 0.2275,
-     "state": "BASKET",
+     "a": "159928",
+     "b": "510630",
+     "days": 3226,
+     "median_pp": 0.3269,
+     "state": "NOT_BASKET",
      "why": ""
     }
    ],
@@ -3539,41 +2935,125 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "港股通互联网ETF",
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "医药ETF",
    "live": [
-    "513040",
-    "520650",
-    "520910"
+    "159929",
+    "512010"
    ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 5,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "159929",
+     "b": "512010",
+     "days": 2767,
+     "median_pp": 0.3068,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 10,
+   "class": "ONE_BASKET",
+   "label": "黄金ETF",
+   "live": [
+    "159934",
+    "518660",
+    "518800",
+    "518850",
+    "518880"
+   ],
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 5,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513040",
-     "b": "520910",
-     "days": 207,
-     "median_pp": 0.1764,
+     "a": "159934",
+     "b": "518660",
+     "days": 1597,
+     "median_pp": 0.0504,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513040",
-     "b": "520650",
-     "days": 265,
-     "median_pp": 0.1743,
+     "a": "159934",
+     "b": "518800",
+     "days": 3169,
+     "median_pp": 0.0575,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "520910",
-     "b": "520650",
-     "days": 207,
-     "median_pp": 0.1703,
+     "a": "159934",
+     "b": "518850",
+     "days": 1592,
+     "median_pp": 0.0468,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159934",
+     "b": "518880",
+     "days": 3169,
+     "median_pp": 0.0507,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518660",
+     "b": "518800",
+     "days": 1597,
+     "median_pp": 0.0467,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518660",
+     "b": "518850",
+     "days": 1592,
+     "median_pp": 0.0473,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518660",
+     "b": "518880",
+     "days": 1597,
+     "median_pp": 0.0453,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518800",
+     "b": "518850",
+     "days": 1592,
+     "median_pp": 0.0465,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518800",
+     "b": "518880",
+     "days": 3262,
+     "median_pp": 0.054,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518850",
+     "b": "518880",
+     "days": 1592,
+     "median_pp": 0.0418,
      "state": "BASKET",
      "why": ""
     }
@@ -3600,81 +3080,81 @@
    "pairs": [
     {
      "a": "159995",
+     "b": "512760",
+     "days": 1671,
+     "median_pp": 0.1826,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159995",
+     "b": "516350",
+     "days": 1214,
+     "median_pp": 0.1941,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159995",
+     "b": "516640",
+     "days": 1291,
+     "median_pp": 0.1927,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159995",
      "b": "516920",
-     "days": 1289,
-     "median_pp": 0.2088,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159995",
-     "b": "512760",
-     "days": 1660,
-     "median_pp": 0.1825,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159995",
-     "b": "516350",
-     "days": 1203,
-     "median_pp": 0.1942,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159995",
-     "b": "516640",
-     "days": 1280,
-     "median_pp": 0.1938,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516920",
-     "b": "512760",
-     "days": 1289,
-     "median_pp": 0.1685,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516920",
-     "b": "516350",
-     "days": 1203,
-     "median_pp": 0.1614,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516920",
-     "b": "516640",
-     "days": 1280,
-     "median_pp": 0.1629,
+     "days": 1300,
+     "median_pp": 0.2087,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512760",
      "b": "516350",
-     "days": 1203,
-     "median_pp": 0.1454,
+     "days": 1214,
+     "median_pp": 0.1452,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "512760",
      "b": "516640",
-     "days": 1280,
+     "days": 1291,
      "median_pp": 0.1491,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512760",
+     "b": "516920",
+     "days": 1300,
+     "median_pp": 0.1677,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "516350",
      "b": "516640",
-     "days": 1203,
-     "median_pp": 0.1503,
+     "days": 1214,
+     "median_pp": 0.1502,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516350",
+     "b": "516920",
+     "days": 1214,
+     "median_pp": 0.1614,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516640",
+     "b": "516920",
+     "days": 1291,
+     "median_pp": 0.1627,
      "state": "BASKET",
      "why": ""
     }
@@ -3685,13 +3165,13 @@
   {
    "basket_pairs": 10,
    "class": "ONE_BASKET",
-   "label": "黄金ETF",
+   "label": "上证指数ETF",
    "live": [
-    "159934",
-    "518660",
-    "518800",
-    "518850",
-    "518880"
+    "510210",
+    "510760",
+    "510910",
+    "510980",
+    "530060"
    ],
    "n_live": 5,
    "n_pairs": 10,
@@ -3700,150 +3180,82 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "518850",
-     "b": "518660",
-     "days": 1581,
-     "median_pp": 0.0473,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518850",
-     "b": "518800",
-     "days": 1581,
-     "median_pp": 0.0465,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518850",
-     "b": "159934",
-     "days": 1581,
-     "median_pp": 0.047,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518850",
-     "b": "518880",
-     "days": 1581,
-     "median_pp": 0.0421,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518660",
-     "b": "518800",
-     "days": 1586,
-     "median_pp": 0.0465,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518660",
-     "b": "159934",
-     "days": 1586,
-     "median_pp": 0.0506,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518660",
-     "b": "518880",
-     "days": 1586,
-     "median_pp": 0.0455,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518800",
-     "b": "159934",
-     "days": 3158,
-     "median_pp": 0.0575,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518800",
-     "b": "518880",
-     "days": 3251,
-     "median_pp": 0.0541,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159934",
-     "b": "518880",
-     "days": 3158,
-     "median_pp": 0.0508,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 6,
-   "class": "ONE_BASKET",
-   "label": "上证指数ETF",
-   "live": [
-    "510210",
-    "510760",
-    "510980",
-    "530060"
-   ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
-   "n_tickers": 4,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "530060",
+     "a": "510210",
      "b": "510760",
-     "days": 201,
-     "median_pp": 0.1789,
+     "days": 1525,
+     "median_pp": 0.1679,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "530060",
+     "a": "510210",
+     "b": "510910",
+     "days": 141,
+     "median_pp": 0.2003,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510210",
      "b": "510980",
-     "days": 201,
-     "median_pp": 0.1464,
+     "days": 744,
+     "median_pp": 0.144,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "530060",
-     "b": "510210",
-     "days": 201,
-     "median_pp": 0.1815,
+     "a": "510210",
+     "b": "530060",
+     "days": 212,
+     "median_pp": 0.1721,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510760",
+     "b": "510910",
+     "days": 141,
+     "median_pp": 0.1915,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "510760",
      "b": "510980",
-     "days": 733,
-     "median_pp": 0.1456,
+     "days": 744,
+     "median_pp": 0.1444,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "510760",
-     "b": "510210",
-     "days": 1514,
-     "median_pp": 0.1681,
+     "b": "530060",
+     "days": 212,
+     "median_pp": 0.1748,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510910",
+     "b": "510980",
+     "days": 141,
+     "median_pp": 0.1713,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510910",
+     "b": "530060",
+     "days": 141,
+     "median_pp": 0.1151,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "510980",
-     "b": "510210",
-     "days": 733,
-     "median_pp": 0.1422,
+     "b": "530060",
+     "days": 212,
+     "median_pp": 0.1466,
      "state": "BASKET",
      "why": ""
     }
@@ -3854,22 +3266,22 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "A500",
+   "label": "港股通互联网ETF",
    "live": [
-    "159339",
-    "159360"
+    "513040",
+    "520650"
    ],
    "n_live": 2,
    "n_pairs": 1,
    "n_priced": 1,
-   "n_tickers": 4,
+   "n_tickers": 5,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "159339",
-     "b": "159360",
-     "days": 494,
-     "median_pp": 0.1044,
+     "a": "513040",
+     "b": "520650",
+     "days": 276,
+     "median_pp": 0.174,
      "state": "BASKET",
      "why": ""
     }
@@ -3879,41 +3291,67 @@
   },
   {
    "basket_pairs": 1,
-   "class": "MIXED",
-   "label": "港股通科技ETF",
+   "class": "ONE_BASKET",
+   "label": "中证2000ETF",
    "live": [
-    "513150",
-    "520860",
-    "520980"
+    "562660",
+    "563300"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 5,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "562660",
+     "b": "563300",
+     "days": 794,
+     "median_pp": 0.2362,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "A500",
+   "live": [
+    "159215",
+    "159339",
+    "159360"
    ],
    "n_live": 3,
    "n_pairs": 3,
    "n_priced": 3,
    "n_tickers": 4,
-   "not_basket_pairs": 2,
+   "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513150",
-     "b": "520860",
-     "days": 335,
-     "median_pp": 0.1517,
+     "a": "159215",
+     "b": "159339",
+     "days": 421,
+     "median_pp": 0.1041,
      "state": "BASKET",
      "why": ""
     },
     {
-     "a": "513150",
-     "b": "520980",
-     "days": 352,
-     "median_pp": 0.4024,
-     "state": "NOT_BASKET",
+     "a": "159215",
+     "b": "159360",
+     "days": 421,
+     "median_pp": 0.0981,
+     "state": "BASKET",
      "why": ""
     },
     {
-     "a": "520860",
-     "b": "520980",
-     "days": 335,
-     "median_pp": 0.3877,
-     "state": "NOT_BASKET",
+     "a": "159339",
+     "b": "159360",
+     "days": 505,
+     "median_pp": 0.1043,
+     "state": "BASKET",
      "why": ""
     }
    ],
@@ -3937,8 +3375,8 @@
     {
      "a": "159828",
      "b": "512170",
-     "days": 1432,
-     "median_pp": 0.1845,
+     "days": 1443,
+     "median_pp": 0.1846,
      "state": "BASKET",
      "why": ""
     }
@@ -3947,41 +3385,229 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
+   "basket_pairs": 6,
    "class": "ONE_BASKET",
-   "label": "科创创业ETF",
+   "label": "纳指ETF",
    "live": [
-    "588360",
-    "588380",
-    "588400"
+    "159941",
+    "513100",
+    "513110",
+    "513870"
+   ],
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159941",
+     "b": "513100",
+     "days": 2784,
+     "median_pp": 0.195,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159941",
+     "b": "513110",
+     "days": 916,
+     "median_pp": 0.165,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159941",
+     "b": "513870",
+     "days": 765,
+     "median_pp": 0.1779,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513100",
+     "b": "513110",
+     "days": 916,
+     "median_pp": 0.1732,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513100",
+     "b": "513870",
+     "days": 765,
+     "median_pp": 0.1716,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513110",
+     "b": "513870",
+     "days": 765,
+     "median_pp": 0.0982,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "中证1000ETF",
+   "live": [
+    "512100",
+    "560010"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512100",
+     "b": "560010",
+     "days": 1064,
+     "median_pp": 0.0737,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 6,
+   "class": "ONE_BASKET",
+   "label": "军工ETF",
+   "live": [
+    "512560",
+    "512660",
+    "512680",
+    "512810"
+   ],
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512560",
+     "b": "512660",
+     "days": 2283,
+     "median_pp": 0.2021,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512560",
+     "b": "512680",
+     "days": 2283,
+     "median_pp": 0.2043,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512560",
+     "b": "512810",
+     "days": 2283,
+     "median_pp": 0.1908,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512660",
+     "b": "512680",
+     "days": 2480,
+     "median_pp": 0.1426,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512660",
+     "b": "512810",
+     "days": 2512,
+     "median_pp": 0.1503,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512680",
+     "b": "512810",
+     "days": 2480,
+     "median_pp": 0.1471,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "MIXED",
+   "label": "港股通红利ETF",
+   "live": [
+    "513530",
+    "513820",
+    "520900"
    ],
    "n_live": 3,
    "n_pairs": 3,
    "n_priced": 3,
    "n_tickers": 4,
+   "not_basket_pairs": 2,
+   "pairs": [
+    {
+     "a": "513530",
+     "b": "513820",
+     "days": 637,
+     "median_pp": 0.1636,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513530",
+     "b": "520900",
+     "days": 599,
+     "median_pp": 0.3388,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "513820",
+     "b": "520900",
+     "days": 599,
+     "median_pp": 0.3856,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "新能源车ETF",
+   "live": [
+    "515030",
+    "515700"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "588360",
-     "b": "588380",
-     "days": 1318,
-     "median_pp": 0.1601,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588360",
-     "b": "588400",
-     "days": 1318,
-     "median_pp": 0.1542,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588380",
-     "b": "588400",
-     "days": 1318,
-     "median_pp": 0.1669,
+     "a": "515030",
+     "b": "515700",
+     "days": 1655,
+     "median_pp": 0.1347,
      "state": "BASKET",
      "why": ""
     }
@@ -4004,10 +3630,10 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "516860",
-     "b": "516100",
-     "days": 1256,
-     "median_pp": 0.1869,
+     "a": "516100",
+     "b": "516860",
+     "days": 1267,
+     "median_pp": 0.1866,
      "state": "BASKET",
      "why": ""
     }
@@ -4030,36 +3656,10 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "561380",
-     "b": "560390",
-     "days": 191,
-     "median_pp": 0.1611,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "新能源车ETF",
-   "live": [
-    "515030",
-    "515700"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 4,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "515700",
-     "b": "515030",
-     "days": 1644,
-     "median_pp": 0.1357,
+     "a": "560390",
+     "b": "561380",
+     "days": 202,
+     "median_pp": 0.1615,
      "state": "BASKET",
      "why": ""
     }
@@ -4084,77 +3684,8 @@
     {
      "a": "516510",
      "b": "516630",
-     "days": 1275,
-     "median_pp": 0.1536,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "中证1000ETF",
-   "live": [
-    "512100",
-    "560010",
-    "560110"
-   ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
-   "n_tickers": 4,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "512100",
-     "b": "560010",
-     "days": 1053,
-     "median_pp": 0.0738,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512100",
-     "b": "560110",
-     "days": 1052,
-     "median_pp": 0.1171,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "560010",
-     "b": "560110",
-     "days": 1052,
-     "median_pp": 0.1119,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "科创成长ETF",
-   "live": [
-    "588020",
-    "588110"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 4,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "588110",
-     "b": "588020",
-     "days": 793,
-     "median_pp": 0.1593,
+     "days": 1286,
+     "median_pp": 0.1544,
      "state": "BASKET",
      "why": ""
     }
@@ -4178,26 +3709,26 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "588160",
-     "b": "588010",
-     "days": 1002,
+     "a": "588010",
+     "b": "588160",
+     "days": 1013,
      "median_pp": 0.1742,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588160",
-     "b": "589180",
-     "days": 364,
-     "median_pp": 0.2107,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "588010",
      "b": "589180",
-     "days": 364,
-     "median_pp": 0.1887,
+     "days": 375,
+     "median_pp": 0.1855,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588160",
+     "b": "589180",
+     "days": 375,
+     "median_pp": 0.2054,
      "state": "BASKET",
      "why": ""
     }
@@ -4208,22 +3739,22 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "港股通消费ETF",
+   "label": "科创成长ETF",
    "live": [
-    "513070",
-    "513230"
+    "588020",
+    "588110"
    ],
    "n_live": 2,
    "n_pairs": 1,
    "n_priced": 1,
-   "n_tickers": 3,
+   "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513230",
-     "b": "513070",
-     "days": 1144,
-     "median_pp": 0.1728,
+     "a": "588020",
+     "b": "588110",
+     "days": 804,
+     "median_pp": 0.1592,
      "state": "BASKET",
      "why": ""
     }
@@ -4234,22 +3765,22 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "恒生ETF",
+   "label": "科创医药ETF",
    "live": [
-    "159920",
-    "513660"
+    "588130",
+    "588700"
    ],
    "n_live": 2,
    "n_pairs": 1,
    "n_priced": 1,
-   "n_tickers": 3,
+   "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513660",
-     "b": "159920",
-     "days": 2883,
-     "median_pp": 0.1613,
+     "a": "588130",
+     "b": "588700",
+     "days": 387,
+     "median_pp": 0.1867,
      "state": "BASKET",
      "why": ""
     }
@@ -4260,22 +3791,22 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "消费电子ETF",
+   "label": "科创创业ETF",
    "live": [
-    "561100",
-    "562950"
+    "588380",
+    "588400"
    ],
    "n_live": 2,
    "n_pairs": 1,
    "n_priced": 1,
-   "n_tickers": 3,
+   "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "561100",
-     "b": "562950",
-     "days": 1176,
-     "median_pp": 0.167,
+     "a": "588380",
+     "b": "588400",
+     "days": 1329,
+     "median_pp": 0.1667,
      "state": "BASKET",
      "why": ""
     }
@@ -4284,41 +3815,93 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
-   "class": "MIXED",
-   "label": "半导体设备ETF",
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "价值ETF",
    "live": [
-    "560780",
-    "561980",
-    "562590"
+    "159263",
+    "512040"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "159263",
+     "b": "512040",
+     "days": 359,
+     "median_pp": 0.3842,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "通信ETF",
+   "live": [
+    "515050",
+    "515880"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "515050",
+     "b": "515880",
+     "days": 1748,
+     "median_pp": 0.4521,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "稀土ETF",
+   "live": [
+    "159713",
+    "516150",
+    "516780"
    ],
    "n_live": 3,
    "n_pairs": 3,
    "n_priced": 3,
    "n_tickers": 3,
-   "not_basket_pairs": 2,
+   "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "561980",
-     "b": "562590",
-     "days": 765,
-     "median_pp": 0.3703,
-     "state": "NOT_BASKET",
+     "a": "159713",
+     "b": "516150",
+     "days": 1300,
+     "median_pp": 0.162,
+     "state": "BASKET",
      "why": ""
     },
     {
-     "a": "561980",
-     "b": "560780",
-     "days": 726,
-     "median_pp": 0.3498,
-     "state": "NOT_BASKET",
+     "a": "159713",
+     "b": "516780",
+     "days": 1300,
+     "median_pp": 0.1541,
+     "state": "BASKET",
      "why": ""
     },
     {
-     "a": "562590",
-     "b": "560780",
-     "days": 726,
-     "median_pp": 0.1578,
+     "a": "516150",
+     "b": "516780",
+     "days": 1403,
+     "median_pp": 0.1429,
      "state": "BASKET",
      "why": ""
     }
@@ -4343,163 +3926,8 @@
     {
      "a": "159805",
      "b": "512980",
-     "days": 1613,
-     "median_pp": 0.1815,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "科创50增强ETF",
-   "live": [
-    "588370",
-    "588450",
-    "588460"
-   ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
-   "n_tickers": 3,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "588370",
-     "b": "588460",
-     "days": 952,
-     "median_pp": 0.2842,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588370",
-     "b": "588450",
-     "days": 622,
-     "median_pp": 0.2652,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "588460",
-     "b": "588450",
-     "days": 622,
-     "median_pp": 0.2879,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "机器人ETF",
-   "live": [
-    "560770",
-    "562500"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 3,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "562500",
-     "b": "560770",
-     "days": 309,
-     "median_pp": 0.1116,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "军工ETF",
-   "live": [
-    "512560",
-    "512660",
-    "512810"
-   ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
-   "n_tickers": 3,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "512660",
-     "b": "512560",
-     "days": 2272,
-     "median_pp": 0.2028,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512660",
-     "b": "512810",
-     "days": 2501,
-     "median_pp": 0.1503,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "512560",
-     "b": "512810",
-     "days": 2272,
-     "median_pp": 0.1908,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 3,
-   "class": "ONE_BASKET",
-   "label": "稀土ETF",
-   "live": [
-    "159713",
-    "516150",
-    "516780"
-   ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
-   "n_tickers": 3,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "516780",
-     "b": "159713",
-     "days": 1289,
-     "median_pp": 0.1551,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "516780",
-     "b": "516150",
-     "days": 1392,
-     "median_pp": 0.1426,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "159713",
-     "b": "516150",
-     "days": 1289,
-     "median_pp": 0.1621,
+     "days": 1624,
+     "median_pp": 0.1817,
      "state": "BASKET",
      "why": ""
     }
@@ -4523,26 +3951,26 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "518680",
-     "b": "159834",
-     "days": 1150,
-     "median_pp": 0.0589,
-     "state": "BASKET",
-     "why": ""
-    },
-    {
-     "a": "518680",
+     "a": "159834",
      "b": "518600",
-     "days": 1540,
-     "median_pp": 0.0618,
+     "days": 1161,
+     "median_pp": 0.0645,
      "state": "BASKET",
      "why": ""
     },
     {
      "a": "159834",
-     "b": "518600",
-     "days": 1150,
-     "median_pp": 0.0648,
+     "b": "518680",
+     "days": 1161,
+     "median_pp": 0.0586,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "518600",
+     "b": "518680",
+     "days": 1551,
+     "median_pp": 0.0603,
      "state": "BASKET",
      "why": ""
     }
@@ -4553,10 +3981,10 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "科创人工智能ETF",
+   "label": "游戏ETF",
    "live": [
-    "588730",
-    "588760"
+    "159869",
+    "516010"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -4565,10 +3993,243 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "588760",
-     "b": "588730",
-     "days": 454,
-     "median_pp": 0.117,
+     "a": "159869",
+     "b": "516010",
+     "days": 1411,
+     "median_pp": 0.1424,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "有色ETF",
+   "live": [
+    "159980",
+    "512940"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "159980",
+     "b": "512940",
+     "days": 206,
+     "median_pp": 1.3257,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "港股通金融ETF",
+   "live": [
+    "513140",
+    "513190"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "513140",
+     "b": "513190",
+     "days": 781,
+     "median_pp": 0.3312,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "MIXED",
+   "label": "港股通央企红利ETF",
+   "live": [
+    "513910",
+    "513920",
+    "520660"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 2,
+   "pairs": [
+    {
+     "a": "513910",
+     "b": "513920",
+     "days": 685,
+     "median_pp": 0.2527,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513910",
+     "b": "520660",
+     "days": 599,
+     "median_pp": 0.3605,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "513920",
+     "b": "520660",
+     "days": 599,
+     "median_pp": 0.449,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "大数据ETF",
+   "live": [
+    "515400",
+    "516000"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515400",
+     "b": "516000",
+     "days": 1415,
+     "median_pp": 0.1942,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "机器人ETF",
+   "live": [
+    "560770",
+    "562360",
+    "562500"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "560770",
+     "b": "562360",
+     "days": 320,
+     "median_pp": 0.1255,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560770",
+     "b": "562500",
+     "days": 320,
+     "median_pp": 0.112,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "562360",
+     "b": "562500",
+     "days": 1210,
+     "median_pp": 0.164,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "MIXED",
+   "label": "半导体设备ETF",
+   "live": [
+    "560780",
+    "561980",
+    "562590"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 2,
+   "pairs": [
+    {
+     "a": "560780",
+     "b": "561980",
+     "days": 737,
+     "median_pp": 0.3503,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "560780",
+     "b": "562590",
+     "days": 737,
+     "median_pp": 0.1569,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "561980",
+     "b": "562590",
+     "days": 776,
+     "median_pp": 0.3709,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "消费电子ETF",
+   "live": [
+    "561100",
+    "562950"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "561100",
+     "b": "562950",
+     "days": 1187,
+     "median_pp": 0.1668,
      "state": "BASKET",
      "why": ""
     }
@@ -4593,164 +4254,8 @@
     {
      "a": "588830",
      "b": "589960",
-     "days": 294,
-     "median_pp": 0.1334,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "大数据ETF",
-   "live": [
-    "515400",
-    "516000"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 3,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "516000",
-     "b": "515400",
-     "days": 1404,
-     "median_pp": 0.1945,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "红利低波ETF",
-   "live": [
-    "512890",
-    "563020"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "512890",
-     "b": "563020",
-     "days": 724,
-     "median_pp": 0.0955,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "券商ETF",
-   "live": [
-    "159842",
-    "512000"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "512000",
-     "b": "159842",
-     "days": 1390,
-     "median_pp": 0.1154,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "影视ETF",
-   "live": [
-    "159855",
-    "516620"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "516620",
-     "b": "159855",
-     "days": 1237,
-     "median_pp": 0.2204,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "旅游ETF",
-   "live": [
-    "159766",
-    "562510"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "159766",
-     "b": "562510",
-     "days": 1198,
-     "median_pp": 0.1468,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "有色金属ETF",
-   "live": [
-    "512400",
-    "516650"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "516650",
-     "b": "512400",
-     "days": 1329,
-     "median_pp": 0.1951,
+     "days": 305,
+     "median_pp": 0.1357,
      "state": "BASKET",
      "why": ""
     }
@@ -4775,8 +4280,138 @@
     {
      "a": "159561",
      "b": "513030",
-     "days": 629,
-     "median_pp": 0.1906,
+     "days": 640,
+     "median_pp": 0.1878,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "石化ETF",
+   "live": [
+    "159731",
+    "516570"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159731",
+     "b": "516570",
+     "days": 1222,
+     "median_pp": 0.1732,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "旅游ETF",
+   "live": [
+    "159766",
+    "562510"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159766",
+     "b": "562510",
+     "days": 1209,
+     "median_pp": 0.1469,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "券商ETF",
+   "live": [
+    "159842",
+    "512000"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159842",
+     "b": "512000",
+     "days": 1401,
+     "median_pp": 0.1152,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "影视ETF",
+   "live": [
+    "159855",
+    "516620"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159855",
+     "b": "516620",
+     "days": 1248,
+     "median_pp": 0.2192,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "日经ETF",
+   "live": [
+    "159866",
+    "513520"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159866",
+     "b": "513520",
+     "days": 1384,
+     "median_pp": 0.2288,
      "state": "BASKET",
      "why": ""
     }
@@ -4799,10 +4434,114 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "515260",
-     "b": "159997",
-     "days": 1543,
-     "median_pp": 0.2285,
+     "a": "159997",
+     "b": "515260",
+     "days": 1554,
+     "median_pp": 0.2279,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "证券保险ETF",
+   "live": [
+    "512070",
+    "515630"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512070",
+     "b": "515630",
+     "days": 1628,
+     "median_pp": 0.1978,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "有色金属ETF",
+   "live": [
+    "512400",
+    "516650"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512400",
+     "b": "516650",
+     "days": 1340,
+     "median_pp": 0.1941,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "红利低波ETF",
+   "live": [
+    "512890",
+    "563020"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512890",
+     "b": "563020",
+     "days": 735,
+     "median_pp": 0.0956,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "日经225ETF",
+   "live": [
+    "513000",
+    "513880"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513000",
+     "b": "513880",
+     "days": 1823,
+     "median_pp": 0.1801,
      "state": "BASKET",
      "why": ""
     }
@@ -4827,164 +4566,8 @@
     {
      "a": "513500",
      "b": "513650",
-     "days": 894,
-     "median_pp": 0.1739,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 0,
-   "class": "NOT_A_BASKET",
-   "label": "通信ETF",
-   "live": [
-    "159695",
-    "515050"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 1,
-   "pairs": [
-    {
-     "a": "159695",
-     "b": "515050",
-     "days": 872,
-     "median_pp": 0.5269,
-     "state": "NOT_BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "房地产ETF",
-   "live": [
-    "512200",
-    "515060"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "515060",
-     "b": "512200",
-     "days": 1681,
-     "median_pp": 0.186,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "恒生生物科技ETF",
-   "live": [
-    "513280",
-    "513930"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "513930",
-     "b": "513280",
-     "days": 181,
-     "median_pp": 0.1376,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "中证2000ETF",
-   "live": [
-    "562660",
-    "563300"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "563300",
-     "b": "562660",
-     "days": 783,
-     "median_pp": 0.2365,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "日经ETF",
-   "live": [
-    "159866",
-    "513520"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "513520",
-     "b": "159866",
-     "days": 1377,
-     "median_pp": 0.2309,
-     "state": "BASKET",
-     "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "纳指ETF",
-   "live": [
-    "159941",
-    "513110"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 2,
-   "not_basket_pairs": 0,
-   "pairs": [
-    {
-     "a": "513110",
-     "b": "159941",
      "days": 905,
-     "median_pp": 0.1629,
+     "median_pp": 0.1746,
      "state": "BASKET",
      "why": ""
     }
@@ -4995,10 +4578,10 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "日经225ETF",
+   "label": "科创半导体设备ETF",
    "live": [
-    "513000",
-    "513880"
+    "588710",
+    "589020"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -5007,10 +4590,36 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
-     "a": "513880",
-     "b": "513000",
-     "days": 1812,
-     "median_pp": 0.18,
+     "a": "588710",
+     "b": "589020",
+     "days": 317,
+     "median_pp": 0.1306,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "科创创新药ETF",
+   "live": [
+    "589120",
+    "589720"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "589120",
+     "b": "589720",
+     "days": 306,
+     "median_pp": 0.1368,
      "state": "BASKET",
      "why": ""
     }
@@ -5025,19 +4634,20 @@
     "A500"
    ],
    "members": [
+    "159215",
     "159339",
     "159360"
    ],
    "money": {
-    "cheapest": "159339",
-    "cheapest_premium_pp": -0.0571,
-    "cost_cny": 771.3,
-    "dearest": "159360",
-    "dearest_premium_pp": 0.7143,
-    "material": true,
-    "spread_pp": 0.7713
+    "cheapest": "159360",
+    "cheapest_premium_pp": 0.1835,
+    "cost_cny": 93.3,
+    "dearest": "159215",
+    "dearest_premium_pp": 0.2768,
+    "material": false,
+    "spread_pp": 0.0933
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -5051,12 +4661,12 @@
    ],
    "money": {
     "cheapest": "159561",
-    "cheapest_premium_pp": 0.6652,
-    "cost_cny": 302.8,
+    "cheapest_premium_pp": 0.8183,
+    "cost_cny": 362.1,
     "dearest": "513030",
-    "dearest_premium_pp": 0.968,
+    "dearest_premium_pp": 1.1804,
     "material": false,
-    "spread_pp": 0.3028
+    "spread_pp": 0.3621
    },
    "n": 2,
    "state": "GROUP",
@@ -5071,13 +4681,13 @@
     "561560"
    ],
    "money": {
-    "cheapest": "159611",
-    "cheapest_premium_pp": 0.108,
-    "cost_cny": 29.3,
-    "dearest": "561560",
-    "dearest_premium_pp": 0.1373,
+    "cheapest": "561560",
+    "cheapest_premium_pp": -0.0247,
+    "cost_cny": 14.7,
+    "dearest": "159611",
+    "dearest_premium_pp": -0.01,
     "material": false,
-    "spread_pp": 0.0293
+    "spread_pp": 0.0147
    },
    "n": 2,
    "state": "GROUP",
@@ -5094,14 +4704,35 @@
    ],
    "money": {
     "cheapest": "516780",
-    "cheapest_premium_pp": -0.1651,
-    "cost_cny": 290.5,
-    "dearest": "516150",
-    "dearest_premium_pp": 0.1253,
+    "cheapest_premium_pp": 0.238,
+    "cost_cny": 120.8,
+    "dearest": "159713",
+    "dearest_premium_pp": 0.3588,
     "material": false,
-    "spread_pp": 0.2905
+    "spread_pp": 0.1208
    },
    "n": 3,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "石化ETF"
+   ],
+   "members": [
+    "159731",
+    "516570"
+   ],
+   "money": {
+    "cheapest": "516570",
+    "cheapest_premium_pp": -0.089,
+    "cost_cny": 149.7,
+    "dearest": "159731",
+    "dearest_premium_pp": 0.0607,
+    "material": false,
+    "spread_pp": 0.1497
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -5114,13 +4745,13 @@
     "562510"
    ],
    "money": {
-    "cheapest": "562510",
-    "cheapest_premium_pp": 0.4066,
-    "cost_cny": 8.1,
-    "dearest": "159766",
-    "dearest_premium_pp": 0.4146,
+    "cheapest": "159766",
+    "cheapest_premium_pp": -0.1129,
+    "cost_cny": 168.2,
+    "dearest": "562510",
+    "dearest_premium_pp": 0.0554,
     "material": false,
-    "spread_pp": 0.0081
+    "spread_pp": 0.1682
    },
    "n": 2,
    "state": "GROUP",
@@ -5135,13 +4766,13 @@
     "512980"
    ],
    "money": {
-    "cheapest": "159805",
-    "cheapest_premium_pp": -0.0282,
-    "cost_cny": 67.7,
-    "dearest": "512980",
-    "dearest_premium_pp": 0.0395,
+    "cheapest": "512980",
+    "cheapest_premium_pp": -0.0823,
+    "cost_cny": 13.8,
+    "dearest": "159805",
+    "dearest_premium_pp": -0.0685,
     "material": false,
-    "spread_pp": 0.0677
+    "spread_pp": 0.0138
    },
    "n": 2,
    "state": "GROUP",
@@ -5157,12 +4788,12 @@
    ],
    "money": {
     "cheapest": "516810",
-    "cheapest_premium_pp": 0.0,
-    "cost_cny": 288.5,
+    "cheapest_premium_pp": -0.0951,
+    "cost_cny": 95.1,
     "dearest": "159825",
-    "dearest_premium_pp": 0.2885,
+    "dearest_premium_pp": 0.0,
     "material": false,
-    "spread_pp": 0.2885
+    "spread_pp": 0.0951
    },
    "n": 2,
    "state": "GROUP",
@@ -5177,13 +4808,13 @@
     "512170"
    ],
    "money": {
-    "cheapest": "159828",
-    "cheapest_premium_pp": 0.1665,
-    "cost_cny": 100.4,
-    "dearest": "512170",
-    "dearest_premium_pp": 0.267,
+    "cheapest": "512170",
+    "cheapest_premium_pp": 0.0,
+    "cost_cny": 142.7,
+    "dearest": "159828",
+    "dearest_premium_pp": 0.1427,
     "material": false,
-    "spread_pp": 0.1004
+    "spread_pp": 0.1427
    },
    "n": 2,
    "state": "GROUP",
@@ -5200,12 +4831,12 @@
    ],
    "money": {
     "cheapest": "159834",
-    "cheapest_premium_pp": -0.4568,
-    "cost_cny": 1119.6,
+    "cheapest_premium_pp": -0.7904,
+    "cost_cny": 26.5,
     "dearest": "518600",
-    "dearest_premium_pp": 0.6628,
-    "material": true,
-    "spread_pp": 1.1196
+    "dearest_premium_pp": -0.7639,
+    "material": false,
+    "spread_pp": 0.0265
    },
    "n": 3,
    "state": "GROUP",
@@ -5225,13 +4856,13 @@
     "560090"
    ],
    "money": {
-    "cheapest": "159841",
-    "cheapest_premium_pp": -0.0681,
-    "cost_cny": 140.1,
-    "dearest": "512880",
-    "dearest_premium_pp": 0.072,
+    "cheapest": "515010",
+    "cheapest_premium_pp": -0.1267,
+    "cost_cny": 168.1,
+    "dearest": "512570",
+    "dearest_premium_pp": 0.0414,
     "material": false,
-    "spread_pp": 0.1401
+    "spread_pp": 0.1681
    },
    "n": 7,
    "state": "GROUP",
@@ -5246,37 +4877,15 @@
     "512000"
    ],
    "money": {
-    "cheapest": "159842",
-    "cheapest_premium_pp": 0.0431,
-    "cost_cny": 150.4,
-    "dearest": "512000",
-    "dearest_premium_pp": 0.1935,
+    "cheapest": "512000",
+    "cheapest_premium_pp": -0.1308,
+    "cost_cny": 21.5,
+    "dearest": "159842",
+    "dearest_premium_pp": -0.1093,
     "material": false,
-    "spread_pp": 0.1504
+    "spread_pp": 0.0215
    },
    "n": 2,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "软件ETF"
-   ],
-   "members": [
-    "159852",
-    "515230",
-    "562930"
-   ],
-   "money": {
-    "cheapest": "515230",
-    "cheapest_premium_pp": -0.1227,
-    "cost_cny": 311.2,
-    "dearest": "159852",
-    "dearest_premium_pp": 0.1884,
-    "material": false,
-    "spread_pp": 0.3112
-   },
-   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -5288,10 +4897,18 @@
     "159855",
     "516620"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "159855",
+    "cheapest_premium_pp": 0.1239,
+    "cost_cny": 22.6,
+    "dearest": "516620",
+    "dearest_premium_pp": 0.1466,
+    "material": false,
+    "spread_pp": 0.0226
+   },
    "n": 2,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
   },
   {
    "labels": [
@@ -5299,19 +4916,18 @@
    ],
    "members": [
     "159857",
-    "515370",
     "515790"
    ],
    "money": {
-    "cheapest": "515790",
-    "cheapest_premium_pp": 0.0767,
-    "cost_cny": 51.2,
-    "dearest": "515370",
-    "dearest_premium_pp": 0.128,
+    "cheapest": "159857",
+    "cheapest_premium_pp": 0.1144,
+    "cost_cny": 81.7,
+    "dearest": "515790",
+    "dearest_premium_pp": 0.1961,
     "material": false,
-    "spread_pp": 0.0512
+    "spread_pp": 0.0817
    },
-   "n": 3,
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -5325,12 +4941,33 @@
    ],
    "money": {
     "cheapest": "159866",
-    "cheapest_premium_pp": 1.4986,
-    "cost_cny": 1550.1,
+    "cheapest_premium_pp": 0.8846,
+    "cost_cny": 1709.5,
     "dearest": "513520",
-    "dearest_premium_pp": 3.0487,
+    "dearest_premium_pp": 2.5941,
     "material": true,
-    "spread_pp": 1.5501
+    "spread_pp": 1.7095
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "游戏ETF"
+   ],
+   "members": [
+    "159869",
+    "516010"
+   ],
+   "money": {
+    "cheapest": "516010",
+    "cheapest_premium_pp": 0.056,
+    "cost_cny": 44.0,
+    "dearest": "159869",
+    "dearest_premium_pp": 0.1,
+    "material": false,
+    "spread_pp": 0.044
    },
    "n": 2,
    "state": "GROUP",
@@ -5346,13 +4983,13 @@
     "516120"
    ],
    "money": {
-    "cheapest": "516120",
-    "cheapest_premium_pp": -0.2375,
-    "cost_cny": 482.4,
-    "dearest": "159870",
-    "dearest_premium_pp": 0.2449,
+    "cheapest": "159870",
+    "cheapest_premium_pp": -0.1546,
+    "cost_cny": 394.6,
+    "dearest": "516120",
+    "dearest_premium_pp": 0.24,
     "material": false,
-    "spread_pp": 0.4824
+    "spread_pp": 0.3946
    },
    "n": 3,
    "state": "GROUP",
@@ -5373,29 +5010,16 @@
    ],
    "money": {
     "cheapest": "159887",
-    "cheapest_premium_pp": 0.0473,
-    "cost_cny": 403.4,
-    "dearest": "515020",
-    "dearest_premium_pp": 0.4507,
+    "cheapest_premium_pp": -0.0266,
+    "cost_cny": 288.0,
+    "dearest": "512820",
+    "dearest_premium_pp": 0.2614,
     "material": false,
-    "spread_pp": 0.4034
+    "spread_pp": 0.288
    },
    "n": 7,
    "state": "GROUP",
    "why": ""
-  },
-  {
-   "labels": [
-    "恒生ETF"
-   ],
-   "members": [
-    "159920",
-    "513660"
-   ],
-   "money": null,
-   "n": 2,
-   "state": "GROUP",
-   "why": "premium unobservable for at least two members"
   },
   {
    "labels": [
@@ -5409,13 +5033,13 @@
     "518880"
    ],
    "money": {
-    "cheapest": "518850",
-    "cheapest_premium_pp": -0.6677,
-    "cost_cny": 1134.2,
+    "cheapest": "518660",
+    "cheapest_premium_pp": -0.3604,
+    "cost_cny": 56.3,
     "dearest": "518880",
-    "dearest_premium_pp": 0.4666,
-    "material": true,
-    "spread_pp": 1.1342
+    "dearest_premium_pp": -0.3042,
+    "material": false,
+    "spread_pp": 0.0563
    },
    "n": 5,
    "state": "GROUP",
@@ -5427,18 +5051,20 @@
    ],
    "members": [
     "159941",
-    "513110"
+    "513100",
+    "513110",
+    "513870"
    ],
    "money": {
     "cheapest": "513110",
-    "cheapest_premium_pp": 14.2717,
-    "cost_cny": 2566.5,
-    "dearest": "159941",
-    "dearest_premium_pp": 16.8382,
+    "cheapest_premium_pp": 15.9049,
+    "cost_cny": 4665.6,
+    "dearest": "513100",
+    "dearest_premium_pp": 20.5704,
     "material": true,
-    "spread_pp": 2.5665
+    "spread_pp": 4.6656
    },
-   "n": 2,
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -5455,12 +5081,12 @@
    ],
    "money": {
     "cheapest": "516640",
-    "cheapest_premium_pp": -0.1017,
-    "cost_cny": 961.0,
-    "dearest": "516350",
-    "dearest_premium_pp": 0.8593,
-    "material": true,
-    "spread_pp": 0.961
+    "cheapest_premium_pp": -0.0098,
+    "cost_cny": 174.8,
+    "dearest": "159995",
+    "dearest_premium_pp": 0.165,
+    "material": false,
+    "spread_pp": 0.1748
    },
    "n": 5,
    "state": "GROUP",
@@ -5475,13 +5101,13 @@
     "515260"
    ],
    "money": {
-    "cheapest": "515260",
-    "cheapest_premium_pp": 0.0158,
-    "cost_cny": 21.8,
-    "dearest": "159997",
-    "dearest_premium_pp": 0.0376,
+    "cheapest": "159997",
+    "cheapest_premium_pp": 0.0636,
+    "cost_cny": 61.1,
+    "dearest": "515260",
+    "dearest_premium_pp": 0.1247,
     "material": false,
-    "spread_pp": 0.0218
+    "spread_pp": 0.0611
    },
    "n": 2,
    "state": "GROUP",
@@ -5497,12 +5123,12 @@
    ],
    "money": {
     "cheapest": "510050",
-    "cheapest_premium_pp": 0.0104,
-    "cost_cny": 127.5,
+    "cheapest_premium_pp": -0.0495,
+    "cost_cny": 179.9,
     "dearest": "510100",
-    "dearest_premium_pp": 0.1378,
+    "dearest_premium_pp": 0.1304,
     "material": false,
-    "spread_pp": 0.1275
+    "spread_pp": 0.1799
    },
    "n": 2,
    "state": "GROUP",
@@ -5515,19 +5141,20 @@
    "members": [
     "510210",
     "510760",
+    "510910",
     "510980",
     "530060"
    ],
    "money": {
-    "cheapest": "510760",
-    "cheapest_premium_pp": -0.1099,
-    "cost_cny": 131.5,
-    "dearest": "530060",
-    "dearest_premium_pp": 0.0216,
+    "cheapest": "510210",
+    "cheapest_premium_pp": 0.0755,
+    "cost_cny": 240.0,
+    "dearest": "510760",
+    "dearest_premium_pp": 0.3155,
     "material": false,
-    "spread_pp": 0.1315
+    "spread_pp": 0.24
    },
-   "n": 4,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -5536,21 +5163,23 @@
     "沪深300ETF"
    ],
    "members": [
+    "510300",
+    "510310",
+    "510330",
     "510360",
-    "515310",
-    "515330",
-    "515390"
+    "515390",
+    "561930"
    ],
    "money": {
-    "cheapest": "515330",
-    "cheapest_premium_pp": -0.0255,
-    "cost_cny": 140.3,
-    "dearest": "515310",
-    "dearest_premium_pp": 0.1148,
+    "cheapest": "510300",
+    "cheapest_premium_pp": -0.0528,
+    "cost_cny": 319.7,
+    "dearest": "561930",
+    "dearest_premium_pp": 0.267,
     "material": false,
-    "spread_pp": 0.1403
+    "spread_pp": 0.3197
    },
-   "n": 4,
+   "n": 6,
    "state": "GROUP",
    "why": ""
   },
@@ -5562,19 +5191,18 @@
     "510500",
     "510510",
     "510580",
-    "512500",
-    "561350"
+    "512500"
    ],
    "money": {
-    "cheapest": "510510",
-    "cheapest_premium_pp": -0.0093,
-    "cost_cny": 209.1,
-    "dearest": "561350",
-    "dearest_premium_pp": 0.1998,
+    "cheapest": "512500",
+    "cheapest_premium_pp": -0.1194,
+    "cost_cny": 217.6,
+    "dearest": "510580",
+    "dearest_premium_pp": 0.0982,
     "material": false,
-    "spread_pp": 0.2091
+    "spread_pp": 0.2176
    },
-   "n": 5,
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -5588,12 +5216,12 @@
    ],
    "money": {
     "cheapest": "510880",
-    "cheapest_premium_pp": 0.0146,
-    "cost_cny": 300.0,
+    "cheapest_premium_pp": 0.179,
+    "cost_cny": 1.4,
     "dearest": "515180",
-    "dearest_premium_pp": 0.3146,
+    "dearest_premium_pp": 0.1804,
     "material": false,
-    "spread_pp": 0.3
+    "spread_pp": 0.0014
    },
    "n": 2,
    "state": "GROUP",
@@ -5627,14 +5255,35 @@
    ],
    "money": {
     "cheapest": "512050",
-    "cheapest_premium_pp": 0.0289,
-    "cost_cny": 788.0,
-    "dearest": "563220",
-    "dearest_premium_pp": 0.8169,
-    "material": true,
-    "spread_pp": 0.788
+    "cheapest_premium_pp": -0.0697,
+    "cost_cny": 357.5,
+    "dearest": "560610",
+    "dearest_premium_pp": 0.2877,
+    "material": false,
+    "spread_pp": 0.3575
    },
    "n": 7,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "证券保险ETF"
+   ],
+   "members": [
+    "512070",
+    "515630"
+   ],
+   "money": {
+    "cheapest": "512070",
+    "cheapest_premium_pp": -0.0404,
+    "cost_cny": 74.9,
+    "dearest": "515630",
+    "dearest_premium_pp": 0.0345,
+    "material": false,
+    "spread_pp": 0.0749
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -5644,38 +5293,16 @@
    ],
    "members": [
     "512100",
-    "560010",
-    "560110"
+    "560010"
    ],
    "money": {
-    "cheapest": "560110",
-    "cheapest_premium_pp": -0.0533,
-    "cost_cny": 88.1,
-    "dearest": "560010",
-    "dearest_premium_pp": 0.0349,
+    "cheapest": "560010",
+    "cheapest_premium_pp": 0.004,
+    "cost_cny": 82.7,
+    "dearest": "512100",
+    "dearest_premium_pp": 0.0868,
     "material": false,
-    "spread_pp": 0.0881
-   },
-   "n": 3,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "房地产ETF"
-   ],
-   "members": [
-    "512200",
-    "515060"
-   ],
-   "money": {
-    "cheapest": "512200",
-    "cheapest_premium_pp": -0.0551,
-    "cost_cny": 74.1,
-    "dearest": "515060",
-    "dearest_premium_pp": 0.0191,
-    "material": false,
-    "spread_pp": 0.0741
+    "spread_pp": 0.0827
    },
    "n": 2,
    "state": "GROUP",
@@ -5690,13 +5317,13 @@
     "516650"
    ],
    "money": {
-    "cheapest": "512400",
-    "cheapest_premium_pp": -0.2155,
-    "cost_cny": 302.2,
-    "dearest": "516650",
-    "dearest_premium_pp": 0.0867,
+    "cheapest": "516650",
+    "cheapest_premium_pp": -0.0524,
+    "cost_cny": 60.2,
+    "dearest": "512400",
+    "dearest_premium_pp": 0.0077,
     "material": false,
-    "spread_pp": 0.3022
+    "spread_pp": 0.0602
    },
    "n": 2,
    "state": "GROUP",
@@ -5709,18 +5336,19 @@
    "members": [
     "512560",
     "512660",
+    "512680",
     "512810"
    ],
    "money": {
-    "cheapest": "512560",
-    "cheapest_premium_pp": -0.1141,
-    "cost_cny": 291.4,
+    "cheapest": "512660",
+    "cheapest_premium_pp": 0.0428,
+    "cost_cny": 86.2,
     "dearest": "512810",
-    "dearest_premium_pp": 0.1773,
+    "dearest_premium_pp": 0.1291,
     "material": false,
-    "spread_pp": 0.2914
+    "spread_pp": 0.0862
    },
-   "n": 3,
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -5736,12 +5364,12 @@
    ],
    "money": {
     "cheapest": "563530",
-    "cheapest_premium_pp": 0.113,
-    "cost_cny": 69.4,
-    "dearest": "563230",
-    "dearest_premium_pp": 0.1824,
+    "cheapest_premium_pp": -0.0488,
+    "cost_cny": 162.7,
+    "dearest": "563790",
+    "dearest_premium_pp": 0.114,
     "material": false,
-    "spread_pp": 0.0694
+    "spread_pp": 0.1627
    },
    "n": 4,
    "state": "GROUP",
@@ -5757,12 +5385,12 @@
    ],
    "money": {
     "cheapest": "563020",
-    "cheapest_premium_pp": -0.0331,
-    "cost_cny": 169.8,
+    "cheapest_premium_pp": -0.0329,
+    "cost_cny": 129.0,
     "dearest": "512890",
-    "dearest_premium_pp": 0.1367,
+    "dearest_premium_pp": 0.0961,
     "material": false,
-    "spread_pp": 0.1698
+    "spread_pp": 0.129
    },
    "n": 2,
    "state": "GROUP",
@@ -5778,12 +5406,12 @@
    ],
    "money": {
     "cheapest": "513000",
-    "cheapest_premium_pp": 2.4619,
-    "cost_cny": 662.7,
+    "cheapest_premium_pp": 1.5405,
+    "cost_cny": 249.4,
     "dearest": "513880",
-    "dearest_premium_pp": 3.1247,
-    "material": true,
-    "spread_pp": 0.6627
+    "dearest_premium_pp": 1.7899,
+    "material": false,
+    "spread_pp": 0.2494
    },
    "n": 2,
    "state": "GROUP",
@@ -5799,20 +5427,18 @@
     "513180",
     "513260",
     "513380",
-    "513580",
-    "520570",
     "520920"
    ],
    "money": {
-    "cheapest": "520570",
-    "cheapest_premium_pp": 0.3392,
-    "cost_cny": 496.2,
-    "dearest": "520920",
-    "dearest_premium_pp": 0.8354,
-    "material": false,
-    "spread_pp": 0.4962
+    "cheapest": "513380",
+    "cheapest_premium_pp": -0.9228,
+    "cost_cny": 566.1,
+    "dearest": "513130",
+    "dearest_premium_pp": -0.3567,
+    "material": true,
+    "spread_pp": 0.5661
    },
-   "n": 8,
+   "n": 6,
    "state": "GROUP",
    "why": ""
   },
@@ -5822,103 +5448,16 @@
    ],
    "members": [
     "513040",
-    "520650",
-    "520910"
+    "520650"
    ],
    "money": {
-    "cheapest": "520910",
-    "cheapest_premium_pp": -0.4338,
-    "cost_cny": 177.7,
+    "cheapest": "520650",
+    "cheapest_premium_pp": -0.6122,
+    "cost_cny": 744.0,
     "dearest": "513040",
-    "dearest_premium_pp": -0.2561,
-    "material": false,
-    "spread_pp": 0.1777
-   },
-   "n": 3,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "港股通消费ETF"
-   ],
-   "members": [
-    "513070",
-    "513230"
-   ],
-   "money": {
-    "cheapest": "513070",
-    "cheapest_premium_pp": -0.2938,
-    "cost_cny": 11.5,
-    "dearest": "513230",
-    "dearest_premium_pp": -0.2823,
-    "material": false,
-    "spread_pp": 0.0115
-   },
-   "n": 2,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "港股通科技ETF"
-   ],
-   "members": [
-    "513150",
-    "520860"
-   ],
-   "money": {
-    "cheapest": "513150",
-    "cheapest_premium_pp": -0.0673,
-    "cost_cny": 67.3,
-    "dearest": "520860",
-    "dearest_premium_pp": 0.0,
-    "material": false,
-    "spread_pp": 0.0673
-   },
-   "n": 2,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "港股通信息技术ETF"
-   ],
-   "members": [
-    "513240",
-    "520710",
-    "526000",
-    "526050"
-   ],
-   "money": {
-    "cheapest": "520710",
-    "cheapest_premium_pp": -0.5669,
-    "cost_cny": 346.2,
-    "dearest": "526000",
-    "dearest_premium_pp": -0.2207,
-    "material": false,
-    "spread_pp": 0.3462
-   },
-   "n": 4,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "恒生生物科技ETF"
-   ],
-   "members": [
-    "513280",
-    "513930"
-   ],
-   "money": {
-    "cheapest": "513280",
-    "cheapest_premium_pp": -0.9846,
-    "cost_cny": 1044.9,
-    "dearest": "513930",
-    "dearest_premium_pp": 0.0603,
+    "dearest_premium_pp": 0.1318,
     "material": true,
-    "spread_pp": 1.0449
+    "spread_pp": 0.744
    },
    "n": 2,
    "state": "GROUP",
@@ -5934,12 +5473,54 @@
    ],
    "money": {
     "cheapest": "513650",
-    "cheapest_premium_pp": 8.9634,
-    "cost_cny": 1689.0,
+    "cheapest_premium_pp": 9.5033,
+    "cost_cny": 1782.9,
     "dearest": "513500",
-    "dearest_premium_pp": 10.6524,
+    "dearest_premium_pp": 11.2862,
     "material": true,
-    "spread_pp": 1.689
+    "spread_pp": 1.7829
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "港股通红利ETF"
+   ],
+   "members": [
+    "513530",
+    "513820"
+   ],
+   "money": {
+    "cheapest": "513820",
+    "cheapest_premium_pp": -0.5706,
+    "cost_cny": 219.4,
+    "dearest": "513530",
+    "dearest_premium_pp": -0.3512,
+    "material": false,
+    "spread_pp": 0.2194
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "港股通央企红利ETF"
+   ],
+   "members": [
+    "513910",
+    "513920"
+   ],
+   "money": {
+    "cheapest": "513910",
+    "cheapest_premium_pp": -0.3648,
+    "cost_cny": 533.4,
+    "dearest": "513920",
+    "dearest_premium_pp": 0.1686,
+    "material": true,
+    "spread_pp": 0.5334
    },
    "n": 2,
    "state": "GROUP",
@@ -5955,12 +5536,12 @@
    ],
    "money": {
     "cheapest": "515700",
-    "cheapest_premium_pp": -0.0247,
-    "cost_cny": 49.5,
+    "cheapest_premium_pp": -0.4966,
+    "cost_cny": 578.2,
     "dearest": "515030",
-    "dearest_premium_pp": 0.0248,
-    "material": false,
-    "spread_pp": 0.0495
+    "dearest_premium_pp": 0.0816,
+    "material": true,
+    "spread_pp": 0.5782
    },
    "n": 2,
    "state": "GROUP",
@@ -5976,12 +5557,12 @@
    ],
    "money": {
     "cheapest": "516080",
-    "cheapest_premium_pp": 0.0627,
-    "cost_cny": 171.9,
+    "cheapest_premium_pp": -0.1457,
+    "cost_cny": 163.0,
     "dearest": "515120",
-    "dearest_premium_pp": 0.2347,
+    "dearest_premium_pp": 0.0173,
     "material": false,
-    "spread_pp": 0.1719
+    "spread_pp": 0.163
    },
    "n": 2,
    "state": "GROUP",
@@ -5995,10 +5576,18 @@
     "515400",
     "516000"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "515400",
+    "cheapest_premium_pp": -0.0406,
+    "cost_cny": 89.7,
+    "dearest": "516000",
+    "dearest_premium_pp": 0.0491,
+    "material": false,
+    "spread_pp": 0.0897
+   },
    "n": 2,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
   },
   {
    "labels": [
@@ -6008,27 +5597,14 @@
     "515970",
     "560280"
    ],
-   "money": null,
-   "n": 2,
-   "state": "GROUP",
-   "why": "premium unobservable for at least two members"
-  },
-  {
-   "labels": [
-    "新能源ETF"
-   ],
-   "members": [
-    "516090",
-    "516160"
-   ],
    "money": {
-    "cheapest": "516160",
-    "cheapest_premium_pp": 0.0655,
-    "cost_cny": 71.3,
-    "dearest": "516090",
-    "dearest_premium_pp": 0.1368,
+    "cheapest": "515970",
+    "cheapest_premium_pp": -0.1056,
+    "cost_cny": 120.4,
+    "dearest": "560280",
+    "dearest_premium_pp": 0.0148,
     "material": false,
-    "spread_pp": 0.0713
+    "spread_pp": 0.1204
    },
    "n": 2,
    "state": "GROUP",
@@ -6043,13 +5619,13 @@
     "516860"
    ],
    "money": {
-    "cheapest": "516860",
-    "cheapest_premium_pp": -0.1765,
-    "cost_cny": 85.7,
-    "dearest": "516100",
-    "dearest_premium_pp": -0.0908,
+    "cheapest": "516100",
+    "cheapest_premium_pp": -0.2438,
+    "cost_cny": 352.3,
+    "dearest": "516860",
+    "dearest_premium_pp": 0.1085,
     "material": false,
-    "spread_pp": 0.0857
+    "spread_pp": 0.3523
    },
    "n": 2,
    "state": "GROUP",
@@ -6064,13 +5640,13 @@
     "516630"
    ],
    "money": {
-    "cheapest": "516630",
-    "cheapest_premium_pp": -0.2045,
-    "cost_cny": 24.8,
-    "dearest": "516510",
-    "dearest_premium_pp": -0.1797,
+    "cheapest": "516510",
+    "cheapest_premium_pp": -0.0876,
+    "cost_cny": 28.0,
+    "dearest": "516630",
+    "dearest_premium_pp": -0.0597,
     "material": false,
-    "spread_pp": 0.0248
+    "spread_pp": 0.028
    },
    "n": 2,
    "state": "GROUP",
@@ -6086,12 +5662,12 @@
    ],
    "money": {
     "cheapest": "561380",
-    "cheapest_premium_pp": -0.2221,
-    "cost_cny": 380.9,
+    "cheapest_premium_pp": -0.0725,
+    "cost_cny": 87.8,
     "dearest": "560390",
-    "dearest_premium_pp": 0.1588,
+    "dearest_premium_pp": 0.0153,
     "material": false,
-    "spread_pp": 0.3809
+    "spread_pp": 0.0878
    },
    "n": 2,
    "state": "GROUP",
@@ -6103,18 +5679,19 @@
    ],
    "members": [
     "560770",
+    "562360",
     "562500"
    ],
    "money": {
     "cheapest": "562500",
-    "cheapest_premium_pp": 0.0582,
-    "cost_cny": 397.4,
+    "cheapest_premium_pp": -2.4761,
+    "cost_cny": 2609.9,
     "dearest": "560770",
-    "dearest_premium_pp": 0.4556,
-    "material": false,
-    "spread_pp": 0.3974
+    "dearest_premium_pp": 0.1338,
+    "material": true,
+    "spread_pp": 2.6099
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -6127,13 +5704,13 @@
     "562590"
    ],
    "money": {
-    "cheapest": "562590",
-    "cheapest_premium_pp": 0.0714,
-    "cost_cny": 2738.9,
-    "dearest": "560780",
-    "dearest_premium_pp": 2.8103,
-    "material": true,
-    "spread_pp": 2.7389
+    "cheapest": "560780",
+    "cheapest_premium_pp": -0.1077,
+    "cost_cny": 79.7,
+    "dearest": "562590",
+    "dearest_premium_pp": -0.028,
+    "material": false,
+    "spread_pp": 0.0797
    },
    "n": 2,
    "state": "GROUP",
@@ -6148,13 +5725,13 @@
     "562950"
    ],
    "money": {
-    "cheapest": "562950",
-    "cheapest_premium_pp": 0.0868,
-    "cost_cny": 47.3,
-    "dearest": "561100",
-    "dearest_premium_pp": 0.1341,
+    "cheapest": "561100",
+    "cheapest_premium_pp": 0.064,
+    "cost_cny": 68.5,
+    "dearest": "562950",
+    "dearest_premium_pp": 0.1325,
     "material": false,
-    "spread_pp": 0.0473
+    "spread_pp": 0.0685
    },
    "n": 2,
    "state": "GROUP",
@@ -6169,13 +5746,13 @@
     "561910"
    ],
    "money": {
-    "cheapest": "561160",
-    "cheapest_premium_pp": 0.0761,
-    "cost_cny": 20.0,
-    "dearest": "561910",
-    "dearest_premium_pp": 0.0961,
+    "cheapest": "561910",
+    "cheapest_premium_pp": 0.0961,
+    "cost_cny": 37.2,
+    "dearest": "561160",
+    "dearest_premium_pp": 0.1333,
     "material": false,
-    "spread_pp": 0.02
+    "spread_pp": 0.0372
    },
    "n": 2,
    "state": "GROUP",
@@ -6191,12 +5768,12 @@
    ],
    "money": {
     "cheapest": "563300",
-    "cheapest_premium_pp": -0.0421,
-    "cost_cny": 171.9,
+    "cheapest_premium_pp": 0.0264,
+    "cost_cny": 289.7,
     "dearest": "562660",
-    "dearest_premium_pp": 0.1298,
+    "dearest_premium_pp": 0.3161,
     "material": false,
-    "spread_pp": 0.1719
+    "spread_pp": 0.2897
    },
    "n": 2,
    "state": "GROUP",
@@ -6217,18 +5794,19 @@
     "588280",
     "588870",
     "588940",
-    "589150"
+    "589150",
+    "589360"
    ],
    "money": {
-    "cheapest": "588870",
-    "cheapest_premium_pp": -0.0283,
-    "cost_cny": 564.8,
-    "dearest": "588080",
-    "dearest_premium_pp": 0.5366,
+    "cheapest": "588060",
+    "cheapest_premium_pp": -2.2078,
+    "cost_cny": 2458.7,
+    "dearest": "588150",
+    "dearest_premium_pp": 0.2509,
     "material": true,
-    "spread_pp": 0.5648
+    "spread_pp": 2.4587
    },
-   "n": 11,
+   "n": 12,
    "state": "GROUP",
    "why": ""
   },
@@ -6241,10 +5819,18 @@
     "588160",
     "589180"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "588010",
+    "cheapest_premium_pp": -0.0268,
+    "cost_cny": 92.2,
+    "dearest": "588160",
+    "dearest_premium_pp": 0.0654,
+    "material": false,
+    "spread_pp": 0.0922
+   },
    "n": 3,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
   },
   {
    "labels": [
@@ -6255,13 +5841,13 @@
     "588110"
    ],
    "money": {
-    "cheapest": "588110",
-    "cheapest_premium_pp": 0.0,
-    "cost_cny": 17.5,
-    "dearest": "588020",
-    "dearest_premium_pp": 0.0175,
+    "cheapest": "588020",
+    "cheapest_premium_pp": 0.0203,
+    "cost_cny": 117.6,
+    "dearest": "588110",
+    "dearest_premium_pp": 0.1379,
     "material": false,
-    "spread_pp": 0.0175
+    "spread_pp": 0.1176
    },
    "n": 2,
    "state": "GROUP",
@@ -6279,10 +5865,39 @@
     "588220",
     "588800"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "588190",
+    "cheapest_premium_pp": -0.0971,
+    "cost_cny": 203.5,
+    "dearest": "588800",
+    "dearest_premium_pp": 0.1064,
+    "material": false,
+    "spread_pp": 0.2035
+   },
    "n": 6,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创医药ETF"
+   ],
+   "members": [
+    "588130",
+    "588700"
+   ],
+   "money": {
+    "cheapest": "588700",
+    "cheapest_premium_pp": 0.0,
+    "cost_cny": 57.6,
+    "dearest": "588130",
+    "dearest_premium_pp": 0.0576,
+    "material": false,
+    "spread_pp": 0.0576
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
   },
   {
    "labels": [
@@ -6294,23 +5909,21 @@
     "588750",
     "588810",
     "588890",
-    "588920",
     "588990",
     "589100",
     "589130",
-    "589160",
     "589190"
    ],
    "money": {
-    "cheapest": "588920",
-    "cheapest_premium_pp": -0.1861,
-    "cost_cny": 1021.5,
-    "dearest": "589190",
-    "dearest_premium_pp": 0.8354,
+    "cheapest": "588290",
+    "cheapest_premium_pp": -3.1129,
+    "cost_cny": 3443.2,
+    "dearest": "589100",
+    "dearest_premium_pp": 0.3302,
     "material": true,
-    "spread_pp": 1.0215
+    "spread_pp": 3.4432
    },
-   "n": 11,
+   "n": 9,
    "state": "GROUP",
    "why": ""
   },
@@ -6321,31 +5934,16 @@
    "members": [
     "588230",
     "588240",
-    "588270",
-    "589220"
-   ],
-   "money": null,
-   "n": 4,
-   "state": "GROUP",
-   "why": "premium unobservable for at least two members"
-  },
-  {
-   "labels": [
-    "科创创业ETF"
-   ],
-   "members": [
-    "588360",
-    "588380",
-    "588400"
+    "588270"
    ],
    "money": {
-    "cheapest": "588400",
-    "cheapest_premium_pp": -0.1822,
-    "cost_cny": 312.1,
-    "dearest": "588380",
-    "dearest_premium_pp": 0.1299,
+    "cheapest": "588240",
+    "cheapest_premium_pp": -0.0247,
+    "cost_cny": 412.7,
+    "dearest": "588270",
+    "dearest_premium_pp": 0.388,
     "material": false,
-    "spread_pp": 0.3121
+    "spread_pp": 0.4127
    },
    "n": 3,
    "state": "GROUP",
@@ -6353,23 +5951,43 @@
   },
   {
    "labels": [
-    "科创50增强ETF"
+    "科创创业ETF"
    ],
    "members": [
-    "588370",
-    "588450",
-    "588460"
+    "588380",
+    "588400"
    ],
    "money": {
-    "cheapest": "588370",
-    "cheapest_premium_pp": 0.0748,
-    "cost_cny": 201.6,
-    "dearest": "588450",
-    "dearest_premium_pp": 0.2764,
+    "cheapest": "588380",
+    "cheapest_premium_pp": 0.0432,
+    "cost_cny": 0.1,
+    "dearest": "588400",
+    "dearest_premium_pp": 0.0433,
     "material": false,
-    "spread_pp": 0.2016
+    "spread_pp": 0.0001
    },
-   "n": 3,
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创半导体设备ETF"
+   ],
+   "members": [
+    "588710",
+    "589020"
+   ],
+   "money": {
+    "cheapest": "588710",
+    "cheapest_premium_pp": -0.0414,
+    "cost_cny": 158.5,
+    "dearest": "589020",
+    "dearest_premium_pp": 0.1171,
+    "material": false,
+    "spread_pp": 0.1585
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -6379,18 +5997,21 @@
    ],
    "members": [
     "588730",
-    "588760"
+    "588760",
+    "588930",
+    "589010",
+    "589520"
    ],
    "money": {
     "cheapest": "588730",
-    "cheapest_premium_pp": 0.0157,
-    "cost_cny": 30.8,
-    "dearest": "588760",
-    "dearest_premium_pp": 0.0465,
+    "cheapest_premium_pp": 0.068,
+    "cost_cny": 257.7,
+    "dearest": "589010",
+    "dearest_premium_pp": 0.3257,
     "material": false,
-    "spread_pp": 0.0308
+    "spread_pp": 0.2577
    },
-   "n": 2,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -6402,10 +6023,18 @@
     "588830",
     "589960"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "589960",
+    "cheapest_premium_pp": 0.0164,
+    "cost_cny": 228.1,
+    "dearest": "588830",
+    "dearest_premium_pp": 0.2445,
+    "material": false,
+    "spread_pp": 0.2281
+   },
    "n": 2,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
   },
   {
    "labels": [
@@ -6414,22 +6043,21 @@
    "members": [
     "589000",
     "589080",
-    "589630",
     "589660",
     "589680",
     "589800",
-    "589900"
+    "589860"
    ],
    "money": {
-    "cheapest": "589630",
-    "cheapest_premium_pp": -0.2056,
-    "cost_cny": 346.3,
-    "dearest": "589660",
-    "dearest_premium_pp": 0.1407,
+    "cheapest": "589800",
+    "cheapest_premium_pp": -0.1475,
+    "cost_cny": 463.2,
+    "dearest": "589080",
+    "dearest_premium_pp": 0.3157,
     "material": false,
-    "spread_pp": 0.3463
+    "spread_pp": 0.4632
    },
-   "n": 7,
+   "n": 6,
    "state": "GROUP",
    "why": ""
   },
@@ -6442,59 +6070,130 @@
     "589070",
     "589210"
    ],
-   "money": null,
+   "money": {
+    "cheapest": "589070",
+    "cheapest_premium_pp": 0.0138,
+    "cost_cny": 63.6,
+    "dearest": "589030",
+    "dearest_premium_pp": 0.0774,
+    "material": false,
+    "spread_pp": 0.0636
+   },
    "n": 3,
    "state": "GROUP",
-   "why": "premium unobservable for at least two members"
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创创新药ETF"
+   ],
+   "members": [
+    "589120",
+    "589720"
+   ],
+   "money": {
+    "cheapest": "589720",
+    "cheapest_premium_pp": -0.0558,
+    "cost_cny": 251.9,
+    "dearest": "589120",
+    "dearest_premium_pp": 0.1962,
+    "material": false,
+    "spread_pp": 0.2519
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
   }
  ],
  "label_class_counts": {
-  "MIXED": 5,
-  "NOT_A_BASKET": 2,
-  "ONE_BASKET": 63
+  "MIXED": 7,
+  "NOT_A_BASKET": 6,
+  "ONE_BASKET": 61
  },
  "lying_labels": [
+  {
+   "class": "NOT_A_BASKET",
+   "label": "有色ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 1.3257
+  },
   {
    "class": "NOT_A_BASKET",
    "label": "通信ETF",
    "n_live": 2,
    "n_priced": 1,
-   "worst_pair": 0.5269
+   "worst_pair": 0.4521
   },
   {
    "class": "MIXED",
-   "label": "卫星ETF",
-   "n_live": 5,
-   "n_priced": 10,
-   "worst_pair": 0.4339
+   "label": "港股通央企红利ETF",
+   "n_live": 3,
+   "n_priced": 3,
+   "worst_pair": 0.449
   },
   {
    "class": "MIXED",
    "label": "创新药ETF",
    "n_live": 3,
    "n_priced": 3,
-   "worst_pair": 0.4338
+   "worst_pair": 0.4351
   },
   {
    "class": "MIXED",
-   "label": "港股通科技ETF",
+   "label": "卫星ETF",
+   "n_live": 5,
+   "n_priced": 10,
+   "worst_pair": 0.435
+  },
+  {
+   "class": "MIXED",
+   "label": "港股通红利ETF",
    "n_live": 3,
    "n_priced": 3,
-   "worst_pair": 0.4024
+   "worst_pair": 0.3856
   },
   {
    "class": "MIXED",
    "label": "电池ETF",
    "n_live": 3,
    "n_priced": 3,
-   "worst_pair": 0.3849
+   "worst_pair": 0.3852
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "价值ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3842
   },
   {
    "class": "MIXED",
    "label": "半导体设备ETF",
    "n_live": 3,
    "n_priced": 3,
-   "worst_pair": 0.3703
+   "worst_pair": 0.3709
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "港股通金融ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3312
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "消费ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3269
+  },
+  {
+   "class": "MIXED",
+   "label": "软件ETF",
+   "n_live": 4,
+   "n_priced": 6,
+   "worst_pair": 0.315
   },
   {
    "class": "NOT_A_BASKET",
@@ -6505,30 +6204,32 @@
   }
  ],
  "money": {
-  "groups_over_line": 13,
+  "groups_over_line": 10,
   "notional_cny": 100000.0,
-  "total_cost_cny": 16612.5,
+  "total_cost_cny": 19091.5,
   "worst_group": {
    "labels": [
-    "半导体设备ETF"
+    "纳指ETF"
    ],
    "members": [
-    "560780",
-    "562590"
+    "159941",
+    "513100",
+    "513110",
+    "513870"
    ],
    "money": {
-    "cheapest": "562590",
-    "cheapest_premium_pp": 0.0714,
-    "cost_cny": 2738.9,
-    "dearest": "560780",
-    "dearest_premium_pp": 2.8103,
+    "cheapest": "513110",
+    "cheapest_premium_pp": 15.9049,
+    "cost_cny": 4665.6,
+    "dearest": "513100",
+    "dearest_premium_pp": 20.5704,
     "material": true,
-    "spread_pp": 2.7389
+    "spread_pp": 4.6656
    }
   }
  },
- "sentence": "70 of 1082 labels are written on two or more live tickers; the price history calls 63 of those one basket, 5 a family and 2 none at all. 68 groups of true substitutes survive the clique test and 13 carry a premium spread over 0.50 pp (16612 CNY on a 100000 CNY swap)",
- "session": "2026-12-10",
+ "sentence": "74 of 1170 labels are written on two or more live tickers; the price history calls 61 of those one basket, 7 a family and 6 none at all. 67 groups of true substitutes survive the clique test and 10 carry a premium spread over 0.50 pp (19092 CNY on a 100000 CNY swap)",
+ "session": "2026-12-25",
  "source_faces": {
   "board": "results/etf_book_sibling_entry.json (latest snapshot)",
   "ruler": "scripts/etf_book_sibling_gap.py"

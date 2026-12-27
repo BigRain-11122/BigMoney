@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-25",
  "capital_cny": 1000000.0,
- "generated": "2026-12-27T11:04:12+08:00",
+ "generated": "2026-12-27T12:40:05+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.8428,
  "config": {
@@ -753,14 +753,15 @@
  },
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
-  "verdict": "ONE_WORLD",
-  "detail": "all 11 faces priced 6ff63f26e825bf3a",
+  "verdict": "MIXED_WORLDS",
+  "detail": "11 faces priced 2 different panels (5b1f09d3, 6ff63f26): per-cell deltas across worlds are world differences, not rule effects",
   "panels": [
+   "5b1f09d324cdaa32",
    "6ff63f26e825bf3a"
   ],
   "arms": 10,
-  "evidence_cutoff": "2026-12-11",
-  "priced_bar": "2026-12-11",
+  "evidence_cutoff": "2026-12-25",
+  "priced_bar": "2026-12-25",
   "pricing": {
    "mode": "engine",
    "reprices_bar": true,
@@ -772,43 +773,57 @@
   },
   "panels_detail": [
    {
-    "digest": "6ff63f26e825bf3a",
+    "digest": "5b1f09d324cdaa32",
     "faces": [
      "baseline",
      "buffer_k02",
      "buffer_k05",
-     "buffer_k05_cost20",
      "buffer_k10",
      "buffer_k20",
      "buffer_k40",
      "cost0",
-     "cost05",
+     "cost05"
+    ],
+    "last": "2026-12-25",
+    "bars": 5310,
+    "columns": 1676,
+    "bars_fewer_than_newest": 0
+   },
+   {
+    "digest": "6ff63f26e825bf3a",
+    "faces": [
+     "buffer_k05_cost20",
      "cost20",
      "cost40"
     ],
     "last": "2026-12-11",
     "bars": 5300,
     "columns": 1659,
-    "bars_fewer_than_newest": 0
+    "bars_fewer_than_newest": 10
    }
   ],
-  "priced_same_panel": true,
+  "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
    "buffer_k05",
-   "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
    "cost0",
-   "cost05",
+   "cost05"
+  ],
+  "withheld": [
+   "buffer_k05_cost20",
    "cost20",
    "cost40"
   ],
-  "withheld": [],
   "cost_axis": {
-   "readable": true,
-   "withheld": [],
+   "readable": false,
+   "withheld": [
+    "buffer_k05_cost20",
+    "cost20",
+    "cost40"
+   ],
    "arms": [
     {
      "arm": "buffer_k02",
@@ -818,14 +833,14 @@
     },
     {
      "arm": "buffer_k05",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "REJECT",
      "readable": true,
      "description": "buffer k=0.05 on every cell (the r1325 arm, re-priced per phase)"
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "REJECT",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
@@ -860,14 +875,14 @@
     },
     {
      "arm": "cost20",
-     "verdict": "REJECT",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
      "arm": "cost40",
-     "verdict": "REJECT",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "40bp/side on the whole grid (4x the production toll -- does 'the cadence is quotable' have a toll ceiling, and does the ordering vanish first?)"
     }
    ]
@@ -882,7 +897,7 @@
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
    "evidence_cutoff": "2026-12-11",
-   "bar_now": "2026-12-11"
+   "bar_now": "2026-12-25"
   },
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
@@ -982,52 +997,45 @@
    ],
    "verdict": "EVERY_PUBLISHED_REJECT_STANDS",
    "evidence_cutoff": "2026-12-11",
-   "bar_now": "2026-12-11"
+   "bar_now": "2026-12-25"
   },
   "receipt": {
    "present": true,
    "stale": true,
    "group": "all",
    "group_arms": 11,
-   "group_verdict": "ONE_WORLD",
-   "world": "6ff63f26e825bf3a",
+   "group_verdict": "SPLIT_WORLDS",
+   "world": null,
    "world_now": "5b1f09d324cdaa32",
    "bar": "2026-12-25",
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k02",
-     "buffer_k05",
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20",
      "cost40",
      "buffer_k05_cost20"
     ],
     "total": 11
    },
-   "detail": "the whole family (11 arms) paid for 6ff63f26; the family now prices 5b1f09d3 (bar 2026-12-25) and 10 arm(s) still sit on another panel: buffer_k02, buffer_k05, buffer_k10, buffer_k20, buffer_k40, cost0, cost05, cost20, cost40, buffer_k05_cost20",
+   "detail": "the run itself left 2 panels across its own faces (5b1f09d3, 6ff63f26)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-12T19:31:32+0800",
-   "elapsed_sec": 505.4,
+   "generated": "2026-12-27T12:23:59+0800",
+   "elapsed_sec": 813.3,
    "rebuilt": [
-    "cost40",
-    "buffer_k05_cost20"
+    "buffer_k02",
+    "buffer_k05",
+    "buffer_k10"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.349pp at k=0.30 (slope +1.242, intercept -0.024); the harvested arm's own 12 cells say +0.677pp (median); gap +0.329pp against tolerance 0.148pp = 3.0x the fit's largest in-sample residual (0.049pp, floored at 0.05); cell spread of the same arm: -0.695 .. +1.490pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.470pp at k=0.30 (slope +1.683, intercept -0.035); the harvested arm's own 12 cells say +0.787pp (median); gap +0.318pp against tolerance 0.174pp = 3.0x the fit's largest in-sample residual (0.058pp, floored at 0.05); cell spread of the same arm: -0.705 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.349,
-   "observed_pp": 0.677,
-   "gap_pp": 0.328,
-   "tolerance_pp": 0.148,
+   "predicted_pp": 0.47,
+   "observed_pp": 0.787,
+   "gap_pp": 0.317,
+   "tolerance_pp": 0.174,
    "evidence_cutoff": "2026-10-29"
   }
  }

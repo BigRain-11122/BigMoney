@@ -1,12 +1,12 @@
 {
  "face": "etf_book_closed_axes",
  "script": "scripts/etf_book_closed_axes.py",
- "generated": "2026-12-19T22:15:48+0800",
- "evidence_cutoff": "2026-12-18",
+ "generated": "2026-12-27T13:18:30+0800",
+ "evidence_cutoff": "2026-12-25",
  "inputs_digest": {
   "results/etf_book_corr_select.json": "8d8f648742574cf2",
   "results/etf_book_era_roster.json": "95ea0fce7f78f9f0",
-  "results/etf_book_seat_mde.json": "407e3106d5b0e16c",
+  "results/etf_book_seat_mde.json": "2be13e3ad8312340",
   "results/etf_book_tilt_neutral.json": "454b0d7ce28ea96d",
   "scripts/etf_book_closed_axes.py": "f9be5813a0378ad4"
  },
@@ -17,17 +17,17 @@
    "axis": "seats",
    "readable": true,
    "label": "座数（2~30 座全扫）",
-   "base_pp": 8.7411,
-   "best_pp": 6.942,
+   "base_pp": 8.8966,
+   "best_pp": 6.9992,
    "best_cell": "30 座",
-   "move_pp": 1.7991,
-   "annual_cost_pp": 3.16,
+   "move_pp": 1.8974,
+   "annual_cost_pp": 3.2,
    "cost_label": "年化让掉",
    "verdict": "SEAT_TARGET_NOT_REACHED",
    "artifact": "results/etf_book_seat_mde.json",
-   "cutoff": "2026-12-18",
-   "bars_needed": 5156,
-   "bars_now": 1687
+   "cutoff": "2026-12-25",
+   "bars_needed": 5357,
+   "bars_now": 1692
   },
   {
    "axis": "corr",
@@ -83,6 +83,6 @@
  "n_priced": 3,
  "verdict": "NO_AXIS_REACHES_THE_FLOOR",
  "sentence_short": "我们手里的每一条轴都推到头了，选股腿的地板仍然在 5.0pp 之上。",
- "sentence": "把 座数、成对去相关选股、对冲排名自身倾斜 各推到头，选股腿的地板从 8.74pp 最窄只到 **6.94pp**（30 座）（座数 6.94pp；成对去相关选股 7.03pp；对冲排名自身倾斜 7.92pp）——**没有一条路把 5.0pp 以下拿到手**。最快那条要付 3.16pp 年化。按这格自己的尺子，把 8.74pp 压到 5.0pp 要 5,156 根 bar（现 1,687 根）——这条路要再攒 3,469 根。",
+ "sentence": "把 座数、成对去相关选股、对冲排名自身倾斜 各推到头，选股腿的地板从 8.90pp 最窄只到 **7.00pp**（30 座）（座数 7.00pp；成对去相关选股 7.03pp；对冲排名自身倾斜 7.92pp）——**没有一条路把 5.0pp 以下拿到手**。最快那条要付 3.20pp 年化。按这格自己的尺子，把 8.90pp 压到 5.0pp 要 5,357 根 bar（现 1,692 根）——这条路要再攒 3,665 根。",
  "question": "does any axis we already own put the select leg's MDE80 under 5.0pp, and if not, how many bars would"
 }

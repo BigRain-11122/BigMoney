@@ -1,8 +1,8 @@
 {
  "face": "etf_book_k_rule_gap_series",
  "book_arm": "nobond_vt08",
- "n_tickets_scanned": 35,
- "n_with_rule": 25,
+ "n_tickets_scanned": 37,
+ "n_with_rule": 27,
  "n_without_rule": 10,
  "refused_reasons": {
   "no_k_rule": 10
@@ -520,11 +520,53 @@
    "kg_n_rows": 5,
    "kg_max_price": 2.88,
    "nav_sizing_cny": 1000000.0
+  },
+  {
+   "bar": "2026-12-18",
+   "ticket_file": "TICKET-2026-12-18.json",
+   "k_rule": 0.45663,
+   "k_now": 0.402137,
+   "dk_pp": 5.4493,
+   "binding_cell": "window_x_universe",
+   "path_cells": {
+    "universe": 0.430134,
+    "window": 0.411747,
+    "window_x_universe": 0.402137
+   },
+   "path_floor": 0.402137,
+   "rulers_floor": 0.291915,
+   "floor_source": "permission_receipt",
+   "floor_decision_date": "2026-12-09",
+   "short_total_cny": 54569.2,
+   "kg_n_rows": 5,
+   "kg_max_price": 2.869,
+   "nav_sizing_cny": 1000000.0
+  },
+  {
+   "bar": "2026-12-25",
+   "ticket_file": "TICKET-2026-12-25.json",
+   "k_rule": 0.457321,
+   "k_now": 0.402137,
+   "dk_pp": 5.5184,
+   "binding_cell": "window_x_universe",
+   "path_cells": {
+    "universe": 0.430134,
+    "window": 0.411747,
+    "window_x_universe": 0.402137
+   },
+   "path_floor": 0.402137,
+   "rulers_floor": 0.291915,
+   "floor_source": "permission_receipt",
+   "floor_decision_date": "2026-12-09",
+   "short_total_cny": 55264.7,
+   "kg_n_rows": 5,
+   "kg_max_price": 2.842,
+   "nav_sizing_cny": 1000000.0
   }
  ],
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-25",
  "first_bar": "2026-11-06",
- "last_bar": "2026-12-11",
+ "last_bar": "2026-12-25",
  "runs": [
   {
    "value": 6.718,
@@ -559,17 +601,24 @@
   {
    "value": 5.4493,
    "start": "2026-12-09",
-   "end": "2026-12-11",
-   "n_days": 3
+   "end": "2026-12-18",
+   "n_days": 4
+  },
+  {
+   "value": 5.5184,
+   "start": "2026-12-25",
+   "end": "2026-12-25",
+   "n_days": 1
   }
  ],
- "n_levels": 6,
+ "n_levels": 7,
  "levels_pp": [
   2.346,
   2.4984,
   2.525,
   2.8058,
   5.4493,
+  5.5184,
   6.718
  ],
  "level_days": {
@@ -577,12 +626,13 @@
   "2.4984": 7,
   "2.5250": 1,
   "2.8058": 7,
-  "5.4493": 3,
+  "5.4493": 4,
+  "5.5184": 1,
   "6.7180": 3
  },
  "top_level_pp": 2.4984,
- "top_level_share_pct": 28.0,
- "median_run_days": 3.5,
+ "top_level_share_pct": 25.9259,
+ "median_run_days": 4.0,
  "cell_switches": [
   {
    "from_bar": "2026-12-08",
@@ -600,22 +650,23 @@
  "binding_cell_days": {
   "unknown": 3,
   "universe": 19,
-  "window_x_universe": 3
+  "window_x_universe": 5
  },
  "k_rule_levels": [
   0.45663,
+  0.457321,
   0.458463,
   0.460253
  ],
  "latest": {
-  "bar": "2026-12-11",
-  "ticket_file": "TICKET-2026-12-11.json",
-  "k_rule": 0.45663,
+  "bar": "2026-12-25",
+  "ticket_file": "TICKET-2026-12-25.json",
+  "k_rule": 0.457321,
   "k_now": 0.402137,
-  "dk_pp": 5.4493,
+  "dk_pp": 5.5184,
   "binding_cell": "window_x_universe",
   "path_cells": {
-   "universe": 0.431646,
+   "universe": 0.430134,
    "window": 0.411747,
    "window_x_universe": 0.402137
   },
@@ -623,21 +674,21 @@
   "rulers_floor": 0.291915,
   "floor_source": "permission_receipt",
   "floor_decision_date": "2026-12-09",
-  "short_total_cny": 54520.0,
+  "short_total_cny": 55264.7,
   "kg_n_rows": 5,
-  "kg_max_price": 2.88,
+  "kg_max_price": 2.842,
   "nav_sizing_cny": 1000000.0
  },
  "money": {
-  "book_cagr_pct": 10.35,
+  "book_cagr_pct": 10.32,
   "book_cagr_source": "results/etf_nobond_vt.json::caliber.production_cagr_lag1_pct",
-  "book_cagr_cutoff": "2026-12-11",
+  "book_cagr_cutoff": "2026-12-18",
   "nav_sizing_cny": 1000000.0,
   "basis_zh": "k 差 × 0.01 × NAV = 未投出的本金；再乘书本自己的 entry_lag1 年化= 这笔本金一年少赚的钱。这是按平均收益给边际本金定价，不是边际收益，也未计融资成本（k<1，钱留在现金腿）",
-  "cny_per_pp_per_year": 1035.0,
-  "latest_gap_pp": 5.4493,
-  "latest_gap_cny_per_year": 5640.03,
-  "latest_gap_principal_cny": 54493.0,
+  "cny_per_pp_per_year": 1032.0,
+  "latest_gap_pp": 5.5184,
+  "latest_gap_cny_per_year": 5694.99,
+  "latest_gap_principal_cny": 55184.0,
   "biggest_cell_switch": {
    "from_bar": "2026-12-08",
    "to_bar": "2026-12-09",
@@ -649,13 +700,13 @@
    "gap_before_pp": 2.4984,
    "gap_after_pp": 5.4493
   },
-  "biggest_cell_switch_cny_per_year": 3054.18,
-  "ticket_face_short_cny": 54520.0,
-  "ticket_vs_series_cny": 27.0,
-  "lot_rounding_bound_cny": 1440.0,
+  "biggest_cell_switch_cny_per_year": 3045.33,
+  "ticket_face_short_cny": 55264.7,
+  "ticket_vs_series_cny": 80.7,
+  "lot_rounding_bound_cny": 1421.0,
   "reconciles_with_ticket_face": true,
-  "reconcile_note_zh": "票面按整手向上取整求和，连续本金按 k 差×NAV 算；两者差 +27.00 元，整手舍入界 1440.00 元（5 名×100 股×最高价 2.880），界内即不是口径冲突"
+  "reconcile_note_zh": "票面按整手向上取整求和，连续本金按 k 差×NAV 算；两者差 +80.70 元，整手舍入界 1421.00 元（5 名×100 股×最高价 2.842），界内即不是口径冲突"
  },
  "verdict": "GAP_IS_CALIBER",
- "verdict_zh": "差值是尺子压出来的：6 个水平、中位连续 3.5 个交易日，可以命名、可以折成钱"
+ "verdict_zh": "差值是尺子压出来的：7 个水平、中位连续 4.0 个交易日，可以命名、可以折成钱"
 }

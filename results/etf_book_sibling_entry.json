@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_sibling_entry",
- "session": "2026-12-10",
+ "session": "2026-12-18",
  "board_source": "sina_nav_not_iopv",
- "ticket": "TICKET-2026-12-09.json",
+ "ticket": "TICKET-2026-12-25.json",
  "criteria": {
   "liq_floor_cny": 20000000.0,
   "material_gap_pp": 0.5,
@@ -12,9 +12,9 @@
   "legs": [
    {
     "symbol": "512040",
-    "amount_cny": 80377.6,
-    "premium_pct": null,
-    "label": null,
+    "amount_cny": 80398.5,
+    "premium_pct": 0.1056,
+    "label": "价值ETF",
     "index": null,
     "sibling_count": 0,
     "cheapest": null,
@@ -22,12 +22,12 @@
     "basket_gain_cny": null,
     "family_floor_pct": null,
     "verdict": "CANNOT_VERIFY",
-    "why": "this ticker is not on the session board at all"
+    "why": "label 价值ETF names no other live ticker on this board (no sibling group)"
    },
    {
     "symbol": "159209",
-    "amount_cny": 80358.6,
-    "premium_pct": 0.0735,
+    "amount_cny": 80371.2,
+    "premium_pct": 0.2486,
     "label": "红利质量",
     "index": null,
     "sibling_count": 0,
@@ -40,8 +40,8 @@
    },
    {
     "symbol": "510100",
-    "amount_cny": 80357.7,
-    "premium_pct": 0.1378,
+    "amount_cny": 80144.4,
+    "premium_pct": 0.1291,
     "label": "上证50ETF",
     "index": null,
     "sibling_count": 0,
@@ -54,8 +54,8 @@
    },
    {
     "symbol": "159207",
-    "amount_cny": 80388.0,
-    "premium_pct": -0.0571,
+    "amount_cny": 80362.4,
+    "premium_pct": 0.1852,
     "label": "高股息",
     "index": null,
     "sibling_count": 0,
@@ -68,8 +68,8 @@
    },
    {
     "symbol": "159758",
-    "amount_cny": 80329.2,
-    "premium_pct": null,
+    "amount_cny": 80339.0,
+    "premium_pct": 0.127,
     "label": "红利50",
     "index": null,
     "sibling_count": 0,
@@ -81,7 +81,7 @@
     "why": "label 红利50 names no other live ticker on this board (no sibling group)"
    }
   ],
-  "planned_amount_cny": 401811.1,
+  "planned_amount_cny": 401615.5,
   "swappable_legs": 0,
   "unverifiable_legs": 5,
   "basket_gain_cny": 0.0,
@@ -89,25 +89,25 @@
   "all_priced_gain_cny": 0.0,
   "gain_share_of_order_pct": 0.0
  },
- "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,811",
+ "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,616",
  "families": [
   {
    "index": "NDX100",
-   "members": 2,
-   "live_members": 2,
+   "members": 6,
+   "live_members": 6,
    "cheapest": {
     "code": "513110",
     "name": "纳指ETF华泰柏瑞",
-    "premium_pct": 14.2717
+    "premium_pct": 11.5985
    },
    "dearest": {
-    "code": "159941",
-    "name": "纳指ETF",
-    "premium_pct": 16.8382
+    "code": "513100",
+    "name": "纳指ETF国泰",
+    "premium_pct": 16.4179
    },
-   "min_pct": 14.2717,
+   "min_pct": 11.5985,
    "members_at_a_discount": 0,
-   "spread_pp": 2.5665
+   "spread_pp": 4.8194
   },
   {
    "index": "US50",
@@ -116,32 +116,32 @@
    "cheapest": {
     "code": "513850",
     "name": "美国50ETF易方达",
-    "premium_pct": 8.7106
+    "premium_pct": 7.26
    },
    "dearest": {
     "code": "513850",
     "name": "美国50ETF易方达",
-    "premium_pct": 8.7106
+    "premium_pct": 7.26
    },
-   "min_pct": 8.7106,
+   "min_pct": 7.26,
    "members_at_a_discount": 0,
    "spread_pp": 0.0
   }
  ],
- "labels_in_board": 3,
+ "labels_in_board": 7,
  "unresolved_labels": {
   "电力ETF": 13,
+  "科创综指ETF": 13,
   "银行ETF": 12,
   "科创50ETF": 12,
-  "科创综指ETF": 12,
   "光伏ETF": 11,
+  "沪深300ETF": 11,
+  "科创100ETF": 11,
   "科创芯片ETF": 11,
   "科创芯片设计ETF": 11,
-  "科创100ETF": 11,
-  "证券ETF": 10,
-  "科创200ETF": 10
+  "证券ETF": 10
  },
- "unresolved_names": 1506,
+ "unresolved_names": 1662,
  "dead_label_phrases": [],
  "caveats": [
   "the label is read from the NAME, not from a fund document: two tickers that carry different words for the same basket are not merged, and under-merging can only understate the saving",

@@ -14,39 +14,39 @@
   "power_target": 0.8,
   "frozen": "written before the first read of the two live faces: the comparator is the difference-of-differences (this rung on the atlas engine vs the same rung on the capacity engine), never a level gap, because a level gap and a difference are different units"
  },
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "live_faces": {
   "card": {
    "n_hold": 12,
    "rebal": 20,
    "rule": "vol_target",
-   "median_cagr_pp": 9.24,
-   "band_pp": 7.4415,
+   "median_cagr_pp": 9.15,
+   "band_pp": 7.2295,
    "phases": 20,
-   "min_pp": 4.56,
-   "max_pp": 12.98
+   "min_pp": 4.67,
+   "max_pp": 12.84
   },
   "ticket": {
    "n_hold": 5,
    "rebal": 20,
    "rule": "beta",
-   "median_cagr_pp": 9.08,
-   "band_pp": 6.707,
+   "median_cagr_pp": 9.14,
+   "band_pp": 6.611,
    "phases": 20,
-   "min_pp": 4.05,
-   "max_pp": 12.79
+   "min_pp": 4.07,
+   "max_pp": 12.6
   }
  },
  "paired": {
   "pairs": 20,
-  "median_pp": -0.055,
-  "mean_pp": 0.015,
-  "min_pp": -2.38,
-  "max_pp": 2.78,
-  "spread_pp": 5.16,
-  "sd_pp": 1.272,
-  "positive": 9,
-  "sign_agreement": 0.55,
+  "median_pp": -0.09,
+  "mean_pp": 0.027,
+  "min_pp": -2.39,
+  "max_pp": 2.8,
+  "spread_pp": 5.19,
+  "sd_pp": 1.258,
+  "positive": 10,
+  "sign_agreement": 0.5,
   "phase_offsets": [
    0,
    1,
@@ -70,86 +70,86 @@
    19
   ],
   "deltas_pp": [
-   -1.86,
-   -1.0,
-   -0.09,
-   1.51,
-   -2.38,
-   -0.02,
-   1.21,
-   -0.13,
+   -1.81,
+   -0.91,
+   -0.2,
+   1.49,
+   -2.39,
+   -0.25,
    1.08,
-   1.01,
-   0.93,
-   -1.02,
-   1.26,
-   0.03,
-   -0.42,
-   2.78,
-   -1.57,
-   -0.37,
-   0.7,
-   -1.34
+   0.02,
+   1.12,
+   0.99,
+   0.94,
+   -0.97,
+   1.28,
+   0.06,
+   -0.26,
+   2.8,
+   -1.53,
+   -0.35,
+   0.74,
+   -1.31
   ]
  },
  "aggregation": {
-  "difference_of_medians_pp": 0.16,
-  "median_of_differences_pp": -0.055,
-  "shrink_pp": 0.105,
-  "ratio": -2.909,
+  "difference_of_medians_pp": 0.01,
+  "median_of_differences_pp": -0.09,
+  "shrink_pp": -0.08,
+  "ratio": -0.111,
   "note": "the ladder's rung is a difference of two medians; the same rung taken across paired phases is a different number, and the gap between the two is the aggregation, not the book"
  },
  "rulers": {
-  "atlas_ruler_pp": 6.72,
-  "card_band_pp": 7.4415,
-  "ticket_band_pp": 6.707
+  "atlas_ruler_pp": 6.838,
+  "card_band_pp": 7.2295,
+  "ticket_band_pp": 6.611
  },
  "engine_disagreement": {
-  "atlas_rung_pp": 0.16,
+  "atlas_rung_pp": 0.01,
   "capacity_rung_pp": -1.53,
-  "rung_disagreement_pp": 1.69,
+  "rung_disagreement_pp": 1.54,
   "sign_flips": true,
   "level_gap_pp": {
-   "5": 6.48,
-   "12": 4.79
+   "5": 6.42,
+   "12": 4.88
   },
   "capacity_evidence_cutoff": null
  },
  "resolution": {
   "pairs": 20,
-  "sd_pp": 1.272,
+  "sd_pp": 1.258,
   "power_z": 2.802,
   "power_target": 0.8,
-  "mde_pp": 0.797,
-  "gap_over_mde": 0.069,
+  "mde_pp": 0.788,
+  "gap_over_mde": 0.114,
   "readable": false,
   "note": "minimum paired difference this cycle could detect at 80% power (two-sided 5%). A gap under it is not evidence of no difference; it is evidence that this pairing cannot tell the two widths apart"
  },
  "as_issued": {
   "source": "results/etf_book_order/TICKET-*.json width_disclosure.square",
-  "ticket_asof": "2026-12-10",
-  "square_fingerprint": "ab8050440d075027",
+  "ticket_asof": "2026-12-25",
+  "square_fingerprint": "f30d715a1c72da70",
   "cells_cagr_pp": {
-   "beta@5": 10.51,
-   "beta@12": 9.39,
-   "vol@5": 10.99,
-   "vol@12": 11.83
+   "beta@5": 10.32,
+   "beta@12": 9.3,
+   "vol@5": 10.77,
+   "vol@12": 11.71
   },
-  "card_cagr_pp": 11.83,
-  "ticket_cagr_pp": 10.51,
-  "diagonal_pp": 1.32,
+  "card_cagr_pp": 11.71,
+  "ticket_cagr_pp": 10.32,
+  "diagonal_pp": 1.39,
   "width_effect_pp": {
-   "beta": -1.12,
-   "vol": 0.84
+   "beta": -1.02,
+   "vol": 0.94
   },
   "rule_effect_pp": {
-   "n5": 0.48,
-   "n12": 2.44
+   "n5": 0.45,
+   "n12": 2.41
   },
   "interaction_pp": 1.96,
   "decomposition": {
-   "width_first": 1.32,
-   "rule_first": 1.32,
+   "width_first": 1.39,
+   "rule_first": 1.39,
    "paths_agree": true
   },
   "interaction_exceeds_both_width_effects": true,
@@ -160,13 +160,13 @@
  "verdict": "COIN_FLIP_INSIDE_ENGINE_DISAGREEMENT",
  "verdict_reasons": [
   "20 paired phases of one R20 cycle (need >= 20)",
-  "paired gap -0.055pp (median of 20 phase differences; range -2.380..+2.780, sd 1.272)",
-  "direction splits 9/11 (sign agreement 0.550; floor 0.60)",
-  "the same rung costs +0.160pp on the atlas engine and -1.530pp on the capacity engine, a disagreement of 1.690pp with the sign flipping = True",
-  "difference of medians +0.160pp vs median of differences -0.055pp: the ladder's rung is 134% aggregation",
-  "gap is 3.3% of the engine disagreement and 0.8% of the atlas ruler 6.72pp",
-  "this pairing's own resolution is 0.797pp at 80% power (20 phases, sd 1.272), so a gap of -0.055pp is 7% of what it could have detected -- below its own ruler, so 'no difference' is not the finding either",
+  "paired gap -0.090pp (median of 20 phase differences; range -2.390..+2.800, sd 1.258)",
+  "direction splits 10/10 (sign agreement 0.500; floor 0.60)",
+  "the same rung costs +0.010pp on the atlas engine and -1.530pp on the capacity engine, a disagreement of 1.540pp with the sign flipping = True",
+  "difference of medians +0.010pp vs median of differences -0.090pp: the ladder's rung is 1000% aggregation",
+  "gap is 5.8% of the engine disagreement and 1.3% of the atlas ruler 6.84pp",
+  "this pairing's own resolution is 0.788pp at 80% power (20 phases, sd 1.258), so a gap of -0.090pp is 11% of what it could have detected -- below its own ruler, so 'no difference' is not the finding either",
   "the two live widths are not separated by their own phases AND the engine disagreement on the same rung is wider than the gap: no part of the difference between card and ticket is quotable as a width effect",
-  "as issued the two faces print 11.83pp vs 10.51pp (+1.32pp diagonal), but the 2x2 moves two knobs at once: width effect -1.12pp under the beta rule and +0.84pp under the vol rule, with an interaction of +1.96pp (bigger than both width effects = True)"
+  "as issued the two faces print 11.71pp vs 10.32pp (+1.39pp diagonal), but the 2x2 moves two knobs at once: width effect -1.02pp under the beta rule and +0.94pp under the vol rule, with an interaction of +1.96pp (bigger than both width effects = True)"
  ]
 }

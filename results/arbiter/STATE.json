@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-12T15:21:36+08:00",
- "ram_free_gb": 38.95,
- "cpu_load_pct": 8.6,
+ "ts": "2026-12-27T13:21:36+08:00",
+ "ram_free_gb": 43.75,
+ "cpu_load_pct": 5.8,
  "gpu": {
   "available": true,
-  "util_pct": 20,
-  "vram_used_mb": 2624,
+  "util_pct": 1,
+  "vram_used_mb": 1811,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
@@ -18,28 +18,33 @@
  },
  "media_jobs": [
   {
-   "pid": 14972,
-   "mb": 479,
+   "pid": 20220,
+   "mb": 4,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\Tools\\drama_workbench_server.py --port 8899"
+  },
+  {
+   "pid": 24452,
+   "mb": 486,
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory"
   }
  ],
  "quant_jobs": [
   {
-   "pid": 31140,
-   "mb": 23,
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_bmc.py --round=2816 --max-legs=60"
-  },
-  {
-   "pid": 35360,
-   "mb": 34,
+   "pid": 2560,
+   "mb": 45,
    "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
   },
   {
-   "pid": 45520,
-   "mb": 6,
+   "pid": 19760,
+   "mb": 9,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
+  },
+  {
+   "pid": 27144,
+   "mb": 31,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\s6_chain_resume.py run --round=2876 --max-legs=1"
   }
  ],
  "media_cpu_jobs": 1,
- "media_ram_gb": 0.47
+ "media_ram_gb": 0.48
 }

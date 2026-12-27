@@ -1,7 +1,7 @@
 {
  "artifact": "etf_book_sibling_gap",
- "session": "2026-12-10",
- "ticket": "TICKET-2026-12-09.json",
+ "session": "2026-12-18",
+ "ticket": "TICKET-2026-12-25.json",
  "source_face": "results\\etf_book_sibling_entry.json",
  "criteria": {
   "min_days": 120,
@@ -16,10 +16,10 @@
    "sibling_symbol": "510050",
    "sibling_name": "上证50ETF华夏",
    "index": "LBL:上证50ETF",
-   "amount_cny": 80357.7,
+   "amount_cny": 80144.4,
    "source_verdict": "GAP_IMMATERIAL",
-   "today_gain_cny": 102.3,
-   "gap_today_pp": 0.1275,
+   "today_gain_cny": 41.6,
+   "gap_today_pp": 0.052,
    "daily_files": [
     "data\\daily\\sh510100.csv",
     "data\\daily\\sh510050.csv"
@@ -27,25 +27,25 @@
    "verdict": "NO_GAP",
    "why": "",
    "stats": {
-    "days": 1741,
+    "days": 1752,
     "first_date": "2019-10-09",
-    "last_date": "2026-12-10",
-    "today_gap_pp": 0.1275,
-    "mean_pp": -65.6673,
-    "median_pp": -72.412,
-    "sd_pp": 37.7057,
-    "min_pp": -109.0037,
-    "max_pp": 0.1275,
-    "share_days_positive": 0.0017,
+    "last_date": "2026-12-25",
+    "today_gap_pp": 0.052,
+    "mean_pp": -65.4116,
+    "median_pp": -72.563,
+    "sd_pp": 37.9443,
+    "min_pp": -109.1609,
+    "max_pp": 0.052,
+    "share_days_positive": 0.0023,
     "today_percentile": 100.0,
-    "today_z": 1.745,
-    "last_year_mean_pp": -2.4413,
+    "today_z": 1.725,
+    "last_year_mean_pp": -2.3454,
     "half_split_mean_pp": [
-     -93.76,
-     -37.6069
+     -93.7528,
+     -37.0704
     ],
-    "nav_base_offset_pp": 0.3554,
-    "gap_change_median_pp": 0.0676
+    "nav_base_offset_pp": 0.5126,
+    "gap_change_median_pp": 0.0677
    },
    "repeatable_gain_cny": null,
    "one_off_gain_cny": null,
@@ -66,15 +66,15 @@
    "advice": "today's gap is under the 0.5 pp materiality line: nothing to swap",
    "family_basis": "board_label",
    "label": "上证50ETF",
-   "label_gap_median_pp": 0.0676
+   "label_gap_median_pp": 0.0677
   }
  ],
  "skipped_legs": [
   {
    "leg_symbol": "512040",
-   "label": null,
+   "label": "价值ETF",
    "verdict": "CANNOT_VERIFY",
-   "why": "this ticker is not on the board the label test reads"
+   "why": "the board writes the same label, but the gap's median day change is 0.384 pp (> 0.30): these are not the same basket, so no swap is priced"
   },
   {
    "leg_symbol": "159209",
@@ -100,7 +100,7 @@
   "CANNOT_VERIFY": 4
  },
  "today_gain_cny": 0,
- "immaterial_gain_cny": 102.3,
+ "immaterial_gain_cny": 41.6,
  "repeatable_gain_cny": 0.0,
  "one_off_gain_cny": 0.0,
  "sentence": "no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial",
@@ -115,12 +115,14 @@
  "label_family": [
   {
    "leg_symbol": "512040",
-   "label": null,
-   "same_label_tickers": 0,
-   "live_alternatives": 0,
-   "gap_median_pp": null,
-   "state": "NOT_ON_BOARD",
-   "why": "this ticker is not on the board the label test reads"
+   "label": "价值ETF",
+   "same_label_tickers": 3,
+   "live_alternatives": 1,
+   "gap_median_pp": 0.3842,
+   "state": "LABEL_NOT_A_BASKET",
+   "why": "the board writes the same label, but the gap's median day change is 0.384 pp (> 0.30): these are not the same basket, so no swap is priced",
+   "sibling_symbol": "159263",
+   "inner_verdict": "NO_GAP"
   },
   {
    "leg_symbol": "159209",
@@ -136,7 +138,7 @@
    "label": "上证50ETF",
    "same_label_tickers": 7,
    "live_alternatives": 1,
-   "gap_median_pp": 0.0676,
+   "gap_median_pp": 0.0677,
    "state": "LABEL_IS_A_BASKET",
    "why": "the board writes the same label and the gap's median day change is 0.068 pp (<= 0.30): the price history agrees these hold the same basket",
    "sibling_symbol": "510050",
@@ -154,32 +156,37 @@
   {
    "leg_symbol": "159758",
    "label": "红利50",
-   "same_label_tickers": 0,
+   "same_label_tickers": 1,
    "live_alternatives": 0,
    "gap_median_pp": null,
    "state": "NO_ALTERNATIVE",
    "why": "no other live ticker writes this label on the board"
   }
  ],
- "label_family_board_session": "2026-12-10",
+ "label_family_board_session": "2026-12-18",
  "label_family_sensitivity": [
   {
    "line_pp": 0.25,
    "accepted": [
     "510100"
    ],
-   "refused": []
+   "refused": [
+    "512040"
+   ]
   },
   {
    "line_pp": 0.35,
    "accepted": [
     "510100"
    ],
-   "refused": []
+   "refused": [
+    "512040"
+   ]
   },
   {
    "line_pp": 0.45,
    "accepted": [
+    "512040",
     "510100"
    ],
    "refused": []

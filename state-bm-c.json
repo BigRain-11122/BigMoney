@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2890,
+  "round_no": 2891,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,8 +3444,8 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "S6 链续跑 107..581（剩 475 腿）+ 收 sina_mf/astock 在飞 refresh + stalled lane 复核（≤48h）",
-  "下个里程碑_due": "2026-12-21",
+  "下个里程碑": "S6 链 2876 下一片腿 290 起（余 292 腿，≤48h）",
+  "下个里程碑_due": "2026-12-28",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3460,9 +3460,9 @@
   "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
   "孤儿面": 0,
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
-  "当前任务": "r2858: 六张下游面接 face_input_gate 双尺（bar+pin）+ top5 冒烟腿 2 条",
-  "当前任务_en": "r2858: pin the six remaining downstream faces (bar+pin through face_input_gate) and add top5 smoke legs",
-  "当前活": "bench 候选#2 期货配对降噪趋势首测（BENCH-NEXT.md）：两条配对臂 NO_EDGE，前提（波动 5-6%）未兑现",
+  "当前任务": "r2891: S6 chain 2876 slices q-s legs 246-289 (44 legs, 41 rc0 + 3 non-zero healed) + 2026-12-25 ETF premium snapshot backfill; done 281 rc0 + 8 resident red = 289/581, 292 left",
+  "当前任务_en": "r2891: S6 chain 2876 slices q-s legs 246-289 (44 legs, 41 rc0 + 3 non-zero healed) + 2026-12-25 ETF premium snapshot backfill; done 281 rc0 + 8 resident red = 289/581, 292 left",
+  "当前活": "续跑 S6 链 2876 切片 q–s（腿 246–289）+ 补抓 2026-12-25 ETF 溢价快照并治愈 3 条红腿",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3472,8 +3472,8 @@
     "spread_pp_hedged": 11.25
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
-  "最新实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\block-board-self-fix-storm-r2836.md",
-  "最近实物": "results/bench_fut_pair_trend.json（pair2 +6.76%/vol 16.13%/MDE 14.46pp · demean -14.85% · 判词 NO_EDGE，go_count 0）＋ research/BENCH-FUT-PAIR-TREND.md ＋ qa/bench-pair-trend-r2872.md",
+  "最新实物": "results/etf_premium/PREMIUM-2026-12-25.md",
+  "最近实物": "results/etf_premium/PREMIUM-2026-12-25.md + data/etf_premium/snap/2026-12-25.csv (1668 rows) + results/etf_swap_harvest_census.json (856 candidates / 689 measured / 198 PAYS) + results/etf_book_phase_atlas_arms.json + qa/s6-chain-slice-q-r2891.md",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -3503,7 +3503,7 @@
   "本轮_r2129": "r2129 PRODUCT（watermark 绿 red=false lane=healthy · 竞争窗 rc=3 CONTENTION → 只落新增文件面，未改 Tools/s6_chain_bmc.py、smoke_test.py 或任何共享面 · 孤儿面=1 只读）：①回答了 r2128 自己答不了的开口——「所有相位书都从 2020 年那个冬天起跑」。scripts/etf_book_cadence_start_dates.py 把起跑日沿样本每季挪一次（2020-06-01..2025-09-01，22 锚点），每个锚点跑同一本 R10 与同一本 R20（n_hold=5，收盘决策→次日开盘，各自付自己换手，8bp 与 1bp 两档），零重实现（fast_next_open/build_panel/classify 全 import）。读数：跑到今天中位 **-2.64 pp**、只有 **33%** 的起跑日为正、四分位差 8.54 pp；切成一整年（252 bar，近互斥）中位 **-0.21 pp**（48% 为正）、两年 -5.80 pp。冬天那两把尺子是 +0.76 pp（MATCHED 200 对）与 +0.68 pp（独立重跑）→ 判决词由冻结阈值算出：SIGN_FAILS | CALENDAR_TERM_EXCEEDS_CADENCE_GAP | WINDOW_SIGN_FLIPS | REVERSES_THE_WINTER_READING。②自捕：第一版只发了 TO_CUTOFF 一把尺子——所有书跑到同一 cutoff，晚起的是早起的严格子窗，21 个锚点不是 21 个独立证据；补了 252/504 固定 horizon 尺子并写进 R5。三个大正数（2023-09 +12.08、2024-09 +15.32、2024-12 +12.06）全落在那段 2024-09 起的行情里＝同一段行情被三个起跑日各数一次，所以「33% 为正」还要再扣一层水分。③钱（100 万参考账户，已含 R10 自己的高过路费）：按 to-cutoff 中位 -26,400 元/年（起跑日最差 -86,600、最好 +153,200）；按一年尺子 -2,100 元/年 ≈ 零。④第二件（顺手抓到的真缺陷）：写心跳时 ConvertFrom-Json 被拒——fleet/machines/bm-c.json 里 CPU_load_pct 与 cpu_load_pct 只差大小写，严格读者打不开整个文件；同一量还印着 97/10.2/37/33 四个值。做成 Tools/heartbeat_alias_audit.py（别名一致性审计，只读不裁决）：三台全读＝重复大小写键 1 台、别名矛盾 3 台、矛盾 7 个、单位错标 2 台。**根因查到了共享写手**：按预提交爪要求走 python Tools/gpu_face.py apply 后，本机也长出 gpu_free_vram_gib=13754（MiB 的数塞进 GiB 键）——bm-a 的 1038 同型，说明这不是手工笔误而是 gpu_face 的 GB_KEYS 表漏了这个键（r1311 修过同族一个，这是漏网兄弟），任何按键名换算的读者会看到 bm-a 1 TB / bm-c 13 TB 空闲显存。审计因此加独立判据 R7_mislabel（不信键名，只问原始数字是否等于 MiB 中位而换算后不是）。预提交爪还实拦过一次手写 GPU 数（free 13279 vs 真探针 13754、19 别名离散 477 MiB）→ 改走写手后放行、色带自洽（13754+2630=16384）。本机按 S7 收口自己的文件：删重复键、GPU 面走写手、ram 四键同一次实测 → 本机重复键 0、ram 组 AGREE。证据：selftest 24/24 与 23/23、两条 run rc0（73s / 秒级）、两条 check rc0（CHECK OK）。",
   "本轮_r2533": "新增置换对照面 scripts/book_mix_resid_placebo.py：用 72 个循环平移（精确安慰剂、无随机数）检验 r2530 的 +0.109 混合增益。判词 MIX_GAIN_IS_ARITHMETIC——实测 1.2408 排在 72 个平移的第 85 百分位（平移中位数 1.304，增益中位数 +0.172），增益来自分散化算术而非两本书对齐；回撤侧 p=0.583 同理。selftest 19/19、check rc0、S6 新链腿 rc0（81s）、冒烟新挂两腿、研究卡 research/BOOK-MIX-RESID-PLACEBO.md。",
   "本轮_r2534": "新增 scripts/astock_resid_veto_book_random.py：小盘三分位内部的随机选股对照。40 本随机书 CAGR 12.22%~13.35%（中位 12.77%），残差否决书 17.58%，100 百分位、配对 t=5.56（+0.349pp/20d），换手 0.327 vs 0.337 匹配。判词 VETO_BEATS_RANDOM_SMALL —— 残差层是真信息，不是「少持有 20%」的算术。selftest 21/21、run rc0、check rc0、research/ASTOCK-RESID-VETO-BOOK-RANDOM.md。",
-  "水位": "healthy",
+  "水位": "GREEN (results/watermark_red.json red=false lane=healthy; 12:26 scheduler probe; py_watermark 13:08 rc0 insufficient_history)",
   "竞争_r2044": "repo_write_contention rc=3 CONTENTION：对端 interactive pid 51252（2026-11-22 20:10 起）仍存活但 20s 仅 0.06s CPU、重叠窗 0 次写入，pid 68052 已退出；22 张共享面在轮首前被写、0 张落在重叠窗 -> 按 r1907 只落新增文件面",
   "竞争_r2052": "repo_write_contention rc=0 CLEAN（fewer than two codely hosts alive）；但 S6 链 r2049 仍在飞（pid 74392 -> etf_book_width_return），故本轮只落新增文件面",
   "竞争_r2053": "repo_write_contention rc=3 CONTENTION：对端 interactive pid 2276（19:54 起）在写共享面，19 张面在轮首前被动过、重叠窗 0 张 -> 按 r1907 只落新增文件面，未跑 S6 链、未改共享面",
@@ -4001,7 +4001,7 @@
   "notes_r2649": "new face cb_dual_low_credit_face: selftest 13/13, run rc0, check OK; top10 low/spec=0 today vs 11/12 recent rebalances holding 1-5 (mean 2.75); 20-bar medians: AA- +0.118% best, low/spec -0.155% win 46.6% (only sub-50% bucket)",
   "delivery_r2649": "commit c12be7f70e pushed origin/main (e74717b1c0..c12be7f70e); rev-list --left-right --count origin/main...HEAD = 0/0; 9 files path-limited",
   "guard_r2649": "attrition CLEAN (4 ledgers, 3 healed); pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar: 4 candidates refused/undecidable, capacity gap = width not years); py_watermark insufficient_history (n=1, py 3.5%, astock_daily refresh in flight)",
-  "竞争": "CONTENTION rc3 (add-only): peer pid 10988 active, 3 shared faces written by peer (research/ARBITER-BOARD.md, results/bench/HUB-STATE.json, results/bench/LEDGER.jsonl); evidence results/_repo_write_contention.bm-c.json",
+  "竞争": "CLEAN rc0 (single codely host on this tree; probed 13:06)",
   "s1_r2655": "SMOKE_FINISHED 889/882/7 @2026-12-09T12:44:39 adopted (no re-run); all 7 reds are ETF-book faces owned by the peer host -> untouched under CONTENTION",
   "s05_r2655": "orders 119 vs ack 380 -> unacked=[]; group decisions.md sha16 79e3083b85c130b8 == watermark -> zero action; inbox 0",
   "s6_note_r2655": "S6 chain SKIPPED: r1907 CONTENTION forbids touching shared faces; previous chain round 2647 IN_FLIGHT 362/513",
@@ -4334,7 +4334,7 @@
     "qa": "qa/lane-freshness-close-r2730.md",
     "verdict": "ALL_LANES_FRESH"
   },
-  "轮报告": "round_reports-bm-c.md (2026-12-20 | 2872 | bm-c)",
+  "轮报告": "round_reports-bm-c.md (2026-12-27 | 2891 | bm-c)",
   "watermark_r2736": "GREEN (red=false lane=healthy from the 00:00 face; not re-probed)",
   "smoke_note_r2736": "adopted SMOKE_FINISHED 916/918 PASS, 0 FAIL, 2 UNVERIFIED @05:35 (results/_smoke_r2736.out.txt); both reds fixed and re-verified in a detached re-run results/_smoke_r2737.out.txt (916/918, 0 FAIL, 2 UNVERIFIED -- the two UNVERIFIED are the honest 'a face these legs compare was rewritten mid-run' product legs, idx_fut_proxy_noise and idx_fut_roll_tenor)",
   "s7_r2736": "state round_no 2735->2736 (value-matched patch, insertion order kept, CRLF kept, json.loads verified); orders_ack_scan rc0 CLEAN (119 orders, 380 acks, 0 unacked); repo_write_contention rc0 CLEAN (2 peers idle, 0 repo writers); orphan_face_probe orphans=0; smoke 0 FAIL",
@@ -4860,7 +4860,7 @@
     "s6": "s6_chain_bma.py 2834 --only=etf_book_day_delta,etf_book_admission_gap,etf_book_kallow_independent_ruler,etf_book_money_face_witness -> 4/4 rc0 (chain record results/_r2834bma_s6_chain.only-*.json); full chain deferred to a detached run next round; pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed)",
     "verdict": "round product = four stale faces rebuilt by their own writers and re-verified on the chain (4/4 rc0); the detached full suite is in flight and unadopted"
   },
-  "当前活_round": 2869,
+  "当前活_round": 2891,
   "watermark_r2836": "GREEN (red=false lane=healthy; not re-probed); guards: attrition CLEAN (4 ledgers, 3 historical shrinks healed) / orders_ack CLEAN (119 orders, 380 acks, unacked=[]) / decisions sha16 1915b1bb5e78460c == water level (zero new) / block_board selftest 33/33 + live --fix-safe 1s procs=0 / 13:21 live-fire: task fired, board regenerated once, fixes_applied=[], 0 procs",
   "r2837": {
     "watermark": "GREEN (red=false lane=healthy; 11:48 face, not re-probed)",
@@ -5616,5 +5616,22 @@
     "not_done": "(a) chain 2876 legs 246..581 (336 left); (b) atlas_family remaining 7 arms + audit publish/check still in flight at close (check --check-world next round); (c) other 4 resident reds not re-asked; (d) checkonly sweep not resumed; (e) working-tree leftovers 12-08..12-27 not committed",
     "next": "next round: verify atlas refresh remainder finished (results/_r2890_atlas_refresh.out.txt EXIT 0, --check-world CHECK OK) before launching chain slice q (leg 246+); keep retiring the 336-leg backlog",
     "CEO 三行": "当前活=续跑 S6 链 2876 切片 p（腿 240–245，5 绿 + atlas_family 预算性 PARTIAL）并分离续跑 atlas 余 7 臂刷新 ｜ 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_tail_dependence.json（ROBUST_TO_TAILS·top10 6.18%）+ results\\etf_book_vol_window_phase.json + results\\etf_book_vol_window_edge.json（ADOPT_WINDOW 30d）+ results\\etf_book_atlas_arms_rebuild.json（PARTIAL 3/11）+ qa\\s6-chain-slice-p-r2890.md ｜ 下个里程碑=S6 链 2876 下一片腿 246 起（余 336 腿，≤48h）"
+  },
+  "verify_r2891": "chain slices q-s 246-289: 44 legs rc0=41; slice r rc0=12/14 (leak_write rc3, harvest rc1), slice s 14/14 rc0 576s; atlas --check-world CHECK OK (11 arms world 5b1f09d324cdaa32 bar 2026-12-25); atlas_arms --check rc0; harvest check rc0 rows=856 measured=689; premium_leak check rc0 ENTRY_PREMIUM_SMALL 48.01; alias/label/swap_trigger checks rc0; pool_dualrun ZERO-DRIFT 751/streak 51; attrition CLEAN 4 ledgers; compute_audit rc0 FLAG:pool_starvation,supply_floor; py_watermark rc0 insufficient_history",
+  "watermark_r2891": "GREEN (red=false lane=healthy; 12:26 scheduler probe, not re-probed); guards: attrition CLEAN / pool_dualrun ZERO-DRIFT 751 streak 51 / chain 289/581 (281 rc0 + 8 red) / py_watermark insufficient_history n=2",
+  "r2891": {
+    "ts": "2026-12-27T13:24:06+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (red=false lane=healthy; 12:26 scheduler probe; py_watermark 13:08 rc0 insufficient_history, n=2, local_batch=true)",
+    "s0": "machine_id=bm-c; HEAD e57554a388 (r2890 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces=4, resident_servers=1); repo_write_contention --lookback-min 45 rc0 CLEAN (single host pid 12112) -> shared faces allowed; worktree dirty leftovers (12-08..12-27, not this round) -> targeted add only",
+    "s05": "orders 119 files / ack 380 / unacked=0; group decisions blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c, orders blob 132944B sha16 c6db87dd324b78d9 == held watermarks -> zero new rows; inbox: only the 12-19 message to bm-a, untouched",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (965 legs / 965 pass / 0 fail @2026-12-13T14:09:13) -> adopted per r2412, not re-run",
+    "product": "S6 chain 2876 advanced legs 246-289 (44 legs: slices 246-257 rc0=11 + phase_atlas_arms rc1; 258-261 4/4 rc0; 262-275 rc0=12 + premium_leak_write rc3 + harvest_census rc1; 276-289 14/14 rc0); done 240 rc0 + 5 red -> 281 rc0 + 8 resident red = 289/581, 292 legs remain. Root cause for all three reds = data/etf_premium/snap stopped at 2026-12-18 (missing 12-21..12-25; leg 217 etf_premium only reached again 12-27 11:07 and sunday gate is no-op). Fixed: etf_premium_face.py fetch --session 2026-12-25 -> eastmoney 502, sina fallback (sina.nav_not_iopv, 1668 rows, NAV board 1704) -> snap/2026-12-25.csv + PREMIUM-2026-12-25; re-ran alias_census (session 12-25, families 36, pairs 1668), label_census (388 pairs, lying 13), swap_trigger (NOT_ACTIONABLE), harvest_census (856 cand / 689 measured / 198 PAYS, verdict PAYS_BELOW_THE_RULER, null p=1.00 median 313), premium_leak (ENTRY_PREMIUM_SMALL, CNY 48.01 = 0.01% of order). atlas: --check-world CHECK OK (11 arms on world 5b1f09d324cdaa32, bar 2026-12-25); phase_atlas_arms --check rc0. New faces at 12-25: window_label ROW_LABELED_BY_WINDOW (gap +4.31pp/yr), month_concentration THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR (top_k 0.212), year_boundary THE_LINE_READS_THE_CALENDAR (fail 2/12, 0.7083 vs 0.70), width_return BOTH_CHEAP gap 1.4300pp, width_neighbors SIX_NAMES_SURVIVES_EVERY_CLOCK, closed_axes NO_AXIS_REACHES_THE_FLOOR, cohort_age PARTIAL (mature3_gap -1.13pp), universe_birth NO_NEW_PRODUCT_EFFECT, day_delta DATA_ADVANCED (moved 10825, unexplained 0)",
+    "verify": "slice transcripts r 14 legs in 262s rc0=12 nonzero=2; s 14 legs in 576s rc0=14; chain status after INTERRUPTED done=281 resident_red=8 remaining=292; 5 checks green (harvest/premium_leak/label/swap_trigger/alias) + atlas --check-world OK + phase_atlas_arms --check rc0; pool_dualrun ZERO-DRIFT (751, streak 51); compute_audit FLAG:pool_starvation,supply_floor (calendar); attrition CLEAN (4 ledgers); saturation_engine rc0 idle; orphan_face_probe orphans=0; zero GPU, zero cloud",
+    "s6": "44 legs this round (246-289); 3 non-zero legs all healed in-round (premium_leak_write rc3 -> run rc0, harvest_census rc1 -> check rc0, phase_atlas_arms rc1 -> --check rc0) plus r2890 atlas_family rc2 -> --check-world CHECK OK; resident red roster now 8 (journal frozen, r1345): lane_source_truth rc3, astock_veto_coverage_noise rc3, chain_contract_checkonly_audit rc1, capital_two_legs_risk rc1, etf_book_atlas_family rc2, etf_book_phase_atlas_arms rc1, etf_book_premium_leak_write rc3, harvest_census rc1; 292 legs left (290..581)",
+    "s7": "state 2890->2891 + r2891 entry (indent 2 round-trip exact); heartbeat heartbeat_write apply (epoch int, ISO T); round report line; targeted add; commit+push; no scheduled tasks touched; zero GPU/cloud",
+    "not_done": "(a) chain 2876 legs 290..581 (292 left); (b) snap holes 12-21..12-24 remain (gate backfills prev close only, --session cannot fetch historical days from the live board); (c) the other 4 old resident reds not re-asked; (d) checkonly sweep not resumed; (e) CODELY.md not appended this round (49649B, append would cross 50KB needing hot/cold migration); (f) working-tree leftovers 12-08..12-27 not committed",
+    "next": "next round: ignite chain slice leg 290+ and keep retiring the 292-leg backlog; watch whether 12-28 morning chain leg 217 backfills prev close 12-25 (already hand-captured this round)",
+    "CEO 三行": "当前活=续跑 S6 链 2876 切片 q–s（腿 246–289，44 腿 41 绿 + 3 红已愈）+ 补抓 2026-12-25 ETF 溢价快照 ｜ 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_premium\\PREMIUM-2026-12-25.md（1668 行快照）+ results\\etf_swap_harvest_census.json（856 候选/689 测/198 PAYS）+ results\\etf_book_phase_atlas_arms.json + qa\\s6-chain-slice-q-r2891.md ｜ 下个里程碑=S6 链 2876 下一片腿 290 起（余 292 腿，≤48h）"
   }
 }
