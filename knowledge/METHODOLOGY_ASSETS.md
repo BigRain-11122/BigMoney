@@ -19148,3 +19148,12 @@ r2892：etf_book_cut_gate_pass 的 check 写于 11-12，断言「可实施臂 la
 
 **更快判据**：check 里凡出现「X 还在未来 / 尚未发生」的断言，先问跨过那天它读到什么；依赖「今天」的判据都要有下一相位分支。
 正身=scripts/etf_book_cut_gate_pass.py + qa/s6-chain-slice-t-r2892.md。
+
+
+## E-20261227-r2901 · 「印了 STALE 却 rc 0」的 check 链永远不付刷新 · 独立尺排在票据写手之前
+
+r2901：S6 链 2876 收尾 581/581 只剩两红，都是「修复路径被自己挡住」的变体：
+① `etf_book_capital_confirmation.check()` 打 STALE 后 `return 0` → 链 `run_leg` 只在（文本 STALE + rc≠0）才付刷新（r2766）→ 面卡在 2026-12-11，`etf_book_preflight` 的 cutoff_spread 永久红（15 天）。改 STALE 分支 `return 3` 后链一跑即刷新到 2026-12-25，preflight PASS。
+② witness 判 `SIGNED_MONEY_FIELD_UNWITNESSED`：第二声音停在 12-18。三张独立尺排在链腿 18–20（票据写手 `etf_book_order` 是腿 204），续跑链按 done 跳过它们而票据已前进到 12-25 → 每换一次票就落后一根 bar。刷新 5 张 stale 面后 witness 变 `SAME_BAR_MONEY_FIELDS_AGREE`（7 witnessed / 6 sole）。
+**更快判据**：check 说 STALE 就必须给非零退出（链/消费者只认「词+rc」二件套）；任何读票据的面若排在写票据的腿之前，每次续跑都会落后一根 bar——要么挪到写手之后，要么票据更新后补一次刷新。
+正身=scripts/etf_book_capital_confirmation.py + qa/r2901-s6-chain-complete-last-two-reds.md。
