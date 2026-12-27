@@ -1,6 +1,6 @@
 {
   "schema": "etf-factor-family-scan/v1",
-  "evidence_cutoff": "2026-12-11",
+  "evidence_cutoff": "2026-12-25",
   "question": "r2773 证明风险族已饱和（加 return_skew 反而 -2.33pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio）、极值族（extreme_freq）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.50pp 且夏普不降、最差年不劣化超过 1pp？",
   "criteria_frozen": {
     "REPRO_pp": 0.01,
@@ -26,22 +26,22 @@
     "vol_60": -1.0,
     "intraday_range": -1.0
   },
-  "universe": 1550,
+  "universe": 1565,
   "flips_repaired": 169,
   "published": {
     "face": "results/etf_nobond_vt.json",
     "arm": "nobond_vt08",
-    "entry_lag1_cagr": 0.1035,
-    "evidence_cutoff": "2026-12-11"
+    "entry_lag1_cagr": 0.1029,
+    "evidence_cutoff": "2026-12-25"
   },
   "repro_gap_pp": 0.0,
   "base": {
     "label": "base_six",
-    "cagr": 0.1035,
-    "sharpe": 1.019,
+    "cagr": 0.1029,
+    "sharpe": 1.016,
     "maxdd": -0.0986,
-    "oos_cagr": 0.1875,
-    "oos_sharpe": 1.699,
+    "oos_cagr": 0.185,
+    "oos_sharpe": 1.687,
     "years": {
       "2020": 0.063887,
       "2021": 0.058662,
@@ -49,11 +49,11 @@
       "2023": 0.027792,
       "2024": 0.128947,
       "2025": 0.424239,
-      "2026": 0.03116
+      "2026": 0.031352
     },
-    "bars": 1682,
+    "bars": 1692,
     "first": "2020-01-03",
-    "last": "2026-12-11",
+    "last": "2026-12-25",
     "worst_year": 0.027792,
     "turnover": 1.0712
   },
@@ -102,11 +102,11 @@
       "n_faces_added": 1,
       "readings": {
         "label": "plus_path",
-        "cagr": 0.095,
-        "sharpe": 0.934,
+        "cagr": 0.0945,
+        "sharpe": 0.931,
         "maxdd": -0.0991,
-        "oos_cagr": 0.1595,
-        "oos_sharpe": 1.492,
+        "oos_cagr": 0.1574,
+        "oos_sharpe": 1.481,
         "years": {
           "2020": 0.06475,
           "2021": 0.066446,
@@ -114,12 +114,12 @@
           "2023": 0.024407,
           "2024": 0.107392,
           "2025": 0.376196,
-          "2026": 0.014414
+          "2026": 0.014603
         },
-        "bars": 1682,
+        "bars": 1692,
         "first": "2020-01-03",
-        "last": "2026-12-11",
-        "worst_year": 0.014414,
+        "last": "2026-12-25",
+        "worst_year": 0.014603,
         "turnover": 1.0275
       },
       "checks": {
@@ -129,7 +129,7 @@
         },
         "H1_cagr_gain_pp": {
           "pass": false,
-          "reading": -0.85
+          "reading": -0.84
         },
         "H2_sharpe_not_lower": {
           "pass": false,
@@ -137,22 +137,22 @@
         },
         "H3_worst_year_pp": {
           "pass": false,
-          "reading": -1.3378
+          "reading": -1.3189
         },
         "H4_oos_cagr_not_lower": {
           "pass": false,
-          "reading": -0.028
+          "reading": -0.0276
         }
       },
       "verdict": "NO_GAIN",
       "lift": {
-        "cagr_pp": -0.85,
+        "cagr_pp": -0.84,
         "sharpe": -0.085,
-        "worst_year_pp": -1.3378,
-        "oos_cagr": -0.028
+        "worst_year_pp": -1.3189,
+        "oos_cagr": -0.0276
       },
       "overlap": {
-        "mean_daily_score_rank_corr": 0.9223,
+        "mean_daily_score_rank_corr": 0.9224,
         "min_daily_score_rank_corr": -1.0,
         "identical_top5_decision_share": 0.1294,
         "decision_count": 85,
@@ -169,11 +169,11 @@
       "n_faces_added": 1,
       "readings": {
         "label": "plus_volume",
-        "cagr": 0.101,
-        "sharpe": 0.979,
+        "cagr": 0.1001,
+        "sharpe": 0.972,
         "maxdd": -0.1151,
-        "oos_cagr": 0.178,
-        "oos_sharpe": 1.624,
+        "oos_cagr": 0.1746,
+        "oos_sharpe": 1.601,
         "years": {
           "2020": 0.042773,
           "2021": 0.052617,
@@ -181,12 +181,12 @@
           "2023": 0.062178,
           "2024": 0.102915,
           "2025": 0.441445,
-          "2026": 0.017351
+          "2026": 0.015
         },
-        "bars": 1682,
+        "bars": 1692,
         "first": "2020-01-03",
-        "last": "2026-12-11",
-        "worst_year": 0.017351,
+        "last": "2026-12-25",
+        "worst_year": 0.015,
         "turnover": 1.0487
       },
       "checks": {
@@ -196,30 +196,30 @@
         },
         "H1_cagr_gain_pp": {
           "pass": false,
-          "reading": -0.25
+          "reading": -0.28
         },
         "H2_sharpe_not_lower": {
           "pass": false,
-          "reading": -0.04
+          "reading": -0.044
         },
         "H3_worst_year_pp": {
           "pass": false,
-          "reading": -1.0441
+          "reading": -1.2792
         },
         "H4_oos_cagr_not_lower": {
           "pass": false,
-          "reading": -0.0095
+          "reading": -0.0104
         }
       },
       "verdict": "NO_GAIN",
       "lift": {
-        "cagr_pp": -0.25,
-        "sharpe": -0.04,
-        "worst_year_pp": -1.0441,
-        "oos_cagr": -0.0095
+        "cagr_pp": -0.28,
+        "sharpe": -0.044,
+        "worst_year_pp": -1.2792,
+        "oos_cagr": -0.0104
       },
       "overlap": {
-        "mean_daily_score_rank_corr": 0.9916,
+        "mean_daily_score_rank_corr": 0.9917,
         "min_daily_score_rank_corr": 0.5,
         "identical_top5_decision_share": 0.2588,
         "decision_count": 85,
@@ -236,11 +236,11 @@
       "n_faces_added": 1,
       "readings": {
         "label": "plus_extreme",
-        "cagr": 0.106,
-        "sharpe": 1.022,
+        "cagr": 0.1062,
+        "sharpe": 1.026,
         "maxdd": -0.1142,
-        "oos_cagr": 0.2004,
-        "oos_sharpe": 1.81,
+        "oos_cagr": 0.1998,
+        "oos_sharpe": 1.811,
         "years": {
           "2020": 0.028937,
           "2021": 0.065486,
@@ -248,11 +248,11 @@
           "2023": 0.03346,
           "2024": 0.123637,
           "2025": 0.456174,
-          "2026": 0.045874
+          "2026": 0.05162
         },
-        "bars": 1682,
+        "bars": 1692,
         "first": "2020-01-03",
-        "last": "2026-12-11",
+        "last": "2026-12-25",
         "worst_year": 0.028937,
         "turnover": 1.098
       },
@@ -263,11 +263,11 @@
         },
         "H1_cagr_gain_pp": {
           "pass": false,
-          "reading": 0.25
+          "reading": 0.33
         },
         "H2_sharpe_not_lower": {
           "pass": true,
-          "reading": 0.003
+          "reading": 0.01
         },
         "H3_worst_year_pp": {
           "pass": true,
@@ -275,18 +275,18 @@
         },
         "H4_oos_cagr_not_lower": {
           "pass": true,
-          "reading": 0.0129
+          "reading": 0.0148
         }
       },
       "verdict": "NO_GAIN",
       "lift": {
-        "cagr_pp": 0.25,
-        "sharpe": 0.003,
+        "cagr_pp": 0.33,
+        "sharpe": 0.01,
         "worst_year_pp": 0.1145,
-        "oos_cagr": 0.0129
+        "oos_cagr": 0.0148
       },
       "overlap": {
-        "mean_daily_score_rank_corr": 0.977,
+        "mean_daily_score_rank_corr": 0.9771,
         "min_daily_score_rank_corr": 0.3427,
         "identical_top5_decision_share": 0.2824,
         "decision_count": 85,
@@ -303,11 +303,11 @@
       "n_faces_added": 1,
       "readings": {
         "label": "plus_relative_strength",
-        "cagr": 0.0959,
-        "sharpe": 0.981,
+        "cagr": 0.095,
+        "sharpe": 0.974,
         "maxdd": -0.0991,
-        "oos_cagr": 0.148,
-        "oos_sharpe": 1.427,
+        "oos_cagr": 0.1451,
+        "oos_sharpe": 1.405,
         "years": {
           "2020": 0.095092,
           "2021": 0.039784,
@@ -315,11 +315,11 @@
           "2023": 0.058979,
           "2024": 0.121764,
           "2025": 0.281442,
-          "2026": 0.044345
+          "2026": 0.041931
         },
-        "bars": 1682,
+        "bars": 1692,
         "first": "2020-01-03",
-        "last": "2026-12-11",
+        "last": "2026-12-25",
         "worst_year": 0.039784,
         "turnover": 1.0271
       },
@@ -330,11 +330,11 @@
         },
         "H1_cagr_gain_pp": {
           "pass": false,
-          "reading": -0.76
+          "reading": -0.79
         },
         "H2_sharpe_not_lower": {
           "pass": false,
-          "reading": -0.038
+          "reading": -0.042
         },
         "H3_worst_year_pp": {
           "pass": true,
@@ -342,18 +342,18 @@
         },
         "H4_oos_cagr_not_lower": {
           "pass": false,
-          "reading": -0.0395
+          "reading": -0.0399
         }
       },
       "verdict": "NO_GAIN",
       "lift": {
-        "cagr_pp": -0.76,
-        "sharpe": -0.038,
+        "cagr_pp": -0.79,
+        "sharpe": -0.042,
         "worst_year_pp": 1.1992,
-        "oos_cagr": -0.0395
+        "oos_cagr": -0.0399
       },
       "overlap": {
-        "mean_daily_score_rank_corr": 0.9541,
+        "mean_daily_score_rank_corr": 0.9542,
         "min_daily_score_rank_corr": 0.8361,
         "identical_top5_decision_share": 0.1647,
         "decision_count": 85,

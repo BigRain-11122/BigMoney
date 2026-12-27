@@ -2,7 +2,7 @@
 
 **问题**：CEO 签字的那笔本金，是不是全世界只有一处在声明、其余都是忠实复述？
 
-**答案**：`SIGNED_CAPITAL_ONE_ORIGIN_N_REPRINTS` — 本金 **1,000,000 元**，票卡 TICKET-2026-12-11-card.json（2026-12-11）
+**答案**：`SIGNED_CAPITAL_ONE_ORIGIN_N_REPRINTS` — 本金 **1,000,000 元**，票卡 TICKET-2026-12-25-card.json（2026-12-25）
 
 ## 三个臂
 

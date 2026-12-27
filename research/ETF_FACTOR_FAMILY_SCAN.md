@@ -1,11 +1,11 @@
 # 四个因子族：这本书的打分面要不要再加人
 
 > 自动生成，勿手改。生成器 `scripts/etf_factor_family_scan.py`，数据面 `results/etf_factor_family_scan.json`。
-> 口径：去债宇宙（权益/商品/转债）、20 日调仓、持 5 名、10bp/边、8% 波动目标、**次日开盘成交**（entry_lag=1，唯一可执行口径）。证据截止 2026-12-11。
+> 口径：去债宇宙（权益/商品/转债）、20 日调仓、持 5 名、10bp/边、8% 波动目标、**次日开盘成交**（entry_lag=1，唯一可执行口径）。证据截止 2026-12-25。
 
 ## 一句话
 
-判词 **SIX_FACES_IS_FINAL**：四族各加一个代表面、一次一族，没有一族把全窗年化抬到 +0.50pp 以上。最好的一族是 **extreme（extreme_freq）**：+0.25pp，夏普 +0.003、最差年 +0.11pp、样本外 +1.29pp 三条副线全绿——它不付代价，但也没到半条线，按预注册判据仍判 NO_GAIN。
+判词 **SIX_FACES_IS_FINAL**：四族各加一个代表面、一次一族，没有一族把全窗年化抬到 +0.50pp 以上。最好的一族是 **extreme（extreme_freq）**：+0.33pp，夏普 +0.010、最差年 +0.11pp、样本外 +1.48pp 三条副线全绿——它不付代价，但也没到半条线，按预注册判据仍判 NO_GAIN。
 
 ## 问题
 
@@ -26,11 +26,11 @@ r2773 证明风险族已饱和（加 return_skew 反而 -2.33pp）。同一个�
 
 | 臂 | 全窗年化 | 夏普 | 最大回撤 | 最差年 | 样本外年化 | 换手 | 判词 |
 |---|---|---|---|---|---|---|---|
-| 基线（六因子） | 10.35% | 1.019 | -9.86% | 2.78% | 18.75% | 1.07 | — |
-| +path（ma_bias_20） | 9.50% | 0.934 | -9.91% | 1.44% | 15.95% | 1.03 | NO_GAIN |
-| +volume（up_day_ratio） | 10.10% | 0.979 | -11.51% | 1.74% | 17.80% | 1.05 | NO_GAIN |
-| +extreme（extreme_freq） | 10.60% | 1.022 | -11.42% | 2.89% | 20.04% | 1.10 | NO_GAIN |
-| +relative_strength（rs_20_csi300） | 9.59% | 0.981 | -9.91% | 3.98% | 14.80% | 1.03 | NO_GAIN |
+| 基线（六因子） | 10.29% | 1.016 | -9.86% | 2.78% | 18.50% | 1.07 | — |
+| +path（ma_bias_20） | 9.45% | 0.931 | -9.91% | 1.46% | 15.74% | 1.03 | NO_GAIN |
+| +volume（up_day_ratio） | 10.01% | 0.972 | -11.51% | 1.50% | 17.46% | 1.05 | NO_GAIN |
+| +extreme（extreme_freq） | 10.62% | 1.026 | -11.42% | 2.89% | 19.98% | 1.10 | NO_GAIN |
+| +relative_strength（rs_20_csi300） | 9.50% | 0.974 | -9.91% | 3.98% | 14.51% | 1.03 | NO_GAIN |
 
 复现门：基线臂对已发布 `nobond_vt08` 的次日开盘年化 +0.00pp（容差 ±0.01pp）——五条臂量的是同一段面板，不是五个脚本。
 
@@ -40,10 +40,10 @@ r2773 证明风险族已饱和（加 return_skew 反而 -2.33pp）。同一个�
 
 | 族 | 年化增益 | 夏普差 | 最差年差 | 样本外差 | H1 | H2 | H3 | H4 |
 |---|---|---|---|---|---|---|---|---|
-| path | -0.85pp | -0.085 | -1.34pp | -2.80pp | FAIL | FAIL | FAIL | FAIL |
-| volume | -0.25pp | -0.040 | -1.04pp | -0.95pp | FAIL | FAIL | FAIL | FAIL |
-| extreme | +0.25pp | +0.003 | +0.11pp | +1.29pp | FAIL | PASS | PASS | PASS |
-| relative_strength | -0.76pp | -0.038 | +1.20pp | -3.95pp | FAIL | FAIL | PASS | FAIL |
+| path | -0.84pp | -0.085 | -1.32pp | -2.76pp | FAIL | FAIL | FAIL | FAIL |
+| volume | -0.28pp | -0.044 | -1.28pp | -1.04pp | FAIL | FAIL | FAIL | FAIL |
+| extreme | +0.33pp | +0.010 | +0.11pp | +1.48pp | FAIL | PASS | PASS | PASS |
+| relative_strength | -0.79pp | -0.042 | +1.20pp | -3.99pp | FAIL | FAIL | PASS | FAIL |
 
 ## 每条臂挪了多少仓
 
@@ -64,5 +64,5 @@ r2773 证明风险族已饱和（加 return_skew 反而 -2.33pp）。同一个�
 
 - 因子表：`results/factor_ic.json`（四族代表面的 IC 与周期数见上表）
 - 引擎：`scripts/etf_composite_pf.py::build_score`（唯一实现，本页只换符号表）+ `scripts/etf_robust_pf.py::open_to_open_equity`（唯一成交引擎）
-- 基线臂：`results/etf_nobond_vt.json` arm `nobond_vt08`，次日开盘年化 0.1035
+- 基线臂：`results/etf_nobond_vt.json` arm `nobond_vt08`，次日开盘年化 0.1029
 - 前一条腿（风险族饱和）：`research/ETF_SKEW_SEVENTH_FACTOR.md`

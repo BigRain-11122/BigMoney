@@ -1,8 +1,8 @@
 {
  "schema": "etf-book-preflight/v1",
- "generated": "2026-12-27T15:11:25+08:00",
- "overall": "FAIL",
- "rc": 1,
+ "generated": "2026-12-27T17:31:26+08:00",
+ "overall": "WARN_PASS",
+ "rc": 0,
  "checks": [
   {
    "id": "order_base",
@@ -79,7 +79,7 @@
     "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
     "strict_ceiling_cny": 13881650.0,
     "marginal_investable_per_cny": 0.402137,
-    "evidence_cutoff": "2026-12-11"
+    "evidence_cutoff": "2026-12-25"
    },
    "why": "signed capital sits inside the strict ceiling at 5% participation",
    "source": "results/etf_book_capital_confirmation.json"
@@ -90,7 +90,7 @@
    "state": "WARN",
    "reading": {
     "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
-    "evidence_cutoff": "2026-12-18",
+    "evidence_cutoff": "2026-12-25",
     "reading": {
      "iron_line": -0.08,
      "iron_fires": 0,
@@ -115,7 +115,7 @@
       "fires_n": 25,
       "maxdd": -0.2561,
       "dd_saved_pp": 0.47,
-      "cagr_cost_pp": 2.57,
+      "cagr_cost_pp": 2.56,
       "note": "a de-risking brake (half size below -20%) is the control the rule book does not have; it is measured here only to price it"
      }
     }
@@ -138,21 +138,36 @@
   {
    "id": "cutoff_spread",
    "question": "How far apart are the faces this page quotes?",
-   "state": "FAIL",
+   "state": "PASS",
    "reading": {
     "newest": "2026-12-26",
-    "oldest": "2026-12-11",
-    "gap_days": 15,
+    "oldest": "2026-12-25",
+    "gap_days": 1,
     "oldest_faces": [
+     {
+      "face": "order",
+      "field": "as_of",
+      "date": "2026-12-25"
+     },
      {
       "face": "capital",
       "field": "evidence_cutoff",
-      "date": "2026-12-11"
+      "date": "2026-12-25"
+     },
+     {
+      "face": "brake",
+      "field": "evidence_cutoff",
+      "date": "2026-12-25"
+     },
+     {
+      "face": "do_or_wait",
+      "field": "evidence_cutoff",
+      "date": "2026-12-25"
      },
      {
       "face": "delivery",
       "field": "evidence_cutoff",
-      "date": "2026-12-11"
+      "date": "2026-12-25"
      }
     ],
     "faces": [
@@ -169,12 +184,12 @@
      {
       "face": "capital",
       "field": "evidence_cutoff",
-      "date": "2026-12-11"
+      "date": "2026-12-25"
      },
      {
       "face": "brake",
       "field": "evidence_cutoff",
-      "date": "2026-12-18"
+      "date": "2026-12-25"
      },
      {
       "face": "do_or_wait",
@@ -184,11 +199,11 @@
      {
       "face": "delivery",
       "field": "evidence_cutoff",
-      "date": "2026-12-11"
+      "date": "2026-12-25"
      }
     ]
    },
-   "why": "faces trail the newest one by 15 days (> 10)",
+   "why": "all dated faces sit inside the same window",
    "source": null
   }
  ],
@@ -206,17 +221,17 @@
   "admission_gap": {
    "path": "results/etf_book_admission_gap.json",
    "state": "read",
-   "sha16": "cad392dcc370c596"
+   "sha16": "53fa323b1e754948"
   },
   "capital": {
    "path": "results/etf_book_capital_confirmation.json",
    "state": "read",
-   "sha16": "ca1f2cbb0e3452de"
+   "sha16": "52ab9f30693659b6"
   },
   "brake": {
    "path": "results/etf_book_brake_sensitivity.json",
    "state": "read",
-   "sha16": "a4bbda0352483c09"
+   "sha16": "f95d52cf1e9128e2"
   },
   "do_or_wait": {
    "path": "results/etf_book_do_or_wait.json",
@@ -226,7 +241,7 @@
   "delivery": {
    "path": "results/etf_book_delivery_arm_excess.json",
    "state": "read",
-   "sha16": "7bee913f5fae7a03"
+   "sha16": "ef3f975a54ae9ab8"
   }
  },
  "caliber": {

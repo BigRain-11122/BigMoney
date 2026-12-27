@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2900,
+  "round_no": 2901,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -224,8 +224,8 @@
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2777",
-  "activity_now": "r2893: S6 chain 2876 slices u/v/w legs 304-332 (29 legs all rc0); done 332/581, remaining 249",
-  "activity_now_round": 2893,
+  "activity_now": "r2901: S6 chain 2876 COMPLETE 581/581; 2 reds healed -> preflight rc0 + witness SAME_BAR_MONEY_FIELDS_AGREE (7 witnessed/6 sole); 5 stale ceiling/ruler faces refreshed to 2026-12-25; smoke r2901 detached in flight (17:31)",
+  "activity_now_round": 2901,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -5752,5 +5752,30 @@
     "guards": "pool_dualrun ZERO-DRIFT 751 entries streak 51 (16:44); compute_audit rc0 FLAG:pool_starvation,supply_floor (16:44); py_watermark insufficient_history n=3 (16:44); attrition CLEAN 4 ledgers (16:45); scheduled task not touched this round; pre-commit/pre-push claws not re-verified this round",
     "in_flight": "slice r2900d (pythonw Tools/run_chain_detached.py results/_s6chain_r2900d.out.txt 2876 29 560) legs 553+",
     "next": "adopt slice r2900d; finish legs 553-581; re-run full smoke detached after chain completes; keep 5 STILL_RED + 1 BLOCKED_SOURCE truthful"
+  },
+  "watermark_r2901": "GREEN (red=false lane=healthy 17:21 scheduler probe; pool_dualrun ZERO-DRIFT 751 streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor; py_watermark rc0 insufficient_history n=1; attrition CLEAN)",
+  "r2901": {
+    "ts": "2026-12-27T17:36:00+08:00",
+    "dept": "研究/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy 17:21 probe); pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar, 4 candidates refused); py_watermark rc0 insufficient_history n=1; attrition CLEAN (4 ledgers, 3 historical shrinks healed)",
+    "s0": "machine_id=bm-c; HEAD a814742ec4 (r2900 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 py_faces=7 resident_servers=3 killed=[]; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 12956)",
+    "s0_5": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin/main subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == watermark; orders.md 132944B sha16 c6db87dd324b78d9 == watermark -> zero new rows; fleet/inbox unread 0; fleet/tasks open 0; job_list empty",
+    "s1": "smoke_reuse_probe = SMOKE_FINISHED 967 legs / 897 pass / 70 fail @15:30:21 (adopted per r2412, no second suite at round start); fresh detached smoke r2901 launched 17:31:43 (results/_smoke_r2901.out.txt) after the chain completed and the two reds were healed",
+    "s3": "S6 chain round 2876 completed by slices r2900d/e: 581/581, COMPLETE_WITH_RED, 2 nonzero (etf_book_preflight rc1, etf_book_money_face_witness rc4). Red 1 root: etf_book_capital_confirmation.py check() printed STALE but returned 0 -> run_leg never paid the refresh -> face stuck at 2026-12-11 -> preflight cutoff_spread FAIL (gap 15d). Fix: return 3 on STALE (r2766 family). Refresh -> face 2026-12-25, preflight PASS rc0 (gap 1d). Red 2 root: witness checked signed money fields on the newest bar; second voices (ceiling_independent_ruler / kallow_independent_ruler / thin_day_census) sat at 2026-12-18 because they run at chain legs 18-20 BEFORE etf_book_order (leg 204) and the resumed chain skipped them (done 12-26 19:31) after the ticket advanced to 12-25 at 12:40 today. Refreshed 5 stale faces via chain --only (3 rulers + ceiling_binding_quality + ceiling_print_fragility) -> witness run/check CHECK OK SAME_BAR_MONEY_FIELDS_AGREE rows=13 divergences=0 witnessed=7 sole=6. Both legs re-run via chain --only: rc0.",
+    "s6": "S6 chain round 2876: 581/581 complete (was 552/581 at r2900); tail legs 553-581 all cargo delivered (capacity_*, delivery_arm_excess, voltarget_dial, signed_capital_origin, preflight, witness, ceo_live_usage, daily_report, delivery_census); guards green",
+    "s7": "Bigmoney-IterationLoop in place (pin 0, first fire 17:35); Bigmoney-LoopWatchdog in place (S4U XML flip still denied -> LogonType regression noted); pre-commit + pre-push claws installed (LF-normalized); state round_no 2900->2901; heartbeat written; smoke detached pid launched 17:31:43",
+    "evidence": [
+      "scripts/etf_book_capital_confirmation.py (STALE return 3)",
+      "results/etf_book_capital_confirmation.json",
+      "results/etf_book_preflight.json",
+      "results/etf_book_money_face_witness.json",
+      "results/etf_book_ceiling_independent_ruler.json",
+      "results/etf_book_kallow_independent_ruler.json",
+      "results/etf_book_thin_day_census.json",
+      "results/etf_book_ceiling_binding_quality.json",
+      "results/etf_book_ceiling_print_fragility.json",
+      "results/_r2901bmc_s6_chain.json"
+    ],
+    "next": "next_r2901: (a) collect detached smoke r2901 (started 17:31, ~28min) and re-triage remaining reds; (b) ordering defect: the three ceiling/ruler faces run before etf_book_order -> they lag one bar whenever the ticket advances; consider moving them after the ticket writer or add a post-ticket refresh leg; (c) verify chain next full pass is 581/581 rc0"
   }
 }

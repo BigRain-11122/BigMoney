@@ -486,8 +486,11 @@ def check():
     _, ticket = best
     want = ticket.get("evidence_cutoff") or ticket.get("as_of")
     if o.get("evidence_cutoff") != want:
+        # r2901: STALE must carry a non-zero exit. The chain's run_leg pays the
+        # declared refresh only on (word STALE + rc != 0); rc 0 here left this
+        # face at 2026-12-11 while the preflight read it as trailing forever.
         print("STALE: ticket bar %s, face saw %s" % (want, o.get("evidence_cutoff")))
-        return 0
+        return 3
     status, detail = cross_check(o, ticket)
     if status in ("INPUT_DRIFT", "LOT_DIFFERS"):
         print("CHECK FAILED: %s %s" % (status, json.dumps(detail, ensure_ascii=False)))

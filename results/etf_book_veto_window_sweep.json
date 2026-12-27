@@ -1,5 +1,5 @@
 {
- "evidence_cutoff": "2026-12-18",
+ "evidence_cutoff": "2026-12-25",
  "inputs_digest": {
   "scripts/etf_book_resid_repair.py": "0265012bca9d6538",
   "scripts/etf_book_veto_decomposition.py": "e62d835473d53be3",
@@ -8,14 +8,14 @@
   "scripts/etf_equity_alpha.py": "b1ab57459709b996",
   "scripts/etf_walkforward_capacity.py": "7b59935484c41728"
  },
- "universe": 1563,
+ "universe": 1565,
  "n_hold": 35,
  "rebal": 20,
  "cost_bp_side": 8,
  "window_bars": 250,
  "step_bars": 60,
- "n_windows": 24,
- "veto_pickable_share": 0.2084,
+ "n_windows": 25,
+ "veto_pickable_share": 0.209,
  "reproduction": {
   "window": [
    "2021-09-14",
@@ -413,13 +413,29 @@
     "gap_ret_pp": 0.0775,
     "veto_idle": false,
     "base_idle": false
+   },
+   {
+    "i": 24,
+    "window": [
+     "2025-12-11",
+     "2026-12-23"
+    ],
+    "bars": 251,
+    "base_ret": 0.103371,
+    "veto_ret": 0.099909,
+    "base_mdd": -0.081542,
+    "veto_mdd": -0.079657,
+    "gap_dd_pp": 0.1885,
+    "gap_ret_pp": -0.3462,
+    "veto_idle": false,
+    "base_idle": false
    }
   ],
   "summary": {
    "verdict": "MIXED",
-   "why": "9/21 个窗口（share=0.43）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
+   "why": "9/22 个窗口（share=0.41）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
    "ruler": "carry",
-   "n_windows": 21,
+   "n_windows": 22,
    "n_idle_excluded": 3,
    "idle_windows": [
     [
@@ -436,12 +452,12 @@
     ]
    ],
    "windows_helped": 9,
-   "share_helped": 0.4286,
+   "share_helped": 0.4091,
    "median_gap_dd_pp": 0.1885,
    "min_gap_dd_pp": -0.4292,
    "max_gap_dd_pp": 6.9733,
-   "median_gap_ret_pp": -1.9669,
-   "share_cost_2pp": 0.4762,
+   "median_gap_ret_pp": -1.6309,
+   "share_cost_2pp": 0.4545,
    "frozen": {
     "material_dd_pp": 0.5,
     "broad_share": 0.65,
@@ -908,13 +924,32 @@
     "veto_skips": 0,
     "veto_idle": false,
     "base_idle": false
+   },
+   {
+    "i": 24,
+    "window": [
+     "2025-12-11",
+     "2026-12-23"
+    ],
+    "bars": 250,
+    "identical_share": 0.0,
+    "base_ret": 0.107136,
+    "veto_ret": 0.102585,
+    "base_mdd": -0.081542,
+    "veto_mdd": -0.079657,
+    "gap_dd_pp": 0.1885,
+    "gap_ret_pp": -0.4551,
+    "base_skips": 0,
+    "veto_skips": 0,
+    "veto_idle": false,
+    "base_idle": false
    }
   ],
   "summary": {
    "verdict": "MIXED",
-   "why": "9/21 个窗口（share=0.43）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
+   "why": "9/22 个窗口（share=0.41）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
    "ruler": "fresh",
-   "n_windows": 21,
+   "n_windows": 22,
    "n_idle_excluded": 3,
    "idle_windows": [
     [
@@ -931,12 +966,12 @@
     ]
    ],
    "windows_helped": 9,
-   "share_helped": 0.4286,
+   "share_helped": 0.4091,
    "median_gap_dd_pp": 0.1885,
    "min_gap_dd_pp": -0.4292,
    "max_gap_dd_pp": 6.9733,
-   "median_gap_ret_pp": -1.9169,
-   "share_cost_2pp": 0.4762,
+   "median_gap_ret_pp": -1.4396,
+   "share_cost_2pp": 0.4545,
    "frozen": {
     "material_dd_pp": 0.5,
     "broad_share": 0.65,
@@ -950,25 +985,25 @@
  "conditioned": {
   "fresh": {
    "floor_pp": 1.0,
-   "n_defended": 21,
+   "n_defended": 22,
    "n_flat": 0,
    "defended": {
     "windows_helped": 9,
-    "share_helped": 0.4286,
+    "share_helped": 0.4091,
     "median_gap_dd_pp": 0.1885,
-    "median_gap_ret_pp": -1.9169,
+    "median_gap_ret_pp": -1.4396,
     "verdict": "MIXED"
    }
   },
   "carry": {
    "floor_pp": 1.0,
-   "n_defended": 21,
+   "n_defended": 22,
    "n_flat": 0,
    "defended": {
     "windows_helped": 9,
-    "share_helped": 0.4286,
+    "share_helped": 0.4091,
     "median_gap_dd_pp": 0.1885,
-    "median_gap_ret_pp": -1.9669,
+    "median_gap_ret_pp": -1.6309,
     "verdict": "MIXED"
    }
   }
@@ -987,11 +1022,11 @@
    "worst_gap_ret_pp": -21.4053
   },
   "after": {
-   "n": 9,
+   "n": 10,
    "windows_helped": 0,
    "share_helped": 0.0,
    "median_gap_dd_pp": 0.0,
-   "median_gap_ret_pp": -5.9871,
+   "median_gap_ret_pp": -5.8595,
    "best_gap_dd_pp": 0.1885,
    "worst_gap_ret_pp": -19.409
   }
@@ -999,9 +1034,9 @@
  "verdict": "MIXED",
  "verdict_block": {
   "verdict": "MIXED",
-  "why": "9/21 个窗口（share=0.43）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
+  "why": "9/22 个窗口（share=0.41）帮忙、中位 +0.19pp——不够整齐，既不是一段行情的巧合，也不是一条可依赖的规律",
   "ruler": "fresh",
-  "n_windows": 21,
+  "n_windows": 22,
   "n_idle_excluded": 3,
   "idle_windows": [
    [
@@ -1018,12 +1053,12 @@
    ]
   ],
   "windows_helped": 9,
-  "share_helped": 0.4286,
+  "share_helped": 0.4091,
   "median_gap_dd_pp": 0.1885,
   "min_gap_dd_pp": -0.4292,
   "max_gap_dd_pp": 6.9733,
-  "median_gap_ret_pp": -1.9169,
-  "share_cost_2pp": 0.4762,
+  "median_gap_ret_pp": -1.4396,
+  "share_cost_2pp": 0.4545,
   "frozen": {
    "material_dd_pp": 0.5,
    "broad_share": 0.65,
