@@ -2277,6 +2277,16 @@ LEGS = [
     ("lane_roster_disk_audit_pre_page",
      ["python", "scripts/lane_roster_disk_audit.py", "run"]),
     ("etf_book_ceo_page", ["python", "scripts/etf_book_ceo_page.py", "run"]),
+    # r2903 (r2901/r2902 red): the three independent money rulers sit at legs 19-21
+    # because the capacity gate / ceiling faces read the census, but they read the newest
+    # LIVE-BOOK-*.json the page above writes. On a new-bar pass their early copies price
+    # the previous bar while the ticket and page move on, and the witness at the tail
+    # goes red SIGNED_MONEY_FIELD_UNWITNESSED (had to be healed by hand with --only).
+    # This leg sits right after the live-book writer (producer before consumer) and
+    # re-checks each ruler through the chain's own stale-pays contract, so a moved bar
+    # refreshes them before the witness reads them. A same-bar drift stays red.
+    ("etf_book_rulers_after_livebook",
+     ["python", "Tools/etf_book_rulers_after_livebook.py"]),
     # r1834: the overnight-diff face priced the two most recent day pages, and the page above
     # is one of them -- but it had no producer here, so every chain run that regenerated the
     # page left the face pricing yesterday's bytes. The smoke leg then printed a dozen

@@ -19157,3 +19157,12 @@ r2901：S6 链 2876 收尾 581/581 只剩两红，都是「修复路径被自己
 ② witness 判 `SIGNED_MONEY_FIELD_UNWITNESSED`：第二声音停在 12-18。三张独立尺排在链腿 18–20（票据写手 `etf_book_order` 是腿 204），续跑链按 done 跳过它们而票据已前进到 12-25 → 每换一次票就落后一根 bar。刷新 5 张 stale 面后 witness 变 `SAME_BAR_MONEY_FIELDS_AGREE`（7 witnessed / 6 sole）。
 **更快判据**：check 说 STALE 就必须给非零退出（链/消费者只认「词+rc」二件套）；任何读票据的面若排在写票据的腿之前，每次续跑都会落后一根 bar——要么挪到写手之后，要么票据更新后补一次刷新。
 正身=scripts/etf_book_capital_confirmation.py + qa/r2901-s6-chain-complete-last-two-reds.md。
+
+## E-20261227-r2903 · 晚写手之后补一条「补查腿」——不必搬整簇消费者
+
+r2903：三条独立钱尺（ceiling/kallow 独立尺 + thin_day_census）读最新 LIVE-BOOK-*.json，而写它的是链腿 287 `etf_book_ceo_page`；三把尺子自己在腿 19–21（下游 22 容量闸/26 脆性面要读 census 面）。每次活书换代的那一趟，早段尺子看到的是上一根 bar（check 通过、不刷新），ceo_page 随后写新 bar，尾段 `etf_book_money_face_witness` 必红 `SIGNED_MONEY_FIELD_UNWITNESSED`（r2901/r2902 只能手工 --only 补刷）。整簇后移会连带 ~30 条腿（r2902 留账）。
+
+**正法**：新增链腿 `etf_book_rulers_after_livebook`（插在 `etf_book_ceo_page` 之后），复用链自己的 `run_leg(name, check, refresh)`：「check 非零且带 STALE → 付该尺自己的 run 刷新；同 bar 漂移/不自洽保持非零」。早段尺子原地保留给下游，新腿在活书换代后补查；无新 bar 时三次只读 check（2.1s，refreshed=none），有新 bar 时自动补刷到新 bar。自检 4/4（含 L4 漂移不花刷新），s6 链自检 20/20（腿名唯一 n=582）。
+
+**更快判据**：当一个晚写手（如活书）的读者必须排在早段给别的下游用，别搬整簇——在晚写手之后加一条只做「同契约复检 + STALE 才刷新」的腿；它打的是同一个缺口，成本 O(只读 check)。
+正身=Tools/etf_book_rulers_after_livebook.py + Tools/s6_chain_bmc.py + qa/r2903-rulers-after-livebook.md。
