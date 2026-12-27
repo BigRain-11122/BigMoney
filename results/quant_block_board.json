@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-27T13:21:08+08:00",
+ "generated": "2026-12-27T16:21:08+08:00",
  "version": "1.0",
  "target_edge_pp": 5.0,
  "blocks": 26,
- "green": 18,
- "red": 7,
+ "green": 20,
+ "red": 5,
  "na": 1,
  "groups": {
   "数据": {
@@ -33,8 +33,8 @@
   },
   "治理": {
    "total": 9,
-   "green": 4,
-   "red": 4,
+   "green": 6,
+   "red": 2,
    "na": 1
   }
  },
@@ -44,8 +44,6 @@
   "D4_astock_daily",
   "C2_cost_model",
   "C4_drawdown_guard",
-  "G2_round_report",
-  "G4_ceo_page",
   "W1_supply",
   "G6_ingest"
  ],
@@ -120,7 +118,7 @@
     "data-quality-checker"
    ],
    "status": "GREEN",
-   "detail": "18.1h old",
+   "detail": "21.1h old",
    "cadence_h": 168,
    "on_red": "转债类格子停",
    "auto_fix": "python scripts/cb_dual_low.py fetch"
@@ -150,7 +148,7 @@
     "data-quality-checker"
    ],
    "status": "GREEN",
-   "detail": "15.7h old",
+   "detail": "2.1h old",
    "cadence_h": 24,
    "on_red": "无法判断数据是否停更",
    "auto_fix": "python scripts/data_lane_freshness.py run"
@@ -166,7 +164,7 @@
     "gate-rigor"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 159.7h old",
+   "detail": "keys ok, 162.7h old",
    "cadence_h": 24,
    "on_red": "研究线断供",
    "auto_fix": "python scripts/bench_hub.py --selftest"
@@ -197,7 +195,7 @@
     "gate-rigor"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 18.0h old",
+   "detail": "keys ok, 21.0h old",
    "cadence_h": 24,
    "on_red": "判决不可信",
    "auto_fix": "python scripts/bench_power.py"
@@ -212,7 +210,7 @@
     "quant-backtest-gate"
    ],
    "status": "GREEN",
-   "detail": "18.0h old",
+   "detail": "21.0h old",
    "cadence_h": 12,
    "on_red": "旧结论可能在漂移而无人知",
    "auto_fix": "python scripts/bench_revalidate.py"
@@ -227,7 +225,7 @@
     "quant-backtest-gate"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 18.0h old",
+   "detail": "keys ok, 21.0h old",
    "cadence_h": 168,
    "on_red": "发布数字不可引用",
    "auto_fix": "python scripts/bench_audit_fut_trend.py"
@@ -242,7 +240,7 @@
     "position-sizer"
    ],
    "status": "GREEN",
-   "detail": "13.7h old",
+   "detail": "1.8h old",
    "cadence_h": 24,
    "on_red": "生产书不可复现",
    "auto_fix": null
@@ -273,7 +271,7 @@
     "position-sizer"
    ],
    "status": "GREEN",
-   "detail": "16.7h old",
+   "detail": "19.7h old",
    "cadence_h": 72,
    "on_red": "不知道能装多少钱",
    "auto_fix": null
@@ -288,7 +286,7 @@
     "drawdown-circuit-breaker"
    ],
    "status": "RED",
-   "detail": "417.1h old > 120h",
+   "detail": "420.1h old > 120h",
    "cadence_h": 72,
    "on_red": "风控盲区",
    "auto_fix": "python scripts/etf_book_tearsheet.py run"
@@ -303,7 +301,7 @@
     "cost-ledger"
    ],
    "status": "GREEN",
-   "detail": "verdict=PASS, 15.7h old",
+   "detail": "verdict=PASS, 1.1h old",
    "cadence_h": 24,
    "on_red": "账面不可信",
    "auto_fix": null
@@ -332,8 +330,8 @@
    "skills": [
     "session-handoff"
    ],
-   "status": "RED",
-   "detail": "newest write 330.0h ago > 40.0h",
+   "status": "GREEN",
+   "detail": "78 files, newest 1.2h",
    "cadence_h": 24,
    "on_red": "读者看不到今天发生了什么",
    "auto_fix": null
@@ -348,7 +346,7 @@
     "signal-postmortem"
    ],
    "status": "GREEN",
-   "detail": "18.0h old",
+   "detail": "21.0h old",
    "cadence_h": 72,
    "on_red": "同一个坑会再踩",
    "auto_fix": "python scripts/bench_power.py"
@@ -362,8 +360,8 @@
    "skills": [
     "fleet-ops"
    ],
-   "status": "RED",
-   "detail": "330.0h old > 40h",
+   "status": "GREEN",
+   "detail": "0.4h old",
    "cadence_h": 24,
    "on_red": "CEO 看到的是旧数",
    "auto_fix": null
@@ -425,7 +423,7 @@
     "fleet-ops"
    ],
    "status": "RED",
-   "detail": "diff is 656.5h old (max 168h) -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 781.9h old, diff 656.5h old",
+   "detail": "diff is 659.5h old (max 168h) -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 784.9h old, diff 659.5h old",
    "cadence_h": 24,
    "on_red": "读 reason：GAPS=按契约索取；peer has not spoken N h=对端沉默、本机无活可清，等对端重新出清单（禁把旧快照重算当验证）",
    "auto_fix": null
@@ -451,7 +449,7 @@
    "block": "C4_drawdown_guard",
    "cmd": "python scripts/etf_book_tearsheet.py run",
    "rc": 2,
-   "seconds": 1.1
+   "seconds": 0.9
   }
  ]
 }

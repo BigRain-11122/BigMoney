@@ -2,8 +2,8 @@
  "artifact": "chain_contract_checkonly_audit",
  "face": "results/chain_contract_checkonly_audit.json",
  "script": "scripts/chain_contract_checkonly_audit.py",
- "generated": "2026-12-27T15:11:30+0800",
- "evidence_cutoff": "2026-12-27T13:43:49+0800",
+ "generated": "2026-12-27T16:39:23+0800",
+ "evidence_cutoff": "2026-12-27T16:09:37+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable",
@@ -17,13 +17,13 @@
  "n_checkonly": 262,
  "n_probed": 262,
  "n_red": 10,
- "resumed": 220,
+ "resumed": 259,
  "budget_sec": 900.0,
  "incomplete": false,
  "n_unprobed_timeout": 0,
  "n_source_blocked": 1,
  "verdict": "CHECKONLY_STALE_UNPAYABLE",
- "elapsed_sec": 883.8,
+ "elapsed_sec": 92.7,
  "rows": [
   {
    "leg": "dualrun",
@@ -2517,7 +2517,7 @@
     "scripts/etf_book_ceo_page.py",
     "run"
    ],
-   "script_sha256": "100e6234a8ba0ef6c984bccd3ddf9875c76c46e636565a631dda09c706d7f5d3",
+   "script_sha256": "4c631165cd194cd4cbff5d80b8cd959b2f5b5c352e7c6b132458c705c6b42fe4",
    "contract_in_source": true,
    "drift_words": [
     "behind",
@@ -2528,8 +2528,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "etf_book_ceo_page: WRITING AS bm-c -- bm-a has not written its own heartbeat for 913.6 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
-   "secs": 41.0
+   "secs": 47.0,
+   "first_line": "etf_book_ceo_page: WRITING AS bm-c -- bm-a has not written its own heartbeat for 932.8 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine"
   },
   {
    "leg": "etf_book_day_delta_write",
@@ -2605,15 +2605,15 @@
     "python",
     "scripts/etf_paper_signal.py"
    ],
-   "script_sha256": "d1e3b7577f1498edf0a84d00a4bf50f82628db2cd38f36acf41b76bed9a52f77",
+   "script_sha256": "2d16124162645ee1a039c47613d925e056c053cd23d682a35812c6af0037f6b0",
    "contract_in_source": false,
    "drift_words": [
     "drift"
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "as_of 2026-12-25 nav 0.990398 period_ret -0.002943 vol 0.103 scale 0.7764",
-   "secs": 37.1
+   "secs": 45.4,
+   "first_line": "as_of 2026-12-25 nav 1.0 period_ret None vol 0.103 scale 0.7764"
   },
   {
    "leg": "etf_book_size_rulers",
@@ -2688,8 +2688,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "no-op: receipt already priced at permission k=0.402137 on decision date 2026-12-09 (panel cutoff 2026-12-25) -- same inputs, nothing to rebuild"
+   "first_line": "no-op: receipt already priced at permission k=0.402137 on decision date 2026-12-09 (panel cutoff 2026-12-25) -- same inputs, nothing to rebuild",
+   "secs": 1.0
   },
   {
    "leg": "cut_gate_pass",
@@ -2706,8 +2706,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "PASS three arms published (got 3)"
+   "first_line": "PASS three arms published (got 3)",
+   "secs": 1.0
   },
   {
    "leg": "cut_order_gap_write",
@@ -2905,7 +2905,7 @@
     "scripts/etf_book_registry.py",
     "run"
    ],
-   "script_sha256": "07cc1ceabd8f4abf4b6cc6261065c1eabf8c54fc1d7320fa6c0cb3743a9263c4",
+   "script_sha256": "772a271e149e289a7269292e2af60204fa82e8df1e713d774d81d7a0a812d136",
    "contract_in_source": true,
    "drift_words": [
     "behind",
@@ -2914,8 +2914,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "ETF book faces: 5 registered, 5 live, 3 distinct config(s) -> multi-config",
-   "secs": 0.2
+   "secs": 0.2,
+   "first_line": "ETF book faces: 5 registered, 5 live, 3 distinct config(s) -> multi-config"
   },
   {
    "leg": "regime_thermo",
@@ -4071,8 +4071,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 52.9,
-   "first_line": "[cell] N3_R10_10bp cagr=11.1 top2=0.675561"
+   "first_line": "[cell] N3_R10_10bp cagr=11.1 top2=0.675561",
+   "secs": 52.9
   },
   {
    "leg": "year_line_reach",
@@ -4089,8 +4089,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "CHECK OK (12 cells, verdict REACHED_IN_SHAPE_NOT_IN_CAPACITY)"
+   "first_line": "CHECK OK (12 cells, verdict REACHED_IN_SHAPE_NOT_IN_CAPACITY)",
+   "secs": 1.0
   },
   {
    "leg": "live_size_provenance_write",
@@ -4141,8 +4141,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 9.6,
-   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-25 (the panel has not moved)"
+   "first_line": "REFRESH_NOOP evidence_cutoff=2026-12-25 (the panel has not moved)",
+   "secs": 9.6
   },
   {
    "leg": "punctuality",
@@ -4252,8 +4252,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 61.4,
-   "first_line": "none  vt=None cagr=0.1565 maxdd=-0.1577 vol=16.039 verdict=CONDITIONAL"
+   "first_line": "none  vt=None cagr=0.1565 maxdd=-0.1577 vol=16.039 verdict=CONDITIONAL",
+   "secs": 61.4
   },
   {
    "leg": "vt_ladder_check",
@@ -4271,8 +4271,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "CHECK_OK rungs=7 answer=LADDER_HAS_RUNG"
+   "first_line": "CHECK_OK rungs=7 answer=LADDER_HAS_RUNG",
+   "secs": 1.0
   },
   {
    "leg": "vt_phases",
@@ -4290,8 +4290,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 69.0,
-   "first_line": "REPRICING: panel 2026-12-18 -> 2026-12-25"
+   "first_line": "REPRICING: panel 2026-12-18 -> 2026-12-25",
+   "secs": 69.0
   },
   {
    "leg": "vt_phases_check",
@@ -4309,8 +4309,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "CHECK_OK books=7 answer=NO_RUNG_SURVIVES"
+   "first_line": "CHECK_OK books=7 answer=NO_RUNG_SURVIVES",
+   "secs": 1.0
   },
   {
    "leg": "weight_provenance_write",
@@ -4328,8 +4328,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 47.0,
-   "first_line": "target 0.02  k_now=0.0457  k_mean=0.036  clip=0%  full={'cagr': 0.0255, 'sharpe': 4.2, 'maxdd': -0.0047, 'vol': 0.0061, 'bars': 1565}  oos={'cagr': 0.0263, 'sharpe': 3.528, 'maxdd': -0.0047, 'vol': 0.0075, 'bars': 723}"
+   "first_line": "target 0.02  k_now=0.0457  k_mean=0.036  clip=0%  full={'cagr': 0.0255, 'sharpe': 4.2, 'maxdd': -0.0047, 'vol': 0.0061, 'bars': 1565}  oos={'cagr': 0.0263, 'sharpe': 3.528, 'maxdd': -0.0047, 'vol': 0.0075, 'bars': 723}",
+   "secs": 47.0
   },
   {
    "leg": "weight_provenance",
@@ -4347,8 +4347,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "PASS C1 case rules echo the frozen constants"
+   "first_line": "PASS C1 case rules echo the frozen constants",
+   "secs": 1.1
   },
   {
    "leg": "admission_eta_write",
@@ -4366,8 +4366,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 53.1,
-   "first_line": "nobond_vt08_adopted      today failing=Y4_top2_share  eta(Y-GATE|median, worst phase)=2"
+   "first_line": "nobond_vt08_adopted      today failing=Y4_top2_share  eta(Y-GATE|median, worst phase)=2",
+   "secs": 53.1
   },
   {
    "leg": "admission_eta",
@@ -4385,8 +4385,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 2.0,
-   "first_line": "eta check: identity_ok=True max|d|=0.0 books=3"
+   "first_line": "eta check: identity_ok=True max|d|=0.0 books=3",
+   "secs": 2.0
   },
   {
    "leg": "ruler_election_write",
@@ -4403,8 +4403,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "election: years_for_half | survived the fixture disqualification and answered 8/8 fixtures correctly"
+   "first_line": "election: years_for_half | survived the fixture disqualification and answered 8/8 fixtures correctly",
+   "secs": 1.1
   },
   {
    "leg": "ruler_election",
@@ -4422,8 +4422,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "check OK | elected years_for_half | witness REFUSE | floor {'effective_years': 3, 'years_for_half': 5} | refusals surviving 3/3"
+   "first_line": "check OK | elected years_for_half | witness REFUSE | floor {'effective_years': 3, 'years_for_half': 5} | refusals surviving 3/3",
+   "secs": 1.1
   },
   {
    "leg": "refusal_caliber_adoption_write",
@@ -4440,8 +4440,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "adoption: ADOPT reason_after=years_for_half failing=- books=6 cells=22 identity_max=0.0"
+   "first_line": "adoption: ADOPT reason_after=years_for_half failing=- books=6 cells=22 identity_max=0.0",
+   "secs": 1.1
   },
   {
    "leg": "refusal_caliber_adoption",
@@ -4458,8 +4458,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.1,
-   "first_line": "check OK: verdict=ADOPT derived from 5 conditions"
+   "first_line": "check OK: verdict=ADOPT derived from 5 conditions",
+   "secs": 1.1
   },
   {
    "leg": "beta_paths_write",
@@ -4478,8 +4478,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 78.9,
-   "first_line": "panel: loading"
+   "first_line": "panel: loading",
+   "secs": 78.9
   },
   {
    "leg": "beta_paths",
@@ -4498,8 +4498,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.2,
-   "first_line": "CHECK UNDECIDABLE @ 2026-12-25 :: the two windows differ by -0.0504 beta=-5.04pp of size, and the same book over another stretch of this world moves the r"
+   "first_line": "CHECK UNDECIDABLE @ 2026-12-25 :: the two windows differ by -0.0504 beta=-5.04pp of size, and the same book over another stretch of this world moves the r",
+   "secs": 0.2
   },
   {
    "leg": "sizing_prereg_write",
@@ -4519,8 +4519,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 64.1,
-   "first_line": "panel: loading"
+   "first_line": "panel: loading",
+   "secs": 64.1
   },
   {
    "leg": "sizing_prereg",
@@ -4540,8 +4540,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "CHECK PREREG_PINNED @ 2026-12-25 :: the floor is signed by a 306-bar window and the reading carries 16.15pp of its own k-noise, so the band is fixed at +/-1"
+   "first_line": "CHECK PREREG_PINNED @ 2026-12-25 :: the floor is signed by a 306-bar window and the reading carries 16.15pp of its own k-noise, so the band is fixed at +/-1",
+   "secs": 0.1
   },
   {
    "leg": "ladderdropcarrier",
@@ -4562,8 +4562,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.0,
-   "first_line": "{\"leg\": \"tilt3ladderdropcarrier\", \"file\": \"results\\\\e43_tilt_4member\\\\LADDERDROPCARRIER-20261027.json\", \"verdict\": \"review_window_suggestive + month_close_rule_holds_at_k2\", \"calendar_verdict\": \"review_window_suggestive\", \"rule_verdict\": \"month_close_rule_holds_at_k2\", \"distinct_carrier_months\": [\"2"
+   "first_line": "{\"leg\": \"tilt3ladderdropcarrier\", \"file\": \"results\\\\e43_tilt_4member\\\\LADDERDROPCARRIER-20261027.json\", \"verdict\": \"review_window_suggestive + month_close_rule_holds_at_k2\", \"calendar_verdict\": \"review_window_suggestive\", \"rule_verdict\": \"month_close_rule_holds_at_k2\", \"distinct_carrier_months\": [\"2",
+   "secs": 1.0
   },
   {
    "leg": "reviewwindowcross",
@@ -4584,8 +4584,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 4.0,
-   "first_line": "{\"leg\": \"reviewwindowcross\", \"file\": \"results\\\\reviewwindow_cross\\\\REVIEWWINDOWCROSS-20261225.json\", \"verdict\": \"no_outside_family_signal\", \"cells\": 17, \"cells_sig\": 2, \"pooled\": {\"perm_p\": 0.201, \"ratio\": 1.131553, \"n_months\": 1384, \"n_cells\": 17, \"draws\": 4000, \"seed\": 20261029}, \"dispersion\": {\"n"
+   "first_line": "{\"leg\": \"reviewwindowcross\", \"file\": \"results\\\\reviewwindow_cross\\\\REVIEWWINDOWCROSS-20261225.json\", \"verdict\": \"no_outside_family_signal\", \"cells\": 17, \"cells_sig\": 2, \"pooled\": {\"perm_p\": 0.201, \"ratio\": 1.131553, \"n_months\": 1384, \"n_cells\": 17, \"draws\": 4000, \"seed\": 20261029}, \"dispersion\": {\"n",
+   "secs": 4.0
   },
   {
    "leg": "card_ledger_guard",
@@ -4600,8 +4600,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.2,
-   "first_line": "card_ledger_guard: CLEAN head=656 tree=656 max=692->692 lost=[] levels={'##': 376, '###': 280}  | out-of-order pairs in the ledger: 27 (pre-existing history, reported not enforced); duplicate numbers in the ledger: [100, 103, 104, 106, 108, 109, 162, 176, 184, 186, 188, 190, 191, 192, 193, 195, 199,"
+   "first_line": "card_ledger_guard: CLEAN head=656 tree=656 max=692->692 lost=[] levels={'##': 376, '###': 280}  | out-of-order pairs in the ledger: 27 (pre-existing history, reported not enforced); duplicate numbers in the ledger: [100, 103, 104, 106, 108, 109, 162, 176, 184, 186, 188, 190, 191, 192, 193, 195, 199,",
+   "secs": 0.2
   },
   {
    "leg": "reviewwindowfloor",
@@ -4622,8 +4622,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 5.8,
-   "first_line": "{\"leg\": \"reviewwindowfloor\", \"file\": \"results\\\\reviewwindow_floor\\\\REVIEWWINDOWFLOOR-20261225.json\", \"verdict\": \"negative_is_below_the_detection_floor\", \"months\": 1384, \"window_months\": 440, \"observed\": {\"pooled_perm_p\": 0.201, \"observed_ratio\": 1.131553}, \"floor\": {\"alpha\": 0.01, \"power\": 0.8, \"eff"
+   "first_line": "{\"leg\": \"reviewwindowfloor\", \"file\": \"results\\\\reviewwindow_floor\\\\REVIEWWINDOWFLOOR-20261225.json\", \"verdict\": \"negative_is_below_the_detection_floor\", \"months\": 1384, \"window_months\": 440, \"observed\": {\"pooled_perm_p\": 0.201, \"observed_ratio\": 1.131553}, \"floor\": {\"alpha\": 0.01, \"power\": 0.8, \"eff",
+   "secs": 5.8
   },
   {
    "leg": "premium_percentile",
@@ -4643,8 +4643,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.2,
-   "first_line": "check: OK (5 legs, 6589 observations)"
+   "first_line": "check: OK (5 legs, 6589 observations)",
+   "secs": 0.2
   },
   {
    "leg": "premium_persistence_write",
@@ -4662,8 +4662,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.6,
-   "first_line": "[persistence] TODAYS_PREMIUM_IS_A_CONVENTION -- 1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print"
+   "first_line": "[persistence] TODAYS_PREMIUM_IS_A_CONVENTION -- 1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print",
+   "secs": 1.6
   },
   {
    "leg": "premium_persistence",
@@ -4681,8 +4681,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "[persistence] CHECK_OK verdict=TODAYS_PREMIUM_IS_A_CONVENTION (1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print) legs=512040=LAG_DOMINATED, 159209=UNPRICED, 510100=UNPRICED, 159207=UNPRICED, 159758=UNPRICED"
+   "first_line": "[persistence] CHECK_OK verdict=TODAYS_PREMIUM_IS_A_CONVENTION (1 leg(s) (512040) move more when the NAV stamp shifts than the premium they print) legs=512040=LAG_DOMINATED, 159209=UNPRICED, 510100=UNPRICED, 159207=UNPRICED, 159758=UNPRICED",
+   "secs": 0.1
   },
   {
    "leg": "premium_forward_write",
@@ -4702,8 +4702,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 3.1,
-   "first_line": "sample: 3600c87ce854 (5 legs) already on the ledger"
+   "first_line": "sample: 3600c87ce854 (5 legs) already on the ledger",
+   "secs": 3.1
   },
   {
    "leg": "premium_forward",
@@ -4723,8 +4723,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 3.1,
-   "first_line": "OK: published face re-derives from premium_history.csv (3 horizons, 5 legs each, verdict HIGH_PREMIUM_PAYS)"
+   "first_line": "OK: published face re-derives from premium_history.csv (3 horizons, 5 legs each, verdict HIGH_PREMIUM_PAYS)",
+   "secs": 3.1
   },
   {
    "leg": "premium_subscription_write",
@@ -4745,8 +4745,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 104.4,
-   "first_line": "rebuild: ticket moved 2026-12-11 -> 2026-12-18"
+   "first_line": "rebuild: ticket moved 2026-12-11 -> 2026-12-18",
+   "secs": 104.4
   },
   {
    "leg": "premium_subscription",
@@ -4766,8 +4766,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.2,
-   "first_line": "check OK"
+   "first_line": "check OK",
+   "secs": 0.2
   },
   {
    "leg": "face_consumer_census",
@@ -4782,8 +4782,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 24.8,
-   "first_line": "faces=8723 undated=7515 ORPHAN=390 PROSE_ONLY=83 CODE_SINGLE=1119 CODE_MULTI=998 DATED_ORPHAN=783"
+   "first_line": "faces=8723 undated=7515 ORPHAN=390 PROSE_ONLY=83 CODE_SINGLE=1119 CODE_MULTI=998 DATED_ORPHAN=783",
+   "secs": 24.8
   },
   {
    "leg": "e33_ladder_census",
@@ -4800,8 +4800,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.1,
-   "first_line": "read 15 faces (cutoff 2026-10-20)"
+   "first_line": "read 15 faces (cutoff 2026-10-20)",
+   "secs": 0.1
   },
   {
    "leg": "etf_book_lot_ladder",
@@ -4819,8 +4819,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 53.3,
-   "first_line": "{\"evidence_cutoff\": \"2026-12-25\", \"verdict\": \"FRICTION_IS_FLAT\", \"qualifying_rungs\": [20000, 50000, 100000, 300000, 1000000, 5000000], \"caliber_gap_pp\": 1.63}"
+   "first_line": "{\"evidence_cutoff\": \"2026-12-25\", \"verdict\": \"FRICTION_IS_FLAT\", \"qualifying_rungs\": [20000, 50000, 100000, 300000, 1000000, 5000000], \"caliber_gap_pp\": 1.63}",
+   "secs": 53.3
   },
   {
    "leg": "etf_book_entry_lag",
@@ -4835,8 +4835,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 88.6,
-   "first_line": "{\"evidence_cutoff\": \"2026-12-25\", \"cell\": \"N5_R20_10bp\", \"verdict\": \"EXCESS_SURVIVES_CALIBER_FIX\", \"excess_printed_pp\": 8.91, \"excess_corrected_pp\": 7.39}"
+   "first_line": "{\"evidence_cutoff\": \"2026-12-25\", \"cell\": \"N5_R20_10bp\", \"verdict\": \"EXCESS_SURVIVES_CALIBER_FIX\", \"excess_printed_pp\": 8.91, \"excess_corrected_pp\": 7.39}",
+   "secs": 88.6
   },
   {
    "leg": "etf_nobond_vt",
@@ -4852,8 +4852,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 53.2,
-   "first_line": "bond-free universe 1565 flips repaired 169"
+   "first_line": "bond-free universe 1565 flips repaired 169",
+   "secs": 53.2
   },
   {
    "leg": "rebal_adoption_write",
@@ -4872,8 +4872,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 84.4,
-   "first_line": "bond-free universe 1565 (flips repaired 169)"
+   "first_line": "bond-free universe 1565 (flips repaired 169)",
+   "secs": 84.4
   },
   {
    "leg": "rebal_adoption",
@@ -4892,8 +4892,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
-   "first_line": "[check] CHECK_OK  verdict=PHASE_DEPENDENT  cells=20  phases=5  pass_share_10bp=0.40"
+   "first_line": "[check] CHECK_OK  verdict=PHASE_DEPENDENT  cells=20  phases=5  pass_share_10bp=0.40",
+   "secs": 0.9
   },
   {
    "leg": "etf_book_preflight",
@@ -4910,8 +4910,8 @@
    ],
    "state": "STALE_UNPAYABLE",
    "rc": 1,
-   "secs": 0.1,
-   "first_line": "PREFLIGHT FAIL rc=1 -> results\\etf_book_preflight.json"
+   "first_line": "PREFLIGHT FAIL rc=1 -> results\\etf_book_preflight.json",
+   "secs": 0.1
   },
   {
    "leg": "ceo_live_usage",
@@ -4930,8 +4930,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.4,
-   "first_line": "ceo_live_usage: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-27.md (+ .json twin + LIVE-latest pointers) written (state=RED, rung=RED, cap=20%, heat=COOL, 6 members, intraday=PREV_SESSION live=0, 4 version rows)"
+   "first_line": "ceo_live_usage: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-27.md (+ .json twin + LIVE-latest pointers) written (state=RED, rung=RED, cap=20%, heat=COOL, 6 members, intraday=PREV_SESSION live=0, 4 version rows)",
+   "secs": 1.4
   },
   {
    "leg": "daily_report",
@@ -4950,8 +4950,8 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 4.0,
-   "first_line": "daily report written: REPORT-2026-12-27.md/.json faces=5 token=1"
+   "first_line": "daily report written: REPORT-2026-12-27.md/.json faces=5 token=1",
+   "secs": 4.0
   }
  ]
 }

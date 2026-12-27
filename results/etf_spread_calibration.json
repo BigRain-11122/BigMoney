@@ -1,8 +1,8 @@
 {
  "artifact": "etf_spread_calibration",
  "machine": "bm-c",
- "generated": "2026-12-11T08:25:36",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-27T16:24:36",
+ "evidence_cutoff": "2026-12-25",
  "prereg": {
   "path": "research/PREREG-20261204-ETF-SPREAD-CALIBRATION.md",
   "sha256": "a1027dca4cae71b176e398f0d859350af81c554891185b5224236133392517b6",
@@ -11,21 +11,21 @@
  "parent_face": {
   "path": "results/etf_top200_overnight_cost_leg.json",
   "verdict": "INDETERMINATE",
-  "cost_as_read_bp": 20.6202
+  "cost_as_read_bp": 20.6718
  },
  "universe": {
   "symbols_with_minute": 10,
   "calibratable": 5,
-  "daily_symbols": 1706,
-  "sessions": 1682
+  "daily_symbols": 1725,
+  "sessions": 1693
  },
  "calibration": {
-  "shrink": 0.399457,
-  "shrink_floor": 0.206597,
-  "shrink_ceiling": 0.61196,
-  "cs_median_bp": 19.0725,
+  "shrink": 0.352702,
+  "shrink_floor": 0.183375,
+  "shrink_ceiling": 0.624086,
+  "cs_median_bp": 18.8695,
   "minute_bracket_median_bp": 6.5962,
-  "ratio_median": 2.503,
+  "ratio_median": 2.835,
   "min_names": 3,
   "min_cs_bp": 1.0
  },
@@ -43,15 +43,15 @@
    },
    "daily": {
     "file": "sh510050.csv",
-    "cs_bp": 13.0114,
-    "cs_last_bp": 37.0101,
-    "med_range_bp": 114.2699,
-    "last": "2026-12-10"
+    "cs_bp": 18.8695,
+    "cs_last_bp": 27.3394,
+    "med_range_bp": 112.1779,
+    "last": "2026-12-25"
    },
-   "ratio": 2.5034,
-   "shrink_full": 0.399457,
-   "shrink_floor": 0.265936,
-   "shrink_ceiling": 0.532979
+   "ratio": 3.6305,
+   "shrink_full": 0.275445,
+   "shrink_floor": 0.183375,
+   "shrink_ceiling": 0.367514
   },
   "510300": {
    "minute": {
@@ -66,15 +66,15 @@
    },
    "daily": {
     "file": "sh510300.csv",
-    "cs_bp": 12.4871,
-    "cs_last_bp": 17.7254,
-    "med_range_bp": 129.8015,
-    "last": "2026-12-10"
+    "cs_bp": 17.7254,
+    "cs_last_bp": 29.4741,
+    "med_range_bp": 128.7274,
+    "last": "2026-12-25"
    },
-   "ratio": 2.5435,
-   "shrink_full": 0.393166,
-   "shrink_floor": 0.196331,
-   "shrink_ceiling": 0.590001
+   "ratio": 3.6104,
+   "shrink_full": 0.276975,
+   "shrink_floor": 0.13831,
+   "shrink_ceiling": 0.415641
   },
   "510500": {
    "minute": {
@@ -89,15 +89,15 @@
    },
    "daily": {
     "file": "sh510500.csv",
-    "cs_bp": 19.0725,
-    "cs_last_bp": 18.099,
-    "med_range_bp": 210.8359,
-    "last": "2026-12-10"
+    "cs_bp": 18.7019,
+    "cs_last_bp": 64.8136,
+    "med_range_bp": 214.6203,
+    "last": "2026-12-25"
    },
-   "ratio": 2.8914,
-   "shrink_full": 0.345849,
-   "shrink_floor": 0.079733,
-   "shrink_ceiling": 0.61196
+   "ratio": 2.8353,
+   "shrink_full": 0.352702,
+   "shrink_floor": 0.081313,
+   "shrink_ceiling": 0.624086
   },
   "511010": {
    "minute": {
@@ -112,10 +112,10 @@
    },
    "daily": {
     "file": "sh511010.csv",
-    "cs_bp": 0.9082,
-    "cs_last_bp": 0.9483,
-    "med_range_bp": 6.0977,
-    "last": "2026-12-10"
+    "cs_bp": 0.807,
+    "cs_last_bp": 0.0,
+    "med_range_bp": 6.1091,
+    "last": "2026-12-25"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -133,9 +133,9 @@
    "daily": {
     "file": "sh511880.csv",
     "cs_bp": 0.0264,
-    "cs_last_bp": 0.1617,
-    "med_range_bp": 1.0871,
-    "last": "2026-12-10"
+    "cs_last_bp": 0.058,
+    "med_range_bp": 0.9984,
+    "last": "2026-12-25"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -153,9 +153,9 @@
    "daily": {
     "file": "sh511990.csv",
     "cs_bp": 0.0,
-    "cs_last_bp": 0.1142,
+    "cs_last_bp": 0.0341,
     "med_range_bp": 0.6,
-    "last": "2026-12-10"
+    "last": "2026-12-25"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -172,15 +172,15 @@
    },
    "daily": {
     "file": "sh512100.csv",
-    "cs_bp": 19.2994,
-    "cs_last_bp": 0.0,
-    "med_range_bp": 217.7831,
-    "last": "2026-12-10"
+    "cs_bp": 20.2777,
+    "cs_last_bp": 77.0544,
+    "med_range_bp": 227.2392,
+    "last": "2026-12-25"
    },
-   "ratio": 2.0445,
-   "shrink_full": 0.489114,
-   "shrink_floor": 0.206597,
-   "shrink_ceiling": 0.77163
+   "ratio": 2.1482,
+   "shrink_full": 0.465516,
+   "shrink_floor": 0.19663,
+   "shrink_ceiling": 0.734403
   },
   "513100": {
    "minute": {
@@ -196,9 +196,9 @@
    "daily": {
     "file": "sh513100.csv",
     "cs_bp": 0.0,
-    "cs_last_bp": 0.0,
-    "med_range_bp": 113.2154,
-    "last": "2026-12-10"
+    "cs_last_bp": 1.2485,
+    "med_range_bp": 116.0648,
+    "last": "2026-12-25"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -217,8 +217,8 @@
     "file": "sh518880.csv",
     "cs_bp": 0.0,
     "cs_last_bp": 0.0,
-    "med_range_bp": 87.6052,
-    "last": "2026-12-10"
+    "med_range_bp": 89.4994,
+    "last": "2026-12-25"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -236,9 +236,9 @@
    "daily": {
     "file": "sh588000.csv",
     "cs_bp": 20.8988,
-    "cs_last_bp": 91.4572,
-    "med_range_bp": 332.8463,
-    "last": "2026-12-10"
+    "cs_last_bp": 91.4846,
+    "med_range_bp": 337.9472,
+    "last": "2026-12-25"
    },
    "ratio": 1.4585,
    "shrink_full": 0.685614,
@@ -247,40 +247,41 @@
   }
  },
  "repricing": {
-  "cs_only_bp": 18.6202,
+  "cs_only_bp": 18.6718,
   "impact_bp_side": 1.0,
-  "cost_as_read_bp": 20.6202,
-  "cost_calibrated_bp": 9.438,
-  "cost_floor_bp": 5.8469,
-  "cost_ceiling_bp": 13.3948,
-  "net_as_read_pp": -6.432,
-  "net_calibrated_pp": -0.618,
-  "net_floor_pp": 1.25,
-  "net_ceiling_pp": -2.675
+  "cost_as_read_bp": 20.6718,
+  "cost_calibrated_bp": 8.5856,
+  "cost_floor_bp": 5.4239,
+  "cost_ceiling_bp": 13.6528,
+  "net_as_read_pp": -6.352,
+  "net_calibrated_pp": -0.068,
+  "net_floor_pp": 1.577,
+  "net_ceiling_pp": -2.702
  },
  "sensitivity_one_name": {
   "symbol": "510300",
   "tick_bp": 2.4516,
-  "shrink": 0.196331,
-  "cost_bp": 5.6557,
-  "net_pp": 1.349,
+  "shrink": 0.13831,
+  "cost_bp": 4.5825,
+  "net_pp": 2.014,
   "per_name_one_tick_net_pp": {
-   "510050": 0.675,
-   "510300": 1.349,
-   "510500": 2.478,
-   "512100": 1.25,
-   "588000": 0.111
+   "510050": 1.577,
+   "510300": 2.014,
+   "510500": 2.567,
+   "512100": 1.448,
+   "588000": 0.209
   },
   "clears_gate_at_one_tick": [
+   "510300",
    "510500"
   ],
   "why": "printed so the CLOSE_LINE is not an artefact of the aggregation. Its one-tick floor coincides with the set median floor because 510300 is the median element of the five ratios. The names that would clear the gate at a one-tick spread are listed in clears_gate_at_one_tick -- they are the high-priced ones where a tick is ~1.5 bp, which is the argument AGAINST a one-tick assumption for a 200-name book whose median price is near 1 CNY"
  },
  "thursday_read": {
-  "mean_bp": -8.2503,
-  "t": -2.647,
-  "n": 329,
-  "p_one_sided": 0.017,
+  "mean_bp": -8.4557,
+  "t": -2.708,
+  "n": 332,
+  "p_one_sided": 0.016,
   "perm_n": 1000,
   "neg_years": 7,
   "years": 7
@@ -295,7 +296,7 @@
   "repriced_on": "parent top-200 Thursday tier, cost = CS x shrink + 2 x 1.0 bp"
  },
  "verdict": "CLOSE_LINE",
- "verdict_note": "daily CS median 19.07 bp vs minute bracket 6.60 bp -> shrink 0.3995 (the daily read is 2.5x the instrument's own resolution); re-priced net -0.62 pp/yr is under the +2.0 pp gate -> CLOSE_LINE",
+ "verdict_note": "daily CS median 18.87 bp vs minute bracket 6.60 bp -> shrink 0.3527 (the daily read is 2.8x the instrument's own resolution); re-priced net -0.07 pp/yr is under the +2.0 pp gate -> CLOSE_LINE",
  "claim": "the daily Corwin-Schultz read is calibrated against a minute-resolution bracket (tick floor, 1-minute range ceiling) so a channel cost can be quoted at a resolution the instrument actually has",
  "caveats": [
   "minute archive covers ten symbols (5 broad + 5 others), NOT a sample of the top-200; extrapolating the shrink to far less liquid names understates their true spread (optimistic).",

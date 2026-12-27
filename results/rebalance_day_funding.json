@@ -1,23 +1,23 @@
 {
  "cell": "rebalance_day_funding",
- "evidence_cutoff": "2026-10-15",
- "periods_end": "2026-11-12",
+ "evidence_cutoff": "2026-11-12",
+ "periods_end": "2026-12-10",
  "book": {
   "name": "nobond_vt08_adopted",
-  "universe": 1539,
+  "universe": 1565,
   "holdings": 5,
   "cadence_days": 20,
   "cost_bp_side": 10.0,
   "vol_target": 0.08,
   "flips_repaired": 169,
-  "mean_turnover": 1.0691,
-  "periods": 83
+  "mean_turnover": 1.0712,
+  "periods": 84
  },
  "rate": {
   "source": "data/repo_daily/GC001.csv",
   "window": 20,
-  "last_date": "2026-10-23",
-  "last_close": 1.015,
+  "last_date": "2026-11-20",
+  "last_close": 1.395,
   "unit": "annualised percent (the panel's own convention)"
  },
  "terciles": {
@@ -44,10 +44,10 @@
    "best_pp": 5.1707
   },
   "loose": {
-   "n": 47,
-   "mean_pp": 1.5129,
-   "median_pp": 0.9214,
-   "hit_rate": 0.5957,
+   "n": 48,
+   "mean_pp": 1.4397,
+   "median_pp": 0.8974,
+   "hit_rate": 0.5833,
    "worst_pp": -4.8288,
    "best_pp": 15.0465
   }
@@ -70,10 +70,10 @@
    "best_pp": 2.1205
   },
   "loose": {
-   "n": 30,
-   "mean_pp": 1.5956,
-   "median_pp": 0.7266,
-   "hit_rate": 0.5333,
+   "n": 31,
+   "mean_pp": 1.4796,
+   "median_pp": 0.435,
+   "hit_rate": 0.5161,
    "worst_pp": -4.8288,
    "best_pp": 15.0465
   }
@@ -96,16 +96,16 @@
    "best_pp": 3.852
   },
   "loose": {
-   "n": 42,
-   "mean_pp": 1.3313,
-   "median_pp": 0.7956,
-   "hit_rate": 0.5476,
+   "n": 43,
+   "mean_pp": 1.2539,
+   "median_pp": 0.7176,
+   "hit_rate": 0.5349,
    "worst_pp": -4.8288,
    "best_pp": 15.0465
   }
  },
- "gap_loose_minus_tight_pp": 0.9402,
- "gap_causal_pp": 0.8186,
+ "gap_loose_minus_tight_pp": 0.867,
+ "gap_causal_pp": 0.7412,
  "ruler": {
   "prereg": "in-sample fixed terciles (q1=2.0375 q2=2.4342)",
   "causal": "expanding terciles over strictly past values (min 24)",
@@ -117,9 +117,9 @@
  "null": {
   "permutations": 300,
   "seed": 20261201,
-  "p_gap_at_least_observed": 0.4533,
-  "null_gap_mean_pp": -5.2892,
-  "null_gap_p95_pp": 114.1221
+  "p_gap_at_least_observed": 0.5133,
+  "null_gap_mean_pp": 3.2152,
+  "null_gap_p95_pp": 148.7245
  },
  "criteria": {
   "H1_gap_pp_ge_1": false,
@@ -880,6 +880,15 @@
    "end": "2026-11-12",
    "period_net_pp": -1.4382,
    "gc001_20d_mean": 1.3408,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-11-12",
+   "end": "2026-12-10",
+   "period_net_pp": -1.9997,
+   "gc001_20d_mean": 1.2172,
    "bucket": "loose",
    "bucket_causal": "loose",
    "in_sample": false

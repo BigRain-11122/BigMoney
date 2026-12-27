@@ -1,0 +1,173 @@
+{
+ "round": "2876",
+ "chain_verdict": "INTERRUPTED",
+ "generated": "2026-12-27T16:41:59",
+ "n_reds": 16,
+ "tally": {
+  "BLOCKED_SOURCE": 1,
+  "STILL_RED": 5,
+  "HEALED": 10
+ },
+ "rows": [
+  {
+   "leg": "lane_source_truth",
+   "journal_rc": 3,
+   "class": "BLOCKED_SOURCE",
+   "rc": 3,
+   "elapsed_sec": 2.1,
+   "tail": "wrote results\\lane_source_truth.json",
+   "tail_lines": "astock_daily   PASS                   panel_tail=2026-12-25 expected=2026-12-25 files=40/5221 log_fail=0/0 |                why: panel tail 2026-12-25 == expected 2026-12-25 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | etf_panel      PASS                   panel_tail=2026-12-25 expected=2026-12-25 files=40/936 log_fail=0/0 |                why: panel tail 2026-12-25 == expected 2026-12-25 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | moneyflow      SOURCE_DOWN            panel_tail=2026-11-20 expected=2026-12-25 files=40/5228 log_fail=27/40 |                why: panel tail 2026-11-20 < expected 2026-12-25 and 27 of 40 logged lines are source-failure verbs | wrote results\\lane_source_truth.json",
+   "refreshed": null
+  },
+  {
+   "leg": "astock_veto_coverage_noise",
+   "journal_rc": 3,
+   "class": "STILL_RED",
+   "rc": 3,
+   "elapsed_sec": 22.0,
+   "tail": "STALE: on 2026-12-25 I scored 1286 eligible names, the veto face scored 1242, and the upstream says unsettled_panel -- one of us read the bar while it was still being written; re-read when it settles",
+   "tail_lines": "STALE: on 2026-12-25 I scored 1286 eligible names, the veto face scored 1242, and the upstream says unsettled_panel -- one of us read the bar while it was still being written; re-read when it settles",
+   "refreshed": 0
+  },
+  {
+   "leg": "chain_contract_checkonly_audit",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 94.6,
+   "tail": "{\"ok\": true, \"problems\": [], \"verdict\": \"CHECKONLY_STALE_UNPAYABLE\", \"n_red\": 10, \"n_probed\": 262, \"n_checkonly\": 262}",
+   "tail_lines": "{\"ok\": true, \"problems\": [], \"verdict\": \"CHECKONLY_STALE_UNPAYABLE\", \"n_red\": 10, \"n_probed\": 262, \"n_checkonly\": 262}",
+   "refreshed": 0
+  },
+  {
+   "leg": "capital_two_legs_risk",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 49.5,
+   "tail": "CHECK OK: corr -0.0413, blend 8.92%/SR 2.053 vs arithmetic 8.88%/SR 1.360, placebo p=0.0880, verdict BLEND_GAIN_IS_INCONCLUSIVE",
+   "tail_lines": "CHECK OK: corr -0.0413, blend 8.92%/SR 2.053 vs arithmetic 8.88%/SR 1.360, placebo p=0.0880, verdict BLEND_GAIN_IS_INCONCLUSIVE",
+   "refreshed": 0
+  },
+  {
+   "leg": "etf_book_atlas_family",
+   "journal_rc": 2,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "CHECK OK: 11 arm faces priced one world 5b1f09d324cdaa32 (bar 2026-12-25, spanning)",
+   "tail_lines": "CHECK OK: 11 arm faces priced one world 5b1f09d324cdaa32 (bar 2026-12-25, spanning)",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_phase_atlas_arms",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.2,
+   "tail": "  priced bar 2026-12-25 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates them -- the bar does not advance here, so its age is data debt",
+   "tail_lines": "arms face matches its own sources on cutoff 2026-12-25: buffer_k05=REJECT | cost05=NOT-SEPARABLE | cost20=REJECT | cost40=REJECT | buffer_k10=NOT-SEPARABLE | buffer_k20=NOT-SEPARABLE | buffer_k02=NOT-SEPARABLE | buffer_k40=NOT-SEPARABLE | buffer_k05_cost20=REJECT | cost0=NOT-SEPARABLE |   priced bar 2026-12-25 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates them -- the bar does not advance here, so its age is data debt",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_premium_leak_write",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 1.6,
+   "tail": "  vs its own median: CNY -3 (-0.00% of NAV); vs zero: CNY -48",
+   "tail_lines": "  years of the book's own backtest return paid up front: 0.0 | [own] NO_NAME_ABOVE_OWN_TOP_DECILE -- 1/5 readable, top decile: - |   512040 own   1919 obs 2019-01-02..2026-12-01  last   -0.14%  pctile  29.0  median -0.05  p90  0.14  (-0.09pp vs own median) |   159209 own NO_LOCAL_HISTORY |   510100 own NO_LOCAL_HISTORY |   159207 own NO_LOCAL_HISTORY |   159758 own NO_LOCAL_HISTORY |   vs its own median: CNY -3 (-0.00% of NAV); vs zero: CNY -48",
+   "refreshed": null
+  },
+  {
+   "leg": "harvest_census",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.3,
+   "tail": "CHECK OK problems=[] rows=856 measured=689",
+   "tail_lines": "CHECK OK problems=[] rows=856 measured=689",
+   "refreshed": null
+  },
+  {
+   "leg": "cut_gate_pass",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 1.1,
+   "tail": "15/15 PASS",
+   "tail_lines": "PASS permission_cap_from_decision_date prints a return for every year it judged | PASS the historically capped arm never sizes above the permission in any year | PASS the implementable arm is capped from 2026-12-09 on: last k 0.402137 == min(ticket 0.460979, cap 0.402137) | PASS the implementable arm's past years are the uncut arm's, bar for bar | PASS gate_flips agrees with the two published verdicts | PASS verdict word is one of the frozen four | PASS no yearly delta looks like a level-vs-return mistake | 15/15 PASS",
+   "refreshed": null
+  },
+  {
+   "leg": "t35_open_fill_verify",
+   "journal_rc": 1,
+   "class": "STILL_RED",
+   "rc": 1,
+   "elapsed_sec": 0.3,
+   "tail": "  permanent hole (cause=host_down; what it cost and who could have avoided it: results/marks_coverage.json)",
+   "tail_lines": "lane_io single-writer guard: results/t35_open_fill_verify.json host=bm-a heartbeat stale 55967min -> stale-takeover derive by bm-c (O-2100 s2.4 STALE_MIN law) | open_fill_verify day=2026-12-25: NO_EVIDENCE (tier none, matched 0, dropped 0, breach 0, zero-pending traders 0) -> K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\t35_open_fill_verify.json |   marks file for 2026-12-25 missing -- marks lane evidence gap |   no daily-bar substitute either: no same-day fill had a reachable bar open, so nothing could be cross-checked |   permanent hole (cause=host_down; what it cost and who could have avoided it: results/marks_coverage.json)",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_premium_universe_audit",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 1.0,
+   "tail": "[check] CHECK OK sessions=26 latest=2026-12-25 n=1668 max=1670 decay=2 verdict=UNIVERSE_SHRANK_WITHOUT_TRADING",
+   "tail_lines": "[check] CHECK OK sessions=26 latest=2026-12-25 n=1668 max=1670 decay=2 verdict=UNIVERSE_SHRANK_WITHOUT_TRADING",
+   "refreshed": null
+  },
+  {
+   "leg": "book_page_inputs",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 41.9,
+   "tail": "OK LIVE-BOOK-20261227.json is at least as new as all 68 faces it quotes (widest margin 87711.7 min)",
+   "tail_lines": "OK LIVE-BOOK-20261227.json is at least as new as all 68 faces it quotes (widest margin 87711.7 min)",
+   "refreshed": 0
+  },
+  {
+   "leg": "cb_dual_low_seasoning",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "[check] CHECK OK verdict=SEASONING_NEITHER_HELPS_NOR_HURTS best=excl_lt_60 +0.18pp cutoff=2026-12-25",
+   "tail_lines": "[check] CHECK OK verdict=SEASONING_NEITHER_HELPS_NOR_HURTS best=excl_lt_60 +0.18pp cutoff=2026-12-25",
+   "refreshed": null
+  },
+  {
+   "leg": "divlowvol_panel_freshness",
+   "journal_rc": 2,
+   "class": "STILL_RED",
+   "rc": 2,
+   "elapsed_sec": 1.2,
+   "tail": "  panel=2026-12-11 source=2026-12-25 (astock_daily/_progress.json settled exp(max))",
+   "tail_lines": "DIVLOWVOL-PANEL PENDING_SOURCE rc=2 |   the source's newest bar 2026-12-25 is still arriving (1346 of 5221 symbol files carry it, 3870 still on 2026-12-11) -- the panel stops at 2026-12-11, so neither 'behind' nor 'current' can be claimed; rebuilding now would bake a partial bar into the panel |   panel=2026-12-11 source=2026-12-25 (astock_daily/_progress.json settled exp(max))",
+   "refreshed": null
+  },
+  {
+   "leg": "limitup_broken_board_w2_tradable",
+   "journal_rc": 3,
+   "class": "STILL_RED",
+   "rc": 3,
+   "elapsed_sec": 19.6,
+   "tail": "STALE: face priced cutoff 2026-12-11, collector settled 2026-12-25",
+   "tail_lines": "STALE: face priced cutoff 2026-12-11, collector settled 2026-12-25",
+   "refreshed": 0
+  },
+  {
+   "leg": "limitup_broken_board_w2_sellability",
+   "journal_rc": 3,
+   "class": "STILL_RED",
+   "rc": 3,
+   "elapsed_sec": 38.1,
+   "tail": "STALE: face priced cutoff 2026-12-11, collector settled 2026-12-25",
+   "tail_lines": "STALE: face priced cutoff 2026-12-11, collector settled 2026-12-25",
+   "refreshed": 0
+  }
+ ]
+}

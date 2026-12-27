@@ -33,10 +33,10 @@ REFUSAL_SURVIVES_ON_EVERY_PHASE —— 选举出的尺子（`years_for_half`，�
 
 | 书 | 相位 | 选举尺子逐相位 | 同词拒收 | 值域 | 退化相位 | 印出的 Y4 逐相位 | Y4 判词 |
 |---|---|---|---|---|---|---|---|
-| nobond_vt08_adopted | 5 | 1/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7081/0.7713/0.7795/0.7971/0.8238 | REFUSAL_IS_PHASE_STABLE |
-| nobond_base | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7016/0.6658/0.8364/0.8766/0.8579 | REFUSAL_IS_PHASE_LUCK |
-| nobond_vt08_floor_050 | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.6638/0.7254/0.7708/0.7990/0.8337 | REFUSAL_IS_PHASE_LUCK |
-| all_classes_published | 1 | 1 | 1/1 | 1~1 | 0 | 0.8043 | SINGLE_PHASE_READING |
+| nobond_vt08_adopted | 5 | 1/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7083/0.7704/0.7742/0.8123/0.8251 | REFUSAL_IS_PHASE_STABLE |
+| nobond_base | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7018/0.6662/0.8327/0.8897/0.8593 | REFUSAL_IS_PHASE_LUCK |
+| nobond_vt08_floor_050 | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.6639/0.7246/0.7658/0.8134/0.8349 | REFUSAL_IS_PHASE_LUCK |
+| all_classes_published | 1 | 1 | 1/1 | 1~1 | 0 | 0.8048 | SINGLE_PHASE_READING |
 
 ## 供给日历上的候选，本面覆盖到什么程度
 
