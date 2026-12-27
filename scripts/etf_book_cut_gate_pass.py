@@ -326,6 +326,26 @@ def _chk(ok: bool, msg: str, errs: list) -> None:
         errs.append(msg)
 
 
+def implementable_arm_reads(after_last: float, uncut_last: float, cap: float,
+                            window_last, decision_date):
+    """What the implementable arm's last k must read, by whether the decision date is inside
+    the window.  Before it nothing can have been capped (the arm is the uncut arm, above
+    the cap); once the window reaches it the arm must read min(ticket, cap) -- the cap in
+    force is the rule, not a defect.  r2892: the old check froze the first phase and read
+    the second as a red the day the panel crossed 2026-12-09."""
+    if window_last and decision_date and str(window_last) >= str(decision_date):
+        expect = min(float(uncut_last), float(cap))
+        ok = abs(float(after_last) - expect) < 1e-6
+        msg = ("the implementable arm is capped from %s on: last k %.6f == min(ticket %.6f, "
+               "cap %.6f)" % (decision_date, after_last, uncut_last, cap))
+    else:
+        expect = float(uncut_last)
+        ok = abs(float(after_last) - expect) < 1e-9 and float(after_last) > cap
+        msg = ("the implementable arm still sizes at the ticket's k: the cut's own decision "
+               "date (%s) is ahead, so nothing has been capped yet" % decision_date)
+    return ok, expect, msg
+
+
 def check() -> int:
     """Re-derive the published verdict from the receipt's own rows (read-only)."""
     if not os.path.exists(OUT):
@@ -347,11 +367,10 @@ def check() -> int:
     # the yearly means are rounded to 4dp, so a capped year can print 0.3931 for 0.393073
     _chk(bool(scales) and all(s <= cap + 1e-4 for s in scales),
          "the historically capped arm never sizes above the permission in any year", errs)
-    _chk(abs(after["k"]["last"] - books[0]["k"]["last"]) < 1e-9
-         and after["k"]["last"] > cap,
-         "the implementable arm still sizes at the ticket's k: the cut's own decision "
-         "date (%s) is ahead, so nothing has been capped yet"
-         % d["permission"]["decision_date"], errs)
+    ok, _expect, msg = implementable_arm_reads(
+        after["k"]["last"], books[0]["k"]["last"], cap,
+        (d.get("window") or {}).get("last"), d["permission"]["decision_date"])
+    _chk(ok, msg, errs)
     # and its history must be the uncut arm's history -- the 11-11 cut cannot rewrite it
     pre = {y: v for y, v in (after.get("sizing_scale_by_year") or {}).items()
            if y < d["permission"]["decision_date"][:4]}
@@ -472,7 +491,17 @@ def selftest() -> int:
     _chk(not same_inputs(perm, None) and not same_inputs(perm, {}),
          "a missing permission block is not a fresh one", errs)
 
-    total = 20
+    # ---- the implementable arm: uncapped before the decision date, capped from it on ----
+    ok, exp, _m = implementable_arm_reads(0.460979, 0.460979, 0.402137, "2026-12-04", "2026-12-09")
+    _chk(ok and abs(exp - 0.460979) < 1e-12,
+         "before the decision date the implementable arm reads the ticket's k", errs)
+    ok, exp, m = implementable_arm_reads(0.402137, 0.460979, 0.402137, "2026-12-25", "2026-12-09")
+    _chk(ok and abs(exp - 0.402137) < 1e-12 and "capped" in m,
+         "on/after the decision date the implementable arm reads min(ticket, cap)", errs)
+    ok, _e, _m = implementable_arm_reads(0.460979, 0.460979, 0.402137, "2026-12-25", "2026-12-09")
+    _chk(not ok, "past the decision date an uncapped reading is still a red", errs)
+
+    total = 23
     print("%d/%d PASS" % (total - len(errs), total))
     return 0 if not errs else 1
 
