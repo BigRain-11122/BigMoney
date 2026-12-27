@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-27 12:39:00",
+ "ts": "2026-12-27 18:18:24",
  "evidence_cutoff": "2026-12-25",
  "feed_status": {
   "ticket_bar": "2026-12-25",
@@ -32,11 +32,10 @@
  },
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
-  "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 2 different panels (5b1f09d3, 6ff63f26): per-cell deltas across worlds are world differences, not rule effects",
+  "verdict": "ONE_WORLD",
+  "detail": "all 11 faces priced 5b1f09d324cdaa32",
   "panels": [
-   "5b1f09d324cdaa32",
-   "6ff63f26e825bf3a"
+   "5b1f09d324cdaa32"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-12-25",
@@ -57,52 +56,38 @@
      "baseline",
      "buffer_k02",
      "buffer_k05",
+     "buffer_k05_cost20",
      "buffer_k10",
      "buffer_k20",
      "buffer_k40",
      "cost0",
-     "cost05"
+     "cost05",
+     "cost20",
+     "cost40"
     ],
     "last": "2026-12-25",
     "bars": 5310,
     "columns": 1676,
     "bars_fewer_than_newest": 0
-   },
-   {
-    "digest": "6ff63f26e825bf3a",
-    "faces": [
-     "buffer_k05_cost20",
-     "cost20",
-     "cost40"
-    ],
-    "last": "2026-12-11",
-    "bars": 5300,
-    "columns": 1659,
-    "bars_fewer_than_newest": 10
    }
   ],
-  "priced_same_panel": false,
+  "priced_same_panel": true,
   "comparable": [
    "buffer_k02",
    "buffer_k05",
+   "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
    "cost0",
-   "cost05"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
+   "cost05",
    "cost20",
    "cost40"
   ],
+  "withheld": [],
   "cost_axis": {
-   "readable": false,
-   "withheld": [
-    "buffer_k05_cost20",
-    "cost20",
-    "cost40"
-   ],
+   "readable": true,
+   "withheld": [],
    "arms": [
     {
      "arm": "buffer_k02",
@@ -118,8 +103,8 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
@@ -154,14 +139,14 @@
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
      "arm": "cost40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "40bp/side on the whole grid (4x the production toll -- does 'the cadence is quotable' have a toll ceiling, and does the ordering vanish first?)"
     }
    ]
@@ -169,20 +154,20 @@
   "null_calibration": {
    "artifact": "results/etf_book_rule_null.json",
    "status": "ok",
-   "detail": "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.6x smaller than one sigma (2.04pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
+   "detail": "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.9x smaller than one sigma (2.08pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
    "reject_share": 0.9634,
-   "not_separable_share": 0.0367,
+   "not_separable_share": 0.0366,
    "adopt_share": null,
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
-   "evidence_cutoff": "2026-12-11",
+   "evidence_cutoff": "2026-12-25",
    "bar_now": "2026-12-25"
   },
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "all 3 REJECTs keep their median beyond the family-wise threshold under exact sign flipping, so their cells agree on a direction that noise does not",
-   "n_reject": 3,
+   "detail": "3 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 4,
    "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
@@ -190,12 +175,15 @@
     "cost40"
    ],
    "overturned": [
+    "buffer_k05",
     "buffer_k20",
     "buffer_k40",
     "cost0",
     "cost05"
    ],
-   "overstated": [],
+   "overstated": [
+    "buffer_k05"
+   ],
    "understated": [
     "buffer_k20",
     "buffer_k40",
@@ -212,7 +200,7 @@
     },
     {
      "arm": "buffer_k05",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 7
@@ -228,8 +216,8 @@
      "arm": "buffer_k10",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
-     "sign_cells": 11,
-     "cells_positive": 9
+     "sign_cells": 12,
+     "cells_positive": 8
     },
     {
      "arm": "buffer_k20",
@@ -274,36 +262,36 @@
      "cells_positive": 0
     }
    ],
-   "verdict": "EVERY_PUBLISHED_REJECT_STANDS",
-   "evidence_cutoff": "2026-12-11",
+   "verdict": "SOME_REJECTS_STAND",
+   "evidence_cutoff": "2026-12-25",
    "bar_now": "2026-12-25"
   },
   "receipt": {
    "present": true,
-   "stale": true,
+   "stale": false,
    "group": "all",
    "group_arms": 11,
-   "group_verdict": "SPLIT_WORLDS",
-   "world": null,
+   "group_verdict": "ONE_WORLD",
+   "world": "5b1f09d324cdaa32",
    "world_now": "5b1f09d324cdaa32",
    "bar": "2026-12-25",
    "covers_family": true,
    "family": {
-    "stale_arms": [
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
-    ],
+    "stale_arms": [],
     "total": 11
    },
-   "detail": "the run itself left 2 panels across its own faces (5b1f09d3, 6ff63f26)",
+   "detail": "the whole family (11 arms) paid for 5b1f09d3 -- still the family's world (bar 2026-12-25)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-27T12:23:59+0800",
-   "elapsed_sec": 813.3,
+   "generated": "2026-12-27T12:45:23+0800",
+   "elapsed_sec": 1108.4,
    "rebuilt": [
-    "buffer_k02",
-    "buffer_k05",
-    "buffer_k10"
+    "buffer_k20",
+    "buffer_k40",
+    "cost0",
+    "cost05",
+    "cost20",
+    "cost40",
+    "buffer_k05_cost20"
    ]
   },
   "floor_extrapolation": {
@@ -323,12 +311,12 @@
   "faces": {
    "card": "2026-12-25",
    "ticket": "2026-12-25",
-   "page": "2026-12-18"
+   "page": "2026-12-25"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-25 / ticket 2026-12-25 / page 2026-12-18",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-12-25 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "live_book": {
   "available": true,

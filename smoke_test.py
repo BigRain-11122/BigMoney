@@ -18544,13 +18544,6 @@ def _finish() -> int:
             # quietly become "one of them is wrong and nobody looked".
             ("k_allow gets a second path that never builds the ceiling",
              [sys.executable, "scripts/etf_book_kallow_independent_ruler.py", "check"]),
-            # r2828: one face printing a money field is not a second opinion; this is the face
-            # that says how many independent voices a field actually has. It went stale after
-            # six upstream writes with no leg asking it to speak, so the signature chain could
-            # drift one write at a time. Now a witness that stops matching its producers on the
-            # same bar goes red here.
-            ("the witness counts the independent voices behind one money field",
-             [sys.executable, "scripts/etf_book_money_face_witness.py", "check"]),
             # r2833 (r2832's next-pointer): the witness asked for a second independent face for
             # `signed_capital_cny`, but that wallet is never computed -- it is a literal typed
             # into seven modules and three spots of every ticket card. A second "ruler" would
@@ -18752,7 +18745,18 @@ def _finish() -> int:
             # measured. Its check re-derives the label series, the ledger relabel, the
             # 20-session grid, the frozen-window money and the widening at the grid bar.
             ("the floor label re-derives GAP_IS_A_FORWARD_LABEL off the tickets",
-             [sys.executable, "scripts/etf_book_floor_refresh_cadence.py", "check"])):
+             [sys.executable, "scripts/etf_book_floor_refresh_cadence.py", "check"]),
+            # r2903: the witness turns STALE when ANY results/etf_book_*.json is newer than
+            # its face, and the preflight leg above rewrites its gate face on every run (its
+            # main always runs, gate face = "now"). Sitting before that writer, the witness
+            # could never pass a suite that included it: every smoke ended with the witness
+            # red against the preflight file the same smoke had just touched. Read-after-
+            # writer (E-20261227-r2901): judge the witness after every leg that writes a
+            # face it reads -- it has no consumer here, so it belongs at the end of the list.
+            # r2828: one face printing a money field is not a second opinion; this is the face
+            # that says how many independent voices a field actually has.
+            ("the witness counts the independent voices behind one money field",
+             [sys.executable, "scripts/etf_book_money_face_witness.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

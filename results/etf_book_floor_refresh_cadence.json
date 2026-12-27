@@ -2,12 +2,12 @@
  "face": "etf_book_floor_refresh_cadence",
  "schema": "etf-book-floor-refresh-cadence/v1",
  "question": "权限地板多久重测一次；冻结窗内少投的本金折一年多少钱；重测时会不会补回",
- "evidence_cutoff": "2026-12-11",
- "ticket_file": "TICKET-2026-12-11.json",
+ "evidence_cutoff": "2026-12-25",
+ "ticket_file": "TICKET-2026-12-25.json",
  "book_arm": "nobond_vt08",
- "cagr_pp": 10.32,
+ "cagr_pp": 10.29,
  "cagr_source": "import:etf_book_k_rule_gap_series",
- "book_evidence_cutoff": "2026-12-18",
+ "book_evidence_cutoff": "2026-12-25",
  "grid": {
   "anchors": [
    "2026-11-11",
@@ -18,7 +18,7 @@
   "verdict": "GRID_CONFIRMED"
  },
  "decision_date_source": "sheet_last_decision_bar",
- "decision_date_why": "官方日历里 '2026-12-11' 之后没有落在相位 0 的交易日; the clock cannot name a future grid bar, so this table signs for the session the sheet itself decided at (2026-12-09)",
+ "decision_date_why": "官方日历里 '2026-12-25' 之后没有落在相位 0 的交易日; the clock cannot name a future grid bar, so this table signs for the session the sheet itself decided at (2026-12-09)",
  "label_series": [
   {
    "bar": "2026-11-09",
@@ -235,6 +235,24 @@
    "k_now": 0.402137,
    "k_rule": 0.45663,
    "generated": "2026-12-13T18:53:31+08:00"
+  },
+  {
+   "bar": "2026-12-18",
+   "decision_date": "2026-12-09",
+   "ahead_td": -7,
+   "permitted_k": 0.402137,
+   "k_now": 0.402137,
+   "k_rule": 0.45663,
+   "generated": "2026-12-20T19:48:46+08:00"
+  },
+  {
+   "bar": "2026-12-25",
+   "decision_date": "2026-12-09",
+   "ahead_td": -12,
+   "permitted_k": 0.402137,
+   "k_now": 0.402137,
+   "k_rule": 0.457321,
+   "generated": "2026-12-27T18:19:16+08:00"
   }
  ],
  "label_runs": [
@@ -277,11 +295,11 @@
    "decision_date": "2026-12-09",
    "permitted_k": 0.402137,
    "start": "2026-12-09",
-   "end": "2026-12-11",
-   "n_days": 3
+   "end": "2026-12-25",
+   "n_days": 5
   }
  ],
- "n_with_label": 24,
+ "n_with_label": 26,
  "n_ahead": 20,
  "max_ahead_td": 19,
  "relabels": [
@@ -304,7 +322,7 @@
  "n_relabel": 1,
  "n_reissue": 0,
  "money": {
-  "n_sessions_with_both": 25,
+  "n_sessions_with_both": 27,
   "per_session": [
    {
     "bar": "2026-11-06",
@@ -455,16 +473,28 @@
     "nav_cny": 1000000.0,
     "gap_pp": 5.4493,
     "gap_cny": 54493.0
+   },
+   {
+    "bar": "2026-12-18",
+    "nav_cny": 1000000.0,
+    "gap_pp": 5.4493,
+    "gap_cny": 54493.0
+   },
+   {
+    "bar": "2026-12-25",
+    "nav_cny": 1000000.0,
+    "gap_pp": 5.5184,
+    "gap_cny": 55184.0
    }
   ],
   "sample": {
-   "n_sessions": 25,
+   "n_sessions": 27,
    "first_bar": "2026-11-06",
-   "last_bar": "2026-12-11",
-   "avg_gap_pp": 3.4216,
-   "avg_under_cny": 34216.0,
-   "annual_carry_cny": 3531.0,
-   "window_carry_cny": 350.0
+   "last_bar": "2026-12-25",
+   "avg_gap_pp": 3.5744,
+   "avg_under_cny": 35744.0,
+   "annual_carry_cny": 3678.0,
+   "window_carry_cny": 394.0
   },
   "frozen_window": {
    "n_sessions": 18,
@@ -472,7 +502,7 @@
    "last_bar": "2026-12-08",
    "avg_gap_pp": 2.5685,
    "avg_under_cny": 25685.0,
-   "annual_carry_cny": 2651.0,
+   "annual_carry_cny": 2643.0,
    "window_carry_cny": 189.0,
    "decision_date": "2026-12-09",
    "ahead_td_range": [
@@ -482,12 +512,12 @@
    "calendar_span_td": 18
   },
   "latest": {
-   "bar": "2026-12-11",
+   "bar": "2026-12-25",
    "nav_cny": 1000000.0,
-   "gap_pp": 5.4493,
-   "gap_cny": 54493.0
+   "gap_pp": 5.5184,
+   "gap_cny": 55184.0
   },
-  "cagr_pct": 10.32
+  "cagr_pct": 10.29
  },
  "recoverability": {
   "before_bar": "2026-12-08",
@@ -508,12 +538,12 @@
  ],
  "c2_cadence": "CADENCE_IS_BY_DESIGN",
  "verdict": "GAP_IS_A_FORWARD_LABEL",
- "sentence": "票面上的 decision_date 不是「上次重测日」，而是这张许可签的那根决策 bar——在 bar 到来之前它是一个未来日期（同一张 11-12 票在台账里留下两条行，permitted_k 与 cutoff 完全相同，只有标签从 11-11 滚到 12-09）。真实网格是 20 个交易日（台账两根锚 bar 相距 20 根，GRID_CONFIRMED）；冻结窗 2026-11-12..2026-12-08（18 个交易日，标签前瞻 19~1 根）里平均少投 25,685 元，按书本 10.32% 折 2,651 元/年；到 2026-12-09 这根网格 bar，许可没有补回，缺口 GAP_WIDENED 反而从 2.4984pp 走宽到 5.4493pp。",
+ "sentence": "票面上的 decision_date 不是「上次重测日」，而是这张许可签的那根决策 bar——在 bar 到来之前它是一个未来日期（同一张 11-12 票在台账里留下两条行，permitted_k 与 cutoff 完全相同，只有标签从 11-11 滚到 12-09）。真实网格是 20 个交易日（台账两根锚 bar 相距 20 根，GRID_CONFIRMED）；冻结窗 2026-11-12..2026-12-08（18 个交易日，标签前瞻 19~1 根）里平均少投 25,685 元，按书本 10.29% 折 2,643 元/年；到 2026-12-09 这根网格 bar，许可没有补回，缺口 GAP_WIDENED 反而从 2.4984pp 走宽到 5.4493pp。",
  "what_this_does_not_claim": [
   "不重测地板、不改权限面、不改任何仓位（r1852：生产者已声明的事读者不再判一遍）",
   "不宣称 k_rule 是正确尺寸；本面只量许可与规则之间的差额值多少钱",
   "少投的钱按书本平均收益定价，不是已实现的损失；钱停在现金腿，未计融资成本",
   "不是信号、不是建议"
  ],
- "generated": "2026-12-20T13:47:36+0800"
+ "generated": "2026-12-27T18:25:40+0800"
 }

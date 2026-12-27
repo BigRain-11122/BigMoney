@@ -24,14 +24,11 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `5b1f09d324cdaa32` (5310 bars x 1676 symbols, 2005-02-23->2026-12-25, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: DIFFERENT_DAYS** -- card 2026-12-25 / ticket 2026-12-25 / page 2026-12-18 (compared at 2026-12-27 12:39:00); priced on different bars: card 2026-12-25 / ticket 2026-12-25 / page 2026-12-18. A reader comparing numbers across these papers is comparing two different books, so read the lagging one only as history.
+**Priced day: SAME_DAY** -- card 2026-12-25 / ticket 2026-12-25 / page 2026-12-25 (compared at 2026-12-27 18:18:24); this card, the executable sheet and the CEO page all priced the same closing bar.
 
-**Family coherence: MIXED_WORLDS** -- 11 faces priced 2 different panels (5b1f09d3, 6ff63f26): per-cell deltas across worlds are world differences, not rule effects.
-7 of 10 arms priced the card's own panel and keep their labels (buffer_k02, buffer_k05, buffer_k10, buffer_k20, buffer_k40, cost0, cost05); the 3 withheld one(s) still price another panel (buffer_k05_cost20, cost20, cost40), so their verdicts are not part of this reading.
+**Family coherence: ONE_WORLD** -- all 10 width arms priced `5b1f09d324cdaa32` (cutoff 2026-12-25); the verdicts that license this card's width are measurements on one panel.
 
 **Label null: 96.3% REJECT** -- the same rule called an effect-free panel REJECT in that share of 20000 trials, so a published REJECT carries almost no information; the rare branch (NOT-SEPARABLE 3.7%, ADOPT 0.0%) is the one that reads.
-
-The null was simulated on 2026-12-11; these arm faces price 2026-12-25 -- do not read the frequency as today's.
 
 **Width floor: an extrapolation, and its own test point refutes it.** The name count comes from continuing a fitted line past its last measured arm; priced at the unseen k=0.30 the line predicted +0.470pp and the arm's own cells said +0.787pp -- gap 0.317pp against a 0.174pp tolerance, so the read-back face publishes REFUTED. Read the width as an extrapolation with no support at that distance, not as a measurement.
 

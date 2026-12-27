@@ -369,7 +369,7 @@ def overall_of(checks):
     return PASS, 0
 
 
-def run(out_path=OUT_DEFAULT, quiet=False):
+def _payload():
     faces, meta = load_faces()
     checks = []
     for fn in CHECKS:
@@ -379,7 +379,7 @@ def run(out_path=OUT_DEFAULT, quiet=False):
             checks.append(_check(fn.__name__, "check crashed", UNMEASURED,
                                  {}, f"{type(exc).__name__}: {exc}"[:200], None))
     overall, rc = overall_of(checks)
-    payload = {
+    return {
         "schema": SCHEMA,
         "generated": _dt.datetime.now().astimezone().isoformat(timespec="seconds"),
         "overall": overall,
@@ -398,20 +398,72 @@ def run(out_path=OUT_DEFAULT, quiet=False):
             "cutoff_fail_days": CUTOFF_FAIL_DAYS,
         },
     }
+
+
+def run(out_path=OUT_DEFAULT, quiet=False):
+    payload = _payload()
+    rc = payload["rc"]
     out_path = out_path or OUT_DEFAULT
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     if not quiet:
-        print(f"PREFLIGHT {overall} rc={rc} -> {os.path.relpath(out_path, ROOT)}")
-        for c in checks:
+        print(f"PREFLIGHT {payload['overall']} rc={rc} -> {os.path.relpath(out_path, ROOT)}")
+        for c in payload["checks"]:
             print(f"  [{c['state']:>10}] {c['id']:<14} {c['why']}")
             for k, v in (c.get("reading") or {}).items():
                 if k in ("faces", "reading"):
                     continue
                 print(f"        {k} = {v}")
     return payload, rc
+
+
+def check_published(out_path=OUT_DEFAULT):
+    """Read-only re-derive of the published gate; never rewrites the face.
+
+    r2902: smoke_test called `etf_book_preflight.py check`, but main() ignored the word
+    and ran the gate, rewriting results/etf_book_preflight.json on every smoke run.
+    etf_book_money_face_witness treats any newer results/etf_book_*.json as a moved
+    input, so after every smoke it read STALE against a gate file the same smoke had
+    just touched -- a check that rewrites its own output cannot be checked. Now `check`
+    builds the payload in memory, compares it with the published face and leaves the
+    file alone; `run` (the chain leg, no argument) still publishes it.
+    """
+    out_path = out_path or OUT_DEFAULT
+    if not os.path.exists(out_path):
+        try:
+            shown = os.path.relpath(out_path, ROOT)
+        except ValueError:                              # another drive (selftest fixtures)
+            shown = out_path
+        print("FACE MISSING: %s" % shown)
+        return 2
+    try:
+        with open(out_path, encoding="utf-8") as fh:
+            pub = json.load(fh)
+    except Exception as exc:  # noqa: BLE001
+        print("CHECK FAILED: unreadable published face (%s)" % str(exc)[:120])
+        return 3
+    fresh = _payload()
+    pm, fm = (pub.get("inputs") or {}), (fresh.get("inputs") or {})
+    moved = []
+    for key in sorted(set(pm) | set(fm)):
+        a = pm.get(key) or {}
+        b = fm.get(key) or {}
+        if (a.get("sha16") or None) != (b.get("sha16") or None):
+            moved.append(key)
+    if moved:
+        print("STALE: %d input face(s) moved since this gate was published (%s) -- rebuild it"
+              % (len(moved), ", ".join(moved)))
+        return 2
+    if (pub.get("overall") != fresh.get("overall") or pub.get("rc") != fresh.get("rc")
+            or pub.get("checks") != fresh.get("checks")):
+        print("CHECK FAILED: published overall=%s rc=%s, re-derived overall=%s rc=%s"
+              % (pub.get("overall"), pub.get("rc"), fresh.get("overall"), fresh.get("rc")))
+        return 3
+    print("check OK: %s rc=%s (%d checks) as published"
+          % (fresh.get("overall"), fresh.get("rc"), len(fresh.get("checks") or [])))
+    return fresh["rc"]
 
 
 # --------------------------------------------------------------------------
@@ -518,7 +570,9 @@ def main(argv):
     for i, a in enumerate(args):
         if a == "--out" and i + 1 < len(args):
             out = args[i + 1]
-    _payload, rc = run(out_path=out)
+    if args and args[0] == "check":
+        return check_published(out_path=out)
+    _payload_out, rc = run(out_path=out)
     return rc
 
 

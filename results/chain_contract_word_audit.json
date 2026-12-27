@@ -2,7 +2,7 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-26T21:25:48+0800",
+ "generated": "2026-12-27T18:17:19+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
@@ -11,16 +11,16 @@
  "chain_sha256": "d9616ff749520c1179a141235a45ad060480ce893f4da89704469c577091c24a",
  "n_legs": 581,
  "n_writer_legs": 319,
- "n_candidates": 15,
+ "n_candidates": 14,
  "n_check_unshaped": 0,
- "n_probed": 15,
+ "n_probed": 14,
  "deep": false,
  "resumed": 0,
  "budget_sec": null,
  "n_unprobed_timeout": 0,
- "n_permanent_red": 1,
- "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 9.5,
+ "n_permanent_red": 0,
+ "verdict": "STRUCTURAL_RISK_ONLY",
+ "elapsed_sec": 9.0,
  "rows": [
   {
    "leg": "etf_book_class_cap_year_axis",
@@ -37,7 +37,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
+   "secs": 0.8,
    "first_line": "CHECK OK: cell=N35_R20 rungs=6 verdict=CAP_DOES_NOT_FIX_THE_YEAR_GATE cheapest=None"
   },
   {
@@ -112,7 +112,7 @@
    "state": "CURRENT",
    "rc": 0,
    "secs": 0.1,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,749"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,616"
   },
   {
    "leg": "toll_scope",
@@ -187,7 +187,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
+   "secs": 0.8,
    "first_line": "CHECK_OK rows=0 shares=None lots=None realised=None"
   },
   {
@@ -221,24 +221,8 @@
    "drift_words": [],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.9,
+   "secs": 0.8,
    "first_line": "check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0"
-  },
-  {
-   "leg": "cb_dual_low_seasoning",
-   "script": "scripts/cb_dual_low_seasoning.py",
-   "check_cmd": [
-    "python",
-    "scripts/cb_dual_low_seasoning.py",
-    "check"
-   ],
-   "script_sha256": "97a8f1577a6dd2ded8cd9e84916c0626f3bd59e46a515cce4f0e7683eccfff6c",
-   "check_shaped": true,
-   "drift_words": [],
-   "state": "PERMANENT_RED",
-   "rc": 3,
-   "secs": 0.1,
-   "first_line": "[check] CHECK FAILED"
   },
   {
    "leg": "etf_book_no_trade_band",
@@ -275,7 +259,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 0.8,
+   "secs": 0.9,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"PARTIAL_KEEPS_MORE_THAN_DEFER\"}"
   },
   {
@@ -294,7 +278,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "secs": 1.8,
+   "secs": 1.6,
    "first_line": "check OK: verdict=SURVIVORS_EARN_LESS cutoff=2026-12-11 factors=6 survivors=5 source_check=SOURCE_DOES_NOT_MATCH_TODAY"
   }
  ]

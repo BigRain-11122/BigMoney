@@ -160,14 +160,24 @@ def selftest():
 
     try:
         s = probe()
+        # r2902: an idle host's cpu_percent really reads 0.0 -- zero is a reading, not missing
+        # (r1850 family). Only RAM (a positive capacity) is required to be > 0.
         leg("probe returns three finite numbers",
-            all(isinstance(s.get(q), float) and s[q] > 0 for q in OURS),
+            all(isinstance(s.get(q), float) and s[q] == s[q] and abs(s[q]) != float("inf")
+                for q in OURS)
+            and 0.0 <= s["cpu_load_pct"] <= 100.0
+            and s["ram_free_mb"] > 0 and s["ram_total_mb"] > 0,
             "cpu=%.1f%% ram=%.0fMiB total=%.0fMiB" % (
                 s.get("cpu_load_pct", -1), s.get("ram_free_mb", -1),
                 s.get("ram_total_mb", -1)))
     except Exception as ex:
         leg("probe returns three finite numbers", False, str(ex)[:120])
         s = {"cpu_load_pct": 21.5, "ram_free_mb": 20000.0, "ram_total_mb": 57262.0}
+
+    idle = fields_from({"cpu_load_pct": 0.0, "ram_free_mb": 20000.0, "ram_total_mb": 57262.0})
+    leg("an idle host's 0.0% CPU is a reading, not missing",
+        idle.get("cpu_load_pct") == 0.0 and audit(dict(idle)) == [],
+        "cpu_load_pct=%r keys=%d" % (idle.get("cpu_load_pct"), len(idle)))
 
     f = fields_from(s)
     face = dict(f)

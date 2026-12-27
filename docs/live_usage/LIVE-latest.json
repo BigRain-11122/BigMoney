@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-27",
- "generated": "2026-12-27T17:22:24",
+ "generated": "2026-12-27T18:59:27",
  "market": {
   "state": "RED",
   "asof": "2026-12-25",
@@ -621,7 +621,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 117120.6
+    "last_append_age_min": 117217.7
    },
    {
     "family": "FUND-VALUE-P1",
@@ -629,7 +629,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 117965.1
+    "last_append_age_min": 118062.1
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -637,7 +637,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 114758.4
+    "last_append_age_min": 114855.5
    }
   ]
  },
@@ -820,7 +820,7 @@
   "file": "TICKET-2026-12-25.json",
   "bar": "2026-12-25",
   "decision_bar": "2026-12-25",
-  "generated": "2026-12-27T12:39:58+08:00",
+  "generated": "2026-12-27T18:19:16+08:00",
   "rows": [
    {
     "symbol": "512040",
@@ -1129,7 +1129,7 @@
    "declaration_status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
    "declaration_bar": "2026-12-25",
    "declaration_actions": 0,
-   "positions_source": "ticket_embedded"
+   "positions_source": "face@2026-12-25"
   },
   "admission": {
    "present": true,
@@ -2446,22 +2446,25 @@
  "etf_preflight": {
   "present": true,
   "file": "results/etf_book_preflight.json",
-  "generated": "2026-12-27T17:20:50+08:00",
-  "overall": "FAIL",
-  "rc": 1,
+  "generated": "2026-12-27T18:50:34+08:00",
+  "overall": "WARN_PASS",
+  "rc": 0,
   "counts": {
-   "PASS": 4,
-   "WARN": 2,
-   "FAIL": 1
+   "PASS": 5,
+   "WARN": 2
   },
   "n": 7,
   "spread": {
    "newest": "2026-12-26",
-   "oldest": "2026-12-11",
-   "gap_days": 15,
+   "oldest": "2026-12-25",
+   "gap_days": 1,
    "n_faces": 6,
    "oldest_faces": [
-    "capital"
+    "order",
+    "capital",
+    "brake",
+    "do_or_wait",
+    "delivery"
    ]
   },
   "checks": [
@@ -2538,7 +2541,7 @@
      "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
      "strict_ceiling_cny": 13881650.0,
      "marginal_investable_per_cny": 0.402137,
-     "evidence_cutoff": "2026-12-11"
+     "evidence_cutoff": "2026-12-25"
     }
    },
    {
@@ -2593,17 +2596,37 @@
    {
     "id": "cutoff_spread",
     "name_zh": "口径散布（各面自己的 bar 相差几天）",
-    "state": "FAIL",
-    "why": "faces trail the newest one by 15 days (> 10)",
+    "state": "PASS",
+    "why": "all dated faces sit inside the same window",
     "reading": {
      "newest": "2026-12-26",
-     "oldest": "2026-12-11",
-     "gap_days": 15,
+     "oldest": "2026-12-25",
+     "gap_days": 1,
      "oldest_faces": [
+      {
+       "face": "order",
+       "field": "as_of",
+       "date": "2026-12-25"
+      },
       {
        "face": "capital",
        "field": "evidence_cutoff",
-       "date": "2026-12-11"
+       "date": "2026-12-25"
+      },
+      {
+       "face": "brake",
+       "field": "evidence_cutoff",
+       "date": "2026-12-25"
+      },
+      {
+       "face": "do_or_wait",
+       "field": "evidence_cutoff",
+       "date": "2026-12-25"
+      },
+      {
+       "face": "delivery",
+       "field": "evidence_cutoff",
+       "date": "2026-12-25"
       }
      ],
      "faces": [
@@ -2620,7 +2643,7 @@
       {
        "face": "capital",
        "field": "evidence_cutoff",
-       "date": "2026-12-11"
+       "date": "2026-12-25"
       },
       {
        "face": "brake",

@@ -1,12 +1,12 @@
 {
  "face": "etf_book_premium_swap",
- "ticket": "results/etf_book_order/TICKET-2026-12-11.json",
- "as_of": "2026-12-11",
- "evidence_cutoff": "2026-12-11",
- "decision_bar": "2026-12-11",
- "snapshot": "data/etf_premium/snap/2026-12-11.csv",
+ "ticket": "results/etf_book_order/TICKET-2026-12-25.json",
+ "as_of": "2026-12-25",
+ "evidence_cutoff": "2026-12-25",
+ "decision_bar": "2026-12-25",
+ "snapshot": "data/etf_premium/snap/2026-12-25.csv",
  "snapshot_loaded": true,
- "snapshot_symbols": 1396,
+ "snapshot_symbols": 1568,
  "criteria": {
   "premium_swap_pp": 3.0,
   "min_saving_pp": 1.0,
@@ -22,19 +22,13 @@
  },
  "score_slope": {
   "status": "MEASURED",
-  "bars": 111,
+  "bars": 112,
   "horizon_bars": 20,
-  "slope_median_per_horizon": 0.009602900746953658,
-  "slope_annualised": 0.12099654941161608,
-  "corr_median": 0.04602338420646848,
-  "n_median": 154,
+  "slope_median_per_horizon": 0.008933521742191385,
+  "slope_annualised": 0.11256237395161144,
+  "corr_median": 0.045561148378013325,
+  "n_median": 157,
   "sample_tail": [
-   {
-    "bar": "2026-06-18",
-    "slope": -0.1636902803560015,
-    "corr": -0.2733925234775407,
-    "n": 627
-   },
    {
     "bar": "2026-07-17",
     "slope": -0.012677598070424668,
@@ -55,135 +49,141 @@
    },
    {
     "bar": "2026-10-19",
-    "slope": 0.0771521719233662,
-    "corr": 0.4975085369320736,
+    "slope": 0.0771646068816805,
+    "corr": 0.49750905897457826,
     "n": 609
+   },
+   {
+    "bar": "2026-11-16",
+    "slope": -0.030325762217822072,
+    "corr": -0.23565983902000692,
+    "n": 650
    }
   ]
  },
  "premium_census": {
   "by_class": {
    "bond": {
-    "n": 27,
-    "median_pct": -0.14,
+    "n": 31,
+    "median_pct": 0.069,
     "share_above_threshold": 0.0,
-    "p90_pct": 0.047,
-    "min_pct": -0.586,
-    "max_pct": 0.216
+    "p90_pct": 0.202,
+    "min_pct": -0.175,
+    "max_pct": 0.3
    },
    "commodity": {
     "n": 19,
-    "median_pct": -3.635,
+    "median_pct": -0.333,
     "share_above_threshold": 0.0526,
-    "p90_pct": -0.017,
-    "min_pct": -3.757,
-    "max_pct": 4.456
+    "p90_pct": -0.137,
+    "min_pct": -1.376,
+    "max_pct": 3.001
    },
    "crossborder": {
-    "n": 192,
-    "median_pct": -0.441,
-    "share_above_threshold": 0.0833,
-    "p90_pct": 1.19,
-    "min_pct": -3.027,
-    "max_pct": 36.141
+    "n": 240,
+    "median_pct": -0.503,
+    "share_above_threshold": 0.0958,
+    "p90_pct": 2.567,
+    "min_pct": -1.436,
+    "max_pct": 41.186
    },
    "equity": {
-    "n": 1158,
-    "median_pct": 0.006,
+    "n": 1278,
+    "median_pct": 0.08,
     "share_above_threshold": 0.0,
-    "p90_pct": 0.275,
-    "min_pct": -3.728,
+    "p90_pct": 0.316,
+    "min_pct": -3.906,
     "max_pct": 2.964
    }
   },
   "crossborder_by_market": {
    "cn_a": {
-    "n": 2,
-    "median_pct": -0.54,
-    "share_above_threshold": 0.0,
-    "p90_pct": -0.408,
-    "min_pct": -0.706,
-    "max_pct": -0.374
+    "n": 6,
+    "median_pct": -0.451,
+    "share_above_threshold": 0.1667,
+    "p90_pct": 5.544,
+    "min_pct": -0.97,
+    "max_pct": 10.644
    },
    "cn_adr": {
-    "n": 3,
-    "median_pct": 0.044,
+    "n": 4,
+    "median_pct": -0.534,
     "share_above_threshold": 0.0,
-    "p90_pct": 0.088,
-    "min_pct": -0.935,
-    "max_pct": 0.099
+    "p90_pct": -0.343,
+    "min_pct": -0.884,
+    "max_pct": -0.318
    },
    "de": {
     "n": 2,
-    "median_pct": -1.624,
+    "median_pct": 0.999,
     "share_above_threshold": 0.0,
-    "p90_pct": -1.601,
-    "min_pct": -1.654,
-    "max_pct": -1.595
+    "p90_pct": 1.144,
+    "min_pct": 0.818,
+    "max_pct": 1.18
    },
    "fr": {
     "n": 1,
-    "median_pct": -2.666,
+    "median_pct": 0.454,
     "share_above_threshold": 0.0,
-    "p90_pct": -2.666,
-    "min_pct": -2.666,
-    "max_pct": -2.666
+    "p90_pct": 0.454,
+    "min_pct": 0.454,
+    "max_pct": 0.454
    },
    "hk": {
-    "n": 111,
-    "median_pct": -0.505,
+    "n": 135,
+    "median_pct": -0.529,
     "share_above_threshold": 0.0,
-    "p90_pct": 0.295,
-    "min_pct": -2.733,
-    "max_pct": 1.235
+    "p90_pct": -0.219,
+    "min_pct": -1.401,
+    "max_pct": 0.292
    },
    "jp": {
     "n": 5,
-    "median_pct": -0.103,
+    "median_pct": 1.54,
     "share_above_threshold": 0.0,
-    "p90_pct": 0.43,
-    "min_pct": -2.38,
-    "max_pct": 0.454
+    "p90_pct": 2.272,
+    "min_pct": -1.436,
+    "max_pct": 2.594
    },
    "sa": {
-    "n": 1,
-    "median_pct": -1.373,
+    "n": 2,
+    "median_pct": -0.03,
     "share_above_threshold": 0.0,
-    "p90_pct": -1.373,
-    "min_pct": -1.373,
-    "max_pct": -1.373
+    "p90_pct": 0.044,
+    "min_pct": -0.122,
+    "max_pct": 0.062
    },
    "unmapped": {
-    "n": 52,
-    "median_pct": -0.447,
-    "share_above_threshold": 0.0769,
-    "p90_pct": 0.431,
-    "min_pct": -3.027,
-    "max_pct": 18.177
+    "n": 62,
+    "median_pct": -0.659,
+    "share_above_threshold": 0.0645,
+    "p90_pct": 0.315,
+    "min_pct": -1.355,
+    "max_pct": 19.153
    },
    "us_dow": {
     "n": 1,
-    "median_pct": 1.49,
+    "median_pct": 2.564,
     "share_above_threshold": 0.0,
-    "p90_pct": 1.49,
-    "min_pct": 1.49,
-    "max_pct": 1.49
+    "p90_pct": 2.564,
+    "min_pct": 2.564,
+    "max_pct": 2.564
    },
    "us_nasdaq": {
-    "n": 9,
-    "median_pct": 14.393,
+    "n": 13,
+    "median_pct": 17.538,
     "share_above_threshold": 1.0,
-    "p90_pct": 21.317,
-    "min_pct": 5.475,
-    "max_pct": 36.141
+    "p90_pct": 20.511,
+    "min_pct": 12.739,
+    "max_pct": 41.186
    },
    "us_sp500": {
-    "n": 5,
-    "median_pct": 9.654,
-    "share_above_threshold": 0.6,
-    "p90_pct": 11.938,
-    "min_pct": -0.256,
-    "max_pct": 12.827
+    "n": 9,
+    "median_pct": 3.872,
+    "share_above_threshold": 0.5556,
+    "p90_pct": 11.423,
+    "min_pct": -0.576,
+    "max_pct": 11.968
    }
   }
  },
@@ -191,21 +191,21 @@
   {
    "symbol": "512040",
    "class": "equity",
-   "amount_cny": 80376.6,
-   "premium_pct": null,
-   "premium_cny": null,
-   "stretched": null,
-   "verdict": "UNPRICED",
+   "amount_cny": 80398.5,
+   "premium_pct": -0.0485594043379666,
+   "premium_cny": -39.041032696660075,
+   "stretched": false,
+   "verdict": "NOT_STRETCHED",
    "candidate": null,
    "leg_market": null,
-   "note": "no premium row for this leg in the session snapshot -- cannot call it cheap or expensive"
+   "note": "inside the 3.0 pp threshold"
   },
   {
    "symbol": "159209",
    "class": "equity",
-   "amount_cny": 80426.4,
-   "premium_pct": 0.0740603591927291,
-   "premium_cny": 59.564080725781075,
+   "amount_cny": 80371.2,
+   "premium_pct": -0.0995385033028539,
+   "premium_cny": -80.0002895665433,
    "stretched": false,
    "verdict": "NOT_STRETCHED",
    "candidate": null,
@@ -215,9 +215,9 @@
   {
    "symbol": "510100",
    "class": "equity",
-   "amount_cny": 80352.0,
-   "premium_pct": 0.0555864369093939,
-   "premium_cny": 44.66481378543619,
+   "amount_cny": 80144.4,
+   "premium_pct": 0.1303597223690333,
+   "premium_cny": 104.4760173343275,
    "stretched": false,
    "verdict": "NOT_STRETCHED",
    "candidate": null,
@@ -227,9 +227,9 @@
   {
    "symbol": "159207",
    "class": "equity",
-   "amount_cny": 80411.1,
-   "premium_pct": 0.1373959427786397,
-   "premium_cny": 110.48158894367477,
+   "amount_cny": 80362.4,
+   "premium_pct": 0.0080392314494748,
+   "premium_cny": 6.460519334352736,
    "stretched": false,
    "verdict": "NOT_STRETCHED",
    "candidate": null,
@@ -239,9 +239,9 @@
   {
    "symbol": "159758",
    "class": "equity",
-   "amount_cny": 80352.7,
-   "premium_pct": -0.0293743268383606,
-   "premium_cny": -23.603064721447378,
+   "amount_cny": 80339.0,
+   "premium_pct": 0.0701895116815398,
+   "premium_cny": 56.38955178983227,
    "stretched": false,
    "verdict": "NOT_STRETCHED",
    "candidate": null,
@@ -249,11 +249,11 @@
    "note": "inside the 3.0 pp threshold"
   }
  ],
- "verdict": "UNPRICED",
+ "verdict": "NO_STRETCHED_LEG",
  "totals": {
   "legs": 5,
   "stretched_legs": 0,
-  "net_premium_cny": 191.1,
+  "net_premium_cny": 48.3,
   "swap_saving_cny": 0.0,
   "swaps_advised": 0,
   "faithful_twin_missing": 0

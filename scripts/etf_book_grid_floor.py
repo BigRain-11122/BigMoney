@@ -368,12 +368,18 @@ def build():
             "names whose grid is unreadable are charged the constant and counted, so the floor is not flattered by them.",
         ],
     }
+    return face
+
+
+def publish(face):
+    """Write the face and its page. `check` never calls this (r2902: a check that
+    rewrites the face makes every reader that sorts by mtime -- the witness -- stale
+    the instant the check passes)."""
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(face, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     write_page(face)
-    return face
 
 
 # ------------------------------------------------------------------ check
@@ -545,6 +551,16 @@ def selftest():
             with open(PAGE, "w", encoding="utf-8") as fh:
                 fh.write(old)
 
+    # 10. check() is read-only: the published face's bytes/mtime must not move (r2902)
+    if os.path.exists(OUT):
+        import contextlib
+        import io
+        before = (os.path.getmtime(OUT), hashlib.sha256(open(OUT, "rb").read()).hexdigest())
+        with contextlib.redirect_stdout(io.StringIO()):
+            check()
+        after = (os.path.getmtime(OUT), hashlib.sha256(open(OUT, "rb").read()).hexdigest())
+        leg("check(no write)", before == after, "mtime %s -> %s" % (before[0], after[0]))
+
     print("selftest %d/%d PASS%s" % (ok, ok + len(bad), "" if not bad else "  FAILED: " + ", ".join(bad)))
     return 0 if not bad else 1
 
@@ -553,6 +569,7 @@ def main(argv):
     cmd = (argv[1] if len(argv) > 1 else "status").lower()
     if cmd in ("run", "--write"):
         face = build()
+        publish(face)
         a = face["aggregate"]
         print(json.dumps({"verdict": face["verdict"], "cost_assumed_bp": a["cost_assumed_bp"],
                           "cost_floor_bp": a["cost_floor_bp"], "cost_gap_pp": a["cost_gap_pp"],

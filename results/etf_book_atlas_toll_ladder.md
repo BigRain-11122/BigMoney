@@ -10,16 +10,16 @@
 | 5 | 5.33 | 6.87 | no | n8/R10 | +4.43 | +0.32 |
 | 10 | 4.50 | 6.84 | no | n8/R10 | +3.62 | +0.42 |
 | 20 | 2.88 | 6.79 | no | n8/R10 | +1.98 | +0.59 |
-| 40 | 2.75 | 6.50 | no | n8/R20 | -1.30 | +1.04 |
+| 40 | 2.60 | 6.64 | no | n8/R20 | -1.38 | +1.02 |
 
 verdict: **ORDERING_NEVER_CLEARS_ITS_BAND**
 
-- spread falls from 6.17pp at 0bp to 2.75pp at 40bp (rank corr -1.000)
-- median cell band stays 6.89 -> 6.50pp across the same rungs (band is not the mover)
+- spread falls from 6.17pp at 0bp to 2.60pp at 40bp (rank corr -1.000)
+- median cell band stays 6.89 -> 6.64pp across the same rungs (band is not the mover)
 - at the production toll (8bp) interpolated spread 4.84pp vs band 6.85pp
-- the FAST cadence is worth +5.27pp at 0bp and -1.30pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side
-- the width knob moves the other way: +0.21 -> +1.04pp (rank corr +1.000), i.e. wider is worth more as the toll rises
-- no rung clears its own band: at zero cost the spread is already 6.17pp against a 6.89pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.75pp at 40bp)
+- the FAST cadence is worth +5.27pp at 0bp and -1.38pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side
+- the width knob moves the other way: +0.21 -> +1.02pp (rank corr +1.000), i.e. wider is worth more as the toll rises
+- no rung clears its own band: at zero cost the spread is already 6.17pp against a 6.89pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.60pp at 40bp)
 
 ## Buffer ladder (production toll 10bp/side)
 

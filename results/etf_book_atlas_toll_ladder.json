@@ -154,19 +154,19 @@
     "spread_pp": 2.88
    },
    {
-    "band_pp": 6.5,
+    "band_pp": 6.642,
     "buffer_k": 0.0,
     "clears_band": false,
     "cost": 0.004,
     "file": "etf_book_phase_atlas_cost40.json",
-    "spread_pp": 2.75
+    "spread_pp": 2.595
    }
   ]
  },
  "question": "the atlas's 12-cell ordering is judged against each cell's own phase band; both the spread and the band move with the toll. At what toll does the ordering stop clearing its own noise, and is the decay monotone?",
  "script": "scripts/etf_book_atlas_toll_ladder.py",
  "sources_bar": "2026-12-25",
- "sources_digest": "15d4b7703dcc044d21c4ed60078ab8e3222dcf21f74af83427f03c1f6b91befd",
+ "sources_digest": "32dec06ccd1d2d2627000c88af3aca8e574d83d58f65d792be2033da8da1e38c",
  "spec": {
   "baseline_cost_fraction": 0.001,
   "cadence_pair": [
@@ -217,7 +217,7 @@
    },
    {
     "file": "etf_book_phase_atlas_cost40.json",
-    "median_cagr_pp": 5.755,
+    "median_cagr_pp": 5.655,
     "n_hold": 8,
     "rebal": 20,
     "toll_bp": 40.0
@@ -230,7 +230,7 @@
    6.868,
    6.838,
    6.785,
-   6.5
+   6.642
   ],
   "break_even_toll_bp": null,
   "cadence_effect_median_pp": [
@@ -238,7 +238,7 @@
    4.433,
    3.62,
    1.982,
-   -1.302
+   -1.383
   ],
   "cadence_sign_flip_toll_bp": 40.0,
   "cadence_spread_pp": [
@@ -246,7 +246,7 @@
    4.433,
    3.62,
    1.983,
-   1.375
+   1.407
   ],
   "clears_band": [
    false,
@@ -256,12 +256,12 @@
    false
   ],
   "reasons": [
-   "spread falls from 6.17pp at 0bp to 2.75pp at 40bp (rank corr -1.000)",
-   "median cell band stays 6.89 -> 6.50pp across the same rungs (band is not the mover)",
+   "spread falls from 6.17pp at 0bp to 2.60pp at 40bp (rank corr -1.000)",
+   "median cell band stays 6.89 -> 6.64pp across the same rungs (band is not the mover)",
    "at the production toll (8bp) interpolated spread 4.84pp vs band 6.85pp",
-   "the FAST cadence is worth +5.27pp at 0bp and -1.30pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side",
-   "the width knob moves the other way: +0.21 -> +1.04pp (rank corr +1.000), i.e. wider is worth more as the toll rises",
-   "no rung clears its own band: at zero cost the spread is already 6.17pp against a 6.89pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.75pp at 40bp)"
+   "the FAST cadence is worth +5.27pp at 0bp and -1.38pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side",
+   "the width knob moves the other way: +0.21 -> +1.02pp (rank corr +1.000), i.e. wider is worth more as the toll rises",
+   "no rung clears its own band: at zero cost the spread is already 6.17pp against a 6.89pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.60pp at 40bp)"
   ],
   "rungs": 5,
   "rungs_that_clear": [],
@@ -271,7 +271,7 @@
    5.335,
    4.505,
    2.88,
-   2.75
+   2.595
   ],
   "spread_rank_corr_with_toll": -1.0,
   "toll_bp": [
@@ -287,7 +287,7 @@
    0.32,
    0.42,
    0.59,
-   1.04
+   1.025
   ],
   "width_effect_rank_corr_with_toll": 1.0,
   "width_spread_pp": [
@@ -295,7 +295,7 @@
    0.95,
    0.985,
    1.055,
-   1.305
+   1.31
   ]
  },
  "units": {

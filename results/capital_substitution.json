@@ -1,24 +1,24 @@
 {
  "artifact": "capital_substitution",
- "evidence_cutoff": "2026-12-18",
+ "evidence_cutoff": "2026-12-25",
  "face_cutoffs": {
   "carry_sizing": "2026-12-25",
   "carry_risk": "2026-12-25",
   "carry_open_capital": "2026-12-25",
-  "etf_volgate": "2026-12-18",
+  "etf_volgate": "2026-12-25",
   "idx_fut_basis": null
  },
  "lens_cny": 1000000.0,
  "target_pct": 8.0,
  "etf_book": {
-  "cagr_pct": 11.39,
-  "vol_pct": 10.47,
-  "sharpe": 1.124,
+  "cagr_pct": 11.35,
+  "vol_pct": 10.459999999999999,
+  "sharpe": 1.122,
   "maxdd_pct": -10.209999999999999,
   "cell": null,
-  "cutoff": "2026-12-18",
-  "vol_cny": 104700.0,
-  "return_cny": 113900.0
+  "cutoff": "2026-12-25",
+  "vol_cny": 104600.0,
+  "return_cny": 113500.0
  },
  "reference_product": "IM",
  "products": {
@@ -32,7 +32,7 @@
    "rung_multiple_of_lens": 1.1858,
    "affordable_at_this_capital": false,
    "vol_budget_share_pct": 118.58,
-   "equivalent_etf_position_share_pct": 90.61,
+   "equivalent_etf_position_share_pct": 90.69,
    "return_per_yuan_pct": 9.327,
    "vol_per_yuan_pct": 8.0,
    "sharpe_on_capital": 1.1659,
@@ -49,7 +49,7 @@
    "rung_multiple_of_lens": 1.1714,
    "affordable_at_this_capital": false,
    "vol_budget_share_pct": 117.14,
-   "equivalent_etf_position_share_pct": 89.5,
+   "equivalent_etf_position_share_pct": 89.59,
    "return_per_yuan_pct": 10.763,
    "vol_per_yuan_pct": 8.0,
    "sharpe_on_capital": 1.3454,
@@ -58,12 +58,12 @@
   }
  },
  "verdict": "BETTER_PER_YUAN_BUT_NOT_BUYABLE_AT_THIS_CAPITAL",
- "sentence": "One hedged IM lot risks 93,711 CNY a year = 117.1% of the 8% budget on 1,000,000, the same risk as 89.5% of the ETF book. Per yuan it needs (1,171,386), the lot returns 10.76% against 8.00% risk (Sharpe 1.35) while the ETF book returns 11.39% against 10.47% (Sharpe 1.12). That rung is 1.17x this capital, so the swap is not buyable today.",
+ "sentence": "One hedged IM lot risks 93,711 CNY a year = 117.1% of the 8% budget on 1,000,000, the same risk as 89.6% of the ETF book. Per yuan it needs (1,171,386), the lot returns 10.76% against 8.00% risk (Sharpe 1.35) while the ETF book returns 11.35% against 10.46% (Sharpe 1.12). That rung is 1.17x this capital, so the swap is not buyable today.",
  "caveats": [
   "Ruler A reads the sizing face's own hedged-vol figure; ruler C multiplies the risk face's ann_vol by the same notional. They differ by -9.0% on IM (different windows) and are printed side by side, never averaged.",
   "The ETF book's vol is its measured 8%-target implementation (it de-levers only), not the 8% target itself.",
   "Replacing the ETF core also removes its bond/cash defensive leg; this face prices risk and return, not the drawdown path in a crash.",
   "One lot is a discrete jump: there is no partial lot below the first rung."
  ],
- "generated": "2026-12-26T21:15:00+08:00"
+ "generated": "2026-12-27T19:02:19+08:00"
 }

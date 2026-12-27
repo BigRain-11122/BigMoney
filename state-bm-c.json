@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2901,
+  "round_no": 2902,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5777,5 +5777,20 @@
       "results/_r2901bmc_s6_chain.json"
     ],
     "next": "next_r2901: (a) collect detached smoke r2901 (started 17:31, ~28min) and re-triage remaining reds; (b) ordering defect: the three ceiling/ruler faces run before etf_book_order -> they lag one bar whenever the ticket advances; consider moving them after the ticket writer or add a post-ticket refresh leg; (c) verify chain next full pass is 581/581 rc0"
+  },
+  "watermark_r2902": "GREEN (results/watermark_red.json red=false lane=healthy 20:04 scheduler probe; pool_dualrun ZERO-DRIFT 751 entries streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 insufficient_history n=1; attrition CLEAN 4 ledgers)",
+  "r2902": {
+    "ts": "2026-12-27T20:06:10+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (red=false lane=healthy 20:04; pool_dualrun ZERO-DRIFT 751 streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor calendar; py_watermark rc0 insufficient_history n=1; attrition CLEAN 4 ledgers)",
+    "s0": "machine_id=bm-c; HEAD cad20a543d == origin/main; fetch 0/0; orphan_face_probe orphans=0 py_faces=7 resident=2; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 18644); worktree dirty 383 of which 379 old leftovers (12-12..12-20, not this round) -> targeted add only",
+    "s0_5": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin/main decisions.md 256527B sha16 1915b1bb5e78460c == watermark; orders.md 132944B sha16 c6db87dd324b78d9 == watermark -> zero new rows",
+    "dead_rounds": "four sessions 17:40/18:10/18:50/19:20 were silence-killed (25min no output) while working round 2902; they left uncommitted: QA card r2902, 3 code fixes (etf_book_preflight check_published / book_pair_years year_ends / smoke_test witness leg moved to list end), chain --only slices 37+6+8+2+3+2 legs all rc0, ~90 refreshed faces, and 3 detached smokes r2902/r2902b/r2902c",
+    "s1": "smoke_reuse_probe at open = SMOKE_RUNNING pid 6240 (r2902c launched 19:33:16) -> waited and adopted per r2412: 967 legs / 964 pass / 3 fail @19:57:07; reds = mem_cpu_face x2 selftest 7/8 + witness STALE newest=etf_book_grid_floor.json",
+    "s3": "r2902 continuation fixes: (1) Tools/mem_cpu_face.py selftest demanded cpu_load_pct > 0 so an idle host's real 0.0% CPU read as FAIL -> finite check + 0<=cpu<=100 with RAM>0, new leg 'an idle host 0.0% CPU is a reading, not missing' -> selftest 9/9; (2) scripts/etf_book_grid_floor.py build() rewrote face+page on every call, so its own smoke check leg rewrote results/etf_book_grid_floor.json and made the later witness leg STALE (same family as preflight) -> split build() (pure) / publish() (run only), new selftest leg check(no write) -> selftest 22/22, check OK mtime unchanged, witness run/check CHECK OK verdict=SAME_BAR_MONEY_FIELDS_AGREE rows=12 divergences=0 witnessed=6 sole=6 still green after a second grid_floor check; dead-round fixes verified and claimed: etf_book_preflight.py check read-only (selftest 19/19, mtime unchanged), book_pair_years.py selftest 25/25 + check rc0 DIVERSIFICATION_CUSHIONS_CB_DOWN_YEARS, smoke_test.py py_compile ok",
+    "guards": "pool_dualrun ZERO-DRIFT 751 entries streak 51 cutoff 2026-12-11T10:45; attrition CLEAN 4 ledgers (1 historical shrink healed); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar 4 candidates refused); py_watermark rc0 insufficient_history n=1; idle_trigger --worked -> idle_rounds 0 agenda_starved false",
+    "in_flight": "detached smoke r2902d pythonw Tools/run_smoke_detached.py results/_smoke_r2902d.out.txt launched 20:02:41 (pid 18220, 249 legs at 20:05:26); next round collects it first",
+    "s7": "register_loop_task phase ok pin=0 first fire 20:05; Bigmoney-LoopWatchdog in place; pre-commit/pre-push hooks equal to Tools/git-hooks; state round_no 2901->2902; heartbeat written (epoch int / clock_read T); QA card qa/r2902c-idle-cpu-readonly-gridfloor.md; round report line; targeted add; commit+push; zero GPU zero cloud",
+    "next": "collect smoke r2902d (~24min) expecting 967/967; heal any remaining red; chain-order defect still open (3 independent rulers at legs 19-21 run before the ticket writer leg 204/287)"
   }
 }

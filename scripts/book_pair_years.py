@@ -75,12 +75,17 @@ def _stamp(path):
 
 
 # ---------------------------------------------------------------- the arithmetic
-def year_slices(a, b, bl):
+def year_slices(a, b, bl, year_ends=None):
     """Per calendar year, cut all three columns from their common start in that year.
 
     Returns a list of dicts.  `raw_*` is each column's own start (what the parent faces
     print); `ret_*` is the common-start number this face publishes.  `gap_pp` is
     `ret - raw` in percentage points, so the reader sees what the choice cost.
+
+    `year_ends` (optional: {year: 'YYYY-MM-DD'}, the year's last official trading day)
+    flags a year whose data stops before its own last trading day as partial even when
+    the bar count is already near a full year -- on 2026-12-25 the year holds 238 bars
+    (97.9% of 243) yet is still a 10.7-month slice, not a year.
     """
     years = sorted({int(y) for y in set(a.index.year) | set(b.index.year) | set(bl.index.year)})
     rows = []
@@ -131,7 +136,11 @@ def year_slices(a, b, bl):
         return rows
     full = max(r["bars"] for r in rows)
     for r in rows:
-        r["partial"] = bool(r["bars"] < PARTIAL_BAR_RATIO * full)
+        short = r["bars"] < PARTIAL_BAR_RATIO * full
+        ye = (year_ends or {}).get(r["year"])
+        if ye and r["end"] < ye:
+            short = True
+        r["partial"] = bool(short)
         r["ann_equiv_blend"] = (
             (1.0 + r["ret_blend"]) ** (244.0 / r["bars"]) - 1.0
             if r["partial"] else None)
@@ -185,6 +194,19 @@ def _year_stats(rows, key):
 
 
 # ---------------------------------------------------------------- the face
+def _calendar_year_ends():
+    """Last official trading day per year from the on-disk calendar (None if absent)."""
+    try:
+        from exchange_calendar_audit import load_calendar
+        days = load_calendar()
+    except Exception:
+        return None
+    ends = {}
+    for d in days or []:
+        ends[int(str(d)[:4])] = str(d)
+    return ends or None
+
+
 def build(write=True, quiet=False):
     import book_pair_blend as B
 
@@ -203,7 +225,7 @@ def build(write=True, quiet=False):
     common = ra.index.intersection(re_.index)
     bl = B.blend_daily(ra.reindex(common), re_.reindex(common), w_cb)
 
-    rows = year_slices(cb_w, etf_w, bl)
+    rows = year_slices(cb_w, etf_w, bl, year_ends=_calendar_year_ends())
     verdict = verdict_of(rows)
     stats = {k: _year_stats(rows, "ret_" + k) for k in ("cb", "etf", "blend")}
 
@@ -244,8 +266,9 @@ def build(write=True, quiet=False):
             "year_return": "last level / first level - 1 inside the year's own slice",
             "caliber": blend_face.get("caliber"),
             "partial_rule": "a year whose bars fall below %.0f%% of the window's fullest "
-                            "year is marked partial and gets an annualised equivalent"
-                            % (PARTIAL_BAR_RATIO * 100),
+                            "year, or whose last bar is before that year's own last "
+                            "trading day on the exchange calendar, is marked partial and "
+                            "gets an annualised equivalent" % (PARTIAL_BAR_RATIO * 100),
             "ann_equiv": "annualised equivalent of a partial year, printed only so a "
                          "10.9-month number is not read as a year; it is not an observation",
         },
@@ -551,6 +574,17 @@ def selftest():
     ok("L14 full year not partial", rows3[0]["partial"] is False, rows3[0]["bars"])
     ok("L15 full year has no annualised equivalent",
        rows3[0]["ann_equiv_blend"] is None, rows3[0]["ann_equiv_blend"])
+
+    # L24-L25 (r2902): a year that stops before its own last trading day is a slice
+    # even when the bar count is near a full year (late December).
+    rows6 = year_slices(full, full, full,
+                        year_ends={2021: str(full.index[-1].date())})
+    ok("L24 year reaching its last trading day is not partial",
+       rows6[0]["partial"] is False, (rows6[0]["end"], rows6[0]["bars"]))
+    rows7 = year_slices(full, full, full, year_ends={2021: "2021-12-31"})
+    ok("L25 year stopping before its last trading day is partial",
+       rows7[0]["partial"] is True and rows7[0]["ann_equiv_blend"] is not None,
+       (rows7[0]["end"], rows7[0]["partial"]))
 
     # L16: endpoint reproduction -- a single-column wallet must equal that column
     rows4 = year_slices(a, b, a)     # w = 1.0 (all cb)
