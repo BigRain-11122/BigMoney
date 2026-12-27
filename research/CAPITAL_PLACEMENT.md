@@ -6,18 +6,18 @@ The book, the four-ETF basket and the futures sleeve were each measured in their
 
 | capital | ETF book (card config, size-free) | ETF book (ticket, size applied) | 4-ETF basket | futures sleeve | best | basket vs card | card vs ticket | ticket vs size | size vs effective |
 |---|---|---|---|---|---|---|---|---|---|
-| CNY 300,000 | CNY 28,470 | CNY 39,270 | CNY 28,020 | floor not met (repo only CNY 5,331) | etf_book | -0.15pp/yr | -3.60pp/yr | +0.00pp/yr | +0.00pp/yr |
-| CNY 1,000,000 | CNY 94,900 | CNY 130,900 | CNY 93,400 | floor not met (repo only CNY 17,770) | etf_book | -0.15pp/yr | -3.60pp/yr | +0.00pp/yr | +0.00pp/yr |
-| CNY 1,500,000 | CNY 142,350 | CNY 188,085 | CNY 140,100 | floor not met (repo only CNY 26,655) | etf_book | -0.15pp/yr | -3.60pp/yr | +0.55pp/yr | -0.00pp/yr |
-| CNY 3,000,000 | CNY 284,700 | CNY 218,276 (capped at CNY 1,533,884) | CNY 280,200 | floor not met (repo only CNY 53,310) | four_etf_basket | -0.15pp/yr | -3.60pp/yr | +0.56pp/yr | +5.26pp/yr |
-| CNY 8,000,000 | CNY 759,200 | CNY 307,126 (capped at CNY 1,533,884) | CNY 747,200 | CNY 84,800 | four_etf_basket | -0.15pp/yr | -3.60pp/yr | +0.56pp/yr | +8.69pp/yr |
-| CNY 50,000,000 | CNY 4,745,000 | CNY 1,053,466 (capped at CNY 1,533,884) | CNY 4,670,000 | CNY 680,000 | four_etf_basket | -0.15pp/yr | -3.60pp/yr | +0.56pp/yr | +10.43pp/yr |
+| CNY 300,000 | CNY 28,620 | CNY 39,270 | CNY 27,870 | floor not met (repo only CNY 5,331) | etf_book | -0.25pp/yr | -3.55pp/yr | +0.00pp/yr | +0.00pp/yr |
+| CNY 1,000,000 | CNY 95,400 | CNY 130,900 | CNY 92,900 | floor not met (repo only CNY 17,770) | etf_book | -0.25pp/yr | -3.55pp/yr | +0.00pp/yr | +0.00pp/yr |
+| CNY 1,500,000 | CNY 143,100 | CNY 188,085 | CNY 139,350 | floor not met (repo only CNY 26,655) | etf_book | -0.25pp/yr | -3.55pp/yr | +0.55pp/yr | -0.00pp/yr |
+| CNY 3,000,000 | CNY 286,200 | CNY 218,276 (capped at CNY 1,533,884) | CNY 278,700 | floor not met (repo only CNY 53,310) | four_etf_basket | -0.25pp/yr | -3.55pp/yr | +0.56pp/yr | +5.26pp/yr |
+| CNY 8,000,000 | CNY 763,200 | CNY 307,126 (capped at CNY 1,533,884) | CNY 743,200 | CNY 76,000 | four_etf_basket | -0.25pp/yr | -3.55pp/yr | +0.56pp/yr | +8.69pp/yr |
+| CNY 50,000,000 | CNY 4,770,000 | CNY 1,053,466 (capped at CNY 1,533,884) | CNY 4,645,000 | CNY 680,000 | four_etf_basket | -0.25pp/yr | -3.55pp/yr | +0.56pp/yr | +10.43pp/yr |
 
 Four columns, four different statements, and they add up exactly to the gap in the table above (a selftest leg enforces the sum). **basket vs card**: the basket beats the card's own configuration, size-free -- the book loses that one on its own terms. **card vs ticket**: the card headline is not the rule the order sheet executes; this is that distance, measured knob by knob in `research/ETF_BOOK_CAGR_RECONCILE.md`. **ticket vs size**: impact only, taken from the capacity ladder's own delta rather than from its absolute levels (which are priced on a different universe). **size vs effective**: the part of the account that cannot be deployed and earns repo.
 
 ## How to read it
 
-* Every number is read from a published face, not re-measured: book card headline 9.49%/yr (results/etf_book_spanning.json), book level as traded 13.09%/yr (the executable ticket, results/etf_book_cagr_reconcile.json), basket 9.34%/yr (results/etf_book_spanning.json), sleeve lot arm (results/futures_sleeve_economics.json).
+* Every number is read from a published face, not re-measured: book card headline 9.54%/yr (results/etf_book_spanning.json), book level as traded 13.09%/yr (the executable ticket, results/etf_book_cagr_reconcile.json), basket 9.29%/yr (results/etf_book_spanning.json), sleeve lot arm (results/futures_sleeve_economics.json).
 * Risk is not free: the ticket carries ~13.5% vol and a ~-16% max drawdown against the card's 10.2% / -11.8% -- it earns more because it takes more, Sharpe 1.04 vs 0.99.
 * The card headline and the executable ticket are DIFFERENT books: the card prints a 12-name 8%-vol-target run, the order sheet trades 5 names with a 0.20 beta cover at 8bp. The distance between them (+3.7pp/yr on the same stack) is decomposed knob by knob in research/ETF_BOOK_CAGR_RECONCILE.md, including the -1.25pp width x rule interaction.
 * The capacity face's absolute levels (7.2-7.4%/yr) are priced on a different universe (un-repaired panel, no class filter) and run ~5.5pp/yr below the production stack at identical settings; only its impact DELTA is used here, never its levels.

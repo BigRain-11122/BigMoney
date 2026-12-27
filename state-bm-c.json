@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2887,
+  "round_no": 2888,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5571,5 +5571,20 @@
     "not_done": "(a) chain 2876 legs 224..581 (358 left); (b) 4 resident reds not re-asked; (c) checkonly sweep 226/262 not resumed under chain; (d) working-tree leftovers from 12-08..12-26 not committed",
     "next": "launch next S6 chain slice (leg 224+, 16 legs/~500s) and keep retiring the 358-leg backlog; then re-ask resident reds in a clean window <=48h",
     "CEO 三行": "当前活=续跑 S6 链 2876 切片 m（腿 208–223）把 2026-12-25 数据面推到订单/容量/波动门 ｜ 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_fill_window_price.json（THREE_DAYS_IS_THE_KNEE）+ etf_book_flip_contamination.json（MATERIAL·169 flips +1.13pp/年）+ etf_book_order/TICKET-2026-12-25.json ＋ qa\\s6-chain-slice-m-r2887.md ｜ 下个里程碑=S6 链下一片腿 224 起（余 358 腿，≤48h）"
+  },
+  "r2888": {
+    "ts": "2026-12-27T11:38:01+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy; scheduler probe 11:20; py_watermark probe 11:35 rc0 py_low_board_clear)",
+    "s0": "machine_id=bm-c; HEAD 640c755cc3 (r2887 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces=5, resident_servers=0); repo_write_contention --lookback-min 45 rc0 CLEAN (single host) -> shared faces allowed; worktree dirty leftovers (12-08..12-26, not this round) -> targeted add only",
+    "s05": "orders 120 files / ack 275 / unacked=0; group decisions blob subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c; orders blob 132944B sha16 c6db87dd324b78d9 -> unchanged vs held watermarks, zero new rows",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (965 legs / 965 pass / 0 fail @2026-12-13T14:09:13) -> adopted per r2412, not re-run",
+    "product": "S6 chain 2876 slice n (detached pythonw, results/_s6chain_r2888n.out.txt): legs 224-234, 11/11 rc0 in 684s; done 230 rc0 + 4 resident reds = 234/581, 347 legs remain. Refreshed/wrote at cutoff 2026-12-25: capacity_rule written; capacity_floor_gap FLOOR_BEYOND_PRICED_ENVELOPE (floor 20,000,000 vs best 13,794,151 = 69.0%); futures_sleeve_economics FRESH; capital_placement written (+research/CAPITAL_PLACEMENT.md); cagr_reconcile OK card 9.54% ticket 13.01% total 3.47pp interaction -1.23pp; hysteresis grid [0.0..0.5]; buffer_adoption COST_KNOB_ONLY 60 cells; hysteresis_paths CHECK OK 4 arms 100 cells MIXED_NO_SURVIVOR; buffer_price_of_size CHECK OK 4 arms 80 cells cost_ref 20.26bp@10M; sleeve_gate NO_GATE; sleeve_paths 15 paths NO_GATE reproduced",
+    "verify": "slice transcript slice: 11 legs in 684s rc0=11 nonzero=-, EXIT 0; chain status after: INTERRUPTED done=230 resident_red=4 remaining=347; pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit FLAG:pool_starvation,supply_floor (calendar, pre-existing); attrition CLEAN (4 ledgers, historical shrink healed); saturation_engine idle; idle_trigger --worked cleared (idle_rounds=0, agenda_starved=false); heartbeat_write apply ok",
+    "s6": "chain 2876 slice n ran 224-234; resident red roster unchanged (lane_source_truth rc3 source-down, astock_veto_coverage_noise rc3, chain_contract_checkonly_audit rc1 sweep incomplete, capital_two_legs_risk rc1 healed on disk journal untouched per r1345); next slice starts leg 235",
+    "s7": "state 2887->2888 + r2888 entry (indent 2 round-trip exact); heartbeat heartbeat_write apply (epoch int, ISO T); round report line; targeted add; commit+push; no scheduled tasks touched; zero GPU/cloud",
+    "not_done": "(a) chain 2876 legs 235..581 (347 left); (b) 4 resident reds not re-asked; (c) checkonly sweep not resumed under chain; (d) working-tree leftovers from 12-08..12-26 not committed",
+    "next": "launch next S6 chain slice (leg 235+, 16 legs/~500s) and keep retiring the 347-leg backlog; then re-ask resident reds in a clean window <=48h",
+    "CEO 三行": "当前活=续跑 S6 链 2876 切片 n（腿 224–234）把 2026-12-25 容量/滞回/缓冲门面推到当前 bar ｜ 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_capacity_floor_gap.json（FLOOR_BEYOND_PRICED_ENVELOPE·13.79M=地板的 69.0%）+ results/capital_placement.json + research/CAPITAL_PLACEMENT.md + qa\\s6-chain-slice-n-r2888.md ｜ 下个里程碑=S6 链下一片腿 235 起（余 347 腿，≤48h）"
   }
 }
