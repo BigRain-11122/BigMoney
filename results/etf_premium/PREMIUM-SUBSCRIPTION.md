@@ -131,7 +131,7 @@ closure calendar (NYSE closures, rule-derived: New Year, MLK, Presidents, Good F
 | NYSE | rule list, window (prev_stamp, stamp] | 0/0 | n/a | 4.7% | n/a | no |
 | HKEX | measured on HSI (no bar / half day / shut weekday in the gap) | 0/0 | n/a | 6.2% | n/a | no |
 
-HKEX series used here: **3287 sessions, 2013-08-20..2026-12-24** (read: fetched). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 0/0 runs at 50% of trailing turnover, 0 at 60%, 0 at 70% -- and the page quotes no single one as the answer.
+HKEX series used here: **3287 sessions, 2013-08-20..2026-12-24** (read: cache). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 0/0 runs at 50% of trailing turnover, 0 at 60%, 0 at 70% -- and the page quotes no single one as the answer.
 
 ### What this changes in the reading
 

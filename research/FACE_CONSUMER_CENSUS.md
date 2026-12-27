@@ -8,8 +8,8 @@ evidence set: `results/**/*.json` (depth <= 2), readable against `scripts/`, `To
 | CODE_SINGLE | 1119 | exactly one source file names it (producer or lone reader) |
 | PROSE_ONLY | 83 | only docs/research names it |
 | ORPHAN | 390 | nothing names it (undated only) |
-| DATED_CODE | 425 | dated snapshot, named somewhere |
-| DATED_ORPHAN | 783 | dated snapshot, named nowhere |
+| DATED_CODE | 428 | dated snapshot, named somewhere |
+| DATED_ORPHAN | 780 | dated snapshot, named nowhere |
 | SCRATCH | 4925 | not a face (receipts / backups / hash scratch) |
 
 undated faces: **2590** of 8723 (dated snapshots and scratch excluded from every verdict below)
@@ -84,4 +84,4 @@ One file naming a face is not a consumer: it is usually the producer. These are 
 - `results/carry_three_lines_common_window.json` ← `scripts/carry_three_lines_common_window.py`
 - `results/cash_shelf_total_return_audit.json` ← `scripts/cash_shelf_total_return_audit.py`
 
-`generated` 2026-12-27T15:06:44+08:00 · every count above is a face count, not a read count.
+`generated` 2026-12-27T15:24:15+08:00 · every count above is a face count, not a read count.
