@@ -19142,7 +19142,7 @@ r2854 的七张 DRIFT 面装上 `face_input_gate` 后按 12-11 面板重跑，`e
 
 ### E-20261227-r2892 · 判据里写死的「决策日还在未来」，跨过那天就是永久红
 
-r2892：tf_book_cut_gate_pass 的 check 写于 11-12，断言「可实施臂 last k == 未切臂 0.460979 且 > cap 0.402137，因为决策日 2026-12-09 还在未来」。面板走到 2026-12-25、决策日已过：cut_from() 从 12-09 起把 k 夹在 cap，该臂 last k = 0.402137 = min(ticket, cap) → 15 项里 1 项永远红。面自身读数 CUT_CHANGES_NO_VERDICT（ADMIT→ADMIT，top-2 −2.56pp，CAGR 7.08→6.52）成立，错在判据没跟着窗口跨过决策日。
+r2892：etf_book_cut_gate_pass 的 check 写于 11-12，断言「可实施臂 last k == 未切臂 0.460979 且 > cap 0.402137，因为决策日 2026-12-09 还在未来」。面板走到 2026-12-25、决策日已过：cut_from() 从 12-09 起把 k 夹在 cap，该臂 last k = 0.402137 = min(ticket, cap) → 15 项里 1 项永远红。面自身读数 CUT_CHANGES_NO_VERDICT（ADMIT→ADMIT，top-2 −2.56pp，CAGR 7.08→6.52）成立，错在判据没跟着窗口跨过决策日。
 
 正法：implementable_arm_reads() 按窗口末 bar 与决策日两相位判定（< 决策日 → 原断言；≥ → last k == min(ticket, cap)）；selftest 20→23 腿（前相位、后相位、后相位未切仍红）。
 

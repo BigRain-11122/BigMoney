@@ -620,9 +620,11 @@ def _selftest():
         row = price_product(prod, price, scaled)
         if row.get("status") == "ok":
             after[prod] = row["headroom_multiple"]
+    # Both readings are published rounded to 2 decimals, so a cross-ratio inherits
+    # up to half a unit on each side: |before - 50*after| <= 50*0.005 + 0.005.
     leg("50x the desk rung cuts headroom 50x",
-        all(abs(before[p] / after[p] - 50.0) < 0.05 for p in after if p in before
-            and before[p] and after[p]),
+        all(abs(before[p] - 50.0 * after[p]) <= 50.0 * 0.005 + 0.005 for p in after
+            if p in before and before[p] and after[p]),
         str({p: (before.get(p), after.get(p)) for p in after}))
 
     # behavioural: a hand-edited published number must be caught by check()

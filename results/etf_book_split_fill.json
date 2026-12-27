@@ -1,5 +1,5 @@
 {
- "evidence_cutoff": "2026-12-11",
+ "evidence_cutoff": "2026-12-25",
  "question": {
   "capital_cny": 2471448,
   "n_hold": 5,
@@ -17,18 +17,18 @@
   "card_id": "execution_line_1pct_vs_5pct",
   "exit_axis": "rebalance schedule (rebal=20); no stop -- splitting changes execution, not the signal"
  },
- "universe": 1550,
+ "universe": 1565,
  "flips_repaired": 169,
  "arms": [
   {
    "label": "same_day_uncapped",
-   "years": 6.94,
+   "years": 6.98,
    "start_level": 0.9993,
-   "cagr": 0.1035,
-   "vol": 0.106,
-   "sharpe": 1.019,
+   "cagr": 0.1029,
+   "vol": 0.1057,
+   "sharpe": 1.016,
    "maxdd": -0.0986,
-   "calmar": 1.05,
+   "calmar": 1.04,
    "worst_year": 0.0238,
    "neg_years": 0,
    "worst_month": -0.0338,
@@ -44,20 +44,20 @@
     "over_3d": 0,
     "over_3d_pct": 0.0
    },
-   "mean_cash": 0.3034,
+   "mean_cash": 0.3035,
    "mean_scale": 0.6964,
    "unfinished_by_cutoff": false,
    "loss_pp": 0.0
   },
   {
    "label": "split_1d_at_cap",
-   "years": 6.94,
+   "years": 6.98,
    "start_level": 0.9993,
-   "cagr": 0.1051,
-   "vol": 0.1057,
-   "sharpe": 1.036,
+   "cagr": 0.1045,
+   "vol": 0.1054,
+   "sharpe": 1.033,
    "maxdd": -0.0982,
-   "calmar": 1.07,
+   "calmar": 1.06,
    "worst_year": 0.0244,
    "neg_years": 0,
    "worst_month": -0.0335,
@@ -65,26 +65,26 @@
    "split_days": 1,
    "cap_share": 0.01,
    "leg_days": {
-    "n": 728,
+    "n": 737,
     "worst": 5,
     "median": 1.0,
     "p90": 2.0,
-    "p99": 3.730000000000018,
-    "over_3d": 8,
-    "over_3d_pct": 1.099
+    "p99": 4.0,
+    "over_3d": 9,
+    "over_3d_pct": 1.221
    },
-   "mean_cash": 0.3044,
+   "mean_cash": 0.3045,
    "mean_scale": 0.6964,
-   "unfinished_by_cutoff": true,
+   "unfinished_by_cutoff": false,
    "loss_pp": -0.16
   },
   {
    "label": "split_2d_at_cap",
-   "years": 6.94,
+   "years": 6.98,
    "start_level": 0.9996,
-   "cagr": 0.1006,
-   "vol": 0.1059,
-   "sharpe": 0.995,
+   "cagr": 0.1001,
+   "vol": 0.1056,
+   "sharpe": 0.992,
    "maxdd": -0.0985,
    "calmar": 1.02,
    "worst_year": 0.0153,
@@ -94,50 +94,50 @@
    "split_days": 2,
    "cap_share": 0.01,
    "leg_days": {
-    "n": 728,
+    "n": 737,
     "worst": 5,
     "median": 2.0,
     "p90": 2.0,
-    "p99": 3.0,
-    "over_3d": 7,
-    "over_3d_pct": 0.962
+    "p99": 3.6399999999999864,
+    "over_3d": 8,
+    "over_3d_pct": 1.085
    },
-   "mean_cash": 0.3038,
+   "mean_cash": 0.3039,
    "mean_scale": 0.6964,
-   "unfinished_by_cutoff": true,
-   "loss_pp": 0.29
+   "unfinished_by_cutoff": false,
+   "loss_pp": 0.28
   },
   {
    "label": "split_3d_at_cap",
-   "years": 6.94,
+   "years": 6.98,
    "start_level": 0.9998,
-   "cagr": 0.1006,
-   "vol": 0.1057,
-   "sharpe": 0.996,
+   "cagr": 0.1,
+   "vol": 0.1055,
+   "sharpe": 0.993,
    "maxdd": -0.0944,
-   "calmar": 1.07,
-   "worst_year": 0.0075,
+   "calmar": 1.06,
+   "worst_year": 0.0077,
    "neg_years": 0,
    "worst_month": -0.04,
    "pos_months_pct": 0.614,
    "split_days": 3,
    "cap_share": 0.01,
    "leg_days": {
-    "n": 728,
+    "n": 737,
     "worst": 5,
     "median": 3.0,
     "p90": 3.0,
-    "p99": 3.0,
-    "over_3d": 7,
-    "over_3d_pct": 0.962
+    "p99": 3.6399999999999864,
+    "over_3d": 8,
+    "over_3d_pct": 1.085
    },
-   "mean_cash": 0.3038,
+   "mean_cash": 0.3039,
    "mean_scale": 0.6964,
-   "unfinished_by_cutoff": true,
+   "unfinished_by_cutoff": false,
    "loss_pp": 0.29
   }
  ],
- "baseline_published_cagr": 0.1035,
+ "baseline_published_cagr": 0.1029,
  "repro_gap_pp": 0.0,
  "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
  "crit": {
@@ -146,9 +146,9 @@
   "H3_repro_tol_pp": 0.05
  },
  "answers": {
-  "a_execution_gate": "the 1% line needs a split; the 2-day arm loses 0.29pp/yr and its worst leg needs 5 day(s)",
+  "a_execution_gate": "the 1% line needs a split; the 2-day arm loses 0.28pp/yr and its worst leg needs 5 day(s)",
   "b_ticket_line": "split over 2 fills, each capped at 1% of ADV; the same-day uncapped arm is the published convention",
-  "c_live_page": "print the 2-day loss (0.29pp/yr) and the worst-leg tail (7 legs over 3d) beside the capacity line"
+  "c_live_page": "print the 2-day loss (0.28pp/yr) and the worst-leg tail (8 legs over 3d) beside the capacity line"
  },
  "caliber": {
   "engine": "nobond_vt08 lag1 next-open, 5 names, rebal 20, 10bp/side, 8% vol target",

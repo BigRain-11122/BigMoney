@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2897,
+  "round_no": 2898,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5713,5 +5713,19 @@
     "s7": "state round_no 2896->2897 + r2897 record (indent 2); heartbeat heartbeat_write apply (epoch int / clock_read ISO T); round report line; targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
     "not_done": "chain 2876 remaining 127 legs (455..581, r2897a in flight); smoke final outcome not collected (SMOKE_RUNNING -> next round); 3 permanent reds registered not healed (lane_source_truth moneyflow SOURCE_DOWN / astock_veto_coverage_noise unsettled_panel / t35_open_fill_verify 12-25 marks hole host_down); CODELY.md not appended (49649B near 50KB line); old worktree leftovers not committed"
   },
-  "watermark_r2897": "GREEN (red=false lane=healthy; 15:23:02 probe; py_watermark 15:22 rc0 insufficient_history n=1)"
+  "watermark_r2897": "GREEN (red=false lane=healthy; 15:23:02 probe; py_watermark 15:22 rc0 insufficient_history n=1)",
+  "r2898": {
+    "ts": "2026-12-27T15:46:55+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 15:44 compute_audit rc0; py_watermark 15:44 rc0 py_low_with_work_cands n=2)",
+    "s0": "machine_id=bm-c; HEAD bcd85dad0f (r2897 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 25672); round-open worktree dirty 389 leftovers (12-08..12-27, not this round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale historical notes); inbox 1 unread (12-19 msg to bm-a) untouched",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 896/967 pass, 70 fail, 1 unverified (run 15:01:56-15:30:21 by r2896, overlapped the chain refresh) -> triaged: 41 STALE faces (chain legs 482-568 refresh writers + page legs 577-581 not yet run) + genuine ones fixed below; full re-smoke after chain completes",
+    "product": "S6 chain 2876 slice r2898a collected: legs 471-481 (11 legs, 464s, rc0=11) -> done 481/581 (470 rc0 + 11 red), 100 left; launched slice r2898b detached (wrapper pid 9820). Smoke-fail heals: 4 stale faces re-derived to 12-25: etf_book_held_leg_forward_watch (check OK legs=8 FORWARD_HOLDS_DROPPED_LEGS_OFTEN_BUT_TOO_FEW_DECISIONS), etf_book_k_rule_gap_series (check OK GAP_IS_CALIBER levels=7), etf_book_split_fill (check OK repro 0.000pp loss_2d=0.28pp) -> ceo_live_usage selftest ALL PASS (was 4 FAIL), etf_book_decision_line (CHECK_OK 4 fields). Two code fixes: scripts/idx_fut_carry_capacity_lots.py selftest 50x leg now compares |before - 50*after| <= 50*0.005+0.005 (both readings rounded to 2 decimals; old ratio tolerance 0.05 failed at 50.07 for IC) -> SELFTEST 15/15; knowledge/METHODOLOGY_ASSETS.md stray 0x1b replaced by 'e' (r2892 line 'etf_book_cut_gate_pass') -> control-char config leg clean. Slice legs: 471 idx_fut_carry_rent_by_component MIXED_RENT/REBUDGETING_WOULD_HELP; 472 idx_fut_carry_rebudget_floor FLOOR_ABOVE_CAPACITY; 473 carry_risk_dial_vs_book DIAL_FITS_EVERY_SESSION; 474 cadence_regime_split REGIME_SPLIT_CONSISTENT cells=142; 475 cadence_cell_independence CELL_INDEPENDENCE_CONSISTENT copies=14; 476 bench_cash_yardstick 18 faces/10 arms; 477 bench_census_arm_contradiction HEADLINE_OVERSTATES_MERIT; 478 cadence_comparable MATCHED_SIGN_HOLDS; 479 cadence_start_dates 44 cells/22 starts; 480 three_book_wallet 1691 bars Sharpe 1.085; 481 three_book_wallet_holdout REFITTING_HURTS.",
+    "verify": "attrition_ledger_guard CLEAN (4 ledgers); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 py_low_with_work_cands n=2; idle_trigger --worked -> idle_rounds 0 agenda_starved false; orphan_face_probe orphans=0; zero GPU zero cloud",
+    "in_flight": "detached slice pythonw Tools/run_chain_detached.py results/_s6chain_r2898b.out.txt 2876 40 420 (wrapper pid 9820) launched 15:46, running at round close (leg 481 done, remaining 100: 482..581)",
+    "s7": "state round_no 2897->2898 + r2898 record (indent 2); heartbeat heartbeat_write apply (epoch int / clock_read ISO T); qa/s6-chain-slice-ab-r2898.md; round report line; targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
+    "not_done": "chain 2876 legs 482..581 (100 left, r2898b in flight); full smoke re-run pending chain completion (41 STALE + page-consistency fails expected to heal at tail legs 482-581); 3 permanent reds registered not healed (lane_source_truth moneyflow SOURCE_DOWN / astock_veto_coverage_noise unsettled_panel / t35_open_fill_verify 12-25 marks hole host_down); CODELY.md not appended (49649B near 50KB line); old worktree leftovers not committed"
+  },
+  "watermark_r2898": "GREEN (red=false lane=healthy; 15:44 compute_audit rc0; py_watermark 15:44 rc0 py_low_with_work_cands n=2)"
 }
