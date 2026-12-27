@@ -12,8 +12,8 @@
  "cells_unreadable": [],
  "rulers": {
   "baseline_published": {
-   "k": 0.45663,
-   "delta_vs_now_pp": 5.45
+   "k": 0.457321,
+   "delta_vs_now_pp": 5.52
   },
   "window": {
    "k": 0.411747,
@@ -36,10 +36,10 @@
  "k_floor_semantics": "min k across every ruler (NOT the issued floor; see k_issued)",
  "k_issued": 0.402137,
  "k_issued_cell": "window_x_universe",
- "k_ceiling": 0.45663,
+ "k_ceiling": 0.457321,
  "deployed_floor_cny": 291914.98,
- "deployed_ceiling_cny": 456630.29,
- "range_pp": 16.47,
+ "deployed_ceiling_cny": 457321.27,
+ "range_pp": 16.54,
  "widest_mover": "denominator",
  "widest_mover_pp": -11.02,
  "n_below_money": 1,
@@ -47,14 +47,14 @@
  "the_size_in_force_is_the_floor": false,
  "the_size_in_force_is_the_ceiling": false,
  "verdict": "SIZE_IS_A_RULER_CHOICE",
- "sentence": "the same rule priced on the same panel lands between k=0.291915 and k=0.456630 (16.47pp of range, widest mover=denominator -11.02pp); the money sits inside that range at k=0.402137 -- 1 readings below it, 3 above it, floor CNY 291,915 against CNY 402,137 deployed",
+ "sentence": "the same rule priced on the same panel lands between k=0.291915 and k=0.457321 (16.54pp of range, widest mover=denominator -11.02pp); the money sits inside that range at k=0.402137 -- 1 readings below it, 3 above it, floor CNY 291,915 against CNY 402,137 deployed",
  "face": "etf_book_size_rulers_decision",
- "evidence_cutoff": "2026-12-18",
- "ticket_file": "TICKET-2026-12-18.json",
+ "evidence_cutoff": "2026-12-25",
+ "ticket_file": "TICKET-2026-12-25.json",
  "decision_date": "2026-12-09",
  "decision_date_source": "sheet_last_decision_bar",
  "decision_date_rolling": null,
- "decision_date_why": "官方日历里 '2026-12-18' 之后没有落在相位 0 的交易日; the clock cannot name a future grid bar, so this table signs for the session the sheet itself decided at (2026-12-09)",
+ "decision_date_why": "官方日历里 '2026-12-25' 之后没有落在相位 0 的交易日; the clock cannot name a future grid bar, so this table signs for the session the sheet itself decided at (2026-12-09)",
  "beta_target": 0.2,
  "panel_work": "run",
  "market_proxy": "510300",
@@ -65,32 +65,32 @@
  },
  "cells": {
   "baseline_published": {
-   "beta": 0.43799109698198807,
-   "k": 0.45663028627320434,
-   "k_today": 0.45732126764073777,
-   "beta_today": 0.43732932218913534,
-   "as_of_bar": "2026-11-20",
-   "bars": 1688,
+   "beta": 0.4373293221891351,
+   "k": 0.45732126764073805,
+   "k_today": 0.45732126764073805,
+   "beta_today": 0.4373293221891351,
+   "as_of_bar": "2026-12-18",
+   "bars": 1693,
    "universe": "all classes on the panel",
    "window": "full"
   },
   "window": {
-   "beta": 0.48573526386326726,
-   "k": 0.4117469224064804,
+   "beta": 0.4857352638632671,
+   "k": 0.4117469224064806,
    "bars": 406,
    "universe": "all classes on the panel",
    "window": "common (2025-04-10..2026-12-09)"
   },
   "universe": {
-   "beta": 0.464971548275406,
-   "k": 0.43013384526818094,
-   "bars": 1688,
+   "beta": 0.46497154827540566,
+   "k": 0.43013384526818127,
+   "bars": 1693,
    "universe": "graded (equity,commodity,convertible)",
    "window": "full"
   },
   "window_x_universe": {
-   "beta": 0.4973428989823374,
-   "k": 0.40213703746296536,
+   "beta": 0.4973428989823369,
+   "k": 0.40213703746296575,
    "bars": 406,
    "universe": "graded (equity,commodity,convertible)",
    "window": "common (2025-04-10..2026-12-09)"
@@ -109,13 +109,13 @@
  },
  "arms": {
   "published": {
-   "symbols": 1562,
+   "symbols": 1564,
    "beta": 0.437329,
    "k": 0.457321,
    "decision_bar": "2026-12-18"
   },
   "graded": {
-   "symbols": 1323,
+   "symbols": 1325,
    "beta": 0.464972,
    "k": 0.430134,
    "decision_bar": "2026-12-18"
@@ -131,8 +131,8 @@
  },
  "identity_broken": [],
  "graded_split_receipt_ticket": "TICKET-2026-12-11.json",
- "graded_split_leg_note": "graded k not judged here: the split receipt priced TICKET-2026-12-11.json, this table TICKET-2026-12-18.json (its own chain leg rebuilds it)",
- "ticket_k_reproduced_on_bar": "2026-11-20",
+ "graded_split_leg_note": "graded k not judged here: the split receipt priced TICKET-2026-12-11.json, this table TICKET-2026-12-25.json (its own chain leg rebuilds it)",
+ "ticket_k_reproduced_on_bar": "2026-12-18",
  "ticket_book_decided_at": "2026-12-09",
  "prereg_requirements": [
   "1. fix the ruler before looking: which window (common vs full) and which universe (all vs graded) is the declared measurement universe",
@@ -140,6 +140,6 @@
   "3. if the declared size is the floor rather than the ceiling, sign the risk budget it implies (target 0.20 is a budget, not an optimum -- r1447)",
   "4. carry the chosen size into the 2026-12-09 ticket and print the three unused readings next to it so the choice stays visible"
  ],
- "elapsed_sec": 49.0,
- "generated": "2026-12-20T17:34:08+0800"
+ "elapsed_sec": 43.2,
+ "generated": "2026-12-27T11:06:58+0800"
 }

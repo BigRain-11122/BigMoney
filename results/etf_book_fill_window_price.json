@@ -2,8 +2,8 @@
  "artifact": "etf_book_fill_window_price",
  "schema": "etf_book_fill_window_price/v1",
  "script": "scripts/etf_book_fill_window_price.py",
- "generated": "2026-12-11T19:15:07+08:00",
- "evidence_cutoff": "2026-12-11",
+ "generated": "2026-12-27T11:05:13+08:00",
+ "evidence_cutoff": "2026-12-25",
  "machine": "bm-c",
  "bot": "round 2731",
  "criteria": {
@@ -28,90 +28,90 @@
   "frozen": "written before the first run; the tape, the windows and the charge are not tuned here"
  },
  "repro": {
-  "cagr_pct": 13.8904,
+  "cagr_pct": 13.8659,
   "published": 13.9,
   "tol_pp": 0.05,
   "passed": true
  },
- "n_decisions": 169,
+ "n_decisions": 170,
  "by_capital": [
   {
    "capital_cny": 20000000.0,
    "curve": {
     "1": {
-     "filled_cny": 2681819431.35,
-     "filled_pct": 84.3881,
-     "legs_clipped": 409,
+     "filled_cny": 2696020654.03,
+     "filled_pct": 84.3806,
+     "legs_clipped": 412,
      "missing_adv_legs": 0,
-     "impact_bp": 20.1019,
+     "impact_bp": 20.1107,
      "drift_bp": 0.0,
-     "total_bp": 20.1019,
+     "total_bp": 20.1107,
      "drift_p50_bp": 0.0,
      "drift_share_helped": 0.0
     },
     "2": {
-     "filled_cny": 3059947705.06,
-     "filled_pct": 96.2866,
-     "legs_clipped": 150,
+     "filled_cny": 3076243172.71,
+     "filled_pct": 96.2808,
+     "legs_clipped": 151,
      "missing_adv_legs": 0,
-     "impact_bp": 17.9143,
-     "drift_bp": -2.7604,
-     "total_bp": 15.1539,
-     "drift_p50_bp": -0.0,
-     "drift_share_helped": 0.5004
+     "impact_bp": 17.9195,
+     "drift_bp": -2.7331,
+     "total_bp": 15.1864,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4989
     },
     "3": {
-     "filled_cny": 3158104945.4,
-     "filled_pct": 99.3753,
+     "filled_cny": 3175220472.95,
+     "filled_pct": 99.3786,
      "legs_clipped": 44,
      "missing_adv_legs": 0,
-     "impact_bp": 16.2258,
-     "drift_bp": -2.8444,
-     "total_bp": 13.3814,
-     "drift_p50_bp": -2.5329,
-     "drift_share_helped": 0.5178
+     "impact_bp": 16.2256,
+     "drift_bp": -2.7324,
+     "total_bp": 13.4932,
+     "drift_p50_bp": -2.5025,
+     "drift_share_helped": 0.5163
     },
     "5": {
-     "filled_cny": 3177957882.71,
+     "filled_cny": 3195073410.26,
      "filled_pct": 100.0,
      "legs_clipped": 1,
      "missing_adv_legs": 0,
-     "impact_bp": 13.9045,
-     "drift_bp": -0.5632,
-     "total_bp": 13.3413,
-     "drift_p50_bp": -2.71,
-     "drift_share_helped": 0.5113
+     "impact_bp": 13.8962,
+     "drift_bp": -0.4407,
+     "total_bp": 13.4555,
+     "drift_p50_bp": -2.6394,
+     "drift_share_helped": 0.5112
     },
     "8": {
-     "filled_cny": 3177957882.71,
+     "filled_cny": 3195073410.26,
      "filled_pct": 100.0,
      "legs_clipped": 1,
      "missing_adv_legs": 0,
-     "impact_bp": 12.1238,
-     "drift_bp": 3.0681,
-     "total_bp": 15.192,
-     "drift_p50_bp": -0.6553,
-     "drift_share_helped": 0.5025
+     "impact_bp": 12.1103,
+     "drift_bp": 3.2371,
+     "total_bp": 15.3475,
+     "drift_p50_bp": -0.0,
+     "drift_share_helped": 0.5018
     },
     "10": {
-     "filled_cny": 3177957882.71,
+     "filled_cny": 3195073410.26,
      "filled_pct": 100.0,
      "legs_clipped": 1,
      "missing_adv_legs": 0,
-     "impact_bp": 11.4142,
-     "drift_bp": 6.3508,
-     "total_bp": 17.765,
-     "drift_p50_bp": -0.2736,
-     "drift_share_helped": 0.5004
+     "impact_bp": 11.3986,
+     "drift_bp": 6.4866,
+     "total_bp": 17.8852,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4996
     },
     "20": {
-     "filled_cny": 3177957882.71,
+     "filled_cny": 3195073410.26,
      "filled_pct": 100.0,
      "legs_clipped": 1,
      "missing_adv_legs": 0,
-     "impact_bp": 9.6669,
-     "drift_bp": 16.6183,
-     "total_bp": 26.2852,
+     "impact_bp": 9.6428,
+     "drift_bp": 16.6703,
+     "total_bp": 26.3131,
      "drift_p50_bp": -1.6502,
      "drift_share_helped": 0.5018
     }
@@ -128,98 +128,98 @@
    "judgement": {
     "verdict": "THREE_DAYS_IS_THE_KNEE",
     "detail": {
-     "one_shot_total_bp": 20.1019,
-     "one_shot_filled_pct": 84.3881,
-     "spread_saving_bp": 6.7606,
+     "one_shot_total_bp": 20.1107,
+     "one_shot_filled_pct": 84.3806,
+     "spread_saving_bp": 6.6552,
      "baseline_days": 3,
-     "baseline_total_bp": 13.3814,
-     "beyond_baseline_saving_bp": 0.0401,
+     "baseline_total_bp": 13.4932,
+     "beyond_baseline_saving_bp": 0.0377,
      "best_days": 5,
-     "best_total_bp": 13.3413,
+     "best_total_bp": 13.4555,
      "best_filled_pct": 100.0,
-     "impact_falls_bp": 2.3213,
-     "drift_moves_bp": 2.2812
+     "impact_falls_bp": 2.3294,
+     "drift_moves_bp": 2.2917
     }
    },
-   "sentence": "20000000 元：一次性下单付 20.10 bp、只成交 84.4%；摊到 5 天付 13.34 bp、成交 100.0%——分摊本身省 6.76 bp，再往上放慢最多只省 0.04 bp。"
+   "sentence": "20000000 元：一次性下单付 20.11 bp、只成交 84.4%；摊到 5 天付 13.46 bp、成交 100.0%——分摊本身省 6.66 bp，再往上放慢最多只省 0.04 bp。"
   },
   {
    "capital_cny": 50000000.0,
    "curve": {
     "1": {
-     "filled_cny": 5090111691.63,
-     "filled_pct": 64.0677,
-     "legs_clipped": 705,
+     "filled_cny": 5114850390.59,
+     "filled_pct": 64.0342,
+     "legs_clipped": 709,
      "missing_adv_legs": 0,
-     "impact_bp": 22.7333,
+     "impact_bp": 22.74,
      "drift_bp": 0.0,
-     "total_bp": 22.7333,
+     "total_bp": 22.74,
      "drift_p50_bp": 0.0,
      "drift_share_helped": 0.0
     },
     "2": {
-     "filled_cny": 6328778630.49,
-     "filled_pct": 79.6584,
-     "legs_clipped": 474,
+     "filled_cny": 6361509968.89,
+     "filled_pct": 79.6415,
+     "legs_clipped": 477,
      "missing_adv_legs": 0,
-     "impact_bp": 20.7273,
-     "drift_bp": -3.1991,
-     "total_bp": 17.5282,
-     "drift_p50_bp": -0.0,
-     "drift_share_helped": 0.5004
+     "impact_bp": 20.7352,
+     "drift_bp": -3.1684,
+     "total_bp": 17.5668,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4989
     },
     "3": {
-     "filled_cny": 6996603634.85,
-     "filled_pct": 88.0641,
-     "legs_clipped": 350,
+     "filled_cny": 7030473934.47,
+     "filled_pct": 88.0164,
+     "legs_clipped": 351,
      "missing_adv_legs": 0,
-     "impact_bp": 19.6136,
-     "drift_bp": -3.1082,
-     "total_bp": 16.5055,
-     "drift_p50_bp": -2.5329,
-     "drift_share_helped": 0.5178
+     "impact_bp": 19.5999,
+     "drift_bp": -2.9818,
+     "total_bp": 16.618,
+     "drift_p50_bp": -2.5025,
+     "drift_share_helped": 0.5163
     },
     "5": {
-     "filled_cny": 7646452379.0,
-     "filled_pct": 96.2436,
-     "legs_clipped": 152,
+     "filled_cny": 7687509128.59,
+     "filled_pct": 96.242,
+     "legs_clipped": 153,
      "missing_adv_legs": 0,
-     "impact_bp": 17.9603,
-     "drift_bp": -0.1483,
-     "total_bp": 17.812,
-     "drift_p50_bp": -2.71,
-     "drift_share_helped": 0.5113
+     "impact_bp": 17.9488,
+     "drift_bp": -0.0154,
+     "total_bp": 17.9334,
+     "drift_p50_bp": -2.6394,
+     "drift_share_helped": 0.5112
     },
     "8": {
-     "filled_cny": 7913994687.11,
-     "filled_pct": 99.6111,
+     "filled_cny": 7956783505.99,
+     "filled_pct": 99.6132,
      "legs_clipped": 34,
      "missing_adv_legs": 0,
-     "impact_bp": 16.0005,
-     "drift_bp": 2.9698,
-     "total_bp": 18.9703,
-     "drift_p50_bp": -0.6553,
-     "drift_share_helped": 0.5025
+     "impact_bp": 15.9796,
+     "drift_bp": 3.14,
+     "total_bp": 19.1195,
+     "drift_p50_bp": -0.0,
+     "drift_share_helped": 0.5018
     },
     "10": {
-     "filled_cny": 7943442626.34,
-     "filled_pct": 99.9817,
+     "filled_cny": 7986231445.22,
+     "filled_pct": 99.9818,
      "legs_clipped": 8,
      "missing_adv_legs": 0,
-     "impact_bp": 14.9688,
-     "drift_bp": 6.3485,
-     "total_bp": 21.3173,
-     "drift_p50_bp": -0.2736,
-     "drift_share_helped": 0.5004
+     "impact_bp": 14.9442,
+     "drift_bp": 6.4844,
+     "total_bp": 21.4285,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4996
     },
     "20": {
-     "filled_cny": 7944894706.77,
+     "filled_cny": 7987683525.64,
      "filled_pct": 100.0,
      "legs_clipped": 3,
      "missing_adv_legs": 0,
-     "impact_bp": 12.2105,
-     "drift_bp": 16.6183,
-     "total_bp": 28.8287,
+     "impact_bp": 12.1724,
+     "drift_bp": 16.6703,
+     "total_bp": 28.8427,
      "drift_p50_bp": -1.6502,
      "drift_share_helped": 0.5018
     }
@@ -236,20 +236,20 @@
    "judgement": {
     "verdict": "THREE_DAYS_IS_THE_KNEE",
     "detail": {
-     "one_shot_total_bp": 22.7333,
-     "one_shot_filled_pct": 64.0677,
-     "spread_saving_bp": 6.2278,
+     "one_shot_total_bp": 22.74,
+     "one_shot_filled_pct": 64.0342,
+     "spread_saving_bp": 6.122,
      "baseline_days": 3,
-     "baseline_total_bp": 16.5055,
+     "baseline_total_bp": 16.618,
      "beyond_baseline_saving_bp": 0.0,
      "best_days": 3,
-     "best_total_bp": 16.5055,
-     "best_filled_pct": 88.0641,
+     "best_total_bp": 16.618,
+     "best_filled_pct": 88.0164,
      "impact_falls_bp": 0.0,
      "drift_moves_bp": 0.0
     }
    },
-   "sentence": "50000000 元：一次性下单付 22.73 bp、只成交 64.1%；摊到 3 天付 16.51 bp、成交 88.1%——分摊本身省 6.23 bp，再往上放慢最多只省 0.00 bp。"
+   "sentence": "50000000 元：一次性下单付 22.74 bp、只成交 64.0%；摊到 3 天付 16.62 bp、成交 88.0%——分摊本身省 6.12 bp，再往上放慢最多只省 0.00 bp。"
   }
  ],
  "reading": "两个数必须一起读：冲击 bp 随窗口变长而下降（在窗口足够长、可以每天少买之后），等待 bp 是真实开盘价的平均偏离（正号=等来的成交价比次日开盘更贵）。判词分两问：分摊（T>1）本身省不省钱，和越过基线（T=3）再放慢还省不省钱——第二问的答案可能是「不省」，但第一问的答案仍是「省」，两者不能互相冒充。成交率 <100% 的窗口意味着窗口装不下这笔钱，它印出的低 bp 是「少买」省出来的，不是「买得更便宜」。",
@@ -261,5 +261,5 @@
   "窗口是一个网格不是优化器：本面报告每个窗口付多少钱，不宣称最优执行表。",
   "探索面：无预注册行、不记账本。"
  ],
- "elapsed_sec": 46.538
+ "elapsed_sec": 58.459
 }
