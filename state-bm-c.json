@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2892,
+  "round_no": 2893,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -224,8 +224,8 @@
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2777",
-  "activity_now": "r2883: S6 chain 2876 slices h+i collected legs 148-165 all rc0 (done 165/581, remaining 416; slice j in flight) + checkonly sweep 226/262 (floor_toll -> CURRENT, n_red=11)",
-  "activity_now_round": 2883,
+  "activity_now": "r2893: S6 chain 2876 slices u/v/w legs 304-332 (29 legs all rc0); done 332/581, remaining 249",
+  "activity_now_round": 2893,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -883,7 +883,7 @@
     "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
   },
   "new_files_only_round": false,
-  "next": "(1) 收 S6 chain 2876 切片 j（腿 166 起，剩 416 腿）；(2) 排查新露出的 year_line_reach_write rc2 / year_line_reach Traceback 红；(3) 继续 check-only 清扫余下 36 腿（当前 226/262，11 red）；(4) 旧 9 条红（capacity_at_size / concentration_levers / half_year_provenance / update_daily / lane_source_truth / t35 / face_input_staleness）待修",
+  "next": "(1) S6 chain 2876 下一片（腿 333 起，剩 249 腿）；(2) 9 条常驻红腿归因（lane_source_truth / astock_veto_coverage_noise / chain_contract_checkonly_audit / capital_two_legs_risk / etf_book_atlas_family / etf_book_phase_atlas_arms / etf_book_premium_leak_write / harvest_census / cut_gate_pass）；(3) compute_audit / py_watermark / update_daily 待跑",
   "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
   "next_milestone": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）",
   "next_pick": "wire preflight as an S6 chain leg once the contention window closes (new-file face only this round); or let the CEO page quote its one-line verdict",
@@ -5647,5 +5647,11 @@
   },
   "verify_r2892": "selftest 23/23 PASS rc0; --check 15/15 PASS rc0 (was 14/15 rc1); chain status after INTERRUPTED done=294 resident_red=9 remaining=278; pool_dualrun ZERO-DRIFT (751, streak 51); attrition CLEAN (4 ledgers); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 insufficient_history (n=1); saturation_engine rc0 idle; zero GPU, zero cloud",
   "watermark_r2892": "GREEN (red=false lane=healthy; 13:32 scheduler probe; py_watermark 13:46 rc0 insufficient_history n=1)",
-  "送达自证_r2892": "commit c0518a435a pushed origin/main (8f5aaba4c8..c0518a435a); rev-list HEAD...origin/main 0/0; 19 files; 本地未达 origin commit 数=0"
+  "送达自证_r2892": "commit c0518a435a pushed origin/main (8f5aaba4c8..c0518a435a); rev-list HEAD...origin/main 0/0; 19 files; 本地未达 origin commit 数=0",
+  "r2893": {
+    "ts": "2026-12-27T14:06:31+08:00",
+    "dept": "数据/工程",
+    "what": "S6 chain 2876 slices u/v/w: legs 304-332, 29 rc0 (11+12+6), done 332/581, remaining 249",
+    "evidence": "capacity_at_size ADMIT_AT_THIS_SIZE reading_pct 0.1617; floor_toll CONTINUOUS_EQUALS_DECISIONS price_of_obedience 0.56pp/yr; wrapper_year_gate 15/15 PASS; scale_floor CHECK_OK CAPACITY_LIMITED top2 0.7083 arms=7; permission_persistence CHECK_OK 6/6; pool_dualrun ZERO-DRIFT streak 51; attrition CLEAN"
+  }
 }
