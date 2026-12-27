@@ -1,24 +1,15 @@
 {
  "face": "face_input_staleness",
- "generated": "2026-12-26T21:40:03+08:00",
+ "generated": "2026-12-27T14:13:58+08:00",
  "compared": 3,
- "stale": [
-  "results/etf_book_order/latest.json"
- ],
+ "stale": [],
  "unreadable": [],
- "missing_runs": [
-  {
-   "derived": "results/etf_book_order/latest.json",
-   "input": "results/etf_book_forward/LEDGER.json",
-   "lag_sec": 524193.0,
-   "sentence": "少跑一趟：results/etf_book_order/latest.json 写于 2026-12-20T19:48:46+08:00，而 results/etf_book_forward/LEDGER.json 在它之后 524193 秒才写（2026-12-26T21:25:19+08:00）——两边数字对不上不是内容不一致，是拿面没有在输入之后重跑一趟"
-  }
- ],
+ "missing_runs": [],
  "pairs": [
   {
    "derived": "results/etf_book_cut_order_gap.json",
    "derived_field": "generated",
-   "derived_stamp": "2026-12-26T21:34:46+08:00",
+   "derived_stamp": "2026-12-27T13:39:49+08:00",
    "derived_reason": "",
    "why": "r1590: priced at 19:56, permission rewritten at 20:11, gap kept the old decision date",
    "verdict": "FRESH",
@@ -28,39 +19,37 @@
     {
      "input": "results/etf_book_rebalance_permission.json",
      "input_field": "generated",
-     "input_stamp": "2026-12-26T21:34:22+08:00",
+     "input_stamp": "2026-12-27T13:39:04+08:00",
      "input_reason": "",
      "verdict": "FRESH",
-     "lag_sec": -24.0
+     "lag_sec": -45.0
     }
    ]
   },
   {
    "derived": "results/etf_book_order/latest.json",
    "derived_field": "generated",
-   "derived_stamp": "2026-12-20T19:48:46+08:00",
+   "derived_stamp": "2026-12-27T12:39:58+08:00",
    "derived_reason": "",
    "why": "r1596: the sheet quotes the ledger's bar and k; written before the ledger's last run it prices the previous world",
-   "verdict": "STALE_INPUT_MOVED",
-   "reading": "MISSING_RUN",
-   "sentence": "少跑一趟：results/etf_book_order/latest.json 写于 2026-12-20T19:48:46+08:00，而 results/etf_book_forward/LEDGER.json 在它之后 524193 秒才写（2026-12-26T21:25:19+08:00）——两边数字对不上不是内容不一致，是拿面没有在输入之后重跑一趟",
+   "verdict": "FRESH",
+   "reading": null,
+   "sentence": "",
    "inputs": [
     {
      "input": "results/etf_book_forward/LEDGER.json",
      "input_field": "runs.-1.ts",
      "input_stamp": "2026-12-26T21:25:19+08:00",
      "input_reason": "",
-     "verdict": "STALE_INPUT_MOVED",
-     "lag_sec": 524193.0,
-     "reading": "MISSING_RUN",
-     "reading_sentence": "少跑一趟：results/etf_book_order/latest.json 写于 2026-12-20T19:48:46+08:00，而 results/etf_book_forward/LEDGER.json 在它之后 524193 秒才写（2026-12-26T21:25:19+08:00）——两边数字对不上不是内容不一致，是拿面没有在输入之后重跑一趟"
+     "verdict": "FRESH",
+     "lag_sec": -54879.0
     }
    ]
   },
   {
    "derived": "results/etf_book_order/latest.json",
    "derived_field": "generated",
-   "derived_stamp": "2026-12-20T19:48:46+08:00",
+   "derived_stamp": "2026-12-27T12:39:58+08:00",
    "derived_reason": "",
    "why": "r1889: the ticket embeds the positions face; a ledger row written after the ticket is a missed run, not a content defect",
    "verdict": "FRESH",
@@ -70,14 +59,14 @@
     {
      "input": "results/etf_book_positions/LEDGER.json",
      "input_field": "rows.-1.written_ts",
-     "input_stamp": "2026-12-20T17:05:04+08:00",
+     "input_stamp": "2026-12-26T23:41:06+08:00",
      "input_reason": "",
      "verdict": "FRESH",
-     "lag_sec": -9822.0
+     "lag_sec": -46732.0
     }
    ]
   }
  ],
- "verdict": "STALE",
+ "verdict": "FRESH",
  "law": "a face may quote the same bar as its input and still have been priced before that input was written"
 }

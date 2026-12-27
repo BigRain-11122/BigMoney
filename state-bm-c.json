@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2893,
+  "round_no": 2894,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -3444,7 +3444,7 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "S6 链 2876 下一片腿 304 起（余 278 腿，≤48h）",
+  "下个里程碑": "S6 链 2876 续跑 366..581（余 216 腿）+ 10 条常驻红腿归因 + 收分离切片（≤48h）",
   "下个里程碑_due": "2026-12-28",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
@@ -5653,5 +5653,19 @@
     "dept": "数据/工程",
     "what": "S6 chain 2876 slices u/v/w: legs 304-332, 29 rc0 (11+12+6), done 332/581, remaining 249",
     "evidence": "capacity_at_size ADMIT_AT_THIS_SIZE reading_pct 0.1617; floor_toll CONTINUOUS_EQUALS_DECISIONS price_of_obedience 0.56pp/yr; wrapper_year_gate 15/15 PASS; scale_floor CHECK_OK CAPACITY_LIMITED top2 0.7083 arms=7; permission_persistence CHECK_OK 6/6; pool_dualrun ZERO-DRIFT streak 51; attrition CLEAN"
-  }
+  },
+  "r2894": {
+    "ts": "2026-12-27T14:22:47+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, 14:09:03 scheduler probe; py_watermark 14:20 rc0 insufficient_history n=1)",
+    "s0": "machine_id=bm-c; HEAD 02eb473dbc (r2893 delivery) == origin/main; fetch 0/0; orphan_face_probe orphans=0 (py_faces=4, resident_servers=1); repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 11148); round-open worktree dirty 426 (12-08..12-27 leftovers, not this round) -> targeted add only",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale historical notes); group origin/main subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == held last_decisions_sha, orders.md 132944B sha16 c6db87dd324b78d9 == held last_orders_sha -> zero new decisions/orders; inbox 1 unread = 12-19 msg to bm-a, untouched",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (965 legs / 965 pass / 0 fail @2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "S6 chain 2876 continued: legs 333-365 ran (33 legs: 32 rc0 + 1 red t35_open_fill_verify rc=1). Subst: grid_paper no-op @cutoff 2026-12-25; t35_export wrote export-2026-12-25.json+latest; scorecard_daily 6 traders/6 o1600 rows; paper_equity_recheck PASS 6 traders equity 5,949,817.41 (problems=0, lag=0); data_lane_freshness verdict=attention (in_sync 11 / behind_1d 1 / stalled 3 / retired 1; worst moneyflow); regime_cap_vs_book cap=CAP_SOURCES_AGREE|book=ABOVE_CAP; regime_cap_compliance_cost 3 accts re-priced vs 2026-12-25 ok; regime_cap_measure_sizes PAGE_SAYS_EQUITY_EXPOSURE_RULE_SAYS_TOTAL total 569,515 equity 68,337 gap 501,178; regime_cap_breach_timeline CAP_MET_ONCE_THEN_RELEVERAGED binding=28 episodes=5 total_excess 569,515; regime_cap_binding_days CHECK OK 51 sessions/13 bear/28 RED; regime_cap_enforced_counterfactual CHECK OK ENFORCING_THE_CAP_WOULD_HAVE_COST_2690_64_CNY; paper_cash_value 6 accts cash 4,787,303.93 cny_per_year 84,261.34; repo_quote_arrival CHECK_OK 3797 sessions median lag 1d pages 25 behind 0; machine_health 3 entries 8/8; build_status/token_meter/gpu_face/tree_shrink x3/group_root_sweep/group_root_dialect_census/etf_pool_survival/reader_text_audit(111.8s) rc0. Red t35_open_fill_verify: day=2026-12-25 NO_EVIDENCE permanent hole (marks file missing, cause=host_down) -> honest rc1, not healable in round (marks lane capture is forward-only).",
+    "verify": "attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar); py_watermark rc0 insufficient_history n=1; orphan_face_probe orphans=0; idle_trigger --worked -> idle_rounds 0 agenda_starved false",
+    "in_flight": "detached slice pythonw Tools/run_chain_detached.py results/_s6chain_r2894y.out.txt 2876 40 420 (wrapper pid 5272 -> child pid 15084) launched 14:20:5x, running at round close (leg 366 premium_phases); the inline slice was killed by the 5-minute shell silence watchdog at 14:16:33 after 33 legs (journal up to 365), lock pid 18776 dead -> next slice re-acquires",
+    "s7": "state round_no 2893->2894 + r2894 record (indent 2); heartbeat heartbeat_write apply (epoch int / clock_read ISO T); round report line; targeted add; commit+push; no scheduled task touched; zero GPU zero cloud",
+    "not_done": "chain legs 366..581 (216 left); 10 resident reds not re-triaged (lane_source_truth rc3, astock_veto_coverage_noise rc3, chain_contract_checkonly_audit rc1, capital_two_legs_risk rc1, etf_book_atlas_family rc2, etf_book_phase_atlas_arms rc1, etf_book_premium_leak_write rc3, harvest_census rc1, cut_gate_pass rc1 (direct --check rc0 at r2892), t35_open_fill_verify rc1); snapshot holes 12-21..12-24 still missing; old 4 resident reds not re-asked; working-tree leftovers not committed"
+  },
+  "watermark_r2894": "GREEN (red=false lane=healthy; 14:09 scheduler probe; py_watermark 14:20 rc0 insufficient_history n=1)"
 }
