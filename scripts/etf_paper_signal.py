@@ -117,6 +117,23 @@ def project_due_date(dates, due_pos, cal_days=None):
     return future[ahead - 1]
 
 
+def due_beyond_calendar(dates, due_pos, cal_days=None):
+    """Is this sleeve's next turn past the last day the official calendar publishes?
+
+    project_due_date returns None in that state on purpose (r1304: no invented dates).
+    This names WHICH None it is, so a reader can say "this sleeve turns N sessions out,
+    past the calendar's edge" instead of printing nothing while the calendar is short
+    (r2818: the official calendar ends 2026-12-31).
+    """
+    if int(due_pos) < len(dates):
+        return False
+    cal_days = load_calendar() if cal_days is None else cal_days
+    last = _iso(dates[-1])
+    future = [d for d in cal_days if d > last]
+    ahead = int(due_pos) - (len(dates) - 1)
+    return ahead > 0 and len(future) < ahead
+
+
 def book_vol(rets, weights, upto):
     if not weights:
         return np.nan
@@ -196,6 +213,8 @@ def main_run():
         period_ret = round(float(r), 6)
         nav = round(float(prev["nav"]) * (1.0 + r), 6)
 
+    cal_days = load_calendar()
+
     row = {
         "as_of": str(today.date()),
         "config": "bond-free, staggered 5+5, R10, 8% vol target",
@@ -210,9 +229,13 @@ def main_run():
         "period_return": period_ret,
         "nav": nav,
         "next_actions": [{"leg": int(st["leg"]), "due_date": st.get("next_due_date"),
-                          "due_date_estimate": project_due_date(dates, int(st["next_due_pos"])),
+                          "due_date_estimate": project_due_date(dates, int(st["next_due_pos"]),
+                                                                cal_days),
                           "due_pos": st.get("next_due_pos"),
-                          "anchor": st.get("schedule_anchor")}
+                          "anchor": st.get("schedule_anchor"),
+                          "due_beyond_calendar": due_beyond_calendar(dates, int(st["next_due_pos"]),
+                                                                     cal_days),
+                          "calendar_last": (cal_days[-1] if cal_days else None)}
                          for st in sleeve_state],
     }
 
@@ -275,6 +298,12 @@ def selftest():
         outside == tail[2], "%s vs %s" % (outside, tail[2]))
     leg("projection refuses to invent a date past the calendar",
         project_due_date(dates, len(dates) + len(tail) + 5, cal) is None)
+    leg("a turn past the calendar's edge is named, not merely None",
+        due_beyond_calendar(dates, len(dates) + len(tail) + 5, cal) is True)
+    leg("a turn the calendar still covers is not 'beyond'",
+        due_beyond_calendar(dates, (len(dates) - 1) + 3, cal) is False)
+    leg("a turn inside the panel is not 'beyond'",
+        due_beyond_calendar(dates, 22, cal) is False)
 
     out = {"n": len(legs), "passed": sum(1 for _n, ok, _e in legs if ok), "legs": [
         {"leg": n, "ok": ok, "extra": e} for n, ok, e in legs]}

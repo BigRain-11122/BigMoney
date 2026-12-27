@@ -196,6 +196,15 @@ def _staggered_face(path):
             turn.append({"leg": int(a["leg"]), "due": due,
                          "anchor": "date" if a.get("due_date") else "estimate",
                          "clock_anchor": a.get("anchor")})
+        elif a.get("due_beyond_calendar"):
+            # The official calendar ends before this sleeve turns (r2818: 2026-12-31).
+            # The ledger refuses to invent a date; naming the turn's position and the
+            # calendar's last published day is the answer the reader can act on.
+            turn.append({"leg": int(a["leg"]), "due": None,
+                         "anchor": "beyond_calendar",
+                         "due_pos": a.get("due_pos"),
+                         "calendar_last": a.get("calendar_last"),
+                         "clock_anchor": a.get("anchor")})
     out = {
         "status": "ok",
         "as_of": last.get("as_of"),
@@ -377,6 +386,15 @@ def build(faces=None, legs=AUTO_LEGS):
     }
 
 
+def _turn_word(t):
+    """One sleeve's turn as the register prints it (a date, or the calendar's edge)."""
+    if t.get("due"):
+        return "leg%s@%s%s" % (t["leg"], t["due"],
+                               " (projected)" if t.get("anchor") == "estimate" else "")
+    return "leg%s@beyond calendar %s (pos %s)" % (
+        t["leg"], t.get("calendar_last") or "edge", t.get("due_pos"))
+
+
 def render(reg):
     """One screen a human reads instead of opening four files."""
     lines = ["ETF book faces: %d registered, %d live, %d distinct config(s) -> %s"
@@ -396,9 +414,7 @@ def render(reg):
     for r in reg["faces"]:
         if r.get("next_turn"):
             lines.append("next turn: %s %s" % (r["id"], ", ".join(
-                "leg%s@%s%s" % (t["leg"], t["due"],
-                                " (projected)" if t.get("anchor") == "estimate" else "")
-                for t in r["next_turn"])))
+                _turn_word(t) for t in r["next_turn"])))
     if reg["unwired_declared_legs"]:
         lines.append("UNWIRED: " + ",".join(reg["unwired_declared_legs"]))
     if reg["off_chain_by_design"]:
@@ -555,6 +571,24 @@ def selftest():
         f.write(json.dumps({"as_of": "2026-10-26", "weights": {"515450": 0.5}}) + "\n")
     chk("L15 a ledger without a clock invents no date",
         "next_turn" not in _staggered_face(nodate), str(_staggered_face(nodate)))
+    beyond = os.path.join(tmpd, "beyond.jsonl")
+    with open(beyond, "w", encoding="utf-8") as f:
+        f.write(json.dumps({"as_of": "2026-10-26", "weights": {"515450": 0.5},
+                            "next_actions": [{"leg": 0, "due_date": None,
+                                              "due_date_estimate": None, "due_pos": 5314,
+                                              "anchor": "pos", "due_beyond_calendar": True,
+                                              "calendar_last": "2026-12-31"}]}) + "\n")
+    bf = _staggered_face(beyond)
+    eq("L15 a turn past the calendar's edge is carried, named as such",
+       bf["next_turn"][0]["anchor"], "beyond_calendar")
+    chk("L15 beyond-calendar row names the calendar edge and invents no date",
+        bf["next_turn"][0]["due"] is None and bf["next_turn"][0]["calendar_last"] == "2026-12-31",
+        str(bf["next_turn"][0]))
+    chk("L16 beyond-calendar turn reaches the rendered register",
+        "beyond calendar 2026-12-31" in render(build(
+            faces=[{"id": "staggered", "label": "x", "pointer": beyond,
+                    "chain_leg": "etf_paper_signal"}], legs=["etf_paper_signal"])),
+        "render missing beyond-calendar wording")
     # L16 and it has to reach the page a human reads, otherwise the field is invisible.
     reg = build(faces=[{"id": "staggered", "label": "x", "pointer": withdate,
                         "chain_leg": "etf_paper_signal"}], legs=["etf_paper_signal"])

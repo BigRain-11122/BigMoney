@@ -1,4 +1,4 @@
-generated 2026-12-26T20:44:00+08:00
+generated 2026-12-27T15:59:24+08:00
 evidence_cutoff 2026-12-20
 
 门票面 54 张 → 判词行 124 行
@@ -36,25 +36,25 @@ evidence_cutoff 2026-12-20
 
 **basis_timing_perm**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_perm.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,187,469，本金 ￥1,000,000，差 ￥187,469（18.75%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00）
-- 资本线 IM：首档 1 手要 ￥1,173,123，本金 ￥1,000,000，差 ￥173,123（17.31%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00）
+- 资本线 IC：首档 1 手要 ￥1,185,837，本金 ￥1,000,000，差 ￥185,837（18.58%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-26T21:14:55+08:00）
+- 资本线 IM：首档 1 手要 ￥1,171,386，本金 ￥1,000,000，差 ￥171,386（17.14%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-26T21:14:55+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4183.1× 本书（results/bench_basis_capacity.json @2026-12-26T19:21:53+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **basis_timing_size**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_size.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,187,469，本金 ￥1,000,000，差 ￥187,469（18.75%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00）
-- 资本线 IM：首档 1 手要 ￥1,173,123，本金 ￥1,000,000，差 ￥173,123（17.31%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-20T19:18:03+08:00）
+- 资本线 IC：首档 1 手要 ￥1,185,837，本金 ￥1,000,000，差 ￥185,837（18.58%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-26T21:14:55+08:00）
+- 资本线 IM：首档 1 手要 ￥1,171,386，本金 ￥1,000,000，差 ￥171,386（17.14%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-26T21:14:55+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4183.1× 本书（results/bench_basis_capacity.json @2026-12-26T19:21:53+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **census_commodity**
 - 脸级判词：这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据（results/bench_census_commodity.json；价取自 results/bench_face_verdict_cost.json）
 - 成本：按 3 bp/边计；无冲击曲线、无保证金资金成本（results/bench_census_commodity.json）
-- 资本线 AU：首档 1 手要 ￥4,658,262，本金 ￥1,000,000，差 ￥3,658,262（365.83%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 资本线 RB：首档 1 手要 ￥61,049，本金 ￥1,000,000 够，余 ￥938,951（93.90%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 资本线 SC：首档 1 手要 ￥7,212,061，本金 ￥1,000,000，差 ￥6,212,061（621.21%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 3994.1× 本书（results/bench_cmdty_capacity.json @2026-12-12T07:01:16+08:00）
+- 资本线 AU：首档 1 手要 ￥4,599,660，本金 ￥1,000,000，差 ￥3,599,660（359.97%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 资本线 RB：首档 1 手要 ￥59,906，本金 ￥1,000,000 够，余 ￥940,094（94.01%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 资本线 SC：首档 1 手要 ￥5,604,959，本金 ￥1,000,000，差 ￥4,604,959（460.50%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 3958.4× 本书（results/bench_cmdty_capacity.json @2026-12-27T15:58:54+08:00）
 - 可下单条件：面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC
 
 **fut_trend_volfilter**
@@ -66,10 +66,10 @@ evidence_cutoff 2026-12-20
 **robust_tsmom_commodity**
 - 脸级判词：这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge（results/bench_robust_tsmom_commodity.json；价取自 results/bench_face_verdict_cost.json）
 - 成本：按 3 bp/边计；另两项已实测：价差 0.0382 + 冲击 0.0042 + 资金 0.2084 = 0.2508 pp/年（250d 臂）；补上后 8% 目标下超额 2.101 pp/年，面判 NET_SURVIVES_THE_TWO_COSTS——成本不是缺口（results/bench_robust_tsmom_commodity.json；成本取自 results/bench_cmdty_impact_funding.json）
-- 资本线 AU：首档 1 手要 ￥4,658,262，本金 ￥1,000,000，差 ￥3,658,262（365.83%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 资本线 RB：首档 1 手要 ￥61,049，本金 ￥1,000,000 够，余 ￥938,951（93.90%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 资本线 SC：首档 1 手要 ￥7,212,061，本金 ￥1,000,000，差 ￥6,212,061（621.21%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-12T07:01:18+08:00）
-- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 3994.1× 本书（results/bench_cmdty_capacity.json @2026-12-12T07:01:16+08:00）
+- 资本线 AU：首档 1 手要 ￥4,599,660，本金 ￥1,000,000，差 ￥3,599,660（359.97%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 资本线 RB：首档 1 手要 ￥59,906，本金 ￥1,000,000 够，余 ￥940,094（94.01%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 资本线 SC：首档 1 手要 ￥5,604,959，本金 ￥1,000,000，差 ￥4,604,959（460.50%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-27T15:58:57+08:00）
+- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 3958.4× 本书（results/bench_cmdty_capacity.json @2026-12-27T15:58:54+08:00）
 - 可下单条件：面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC
 
 读法：这些行不是新的判词，是把「还差什么」从各自的面上取过来——写着「未测」的地方是没有人量过，不是量出来是零。
@@ -173,10 +173,10 @@ evidence_cutoff 2026-12-20
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| execution_line_1pct_vs_5pct | same_day_uncapped | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 1.019 | - | - | results/etf_book_split_fill.json @4b564ec4db1c |
-| execution_line_1pct_vs_5pct | split_1d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 1.036 | - | - | results/etf_book_split_fill.json @4b564ec4db1c |
-| execution_line_1pct_vs_5pct | split_2d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 0.995 | - | - | results/etf_book_split_fill.json @4b564ec4db1c |
-| execution_line_1pct_vs_5pct | split_3d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 0.996 | - | - | results/etf_book_split_fill.json @4b564ec4db1c |
+| execution_line_1pct_vs_5pct | same_day_uncapped | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 1.016 | - | - | results/etf_book_split_fill.json @4e79a567d813 |
+| execution_line_1pct_vs_5pct | split_1d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 1.033 | - | - | results/etf_book_split_fill.json @4e79a567d813 |
+| execution_line_1pct_vs_5pct | split_2d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 0.992 | - | - | results/etf_book_split_fill.json @4e79a567d813 |
+| execution_line_1pct_vs_5pct | split_3d_at_cap | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | OTHER | - | - | 0.993 | - | - | results/etf_book_split_fill.json @4e79a567d813 |
 
 ## factor（factor）· 4 行
 
@@ -191,7 +191,7 @@ evidence_cutoff 2026-12-20
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| floor_refresh_cadence | - | GAP_IS_A_FORWARD_LABEL | OTHER | - | - | - | - | - | results/etf_book_floor_refresh_cadence.json @65bb635a963d |
+| floor_refresh_cadence | - | GAP_IS_A_FORWARD_LABEL | OTHER | - | - | - | - | - | results/etf_book_floor_refresh_cadence.json @123fd3058d32 |
 
 ## 期货趋势族（fut）· 8 行
 
@@ -216,7 +216,7 @@ evidence_cutoff 2026-12-20
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| k_rule_vs_ticket_gap_money | - | GAP_IS_CALIBER | OTHER | - | - | - | - | - | results/etf_book_k_rule_gap_series.json @7457602b882e |
+| k_rule_vs_ticket_gap_money | - | GAP_IS_CALIBER | OTHER | - | - | - | - | - | results/etf_book_k_rule_gap_series.json @1627b5ffbce8 |
 
 ## minute（minute）· 2 行
 
@@ -340,7 +340,7 @@ evidence_cutoff 2026-12-20
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| universe_liquidity_gate_width | - | GATE_WIDTH_IS_NOT_THE_SOURCE | OTHER | - | - | - | - | - | results/etf_book_liquidity_gate_width.json @f6810562c72a |
+| universe_liquidity_gate_width | - | GATE_WIDTH_IS_NOT_THE_SOURCE | OTHER | - | - | - | - | - | results/etf_book_liquidity_gate_width.json @de7328ff707f |
 
 ## y4（y4）· 1 行
 

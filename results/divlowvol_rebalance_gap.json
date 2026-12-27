@@ -1,7 +1,7 @@
 {
  "benchmark": {
-  "n": 15,
-  "ret_pct": 0.3318,
+  "n": 1346,
+  "ret_pct": -3.9344,
   "what": "equal weight of every symbol with a bar on both ends"
  },
  "caliber": {
@@ -11,12 +11,12 @@
   "weights": "as published, equal weight, unbuyable names carried as cash 0%",
   "window": "signal bar of the newer list .. panel cutoff, same bars for both lists"
  },
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-25",
  "face": "DIVLOWVOL-REBALANCE-GAP",
- "gap_pp": -0.2318,
+ "gap_pp": -0.7438,
  "inputs": {
   "per": {
-   "last_bar": "2026-12-10",
+   "last_bar": "2026-12-25",
    "n": 5221
   },
   "picks": {
@@ -35,58 +35,58 @@
    }
   }
  },
- "new_excess_pp": 1.5356,
+ "new_excess_pp": 7.5046,
  "new_list": {
   "as_of": "2026-12-02",
   "n_holdings": 20,
   "n_measured": 20,
   "published_entry_for_reader": "2026-12-03",
-  "ret_pct": 1.8674,
+  "ret_pct": 3.5701,
   "sha16": "517062126069cb6e",
   "signal_bar": "2026-12-01",
   "source": "results\\divlowvol_live\\PICKS-2026-12-02.json",
   "unbuyable": []
  },
- "old_excess_pp": 1.7674,
+ "old_excess_pp": 8.2483,
  "previous_list": {
   "as_of": "2026-11-27",
   "n_holdings": 20,
   "n_measured": 20,
-  "ret_pct": 2.0992,
+  "ret_pct": 4.3139,
   "signal_bar": "2026-11-02",
   "unbuyable": []
  },
  "question": "月度换仓拖了，代价是多少（新旧两张名单在同一个窗口上比）",
- "sha16": "fa599fdca42179c6",
+ "sha16": "166742fbd66be3c4",
  "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
  "swapped": {
   "added": {
-   "mean_ret_pct": 2.4314,
+   "mean_ret_pct": 5.2481,
    "n": 6,
    "rows": [
     {
      "code": "002004",
-     "ret_pct": 0.2439
+     "ret_pct": 1.2195
     },
     {
      "code": "600351",
-     "ret_pct": 2.7869
+     "ret_pct": 4.2623
     },
     {
      "code": "600861",
-     "ret_pct": 5.2795
+     "ret_pct": 10.7143
     },
     {
      "code": "603111",
-     "ret_pct": -0.3571
+     "ret_pct": 2.3214
     },
     {
      "code": "603801",
-     "ret_pct": 1.4228
+     "ret_pct": 5.0813
     },
     {
      "code": "603833",
-     "ret_pct": 5.2124
+     "ret_pct": 7.89
     }
    ],
    "unpriced": []
@@ -94,32 +94,32 @@
   "n_changed": 12,
   "one_way_turnover": 0.3,
   "removed": {
-   "mean_ret_pct": 3.2041,
+   "mean_ret_pct": 7.7273,
    "n": 6,
    "rows": [
     {
      "code": "002233",
-     "ret_pct": -3.4221
+     "ret_pct": -2.9151
     },
     {
      "code": "002749",
-     "ret_pct": -5.0941
+     "ret_pct": -5.9801
     },
     {
      "code": "002867",
-     "ret_pct": 10.8158
+     "ret_pct": 20.5316
     },
     {
      "code": "300406",
-     "ret_pct": 6.0458
+     "ret_pct": 7.4346
     },
     {
      "code": "600983",
-     "ret_pct": 10.4338
+     "ret_pct": 22.3916
     },
     {
      "code": "601717",
-     "ret_pct": 0.4456
+     "ret_pct": 4.9013
     }
    ],
    "unpriced": []
@@ -129,9 +129,9 @@
  "why": "CEO 页只印「欠 1 次调仓」这个计数，不印钱。两张名单可以在同一个窗口上各算一次，差值就是这段延误的价码；正=延误让这本书少赚，负=旧名单恰好赢了、延误是免费的",
  "window": {
   "counts_for_reader": false,
-  "end": "2026-12-10",
+  "end": "2026-12-25",
   "open": true,
-  "sessions": 8,
+  "sessions": 19,
   "start": "2026-12-01",
   "why_not_forward": "新一代名单是今天才生成的；[signal, cutoff] 这段它并不存在于读者手里，所以这段是「准时换仓会怎样」的反事实，不是前向实绩",
   "why_this_window": "规则在这个 bar 发射新一代名单，延后期间旧名单继续持有"

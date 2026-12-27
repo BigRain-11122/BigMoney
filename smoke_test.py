@@ -5707,9 +5707,15 @@ def main() -> int:
     try:
         _stg = [f for f in (_rg.get("faces") or []) if f.get("id") == "staggered"]
         _turn = (_stg[0].get("next_turn") if _stg else None) or []
+        # r2818: when a sleeve's next turn lies past the last published official calendar
+        # day, the ledger refuses to invent a date and marks due_beyond_calendar; the
+        # register carries that as anchor=beyond_calendar with the calendar's edge.
         check("product: ETF registry says when the staggered book turns",
-              len(_turn) >= 2 and all(t.get("due") for t in _turn),
-              "; ".join("leg%s %s" % (t.get("leg"), t.get("due")) for t in _turn)
+              len(_turn) >= 2 and all(t.get("due") or t.get("anchor") == "beyond_calendar"
+                                      for t in _turn),
+              "; ".join("leg%s %s" % (t.get("leg"),
+                                      t.get("due") or ("beyond calendar %s" % t.get("calendar_last")))
+                        for t in _turn)
               or "no next_turn on the staggered row")
     except Exception as e:
         check("product: ETF registry says when the staggered book turns", False, str(e))
@@ -5718,10 +5724,14 @@ def main() -> int:
                                              encoding="utf-8") if _l.strip()][-1]
         _acts = _led.get("next_actions") or []
         _ok_led = (len(_acts) == len(_led.get("sleeves") or [])
-                   and all(a.get("due_date") or a.get("due_date_estimate") for a in _acts))
+                   and all(a.get("due_date") or a.get("due_date_estimate")
+                           or a.get("due_beyond_calendar") for a in _acts))
         check("product: staggered book states when each sleeve next turns", _ok_led,
-              "; ".join("sleeve %s -> %s" % (a.get("leg"), a.get("due_date_estimate"))
-                        for a in _acts))
+              "; ".join("sleeve %s -> %s" % (
+                  a.get("leg"),
+                  a.get("due_date_estimate") or a.get("due_date")
+                  or ("beyond calendar %s" % a.get("calendar_last")))
+                  for a in _acts))
     except Exception as e:
         check("product: staggered book states when each sleeve next turns", False, str(e))
     try:

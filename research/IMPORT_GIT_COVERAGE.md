@@ -6,15 +6,15 @@ Judge is `git ls-tree`, not `it runs here` (r1783 / r2202 class).
 | field | value |
 |---|---|
 | headline | `EVERY_IMPORTED_MODULE_AND_EVERY_NAMED_LEG_IS_IN_GIT` |
-| files scanned | 3416 |
-| imports parsed | 24835 |
-| local import edges | 4358 |
+| files scanned | 3526 |
+| imports parsed | 25564 |
+| local import edges | 4488 |
 | imports missing in git | 0 |
 | committed files that cannot be parsed | 0 broken / 1 templates |
-| chain legs named | 469 |
+| chain legs named | 505 |
 | chain legs missing on disk | 0 |
 | chain legs missing in git | 0 |
-| evidence cutoff | 2026-12-11 |
+| evidence cutoff | 2026-12-27 |
 
 ## Files that cannot be parsed
 

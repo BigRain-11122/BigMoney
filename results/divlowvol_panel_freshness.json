@@ -1,24 +1,31 @@
 {
- "panel_cutoff": "2026-12-09",
- "source_expected": "2026-12-08",
+ "panel_cutoff": "2026-12-11",
+ "source_expected": "2026-12-25",
  "evidence": "astock_daily/_progress.json settled exp(max)",
- "verdict": "OK",
- "code": 0,
- "reason": "ok",
- "sentence": "panel covers 2026-12-09 (source reaches 2026-12-08, astock_daily/_progress.json settled exp(max))",
+ "verdict": "PENDING_SOURCE",
+ "code": 2,
+ "reason": "bar_landing",
+ "sentence": "the source's newest bar 2026-12-25 is still arriving (1346 of 5221 symbol files carry it, 3870 still on 2026-12-11) -- the panel stops at 2026-12-11, so neither 'behind' nor 'current' can be claimed; rebuilding now would bake a partial bar into the panel",
  "panel": {
   "present": true,
-  "cutoff": "2026-12-09",
+  "cutoff": "2026-12-11",
   "shape": [
-   8782,
+   8784,
    5221
   ],
   "n_symbols": 5221,
   "n_columns": 5221,
   "source_csv_count": 5221,
-  "built_ts": "2026-12-09T20:29:09.334330",
+  "built_ts": "2026-12-12T07:05:02.595191",
   "why": null
  },
+ "source_landing": {
+  "symbol_files": 5221,
+  "with_expected_bar": 1346,
+  "with_previous_bar": 3870,
+  "share": 0.2581,
+  "threshold": 0.95
+ },
  "rebuilt_this_run": false,
- "rc": 0
+ "rc": 2
 }

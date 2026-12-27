@@ -12256,6 +12256,28 @@ def guest_page_writer(today, mid=None):
     return None
 
 
+def _pointer_page_day(out_dir=OUT_DIR):
+    """Date token of the page the reader opens (docs/live_book/latest.json -> json).
+
+    r2899: `rebuild` assumed the pricing-day page is always the reader's page (r1895).
+    When `run` had to create TODAY's page because the pricing-day page never existed
+    (the 12-25 bar landed after 12-25), that assumption sent the rebuild to a different
+    file: the page the pointer names stayed older than the faces it quotes and the probe
+    called STALE forever (r2522 family -- a repair that writes somewhere else).
+    """
+    try:
+        with open(os.path.join(out_dir, "latest.json"), encoding="utf-8") as fh:
+            j = json.load(fh) or {}
+        name = os.path.basename(str(j.get("json") or ""))
+        if name.startswith("LIVE-BOOK-") and name.endswith(".json"):
+            tok = name[len("LIVE-BOOK-"):-len(".json")]
+            if len(tok) == 8 and tok.isdigit():
+                return "%s-%s-%s" % (tok[:4], tok[4:6], tok[6:])
+    except Exception:
+        pass
+    return None
+
+
 def run(rebuild=False):
     mid = machine_id()
     if not writer_allowed(mid):
@@ -12301,7 +12323,12 @@ def run(rebuild=False):
         print("etf_book_ceo_page: WRITING AS %s -- %s" % (mid, auth["why"]))
     os.makedirs(OUT_DIR, exist_ok=True)
     # r1895: a rebuild writes the pricing day's own files; a normal run writes today's.
-    _out_day = _asof if rebuild else today
+    # r2899: unless the reader's pointer names a different existing page (today's page
+    # made by `run` when the pricing-day page never existed) -- rebuild THAT in place.
+    if rebuild:
+        _out_day = _pointer_page_day() or _asof
+    else:
+        _out_day = today
     md_path = os.path.join(OUT_DIR, "LIVE-BOOK-%s.md" % _out_day.replace("-", ""))
     js_path = os.path.join(OUT_DIR, "LIVE-BOOK-%s.json" % _out_day.replace("-", ""))
     with open(md_path, "w", encoding="utf-8", newline="\n") as fh:

@@ -278,6 +278,15 @@ def cmd_check(args) -> int:
     pub = _load_published()
     pub0 = {p["phase"]: p for p in pub.get("phases", [])}.get(0, {})
     dd = d["arms"]["declared"]["0"]
+    # r1934 正反面（r2899 焊）：身份腿比对的是**已发布面**——它自己先走了一根 bar（cutoff
+    # 前进）时，本面当然复现不了旧读数，那是 STALE（链据此付一次重算），不是面自相矛盾。
+    # 同 cutoff 下数字不等才是 CHECK FAILED（禁拿刷新当消红机器）。
+    pub_cut = str(pub.get("evidence_cutoff") or "")
+    face_cut = str(d.get("evidence_cutoff") or "")
+    if pub_cut and face_cut and pub_cut > face_cut:
+        print(f"[check] STALE: 已发布面 cutoff {pub_cut} 已前进，本面仍锚在 {face_cut}"
+              f"（链付重算）", flush=True)
+        return 3
     for key in ("cagr", "sharpe", "maxdd"):
         if pub0.get(key) is None or abs(pub0[key] - dd[key]) > 1e-9:
             problems.append(f"身份腿不符: {key} face={dd[key]!r} published={pub0.get(key)!r}")

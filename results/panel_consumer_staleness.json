@@ -1,40 +1,67 @@
 {
  "schema": "panel_consumer_staleness/v1",
- "generated": "2026-12-11T08:19:44",
- "generated_epoch": 1796948384,
- "evidence_cutoff": "2026-12-10",
- "daily_lane_tail": "2026-12-10",
+ "generated": "2026-12-27T15:58:53",
+ "generated_epoch": 1798358333,
+ "evidence_cutoff": "2026-12-25",
+ "daily_lane_tail": "2026-12-25",
  "n_daily_files": 1724,
  "panel_module": {
   "path": "scripts/etf_composite_pf.py",
   "sha256": "ab0f8cae3607589922bbd033e6195755fa2bd11aa6547c5ac68eff7d48ad0a43"
  },
  "coverage": {
-  "consumers_scanned": 278,
-  "consumers_with_check": 141,
-  "consumers_without_check": 137,
-  "asked_and_answered": 129,
-  "stale_named_by_a_chain_leg": 0,
+  "consumers_scanned": 293,
+  "consumers_with_check": 157,
+  "consumers_without_check": 136,
+  "asked_and_answered": 146,
+  "stale_named_by_a_chain_leg": 20,
   "unlabeled_named_by_a_chain_leg": 0,
-  "elapsed_sec": 143.3,
+  "elapsed_sec": 148.4,
   "per_check_budget_sec": 45,
   "total_budget_sec": 480
  },
  "buckets": {
-  "stale": 14,
-  "timeout": 12,
-  "ok": 112,
-  "unlabeled": 3
+  "stale": 37,
+  "timeout": 11,
+  "ok": 105,
+  "unlabeled": 4
  },
  "stale": [
   {
    "script": "scripts/bench_cash_window_sensitivity.py",
    "rc": 1,
-   "sec": 38.2,
+   "sec": 44.8,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE: face is priced on 2026-12-09, panel now ends 2026-12-10",
+   "line": "- STALE: face is priced on 2026-12-09, panel now ends 2026-12-25",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/book_mix_resid_etf.py",
+   "rc": 3,
+   "sec": 0.2,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: etf book moved 2026-12-11 -> 2026-12-25",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/capacity_caveat_drift_audit.py",
+   "rc": 0,
+   "sec": 0.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK OK verdict=CAVEAT_IS_STALE_THE_BODY_IS_RIGHT A=60/60 B=60/60 cutoff=2026-12-25",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/capital_two_legs_risk.py",
+   "rc": 1,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: inputs moved since this face was built (rebuild with `run`): {\"etf_book\": [\"2026-12-18\", \"2026-12-25\"]}",
+   "named_by_chain": true
   },
   {
    "script": "scripts/daily_twin_agreement_census.py",
@@ -42,7 +69,7 @@
    "sec": 0.8,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE 159901 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1681 bars ; 159915 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1681 bars ; 159919 AGREE_OVERLAP/1681 bars -> AGREE_OVERLAP/1682 bars ; 159920 AGREE_O",
+   "line": "STALE 159901 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1692 bars ; 159915 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1692 bars ; 159919 AGREE_OVERLAP/1681 bars -> AGREE_OVERLAP/1693 bars ; 159920 AGREE_O",
    "named_by_chain": false
   },
   {
@@ -55,21 +82,120 @@
    "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_entry_window_yield.py",
-   "rc": 1,
+   "script": "scripts/etf_book_2026_recurrence.py",
+   "rc": 2,
    "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE: face cutoff 2026-12-09 != panel last bar 2026-12-10",
+   "line": "STALE: face cutoff 2026-12-11 behind panel bar 2026-12-25 (the chain pays the refresh on this word)",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "[check] PROBLEMS | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=[] | problems=[\"STALE a quoted face moved: stored {'published_arms': '43b1534b6d35ec3ae16bfdd4b6489545b8753f81cf0fb50fb70",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_benchmark_caliber.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE face cutoff 2026-12-11 behind the production card's bar 2026-12-25 -- rerun `run`",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_cap_weight_path.py",
+   "rc": 3,
+   "sec": 44.2,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: panel bar 2026-12-25 is newer than the face's cutoff 2026-12-10 -- re-derive before quoting it",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_capacity_at_question.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE upstream face cutoff 2026-12-25 != this face 2026-12-11 -- re-run",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_capacity_production_fills.py",
+   "rc": 3,
+   "sec": 1.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE face cutoff 2026-12-18 is older than the panel's last bar 2026-12-25; STALE input results/etf_nobond_vt.json moved (1bdccea0df71194b -> 46552c1f40cfab42)",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_capacity_ruler_matrix.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE face cutoff 2026-12-18 is older than the panel's last bar 2026-12-25; STALE input results/etf_book_capacity_rule.json moved (e67ab2f799ca9293 -> 46ff1b128b05f5ef)",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_concentration_levers.py",
+   "rc": 1,
+   "sec": 1.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "[check] DRIFT STALE the quoted receipt moved: published 11.39 -> 11.3500",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_curve_publish.py",
+   "rc": 3,
+   "sec": 0.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: published face results/etf_nobond_vt.json moved under this curve",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_delivery_arm_excess.py",
+   "rc": 2,
+   "sec": 1.2,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE face cutoff 2026-12-11 is older than the panel's last bar 2026-12-25",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_entry_window_yield.py",
+   "rc": 1,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: face cutoff 2026-12-09 != panel last bar 2026-12-25",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_free_day_leverage.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE face cutoff 2026-12-11 behind the production card's bar 2026-12-25 -- rerun `run`",
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_instrument_concentration.py",
    "rc": 1,
-   "sec": 0.9,
+   "sec": 1.0,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE upstream etf_nobond_vt.json bytes moved (a081cce6e93be8e5 -> 99da25a49fe76acd)",
+   "line": "- STALE upstream etf_nobond_vt.json bytes moved (a081cce6e93be8e5 -> 46552c1f40cfab42)",
    "named_by_chain": false
   },
   {
@@ -78,16 +204,25 @@
    "sec": 0.1,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE newest ticket moved: TICKET-2026-12-09.json -> TICKET-2026-12-10.json",
+   "line": "STALE newest ticket moved: TICKET-2026-12-09.json -> TICKET-2026-12-25.json",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_lag_yearbook.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE face cutoff 2026-12-11 behind the production card's bar 2026-12-25 -- rerun `run`",
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_losing_odds.py",
    "rc": 3,
-   "sec": 0.9,
+   "sec": 1.0,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE face priced bar 2026-12-09, results/etf_nobond_vt.json carries 2026-12-10 -- re-derive, this face is behind the panel it is built on",
+   "line": "STALE face priced bar 2026-12-09, results/etf_nobond_vt.json carries 2026-12-25 -- re-derive, this face is behind the panel it is built on",
    "named_by_chain": false
   },
   {
@@ -96,35 +231,98 @@
    "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: face priced on 2026-12-08, panel tail is 2026-12-10 -- run this writer",
+   "line": "STALE: face priced on 2026-12-08, panel tail is 2026-12-25 -- run this writer",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_rebal_capacity.py",
+   "rc": 1,
+   "sec": 40.3,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: face priced 2026-12-10, panel ends 2026-12-25",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_survivorship_probe.py",
+   "rc": 3,
+   "sec": 43.7,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "check: STALE -- this face priced panel bar 2026-12-10, the panel is on 2026-12-25",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_top5_pricing.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE face cutoff 2026-12-18 is older than the panel's last bar 2026-12-25",
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_universe_leg_impact.py",
    "rc": 3,
-   "sec": 1.1,
+   "sec": 1.0,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: panel 2026-12-09 behind daily lane 2026-12-10 -- re-run derive()",
+   "line": "STALE: panel 2026-12-09 behind daily lane 2026-12-25 -- re-run derive()",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "rc": 3,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE face cutoff 2026-12-18 is older than the panel's last bar 2026-12-25; STALE input results/etf_nobond_vt.json moved (1bdccea0df71194b -> 46552c1f40cfab42)",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE input data/repo_daily/GC001.csv moved (b2617b06237bb51a -> 44ce3f93e9844209); STALE input results/etf_nobond_vt.json moved (1bdccea0df71194b -> 46552c1f40cfab42)",
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_width_impact_toll.py",
    "rc": 1,
-   "sec": 1.0,
+   "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
    "line": "CHECK FAILED: ladder toll moved (STALE); rung-3 ticket moved (STALE); cutoff vs ladder face",
    "named_by_chain": false
   },
   {
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK STALE: STALE face cutoff 2026-12-18 is older than the panel's last bar 2026-12-25",
+   "named_by_chain": true
+  },
+  {
    "script": "scripts/etf_class_label_audit.py",
    "rc": 3,
-   "sec": 1.0,
+   "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE FACE_BEHIND_INPUT data/basic/etf_list.csv or data/daily moved since this face was written",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_factor_family_scan.py",
+   "rc": 2,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: published baseline advanced (2026-12-11 -> 2026-12-25)",
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_paper_marks.py",
@@ -132,13 +330,13 @@
    "sec": 0.7,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE ledger bytes moved since this face was written (655c0baed021 -> 3738d0455b4b)",
+   "line": "STALE ledger bytes moved since this face was written (655c0baed021 -> 6d8dd9cdc2d4)",
    "named_by_chain": false
   },
   {
    "script": "scripts/etf_robust_grid_books.py",
    "rc": 0,
-   "sec": 1.0,
+   "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE_PANEL: worst |mine - published| = 0.0620 > 0.002 -- the published grid was built on an earlier panel; this face re-ran on the live one. Cost arithmetic is verified from the drops instead (see a)",
@@ -150,8 +348,17 @@
    "sec": 2.1,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: cutoff 2026-12-09 -> 2026-12-10",
+   "line": "STALE: cutoff 2026-12-09 -> 2026-12-25",
    "named_by_chain": false
+  },
+  {
+   "script": "scripts/rebalance_day_funding.py",
+   "rc": 3,
+   "sec": 0.8,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE rebalance_day_funding: rate panel reached 2026-12-25, face priced through 2026-11-12; book panel reached 2026-12-25, face priced through 2026-11-12",
+   "named_by_chain": true
   }
  ],
  "unlabeled": [
@@ -161,7 +368,7 @@
    "sec": 2.6,
    "bucket": "unlabeled",
    "word": "",
-   "line": "consumers.counts published={'MENTIONS_ONLY': 1179, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5, 'GLOB_NO_DEDUPE': 44, 'PER_FILE_WRITER': 20} fresh={'MENTIONS_ONLY': 1198, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5",
+   "line": "consumers.counts published={'MENTIONS_ONLY': 1179, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5, 'GLOB_NO_DEDUPE': 44, 'PER_FILE_WRITER': 20} fresh={'MENTIONS_ONLY': 1213, 'SINGLE_FILE': 107, 'GLOB_DEDUPES': ",
    "named_by_chain": false
   },
   {
@@ -174,9 +381,18 @@
    "named_by_chain": false
   },
   {
+   "script": "scripts/etf_book_dca_money_weighted.py",
+   "rc": 1,
+   "sec": 1.1,
+   "bucket": "unlabeled",
+   "word": "",
+   "line": "check FAILED: book cagr 10.35 != published lag1 10.29 (tol 0.05pp)",
+   "named_by_chain": false
+  },
+  {
    "script": "scripts/etf_book_universe_leg_audit.py",
    "rc": 3,
-   "sec": 11.4,
+   "sec": 10.2,
    "bucket": "unlabeled",
    "word": "",
    "line": "- laggards moved: {'sh512390': '2026-09-04', 'sh530080': '2026-11-12', 'sz159528': '2026-11-18', 'sh563280': '2026-11-23', 'sh512970': '2026-12-02', 'sz159336': '2026-12-07'} -> {'sh512390': '2026-09-",
@@ -221,15 +437,6 @@
    "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_cap_weight_path.py",
-   "rc": null,
-   "sec": 45.2,
-   "bucket": "timeout",
-   "word": "timeout",
-   "line": "no answer in 45s (a check that costs a run)",
-   "named_by_chain": false
-  },
-  {
    "script": "scripts/etf_book_cost_tape.py",
    "rc": null,
    "sec": 45.2,
@@ -259,6 +466,15 @@
   {
    "script": "scripts/etf_book_grid_ladder.py",
    "rc": null,
+   "sec": 45.3,
+   "bucket": "timeout",
+   "word": "timeout",
+   "line": "no answer in 45s (a check that costs a run)",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_live5_capacity_quantiles.py",
+   "rc": null,
    "sec": 45.1,
    "bucket": "timeout",
    "word": "timeout",
@@ -268,20 +484,11 @@
   {
    "script": "scripts/etf_book_permission_persistence.py",
    "rc": null,
-   "sec": 45.2,
-   "bucket": "timeout",
-   "word": "timeout",
-   "line": "no answer in 45s (a check that costs a run)",
-   "named_by_chain": true
-  },
-  {
-   "script": "scripts/etf_book_rebal_capacity.py",
-   "rc": null,
    "sec": 45.1,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
-   "named_by_chain": false
+   "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_skip_the_exit.py",
@@ -348,6 +555,7 @@
   "scripts/etf_book_live_size_provenance.py",
   "scripts/etf_book_min_capital.py",
   "scripts/etf_book_money_mde.py",
+  "scripts/etf_book_no_trade_band.py",
   "scripts/etf_book_order.py",
   "scripts/etf_book_overnight_gap.py",
   "scripts/etf_book_pair.py",
@@ -379,10 +587,8 @@
   "scripts/etf_book_tearsheet.py",
   "scripts/etf_book_theme_split.py",
   "scripts/etf_book_tilt_neutral.py",
-  "scripts/etf_book_top5_pricing.py",
   "scripts/etf_book_tsmom.py",
   "scripts/etf_book_turnover.py",
-  "scripts/etf_book_underwater.py",
   "scripts/etf_book_underwater_ticket_book.py",
   "scripts/etf_book_universe_lock.py",
   "scripts/etf_book_veto_decomposition.py",
@@ -440,5 +646,5 @@
   "named_by_chain only means the chain text mentions that script; whether it is named as a reader or a writer is Tools/chain_writer_audit.py's question",
   "budget-capped entries are printed as timeout/not_covered rather than dropped silently"
  ],
- "verdict": "UNLABELED_DRIFT_OR_DEFECT:3"
+ "verdict": "UNLABELED_DRIFT_OR_DEFECT:4"
 }

@@ -1,13 +1,11 @@
-generated 2026-12-12T02:37:27+08:00
-evidence_cutoff 2026-12-11
+generated 2026-12-27T15:59:24+08:00
+evidence_cutoff 2026-12-20
 
-银行 41 张卡 · 队列 42 格 · 已答 38 / 在飞 1 / 未取 1 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
+银行 41 张卡 · 队列 43 格 · 已答 40 / 在飞 0 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
 
-供给判词 = 有题可取（未取 1 + 在飞 1）。
+供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 42 张卡」。
 
-另有 6 张卡的队列格是死通道（dca_calendar_day_sensitivity, execution_line_1pct_vs_5pct, factor_family_saturation, universe_liquidity_gate_width, k_rule_vs_ticket_gap_money, floor_refresh_cadence），但它们自己的答案面在盘上，所以按已答记；这些格子需要清理或退役，否则下一轮还会有人把它读成「在飞」。
-
-朴素读法会把 39 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 39 张。
+朴素读法会把 40 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 40 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -42,16 +40,16 @@ evidence_cutoff 2026-12-11
 | rebal10_capacity_at_capital | answered | - | ARM_UNDECIDABLE_AT_20M | - |
 | card12_capacity_toll_at_floor | answered | - | - | - |
 | dca_money_weighted_vs_index | answered | - | DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX | - |
-| dca_calendar_day_sensitivity | answered | blocked | DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER | - |
-| execution_line_1pct_vs_5pct | answered | blocked | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | - |
+| dca_calendar_day_sensitivity | answered | done | DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER | 2026-12-20T20:45:18 |
+| execution_line_1pct_vs_5pct | answered | done | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | 2026-12-20T20:45:18 |
 | return_skew_seventh_factor | answered | - | NO_GAIN | - |
-| factor_family_saturation | answered | blocked | SIX_FACES_IS_FINAL | - |
-| universe_liquidity_gate_width | answered | blocked | GATE_WIDTH_IS_NOT_THE_SOURCE | - |
-| k_rule_vs_ticket_gap_money | answered | blocked | GAP_IS_CALIBER | - |
-| floor_refresh_cadence | answered | blocked | GAP_IS_A_FORWARD_LABEL | - |
-| permit_value_clock_identifiability | queued | blocked | - | - |
+| factor_family_saturation | answered | done | SIX_FACES_IS_FINAL | 2026-12-20T20:45:18 |
+| universe_liquidity_gate_width | answered | done | GATE_WIDTH_IS_NOT_THE_SOURCE | 2026-12-20T20:45:18 |
+| k_rule_vs_ticket_gap_money | answered | done | GAP_IS_CALIBER | 2026-12-20T20:45:18 |
+| floor_refresh_cadence | answered | done | GAP_IS_A_FORWARD_LABEL | 2026-12-20T20:45:18 |
+| permit_value_clock_identifiability | answered | done | CLOCK_IDENTIFIABLE | 2026-12-20T21:37:19 |
 | premium_universe_self_feeding | answered | - | UNIVERSE_DECAY_IS_SELF_FEEDING | - |
-| premium_universe_restore_check | open | - | - | - |
+| premium_universe_restore_check | answered | done | UNIVERSE_RESTORED_AT_NEXT_BOARD | 2026-12-20T21:37:19 |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 
@@ -61,7 +59,7 @@ evidence_cutoff 2026-12-11
 | bond_curve | done | {"T-TF:zrev": "NO_EDGE", "T-TF:trend": "NO_EDGE", "T-TS:zrev": "NO_EDGE", "T-TS:trend": "NO_EDGE", "TF-TS:zrev": "NO_EDGE", "TF-TS:trend": "NO_EDGE"} | 2026-11-22T23:10:26 |
 | astock_lowvol | done | {"verdict": "NO_EDGE", "H5_excess_ge_2pp": false, "ann_pct": 6.12, "excess_pp": 0.93, "excess_t": 0.45} | - |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28 |
-| revalidate | done | ALL_HOLD | 2026-12-11T12:38:58 |
+| revalidate | done | ALL_HOLD | 2026-12-13T13:51:22 |
 | idx_fut_basis_reuse | done | {"kind": "reuse", "IC_net_carry_pp": 4.15, "IM_net_carry_pp": 5.89, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)"} | - |
 | cb_dual_low_reuse | done | {"verdict": "NO_EDGE", "ann_pct": 7.64, "vs_equal_weight_pp": 0.83} | - |
 | astock_resid_industry_reuse | done | {"verdict": "ONE_YEAR_STORY", "ann_pct": 3.76, "ex_best_year_pct": 0.14} | - |

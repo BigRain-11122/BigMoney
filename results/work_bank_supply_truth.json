@@ -1,22 +1,20 @@
 {
  "schema": "work-bank-supply-truth/v1",
- "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-12T02:37:27+08:00",
+ "evidence_cutoff": "2026-12-20",
+ "generated": "2026-12-27T15:59:24+08:00",
  "bank_items": 41,
- "queue_cells": 42,
+ "queue_cells": 43,
  "counts": {
-  "ANSWERED": 38,
-  "BLOCKED": 1,
-  "IN_FLIGHT": 1,
-  "UNTAKEN": 1
+  "ANSWERED": 40,
+  "BLOCKED": 1
  },
  "supply": {
-  "has_work_to_take": true,
-  "untaken": 1,
-  "in_flight": 1,
-  "answered": 38,
+  "has_work_to_take": false,
+  "untaken": 0,
+  "in_flight": 0,
+  "answered": 40,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 39
+  "read_as_in_flight_if_naive": 40
  },
  "rows": [
   {
@@ -394,26 +392,26 @@
   {
    "id": "dca_calendar_day_sensitivity",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
-   "finished": null,
-   "result": "results/bench_dca_calendar_day_sensitivity.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_book_dca_day_offset.json",
    "question": "护栏一规定注资在「每月首个交易日」。读者实际发薪日不一定是那天：把同一笔月度注资改到月内第 5/10/15/20 个交易日，58 个起投月的资金加权年化（IRR）中位差是否 <=1.0pp？若超过，护栏条文要不要改成固定日历日之外的口径？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "execution_line_1pct_vs_5pct",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
-   "finished": null,
-   "result": "results/bench_execution_line_1pct_vs_5pct.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_book_split_fill.json",
    "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "return_skew_seventh_factor",
@@ -430,59 +428,59 @@
   {
    "id": "factor_family_saturation",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "SIX_FACES_IS_FINAL",
-   "finished": null,
-   "result": "results/bench_factor_family_saturation.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_factor_family_scan.json",
    "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "universe_liquidity_gate_width",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
-   "finished": null,
-   "result": "results/bench_universe_liquidity_gate_width.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_book_liquidity_gate_width.json",
    "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "k_rule_vs_ticket_gap_money",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "GAP_IS_CALIBER",
-   "finished": null,
-   "result": "results/bench_k_rule_vs_ticket_gap_money.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_book_k_rule_gap_series.json",
    "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "floor_refresh_cadence",
    "bank_status": "answered",
-   "cell_status": "blocked",
-   "stale_cell": "blocked",
+   "cell_status": "done",
+   "stale_cell": null,
    "state": "ANSWERED",
    "verdict": "GAP_IS_A_FORWARD_LABEL",
-   "finished": null,
-   "result": "results/bench_floor_refresh_cadence.json",
+   "finished": "2026-12-20T20:45:18+08:00",
+   "result": "results/etf_book_floor_refresh_cadence.json",
    "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
-   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+   "evidence": null
   },
   {
    "id": "permit_value_clock_identifiability",
-   "bank_status": "queued",
-   "cell_status": "blocked",
+   "bank_status": "answered",
+   "cell_status": "done",
    "stale_cell": null,
-   "state": "IN_FLIGHT",
-   "verdict": null,
-   "finished": null,
+   "state": "ANSWERED",
+   "verdict": "CLOCK_IDENTIFIABLE",
+   "finished": "2026-12-20T21:37:19+08:00",
    "result": "results/bench_permit_value_clock_identifiability.json",
    "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
    "evidence": null
@@ -501,13 +499,13 @@
   },
   {
    "id": "premium_universe_restore_check",
-   "bank_status": "open",
-   "cell_status": null,
+   "bank_status": "answered",
+   "cell_status": "done",
    "stale_cell": null,
-   "state": "UNTAKEN",
-   "verdict": null,
-   "finished": null,
-   "result": null,
+   "state": "ANSWERED",
+   "verdict": "UNIVERSE_RESTORED_AT_NEXT_BOARD",
+   "finished": "2026-12-20T21:37:19+08:00",
+   "result": "results/bench_premium_universe_restore_check.json",
    "question": "并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是「批次又失败」「新一场不再打印」还是「无本地面板」——并集是否足以让这条面不再靠运气，需要这一场来回答。",
    "evidence": null
   }
@@ -564,7 +562,7 @@
    "id": "revalidate",
    "cell_status": "done",
    "verdict": "ALL_HOLD",
-   "finished": "2026-12-11T12:38:58+08:00",
+   "finished": "2026-12-13T13:51:22+08:00",
    "result": "results/bench_revalidate.json"
   },
   {
