@@ -45,3 +45,17 @@
     active 1717/1725 syms effective 2026-12-25（外网断，补不上）。
   - `lane_source_truth` rc3（moneyflow 源 DOWN 族，前轮同款 BLOCKED_SOURCE）。
   - 余 552 腿待外网恢复后续跑（`s6_chain_resume.py run --round=2905`）。
+
+## 收尾（22:0x 补记）
+- 季首治理 s2 跑完（分离进程 pid 5848，22:07 落盘）：
+esults/governance_s2_20270101.json
+  摘要 D1_carriers=1551 / D1_prereg_zero_face=18 / D2_true_missing=262 / D2_template=16 /
+  D5_candidates=0 / D6_absent_stages=0 / D7_absent_families=0 / D8_parked=1470 /
+  D9_edges=31 / D9_void_orders=51 / D10_stale_hits=0；governance_audit_s2.py selftest **9/9 PASS**。
+- 外网于 22:06 左右恢复：git push origin main 成功（dc93502810..1801a3fe03），
+  
+ev-list --left-right --count origin/main...HEAD = **0/0**；集团 origin blob 水位复核
+  （decisions 256,527B sha16 1915b1bb5e78460c / orders 132,944B sha16 c6db87dd324b78d9）
+  与 r2904 相同 → **零新行**。
+- 链 round 2905 续跑已分离启动（pid 20208，
+esults/_s6chain_r2905b.out.txt，55 腿/540s），下一轮采信。
