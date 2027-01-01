@@ -1,0 +1,162 @@
+{
+ "as_of": "2027-01-01T22:34:49",
+ "tool": "scripts/etf_wide_gap_heal_plan.py",
+ "gate": {
+  "now": "2027-01-01T22:34:47",
+  "expected_bar": "2026-12-31",
+  "calendar_last_day": "2027-12-31",
+  "universe_n": 1724,
+  "skipped": [
+   "510880_t73"
+  ],
+  "excluded_n": 7,
+  "excluded": [
+   "510880_t73",
+   "sh512390",
+   "sh512970",
+   "sh530080",
+   "sh563280",
+   "sz159528",
+   "sz159895"
+  ],
+  "panel_cutoff_excl": "2026-12-24",
+  "cutoff_gate_needs": true,
+  "cutoff_gate_reason": "panel cutoff 2026-12-24 behind 2026-12-31",
+  "coverage_pct": 2.79,
+  "coverage_total": 1718,
+  "coverage_floor_pct": 95.0,
+  "laggard_n": 1670,
+  "laggard_sample": [
+   "sh510010",
+   "sh510020",
+   "sh510030",
+   "sh510040",
+   "sh510050",
+   "sh510060",
+   "sh510090",
+   "sh510100",
+   "sh510130",
+   "sh510140",
+   "sh510150",
+   "sh510160",
+   "sh510170",
+   "sh510180",
+   "sh510190",
+   "sh510200",
+   "sh510210",
+   "sh510230",
+   "sh510270",
+   "sh510290"
+  ],
+  "action": "sweep",
+  "decide": {
+   "action": "sweep",
+   "needs": true,
+   "closed_by_coverage_floor": false,
+   "tail_retry": false
+  },
+  "writer_receipt": {
+   "ts": "2026-12-26T21:19:25",
+   "machine": "bm-c",
+   "status": "noop_fresh",
+   "panel_cutoff": "2026-12-25",
+   "expected": "2026-12-25",
+   "detail": "panel cutoff 2026-12-25 covers expected complete-bar date 2026-12-25",
+   "coverage_pct": 100.0,
+   "coverage_total": 1717,
+   "coverage_floor": 0.95,
+   "laggard_n": 0,
+   "laggard_sample": [],
+   "universe": 1724,
+   "skipped": [
+    "510880_t73"
+   ],
+   "source_ended_stems": [
+    "sh512390",
+    "sh512970",
+    "sh530080",
+    "sh563280",
+    "sz159528",
+    "sz159895"
+   ],
+   "source_quiet_stems": [
+    "sz159528",
+    "sz159895"
+   ],
+   "source_quiet_ts": "2026-12-26T19:34:56",
+   "source_no_trade_stems": [
+    "sh511950",
+    "sh512390",
+    "sh512970",
+    "sh530080",
+    "sh563280"
+   ],
+   "source_no_trade_expected": "2026-12-25",
+   "no_trade_n": 5
+  }
+ },
+ "sample_stems": [
+  "sh510010",
+  "sh588550",
+  "sz159998"
+ ],
+ "probe": {
+  "status": "probed",
+  "expected": "2026-12-31",
+  "symbols": [
+   {
+    "stem": "sh510010",
+    "sina": "sh510010",
+    "local_tail": "2026-12-25",
+    "source_last": "2026-12-31",
+    "source_rows": 4120,
+    "appendable_dates": [
+     "2026-12-29",
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "source_ready": true,
+    "status": "ok",
+    "quote_date": "2026-12-31",
+    "quote_ready": true
+   },
+   {
+    "stem": "sh588550",
+    "sina": "sh588550",
+    "local_tail": "2026-12-25",
+    "source_last": "2026-12-31",
+    "source_rows": 315,
+    "appendable_dates": [
+     "2026-12-28",
+     "2026-12-29",
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "source_ready": true,
+    "status": "ok",
+    "quote_date": "2026-12-31",
+    "quote_ready": true
+   },
+   {
+    "stem": "sz159998",
+    "sina": "sz159998",
+    "local_tail": "2026-12-25",
+    "source_last": "2026-12-31",
+    "source_rows": 1632,
+    "appendable_dates": [
+     "2026-12-28",
+     "2026-12-29",
+     "2026-12-30",
+     "2026-12-31"
+    ],
+    "source_ready": true,
+    "status": "ok",
+    "quote_date": "2026-12-31",
+    "quote_ready": true
+   }
+  ],
+  "source_ready_n": 3,
+  "quote_ready_n": 3
+ },
+ "verdict": "GATE_OPENS_HEAL_READY"
+}
