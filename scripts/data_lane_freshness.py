@@ -673,6 +673,31 @@ def audit(days, now, lanes=None, root=ROOT, machines_dir=None):
                         # days when nobody could have.
                         if isinstance(doc.get("holes_by_cause"), dict):
                             extra["holes_by_cause"] = doc["holes_by_cause"]
+                    # r2905: the collector's own envelope can say the panel is
+                    # NOT fully loaded -- a partial refresh leaves the newest bar
+                    # in a minority of symbols (astock_daily 2026-12-27: 1,346 of
+                    # 5,221 names at 2026-12-25, the rest at 2026-12-11) while
+                    # `panel.cutoff` still equals the official day. The board read
+                    # the tail and called it in_sync. The producer already said
+                    # `complete: false` with `coverage_pct` / `coverage_90`; carry
+                    # those words instead of dropping them.
+                    _pnl_decl = doc.get("panel") if isinstance(doc, dict) else None
+                    if isinstance(_pnl_decl, dict) and _pnl_decl.get("complete") is False:
+                        # only the collector's own coverage contract counts: a
+                        # panel that is incomplete because a handful of symbols
+                        # failed (sina_mf 29 of 5,230 on 2026-12-26) publishes no
+                        # coverage_pct and keeps its tail -- `complete: false`
+                        # alone is not a coverage shortfall.
+                        _cov = _pnl_decl.get("coverage_pct")
+                        _floor = _pnl_decl.get("coverage_floor_pct")
+                        if (isinstance(_cov, (int, float))
+                                and isinstance(_floor, (int, float))
+                                and _cov < _floor):
+                            extra["panel_incomplete"] = {
+                                "coverage_pct": _cov,
+                                "coverage_floor_pct": _floor,
+                                "coverage_90": _pnl_decl.get("coverage_90"),
+                            }
                 else:
                     extra["missing_artifact"] = spec["path"]
                 # r1255: the envelope is a report ABOUT the panel, so when this
@@ -745,6 +770,11 @@ def audit(days, now, lanes=None, root=ROOT, machines_dir=None):
             row["within_window"] = True
             row["days_behind"] = len(missing)
         row.update(extra)
+        # r2905: a tail that reaches the official day is not a current panel when
+        # the collector's own envelope says the panel is incomplete.
+        if row.get("verdict") == "in_sync" and isinstance(
+                extra.get("panel_incomplete"), dict):
+            row["verdict"] = "partial_panel"
         # r1575: a late lane and a lane whose source refused are two different jobs.
         if row.get("verdict") in ("behind_1d", "stalled"):
             _cc = collector_cause(spec)
@@ -1574,6 +1604,11 @@ def render_md(report, cert="auto"):
                         f"{r.get('window_trading_days')})")
         if r.get("copy_verdict"):
             verdict += f" (copy said `{r['copy_verdict']}`)"
+        if r.get("panel_incomplete"):
+            _pi = r["panel_incomplete"]
+            verdict += (f"; panel incomplete: coverage {_pi.get('coverage_pct')}% "
+                        f"< floor {_pi.get('coverage_floor_pct')}% "
+                        f"(90% of symbols end {_pi.get('coverage_90')})")
         if r.get("panel_uneven"):
             # r1844: a green row over an uneven panel is the sentence this
             # board exists to refuse. Name the count and the oldest bar.
@@ -3279,7 +3314,40 @@ def selftest():
     print("[PASS] L47 a whole-read panel's older certified tail reaches the page",
           flush=True)
 
-    print("selftest: 48/48 PASS", flush=True)
+    # L48 (r2905): a panel whose tail reaches the official day is not current
+    # when the collector's own envelope says its coverage is below its own floor
+    # (astock_daily 2026-12-27: 25.8% of 5,221 symbols at 2026-12-25, the rest
+    # ten sessions behind, board read `in_sync`). The producer's coverage words
+    # travel; `complete: false` without a coverage figure (sina_mf's handful of
+    # failed symbols) is not a coverage shortfall and stays in_sync.
+    with tempfile.TemporaryDirectory() as td:
+        os.makedirs(os.path.join(td, "m"))
+        json.dump({"heartbeat_epoch_utc": int(dt.datetime.now().timestamp())},
+                  open(os.path.join(td, "m", "bm-a.json"), "w"))
+        json.dump({"ts": "2026-10-29T20:00:00", "machine": "bm-a",
+                   "panel": {"complete": False, "cutoff": "2026-10-29",
+                             "coverage_pct": 25.8, "coverage_floor_pct": 90,
+                             "coverage_90": "2026-10-15"}},
+                  open(os.path.join(td, "s.json"), "w"))
+        _spec48 = [{"lane": "astock_daily", "kind": "status", "path": "s.json",
+                    "key": "panel.cutoff", "owner": "bm-a"}]
+        _rep48 = audit(days, now, root=td, machines_dir=os.path.join(td, "m"),
+                       lanes=_spec48)
+        _r48 = _rep48["lanes"][0]
+        assert _r48["verdict"] == "partial_panel", _r48
+        assert _r48["panel_incomplete"]["coverage_pct"] == 25.8, _r48
+        _md48 = render_md(dict(_rep48, counts=_rep48["counts"]))
+        assert "panel incomplete: coverage 25.8% < floor 90%" in _md48, _md48[:1200]
+        json.dump({"ts": "2026-10-29T20:00:00", "machine": "bm-a",
+                   "panel": {"complete": False, "cutoff": "2026-10-29"}},
+                  open(os.path.join(td, "s.json"), "w"))
+        _r48b = audit(days, now, root=td, machines_dir=os.path.join(td, "m"),
+                      lanes=_spec48)["lanes"][0]
+        assert _r48b["verdict"] == "in_sync", _r48b
+    print("[PASS] L48 an incomplete panel's own coverage words reach the board "
+          "and stop a green row", flush=True)
+
+    print("selftest: 49/49 PASS", flush=True)
     return 0
 
 

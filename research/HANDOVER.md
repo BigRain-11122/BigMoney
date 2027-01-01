@@ -1,5 +1,21 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2905（2027-01-01 21:3x · bm-c）
+> 覆盖 r2896→r2905（上一条 bm-c 5x 快照停在 r2765；r2770..r2900 的 5x 槽位未写=OVERDUE-DISCLOSED·逐轮权威=`round_reports-bm-c.md` 全行在册）。本块只列本机能核实到证据的项。
+
+| 产物 | 状态 |
+|---|---|
+| r2901 S6 链 round 2876 跑完 582/582 并治掉最后 2 红：`scripts/etf_book_capital_confirmation.py` check 喊 STALE 却 return 0 → 改 rc3 让链付刷新（preflight PASS gap 1 天）；5 张 stale 独立尺面 `--only` 刷到 12-25 → witness `SAME_BAR_MONEY_FIELDS_AGREE` | 已交付 |
+| r2902 冒烟 967/967 0 红（r2902d）；`Tools/mem_cpu_face.py` 空闲机真实 0.0% CPU 判成缺读数 → 修正 + 自检腿 9/9；`scripts/etf_book_grid_floor.py` 拆 build 纯算 / publish-only-run，check 不再写盘（selftest 22/22） | 已交付 |
+| r2903 新链腿 `Tools/etf_book_rulers_after_livebook.py`（插在 `etf_book_ceo_page` 之后）：三条独立钱尺走同一 run_leg 契约按需刷新，链 582 腿 | 已交付 |
+| r2904 `etf_book_money_face_witness` 整腿移到其写手 `etf_book_signed_capital_origin` 之后（原在其前 → 必 STALE）；链 582/582 | 已交付 |
+| r2905 死窗认领（r2480）：`scripts/data_lane_freshness.py` 采集器自报覆盖率不足 → `partial_panel`（selftest 49/49）+ `qa/r2905-astock-partial-panel.md` | 已交付 |
+| r2905 官方日历换年到 2027：`scripts/exchange_calendar_audit.py run` 抓回 9040 行（1990-12-19..2027-12-31，原止 2026-12-31 → 全车道读 `unknown`）| 已交付 |
+| r2905 `scripts/update_daily.py` 补 2026-12-28..31 四根 bar（192 行，cutoff 2026-12-31，failures 0）| 已交付 |
+| r2905 季首治理法熵审视（T-83 s4·Q1-2027）：`governance_audit_s1.py` 输出按 as_of 命名（不再覆写 2026-09-26 基线快照）+ selftest 改在临时目录自证（7/7 PASS）→ `results/governance_audit_20270101.json`；`governance_audit_s2.py run --as-of 2027-01-01` → `results/governance_s2_20270101.json` | 已交付 |
+| r2905 月首首轮三件：`monthly_briefing.py run` → `results/briefings/BRIEF-202612.md`（28 交易员）；`science_audit.py run` rc0；`self_review.py run` rc0（P1: roster 叙述漂移 / orders_ack 差集） | 已交付 |
+| 遗留（如实）：S6 链 round 2905 本轮只跑前 30 腿（28 rc0 / cal_audit=1 / lane_source_truth=3 · 余 552 腿待续）；2027 日历生效后各车道面板仍缺 12-28..12-31（除 core daily）| 未完成·如实记 |
+
 ## 5x 幂等快照 · r2765（2026-12-11 18:2x · bm-c）
 > 覆盖 r2751→r2765（上一条 5x 快照停在 r2750）。本块只列本机能核实到证据的项；逐轮权威=`round_reports-bm-c.md`。
 

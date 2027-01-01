@@ -1,0 +1,1432 @@
+{
+ "month": "202612",
+ "generated": "2027-01-01 21:16:22",
+ "sr1": {
+  "source": "results/science_audit.json (reference only)",
+  "generated": "2027-01-01 21:16:13",
+  "ledger_head_total": 1148403,
+  "checks_total": 7,
+  "checks_non_ok": [
+   "C2_lockbox_violation_scan:VIOLATIONS",
+   "C3_trader_dsr_recheck:STALE",
+   "C6_regime_guard_integrity:VIOLATION",
+   "C7_watermark_key_coverage:INCONSISTENT"
+  ],
+  "history_runs": 27,
+  "c2_violation_trend": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "sr2": {
+  "traders_n": 28,
+  "traders_ids": [
+   "COMPOSITE-CE-01",
+   "COMPOSITE-CE-02",
+   "DROUGHT-CE-01",
+   "ENGULF-CE-01",
+   "NEEDLE-DE-01",
+   "PROS-ANTS-01",
+   "PROS-ANTS-CE-01",
+   "PROS-BBS-01",
+   "PROS-BBS-CE-01",
+   "PROS-DOJI-01",
+   "PROS-DOJI-CE-01",
+   "PROS-DUCK-01",
+   "PROS-DUCK-CE-01",
+   "PROS-HAM-01",
+   "PROS-HAM-CE-01",
+   "PROS-IBB-01",
+   "PROS-IBB-CE-01",
+   "PROS-IMM-01",
+   "PROS-IMM-CE-01",
+   "PROS-MCB-01",
+   "PROS-MCB-CE-01",
+   "PROS-OVB-01",
+   "PROS-OVB-CE-01",
+   "PROS-RSRS-CE-01",
+   "PROS-TMU-01",
+   "PROS-TMU-CE-01",
+   "PROS-VOB-CE-01",
+   "VOLATILITY-CE-01"
+  ],
+  "engine_ledger": {
+   "total": 1148241,
+   "file": "aggressive_lab.json"
+  },
+  "factor_ledger": {
+   "total": 183030,
+   "file": "shortline_cta_wave1.json"
+  },
+  "paper": [
+   {
+    "id": "COMPOSITE-CE-01",
+    "months": 2,
+    "bars": 66
+   },
+   {
+    "id": "COMPOSITE-CE-02",
+    "months": 2,
+    "bars": 66
+   },
+   {
+    "id": "DROUGHT-CE-01",
+    "months": 2,
+    "bars": 66
+   },
+   {
+    "id": "ENGULF-CE-01",
+    "months": 2,
+    "bars": 66
+   },
+   {
+    "id": "NEEDLE-DE-01",
+    "months": 2,
+    "bars": 66
+   },
+   {
+    "id": "VOLATILITY-CE-01",
+    "months": 2,
+    "bars": 66
+   }
+  ],
+  "portfolio_ew6_sharpe": null,
+  "portfolio_iv6_sharpe": null,
+  "scorecard_best": {
+   "id": "VOLATILITY-CE-01",
+   "grade": "S",
+   "total": 87.05
+  },
+  "three_card_calibrated": true,
+  "three_card_vetoes": 0
+ },
+ "sr3": {
+  "machines": [
+   "bm-a",
+   "bm-b",
+   "bm-c"
+  ],
+  "traders_n": 28,
+  "teams_n": 11,
+  "narrative_drift": [
+   "roster: narrative [2, 3, 6] vs actual 28 (六员, 六员, 3 员)"
+  ],
+  "team_ledger_states": [
+   {
+    "team": "组合构建团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "现金腿与资金运营团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "经营分析与月报团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "PK 赛制团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "J13 本地助理团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "政体研究团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "执行质量与实盘预备团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "对外引擎服务团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "科学审计团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "双源与核名团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   },
+   {
+    "team": "盯防与算力运维团队",
+    "age_days": null,
+    "state": "no_delivery_history"
+   }
+  ],
+  "team_ledger_note": "delivery history starts at T-12 (2026-09); 90-day anti-vanity law accrues going forward; last_delivery set by future rounds"
+ },
+ "sr4": {
+  "tickets": [
+   {
+    "id": "T-2026-09-23-01",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-02",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-03",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-04",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-05",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-06",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-23-07",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-08",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-09",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-10",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-11",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-12",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-13",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-14",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-15",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-16",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-17",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-18",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-19",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-20",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-21",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-22",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-23",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-24",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-25",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-26",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-27",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-28",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-29",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-30",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-31",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-32",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-33",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-34",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-35",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-36",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-37",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-24-38",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-39",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-40",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-41",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-42",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-43",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-44",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-45",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-46",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-47",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-48",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-49",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-50",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-51",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-52",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-53",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-54",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-55",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-56",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-57",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-58",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-59",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-60",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-61",
+    "status": "done",
+    "age_h": 2359.0
+   },
+   {
+    "id": "T-2026-09-25-62",
+    "status": "done",
+    "age_h": 2355.4
+   },
+   {
+    "id": "T-2026-09-25-63",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-64",
+    "status": "claimed",
+    "age_h": 2354.6
+   },
+   {
+    "id": "T-2026-09-25-65",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-25-66",
+    "status": "claimed",
+    "age_h": 2352.8
+   },
+   {
+    "id": "T-2026-09-25-67",
+    "status": "claimed",
+    "age_h": 2351.8
+   },
+   {
+    "id": "T-2026-09-25-68",
+    "status": "claimed",
+    "age_h": 2351.5
+   },
+   {
+    "id": "T-2026-09-25-69",
+    "status": "done",
+    "age_h": 2350.2
+   },
+   {
+    "id": "T-2026-09-26-70",
+    "status": "claimed",
+    "age_h": 2349.0
+   },
+   {
+    "id": "T-2026-09-26-71",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-72",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-73",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-74",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-75",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-76",
+    "status": "claimed",
+    "age_h": 2339.8
+   },
+   {
+    "id": "T-2026-09-26-77",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-78",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-79",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-80",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-81",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-82",
+    "status": "done",
+    "age_h": 2333.9
+   },
+   {
+    "id": "T-2026-09-26-83",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-84",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-85",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-86",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-87",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-88",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-26-89",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-27-90",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-27-91",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-27-92",
+    "status": "done",
+    "age_h": 2315.7
+   },
+   {
+    "id": "T-2026-09-27-93",
+    "status": "done",
+    "age_h": 2314.3
+   },
+   {
+    "id": "T-2026-09-27-94",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-27-95",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-100",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-101",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-102",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-103",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-104",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-105",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-106",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-107",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-108",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-109",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-110",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-111",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-112",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-113",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-96",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-97",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-98",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-28-99",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-114",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-115-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-116",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-117",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-118",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-119",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-120",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-121",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-122",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-29-123",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-124",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-125",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-126",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-127",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-128",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-129",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-130-P1",
+    "status": "closed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-131",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-132",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-133",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-09-30-134",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-135",
+    "status": "done",
+    "age_h": 2227.8
+   },
+   {
+    "id": "T-2026-10-01-136",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-137",
+    "status": "void",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-138",
+    "status": "done",
+    "age_h": 2222.1
+   },
+   {
+    "id": "T-2026-10-01-139",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-140",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-141",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-142",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-01-143",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-144",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-145",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-146",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-147",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-148",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-02-149-P1",
+    "status": "done",
+    "age_h": 2182.2
+   },
+   {
+    "id": "T-2026-10-02-150-P1",
+    "status": "claimed",
+    "age_h": 2181.4
+   },
+   {
+    "id": "T-2026-10-03-151-P1",
+    "status": "done",
+    "age_h": 2179.7
+   },
+   {
+    "id": "T-2026-10-03-152-P1",
+    "status": "delivered",
+    "age_h": 2177.5
+   },
+   {
+    "id": "T-2026-10-03-153-P1",
+    "status": "claimed",
+    "age_h": 2177.5
+   },
+   {
+    "id": "T-2026-10-03-154-P1",
+    "status": "delivered",
+    "age_h": 2173.2
+   },
+   {
+    "id": "T-2026-10-03-155-P1",
+    "status": "claimed",
+    "age_h": 2172.1
+   },
+   {
+    "id": "T-2026-10-03-156",
+    "status": "done",
+    "age_h": 2172.1
+   },
+   {
+    "id": "T-2026-10-03-157",
+    "status": "done",
+    "age_h": 2166.0
+   },
+   {
+    "id": "T-2026-10-03-158",
+    "status": "claimed",
+    "age_h": 2165.5
+   },
+   {
+    "id": "T-2026-10-03-159",
+    "status": "done",
+    "age_h": 2161.0
+   },
+   {
+    "id": "T-2026-10-03-160",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-03-161",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-03-162",
+    "status": "yielded",
+    "age_h": 2159.1
+   },
+   {
+    "id": "T-2026-10-03-163-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": null,
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-04-165",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-04-166-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-04-167-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-04-168-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-04-169-P1",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-05-170",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-05-171",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-05-172",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-06-173",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-06-174",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-06-175",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-06-176",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-08-177",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-09-178",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-10-179",
+    "status": "done",
+    "age_h": 2013.1
+   },
+   {
+    "id": "T-2026-10-10-180",
+    "status": "done",
+    "age_h": 2013.1
+   },
+   {
+    "id": "T-2026-10-10-181",
+    "status": "done",
+    "age_h": 2013.1
+   },
+   {
+    "id": "T-2026-10-10-182",
+    "status": "done",
+    "age_h": 1995.9
+   },
+   {
+    "id": "T-2026-10-10-183",
+    "status": "done",
+    "age_h": 1994.0
+   },
+   {
+    "id": "T-2026-10-11-184",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-11-185",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-14-186",
+    "status": "done",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-15-187",
+    "status": "claimed",
+    "age_h": null
+   },
+   {
+    "id": "T-2026-10-27-188",
+    "status": "done",
+    "age_h": null
+   }
+  ],
+  "ack_missing": {
+   "bm-a": [
+    "O-20261122-2230",
+    "O-20261124-2300",
+    "O-20261127-1650",
+    "O-20261127-1735"
+   ],
+   "bm-b": [
+    "O-20261114-2325",
+    "O-20261122-2230",
+    "O-20261124-2300",
+    "O-20261127-1650",
+    "O-20261127-1735"
+   ]
+  },
+  "duplicate_windows": []
+ },
+ "sr5": {
+  "token_state_est": 15889,
+  "token_delta_vs_prev": {
+   "prev_generated": "2026-12-26 21:40:27",
+   "state_tokens_growth": 0,
+   "report_tokens_growth": 0,
+   "mandate_growth": 0
+  },
+  "codely_bytes": 49649,
+  "codely_bytes_delta_vs_prev": -57409,
+  "compute_flags": [
+   "pool_starvation",
+   "supply_floor"
+  ],
+  "compute_cpu_pct": 65.0,
+  "blocked_sources": []
+ },
+ "sr6": {
+  "source": "research/INCIDENT-20260928-cpu-idleness.md sec.3 (criteria frozen there, pointer)",
+  "anchor": "2026-09-28 17:00",
+  "window_ends": "2026-10-28",
+  "clauses_n": 5,
+  "faces": {
+   "manual_resurrection_events": [],
+   "ignition_sla_breaches": [],
+   "supply_gap_clean_misses": [
+    {
+     "ts": "2026-10-27 01:57:48",
+     "verdict": "CLEAN"
+    },
+    {
+     "ts": "2026-10-27 21:25:26",
+     "verdict": "CLEAN"
+    },
+    {
+     "ts": "2026-10-30 04:19:22",
+     "verdict": "CLEAN"
+    }
+   ],
+   "same_type_gate_refusals": [],
+   "dependency_gate_refusals_n": 0,
+   "workingday_py70": {
+    "days_measured": 18,
+    "longest_streak_days": 2,
+    "current_streak_days": 0,
+    "daily_max_py": {
+     "2026-11-13": 17.6,
+     "2026-11-16": 26.9,
+     "2026-11-17": 22.7,
+     "2026-11-18": 25.7,
+     "2026-12-07": 100.0,
+     "2026-12-08": 100.0,
+     "2026-12-09": 41.1,
+     "2026-12-10": 6.2,
+     "2026-12-11": 42.8,
+     "2027-01-01": 0.5
+    }
+   }
+  },
+  "clause_status": [
+   {
+    "clause": 1,
+    "state": "PASS",
+    "note": "manual task-family resurrection events post-anchor: 0"
+   },
+   {
+    "clause": 2,
+    "state": "PASS",
+    "note": "ignition SLA breaches (ready claim) post-anchor: 0"
+   },
+   {
+    "clause": 3,
+    "state": "VIOLATION",
+    "note": "supply-gap CLEAN misses post-anchor: 3 (v2.4 never-CLEAN)"
+   },
+   {
+    "clause": 4,
+    "state": "PASS",
+    "note": "anchor-face same-type rejections post-anchor: 0; dependency-gate refusals (context, not violations): 0"
+   },
+   {
+    "clause": 5,
+    "state": "VIOLATION",
+    "note": "window ended with longest py>=70 streak 2/3"
+   }
+  ]
+ },
+ "findings": [
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-24-17 claimed >24h (2381.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-24-29 claimed >24h (2379.4h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-24-36 claimed >24h (2376.6h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-24-37 claimed >24h (2376.1h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-54 claimed >24h (2362.0h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-56 claimed >24h (2361.8h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-58 claimed >24h (2361.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-59 claimed >24h (2361.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-60 claimed >24h (2361.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-63 claimed >24h (2355.2h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-64 claimed >24h (2354.6h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-66 claimed >24h (2352.8h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-67 claimed >24h (2351.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-25-68 claimed >24h (2351.3h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-26-70 claimed >24h (2349.0h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-26-76 claimed >24h (2339.8h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-27-91 claimed >24h (2316.2h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-28-103 claimed >24h (2285.2h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-28-105 claimed >24h (2285.2h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-28-107 claimed >24h (2284.7h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-28-108 claimed >24h (2284.6h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-30-133 claimed >24h (2229.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-09-30-134 claimed >24h (2229.0h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-01-143 claimed >24h (2202.9h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-02-145 claimed >24h (2183.9h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-02-148 claimed >24h (2182.1h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-02-150-P1 claimed >24h (2180.3h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-03-153-P1 claimed >24h (2177.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-03-155-P1 claimed >24h (2172.1h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-03-158 claimed >24h (2165.5h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-11-185 claimed >24h (1972.7h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P2",
+   "text": "ticket T-2026-10-15-187 claimed >24h (1878.8h) -> release-clause check"
+  },
+  {
+   "check": "SR4",
+   "severity": "P1",
+   "text": "orders_ack diff non-empty on bm-a: O-20261122-2230, O-20261124-2300, O-20261127-1650, O-20261127-1735"
+  },
+  {
+   "check": "SR4",
+   "severity": "P1",
+   "text": "orders_ack diff non-empty on bm-b: O-20261114-2325, O-20261122-2230, O-20261124-2300, O-20261127-1650, O-20261127-1735"
+  },
+  {
+   "check": "SR3",
+   "severity": "P1",
+   "text": "law-vs-reality drift: roster: narrative [2, 3, 6] vs actual 28 (六员, 六员, 3 员)"
+  },
+  {
+   "check": "SR6",
+   "severity": "P1",
+   "text": "INCIDENT-20260928 sec.3 clause 3 zero-recurrence VIOLATION: supply-gap CLEAN misses post-anchor: 3 (v2.4 never-CLEAN)"
+  },
+  {
+   "check": "SR6",
+   "severity": "P1",
+   "text": "INCIDENT-20260928 sec.3 clause 5 zero-recurrence VIOLATION: window ended with longest py>=70 streak 2/3"
+  }
+ ]
+}

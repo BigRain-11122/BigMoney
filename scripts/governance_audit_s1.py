@@ -203,10 +203,11 @@ def run(as_of):
         "L8_fleet": layer_l8_fleet(),
         "L9_orders": layer_l9_orders(),
     }
-    with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+    path = OUT.replace("20260926", str(as_of).replace("-", ""))
+    with io.open(path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    print("written", OUT)
+    print("written", path)
     print("L9 orders:", data["L9_orders"]["n_orders"],
           "| research md:", len(_glob_sorted("research/*.md")),
           "| pool entries:", len(data["L7_pipeline"]["pool_entries"]))
@@ -225,19 +226,29 @@ def selftest():
     # [2] supersede pattern hits hermetic text, misses plain
     ok.append(bool(SUPERSEDE_PAT.search("本令取代 O-123")))
     ok.append(not SUPERSEDE_PAT.search("正常文本无关键词"))
-    # [3] nine layers present + structural invariants
-    d = json.load(io.open(OUT, encoding="utf-8-sig"))
-    keys = [k for k in d if k.startswith("L")]
-    ok.append(len(keys) == 9)
-    od = _p("fleet/orders")
-    real = len([f for f in os.listdir(od) if f.endswith(".md") and f != "README.md"])
-    ok.append(d["L9_orders"]["n_orders"] == real)
-    ok.append(d["L7_pipeline"]["prereg_docs"] >= 14)  # measured 2026-09-26: 14 PREREG docs
-    # [4] determinism: rerun byte-identical (same as_of)
-    before = io.open(OUT, "rb").read()
-    run(d["as_of"])
-    after = io.open(OUT, "rb").read()
-    ok.append(before == after)
+    # [3] nine layers present + structural invariants, read off a fresh run into a
+    #     temp file: a dated snapshot on disk is a record of its day, not a fixture
+    #     that has to stay equal to today's disk (r2905)
+    global OUT
+    keep_out = OUT
+    with tempfile.TemporaryDirectory() as td:
+        OUT = os.path.join(td, "governance_audit_20260926.json")
+        try:
+            d = run("2027-01-01")
+            keys = [k for k in d if k.startswith("L")]
+            ok.append(len(keys) == 9)
+            od = _p("fleet/orders")
+            real = len([f for f in os.listdir(od) if f.endswith(".md") and f != "README.md"])
+            ok.append(d["L9_orders"]["n_orders"] == real)
+            ok.append(d["L7_pipeline"]["prereg_docs"] >= 14)  # measured 2026-09-26: 14 PREREG docs
+            # [4] determinism: rerun byte-identical (same as_of)
+            path = OUT.replace("20260926", d["as_of"].replace("-", ""))
+            before = io.open(path, "rb").read()
+            run(d["as_of"])
+            after = io.open(path, "rb").read()
+            ok.append(before == after)
+        finally:
+            OUT = keep_out
     print("selftest:", "ALL PASS" if all(ok) else "FAIL", "(%d legs)" % len(ok))
     if not all(ok):
         print("legs:", ok)
