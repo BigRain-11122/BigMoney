@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2905,
+  "round_no": 2906,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -5837,5 +5837,20 @@
     "next": "r2906: (a) collect governance_s2_20270101.json once pid 5848 lands; (b) when network returns: git push the local commit, resume chain 2905 remaining 552 legs, re-read group decisions/orders watermark; (c) re-run update_daily for the 12-28..31 stock panel gap",
     "delivery": "commit 1801a3fe03 (+ s2 follow-up) on origin/main; rev-list origin/main...HEAD = 0/0; ls-tree hits: qa/r2905-month-quarter-adoption.md 9ef60e9a0f / results/governance_audit_20270101.json c4a0aec182 / results/briefings/BRIEF-202612.md 6a112be3c0 / results/self_review/SELF-REVIEW-202612.md e201a0333a / research/HANDOVER.md 0d7712a642 / scripts/governance_audit_s1.py 6d383f6848 / state-bm-c.json f953cce88c -> 本地未达 origin commit 数=0",
     "s2": "governance_audit_s2 run --as-of 2027-01-01 finished 22:07: results/governance_s2_20270101.json (D1_carriers=1551, D1_prereg_zero_face=18, D2_true_missing=262, D2_template=16, D5=0, D6=0, D7=0, D8_parked=1470, D9_edges=31, D9_void_orders=51, D10=0); selftest 9/9 PASS"
+  },
+  "watermark_r2906": "GREEN (results/watermark_red.json red=false lane=insufficient_history 22:16; chain round 2905 in flight 61/582 with 2 reds: cal_audit rc1 panel_gap, lane_source_truth rc3; orphan_face_probe orphans=0)",
+  "r2906": {
+    "ts": "2027-01-01T22:19:30+08:00",
+    "dept": "数据/工程",
+    "watermark": "GREEN (red=false lane=insufficient_history 22:16 probe)",
+    "s0": "machine_id=bm-c; HEAD b3b867a205 == origin/main (fetch 0/0); orphan_face_probe orphans=0 py_faces=8 resident=2 killed=[]; repo_write_contention --lookback-min 45 rc3 CONTENTION (3 peer interactive hosts pid 33300/26820/31912 active) -> new-file-only round per r1907; worktree dirty = old leftovers",
+    "s0_5": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group origin/main subsidiaries/cph4/docs/decisions.md 256527B sha16 1915b1bb5e78460c == watermark, orders.md 132944B sha16 c6db87dd324b78d9 == watermark -> zero new rows (group-tree fetch itself rc128/unverified, blob read from local origin/main ref); inbox 0; tasks open 0",
+    "s1": "smoke_reuse_probe = SMOKE_FINISHED 967 legs / 967 pass / 0 fail @2026-12-27T20:27:09 (adopted per r2412; no second suite launched)",
+    "s3": "product (new files only): scripts/etf_wide_lag_order_witness.py + results/etf_wide_lag_order_witness.json + qa/r2906-lag-order-witness.md. It explains this round's only two chain reds (position 9 cal_audit rc1 panel_gap 4 days missing, position 12 lane_source_truth rc3): the wide-panel writers update_etf_wide_quote/update_etf_wide sit at LEGS 128/129, ~120 legs AFTER the readers, and no leg re-checks the audit after the writer. Reads LEGS by ast (never imports the chain module); reuses exchange_calendar_audit.audit so the verdict is not re-implemented. Verdict READER_BEFORE_WRITER; panel n_symbols=1725 n_active=1717 at_expected=48 behind=1677; writer receipt 2026-12-26T21:19:25 noop_fresh panel_cutoff=2026-12-25. selftest 8/8 PASS; run 1.9s",
+    "s6": "chain round 2905 detached still in flight (pid 7668): 61/582 legs done at 22:17:31, nonzero = cal_audit rc1 (panel_gap), lane_source_truth rc3; NOT re-run by this round (contention rule)",
+    "guards": "orphans=0; attrition/dualrun/compute/py_watermark legs of the same chain pass (1,4,7,10) already ran rc0; no GPU no cloud",
+    "in_flight": "chain round 2905 pid 7668 (leg 61/582); nothing else launched by this round",
+    "s7": "state round_no 2905->2906; heartbeat via heartbeat_write apply; round report line appended; targeted add of new files only",
+    "next": "r2907: (a) when contention clears (single host), add the post-writer recheck for cal_audit/lane_source_truth in Tools/s6_chain_bmc.py (r2903/r2904 pattern) + append methodology card; (b) watch chain round 2905 reach legs 128/129 update_etf_wide* and see whether the panel heals to 2026-12-31 (then the red above is proven stale-by-position); (c) collect chain completion + reds"
   }
 }

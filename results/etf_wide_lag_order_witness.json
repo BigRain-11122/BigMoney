@@ -1,0 +1,35 @@
+{
+ "as_of": "2027-01-01T22:17:37.575930",
+ "expected_last_official_day": "2026-12-31",
+ "audit_verdict": "panel_gap",
+ "missing_official_days": [
+  "2026-12-28",
+  "2026-12-29",
+  "2026-12-30",
+  "2026-12-31"
+ ],
+ "missing_n": 4,
+ "panel": {
+  "n_symbols": 1725,
+  "n_active": 1717,
+  "cutoff_max": "2026-12-31",
+  "at_expected": 48,
+  "behind_n": 1677
+ },
+ "order": {
+  "cal_audit": 8,
+  "lane_source_truth": 11,
+  "update_etf_wide_quote": 128,
+  "update_etf_wide": 129,
+  "update_daily": 7
+ },
+ "writer_receipt": {
+  "ts": "2026-12-26T21:19:25",
+  "status": "noop_fresh",
+  "panel_cutoff": "2026-12-25",
+  "expected": "2026-12-25",
+  "detail": "panel cutoff 2026-12-25 covers expected complete-bar date 2026-12-25"
+ },
+ "verdict": "READER_BEFORE_WRITER",
+ "detail": "panel_gap with 4 official day(s) missing; the lag reader(s) run at LEGS index [8, 11], the wide-panel writer(s) at [128, 129] -- the red is the pre-heal state of the same pass and nothing re-checks it after the writer"
+}
